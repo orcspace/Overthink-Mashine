@@ -174,3 +174,64 @@ gold tool упало 17→12/24 и typed arguments 13→6/24 (54.17→25%). EN e
 независимый пересчёт 15/15 проверок прошёл, включая hashes, frozen base,
 полные метрики и paired counts. [SFT report](../experiments/qwen35_output_adapter_sft_report.json) ·
 [Read-only provenance audit](../benchmarks/reports/output_adapter_provenance_audit.json).
+
+Фактическая native проверка Qwen3 подтвердила важный скрытый факт: при наличии
+двух одинаковых serialized матриц текущий Transformers 5.3, несмотря на
+`tie_word_embeddings=true`, загрузил **751 632 384** уникальных параметра
+как два отдельных объекта. После нашей byte-exact дедупликации standalone
+нативно загрузил **596 049 920**, embedding/lm_head стали одним объектом
+и одним storage. 4/4 EN/RU prefill+cached проверок прошли с max delta 0.0.
+Native FP32 cache 56 K/V tensors: 8 token 1 835 008 bytes, 9 token
+2 064 384, +229 376 bytes/token — формула подтверждена.
+
+На matched18 zero-shot Qwen3 dedup p50 около 2.90s против 6.36s Qwen3.5
+dense в исследовательском CPU inference, но exact action лишь 16.67%
+vs 22.22%, schema 50% vs 100%, non-tool false 9/12 vs 8/12. Иные
+tokenizer/архитектура/длины ответа (Qwen3.5 334 output tokens, median21;
+Qwen3 161 total, median7), поэтому сравнение latency **не равно**
+ускорению декодера: более короткие и часто менее валидные ответы confound. Меньшая модель — реальный strict-size кандидат,
+но не безусловно лучшая по качеству; Full Qwen3.5 остаётся опорой, пока
+сравнение полного набора и новая calibration не докажут обратное.
+
+**Полный matched98 результат Qwen3 dedup:** decision 41.84%, exact 20/98 =
+20.41%, schema 48.98%, имя 11/36, typed args 7/36, ложные TOOL 44/62 =
+70.97%. Qwen3.5 original dense exact 33/98 и 33/62 ложных TOOL.
+Таким образом, дедупликация математически/нативно правильная и полезная под
+жёсткий размер, но этот меньший baseline существенно уступает по structured
+actions и не является нашим главным продуктовым маршрутом. Прямой
+автономный tool execution не квалифицирован у обоих. Никакой подстройки
+после matched/test. [Native Qwen3 full report](../experiments/qwen3_small_native_report.json).
+
+## GigaAM-v4: настоящий streaming ASR эксперимент
+
+Пинованный MIT RNN-T загружен из официальных safetensors, reviewed class
+локально, без trust_remote_code. Реально **238,476,189 trainable params** +
+10,624 buffer elements, FP32 CPU, peak ~1.80GB. Отдельная ASR/VAD inventory
+учтена консервативно. На тех же шести public FLEURS clips:
+
+| Режим | EN WER | RU WER |
+|---|---:|---:|
+| Whisper tiny INT8 offline | 26.09% | 36.36% |
+| GigaAM raw offline | 8.70% | 14.55% |
+| GigaAM formatted offline | 10.87% | 10.91% |
+| Native streaming 160ms raw | 13.04% | 14.55% |
+| Native streaming 640ms raw | 15.22% | 14.55% |
+
+Это маленькая парная выборка, не deployment WER. В streaming тесте настоящие
+native stateful partial/flush с prerecorded paced 160ms packets. 160ms context
+даёт first nonempty partial p50 EN1.823s/RU2.243s, финал после запланированного
+конца аудио p50 EN252/RU220ms, compute RTF .840/.766. 640ms context:
+first partial EN2.241/RU2.275s, финал255/190ms, compute RTF .315/.282.
+**Не равно реальному microphone-to-response:** нет живого endpoint,
+акустического устройства, полной LLM/TTS интеграции. 640 существенно дешевле
+по compute на CPU, 160 быстрее ранний partial EN. Выбирать после hardware
+test, не переключать несовместимые streaming states скрытно.
+
+На ещё 24 чистых synthetic Piper command clips (по 12 RU/EN) GigaAM raw head
+дал WER EN2.47% / RU1.47%, все критические lexical группы EN11/12, RU12/12;
+Whisper tiny на тех же аудио EN16.05%/8 из12, RU63.24%/1 из12. На matched
+10dB noisy subset GigaAM raw all-critical EN3/4 RU4/4. Это не parsed semantic
+argument accuracy и не естественные реальные голоса. Однако evidence
+убедительно выбирает GigaAM-v4 raw head как основной **ASR candidate**,
+formatted head для отображения, независимое typed normalization/confirmation
+для действий. [Полный native ASR report](../benchmarks/reports/voice_gigaam_component.json).

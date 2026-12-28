@@ -115,6 +115,7 @@ Optional runtime dependencies: `python -m pip install -r requirements-runtime.tx
 - [Final Relay architecture, Russian summary](docs/FINAL_ARCHITECTURE_RU.md).
 - [Relay architecture design and real model evidence](docs/relay-design.md).
 - [Independent architecture review](docs/architecture_review.md).
+- [Observed test environment](docs/TESTED_ENVIRONMENT.md).
 - [Training plan](docs/training-plan.md) and [acceptance gates (RU)](docs/ACCEPTANCE_GATES_RU.md).
 - [Experiments](experiments/) and [bilingual Relay tools benchmark harness](benchmarks/).
 

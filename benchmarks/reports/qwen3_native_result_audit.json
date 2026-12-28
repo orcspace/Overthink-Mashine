@@ -1,0 +1,16 @@
+{
+  "scope": "Lightweight report arithmetic and manifest consistency; no model load or large source re-hash (physical artifact SHA audit separately passed13/13).",
+  "checks": {
+    "full98_exact_complete": true,
+    "matched18_aggregate": true,
+    "matched18_exact_frozen_ids": true,
+    "native_unique_and_alias": true,
+    "original_distinct_alias_observed": true,
+    "parity_exact": true,
+    "cache_formula": true,
+    "report_derivative_sha_matches_export": true
+  },
+  "passed": 8,
+  "failed": 0,
+  "raw_prediction_sha256": "9251df6a1cec9cde2605345ea52683415cf7ee2b421d5ef5e8affb4811d19f46"
+}

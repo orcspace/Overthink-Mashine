@@ -123,3 +123,116 @@ serialized audio elements. The actual duplicate-free text checkpoint's
 This supersedes the earlier vendor-rounded ASR estimate for the inventory
 ledger only. Actual quality, native runtime, memory, licensing and audio
 latency remain separate acceptance criteria; no native generation claim yet.
+
+### Why smaller weights are not automatically smaller runtime memory
+
+Analytic batch-one raw cache comparison (`benchmarks/reports/qwen3_cache_tradeoff.json`)
+uses the verified source config dimensions. Qwen3 has 28 full-attention layers,
+8 KV heads ×128, hence 57,344 K/V elements per token. Qwen3.5 hybrid text uses
+6 full-attention layers, 2 KV heads ×256, hence 6,144 K/V elements per token,
+plus fixed GDN recurrent state (4,718,592 elements, FP32 fallback) and
+convolution state (442,368 elements). Its native FP32 formula was separately
+validated against actual cache inventory; the Qwen3 comparison below is
+analytic, not native GPU measurement.
+
+| BF16 text, batch 1 | Qwen3 alias-dedup raw cache | Qwen3.5 hybrid raw cache |
+|---|---:|---:|
+| 2,048 tokens | 224 MiB | ~42.84 MiB |
+| 4,096 tokens | 448 MiB | ~66.84 MiB |
+| 8,192 tokens | 896 MiB | ~114.84 MiB |
+
+At 4,096 tokens, raw BF16 weights + one cache estimate is ~1,584.88 MiB
+for Qwen3 dedup, ~1,501.92 MiB for full Qwen3.5 text or ~1,435.92 MiB for
+hypothetical C3072 compact. The crossing context length is about 3,247 tokens
+vs full text or 2,571 vs C3072. Therefore strict serialized parameter budget
+and runtime cache efficiency are different constraints. Short voice turns may
+favor the smaller dense text checkpoint; persistent long conversation can
+favor the hybrid state architecture. This calculation excludes activation,
+logit, allocator/kernel workspace, ASR/TTS/VAD, audio buffers and speculative
+cache duplication; actual target GPU throughput and memory still require
+measurement.
+
+## Actual native loading, alias parity and cache result
+
+Native Transformers 5.3.0 revealed an important behavior: original official
+checkpoint contains both identical serialized matrices, so despite
+`tie_word_embeddings=true` the loader explicitly reports it will **not tie**
+when both are present. Actual original native model therefore retained
+751,632,384 unique Parameter elements, distinct storage/object for embedding
+and output, with values exactly equal. Config or advertised model ID alone
+would give the wrong runtime count. Alias-only export is materially necessary,
+not merely a disk optimization.
+
+The standalone duplicate-free derivative loaded natively with **596,049,920
+unique Parameter elements**, embedding and output same Parameter object and
+same storage. Original and derivative complete logits matched **exactly** on
+two fixed EN/RU short inputs, each full prefill and one cached decode (4/4,
+maximum absolute delta 0, argmax agreement 100%). The optional tiny native
+regression passed as well (five alias-export tests including native load).
+No checkpoint weights or hidden states are published. This proves the alias
+serialization change preserves these native numerical probes, not arbitrary
+model quality or all future contexts.
+
+Actual native cache (CPU FP32, batch1) contains 56 K/V tensors (28×2). Eight
+prefill tokens occupy 1,835,008 bytes of logical payload, nine cached tokens
+2,064,384 bytes, exact measured slope 229,376 bytes/token, matching the
+analytic configured full-attention formula. No allocator, activation,
+logit, workspace or GPU claim.
+
+Matched18 actual strict-JSON routing comparison (same semantic prompt and
+case IDs, greedy 48-output-token bound, no tuning) after native parity:
+
+| Model | Exact action | Decision | Schema valid | Non-tool false TOOL | CPU text p50 / p95 |
+|---|---:|---:|---:|---:|---:|
+| Qwen3.5-0.8B dense baseline | 4/18 (22.22%) | 22.22% | 100% | 8/12 | 6,357 / 13,534 ms |
+| Qwen3 alias-only dedup | 3/18 (16.67%) | 22.22% | 50% | 9/12 | 2,901 / 4,647 ms |
+
+Qwen3 raw CPU p50 is ~2.19× faster on this matched sample but exact action and
+schema behavior are worse, and output tokens differ (Qwen3 161 total output,
+6,663 input tokens). Both are inadequate as unguarded direct action agents.
+The validated duplicate-free checkpoint itself was used for generation,
+not the original duplicate-loaded layout. Native checks preceded benchmark
+latency, so this includes ordinary warm runtime state; not a cold-start or
+speech latency comparison.
+
+The matched latency contrast is materially confounded by output length:
+Qwen3.5 dense generated 334 output tokens total (median 21), Qwen3 dedup
+161 (median 7), with roughly equal input totals 6,620 vs 6,663. The wall-clock
+ratio therefore includes early/short/invalid outputs and is not a same-length
+native decoder throughput speedup. Original native distinct alias runtime
+count plus the precise audio ledger and 2M reserve is 1,025,720,200 (over
+1B); actual dedup native count yields 870,137,736 (under). Runtime alias
+verification, not config metadata, resolves that budget question.
+
+### Full98 native result (completed, no tuning)
+
+| Model | Exact action | Decision | Valid schema | Tool name / typed args (gold36) | Non-tool false TOOL | CPU text p50 / p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen3.5-0.8B dense baseline | 33/98 (33.67%) | 45.92% | 91.84% | 26/36 / 18/36 | 33/62 | 6,147 / 9,230 ms |
+| Qwen3-0.6B standalone alias-dedup | 20/98 (20.41%) | 41.84% | 48.98% | 11/36 / 7/36 | 44/62 | 2,787 / 5,187 ms |
+
+All 98 cases measured, zero parse failures, but Qwen3 schema validity remains
+low; syntactically valid JSON is not a valid tool schema. Qwen3 falsely proposed
+TOOL on 10/10 conversation cases, 8/8 partial, 6/6 out-of-scope, and 11/12
+ambiguity cases. The lower-latency Qwen3 is clearly worse in raw tool quality.
+Raw input/output token totals 36,069/980 vs Qwen3.5 35,862/1,692; short/invalid
+outputs confound wall-clock ratios. The final result is not retuned.
+
+`experiments/qwen3_small_native_report.json` contains the actual native
+original/dedup alias identity, exact parity, measured native cache inventory,
+and both matched18/full98 results. `benchmarks/reports/qwen3_native_result_audit.json`
+recomputed the aggregates and exact frozen matched IDs, verified alias/count,
+parity, cache formula, derivative SHA and raw prediction SHA: **8/8 checks**.
+A metadata-only variable-shadowing error in the matched ID field was corrected
+after the run; actual raw first18 IDs and evaluator per-case list were directly
+verified against the frozen fixture, and probe token IDs preserved in their
+own field. No model output, scoring, fixture or raw prediction changed.
+
+Conclusion: the standalone dedup Qwen3 establishes real strict parameter
+budget fit and exact native alias preservation, not sufficient tool-task
+quality. It remains a compact baseline/challenger; a learned semantic
+routing/output adapter and independent scope/authorization control would be
+needed to approach production reliability. The larger hybrid language core
+retains a substantial quality and long-context-cache advantage in these
+experiments, but architecture selection needs the remaining trained variant
+and end-to-end voice evaluations.

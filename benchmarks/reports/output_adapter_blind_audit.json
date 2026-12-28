@@ -1,0 +1,36 @@
+{
+  "scope": "Post-freeze independent blind48 source hash and arithmetic audit of stored predictions only, no inference/training/tuning or adapter source inspection.",
+  "checks": {
+    "blind_fixture_sha": true,
+    "blind_protocol_sha": true,
+    "training_sha_same_preblind_audit": true,
+    "training_protocol_sha": true,
+    "development_sha": true,
+    "frozen_before_blind": true,
+    "complete_ids": true,
+    "raw_expected_match": true,
+    "dense_aggregate": true,
+    "adapter_aggregate": true,
+    "paired_exact_counts": true,
+    "paired_non_tool_counts": true,
+    "backbone_frozen": true,
+    "no_base_weights_in_adapter": true
+  },
+  "passed": 14,
+  "failed": 0,
+  "raw_prediction_sha256": "0875a3cd85c6412abc24062a7337c0c4317efdbe7b89740c8b83e03c00be1e44",
+  "paired_exact": {
+    "both_exact": 9,
+    "dense_only_exact": 7,
+    "adapter_only_exact": 8,
+    "neither_exact": 24,
+    "paired_cases": 48
+  },
+  "paired_non_tool": {
+    "both_proposed_tool": 3,
+    "dense_only_proposed_tool": 13,
+    "adapter_only_proposed_tool": 0,
+    "neither_proposed_tool": 8,
+    "paired_non_tool_cases": 24
+  }
+}

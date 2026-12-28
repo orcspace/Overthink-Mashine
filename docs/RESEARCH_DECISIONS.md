@@ -14,6 +14,7 @@ within an approximately 1B language-core or explicitly counted whole-stack budge
 | Frozen early Reflex6 | 84/98 decision vs 45/98 zero-shot generation; lower non-tool false proposal count | Advisory routing only; no direct args or cache |
 | Expanded Reflex | New 108: decision 76.85%, TOOL recall 90%, but 12/68 non-tool FP and out-of-scope collapse | Improve scope and abstention; no automatic action |
 | Nine-tool closed grammar | Blind 120: 3 proposals, 2 exact, 1 wrong, 117 abstained | Only narrow explicit command patterns; not free natural-language action |
+| Qwen3-0.6B dedup | Original runtime did not tie identical aliases; derivative ties 596.05M and 4/4 exact logits, but full98 exact20/98 and 44/62 false TOOL | Valid strict-size export, lower raw tool quality than Qwen3.5; not default |
 | Full INT8 layer | Numerical reference residual 1.58%, much smaller bytes, not native speed | Native dynamic INT8: 1.64x prefill median, 1.38x cached decode median but own cache-vs-fresh 27.5% L2. Reject current variant, test fixed weight-only separately |
 | Voice | Real Whisper tiny offline WER EN26.09%/RU36.36% on six examples; GigaAM and Piper actual selection/budget | Benchmark causal/stateful GigaAM on real commands; no direct action from ASR |
 | Control plane | Native cache correctness tests; 19 in-memory turn controller tests; durable SQLite journal prototype | Apply independently of language model; no external exactly-once claim |

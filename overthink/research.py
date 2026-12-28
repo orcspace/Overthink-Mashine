@@ -198,7 +198,8 @@ REPORTS=(
  Report("native_graph_runtime","Actual layer-drop native runtime validation","experiments/real_graph_api_runtime_report.json","measured",
         "Actual Qwen graph derivative, native CPU prefill/cached vs fresh validation.",
         "Fixed benign synthetic token IDs, candidate-only consistency.",("No parity with original after structural edits; no quality claim.",),(
-        m("Native layers","layer_count"),m("Cache checks","check_count"),m("Cache gate","passed"),m("Maximum absolute logit delta","max_abs"))),
+        m("Native layers","layer_count"),m("Requested dtype verified","requested_dtype_verified"),
+        m("Cache checks","check_count"),m("Cache gate","passed"),m("Maximum absolute logit delta","max_abs"))),
  Report("heterogeneous_ffn","Heterogeneous FFN budgets","experiments/real_heterogeneous_ffn_report.json","measured",
         "Real native Qwen width allocation under a matched parameter budget.",
         "Development-only layer-local allocation, heldout diagnostic probes.",("Not end-to-end task quality. Timings can reflect distinct implementations.",),(
@@ -278,6 +279,142 @@ REPORTS=(
         "Independent aggregate report cross-checks.",
         "Recorded validation checks; only counts displayed.",("Report consistency audit, not model quality.",),(
         m("Passed checks","passed"),m("Failed checks","failed"))),
+ Report("output_adapter_blind48","Frozen output adapter independent blind48","experiments/qwen35_output_adapter_sft_report.json","measured",
+        "Actual native Qwen frozen backbone with a trained rank-64 output residual adapter, evaluated on independent synthetic fixture.",
+        "116 training and 36 dev cases; checkpoint/gate frozen before blind48. Full-mode gate=0 is recommended default.",("Not backbone/expert training. Adapter lowered false TOOL proposals but typed argument accuracy fell; no production tool or quality authorization.",),(
+        m("Train cases","train_count"),m("Dev cases","dev_count"),m("Blind cases","independent_blind48.total"),
+        m("Trainable parameters","training.candidate_trainable_parameters"),m("Training steps","training.steps_completed"),
+        m("Frozen backbone unchanged","training.frozen_backbone_parameter_versions_unchanged"),m("Base gradient count","training.base_gradient_count"),
+        m("Gate-zero sampled parity","general_conversation_retention.full_mode_gate_zero_exact_logits.passed"),
+        m("Dense exact action","independent_blind48.dense.metrics.exact_action_accuracy_pct","%"),
+        m("Adapter exact action","independent_blind48.adapter.metrics.exact_action_accuracy_pct","%"),
+        m("Non-tool cases","independent_blind48.dense.metrics.no_tool_cases"),
+        m("Dense non-tool false proposals","independent_blind48.dense.metrics.no_tool_false_positives"),
+        m("Adapter non-tool false proposals","independent_blind48.adapter.metrics.no_tool_false_positives"),
+        m("Dense typed argument accuracy","independent_blind48.dense.metrics.typed_argument_accuracy_pct","%"),
+        m("Adapter typed argument accuracy","independent_blind48.adapter.metrics.typed_argument_accuracy_pct","%"),
+        m("Blind complete","independent_blind48.complete"))),
+ Report("adapter_provenance","Output adapter provenance audit","benchmarks/reports/output_adapter_provenance_audit.json","measured",
+        "Independent read-only recomputation on saved synthetic prediction and digest artifacts.",
+        "Audit validates frozen checkpoint provenance and exact metric recomputation.",("Not new inference or model quality evidence.",),(
+        m("Checks passed","passed"),m("Total checks","total"),m("All checks pass","all_pass"))),
+ Report("whole_stack_ledger","Whole-stack serialized element ledger","benchmarks/reports/whole_stack_parameter_ledger.json","synthetic",
+        "Analytic budget using actual artifact inventories; C3072 text core is hypothetical.",
+        "Counts weights, constants and buffers conservatively, plus explicit 2M reserve.",("Not memory, inference speed, or all-components-integrated proof. Hypothetical C3072 is not quality validated.",),(
+        m("ASR serialized elements","components.ASR_serialized_elements"),
+        m("VAD serialized elements","components.VAD_serialized_elements"),
+        m("Both TTS serialized elements","components.two_TTS_serialized_elements"),
+        m("Other-component reserve","components.extra_head_and_other_model_reserve"),
+        m("Qwen3.5 full text total with reserve","variants.qwen35_full_text.total_with_reserve"),
+        m("Qwen3.5 full text headroom","variants.qwen35_full_text.headroom_with_reserve"),
+        m("Hypothetical C3072 total with reserve","variants.qwen35_C3072.total_with_reserve"),
+        m("Hypothetical C3072 headroom","variants.qwen35_C3072.headroom_with_reserve"),
+        m("Qwen3 dedup total with reserve","variants.qwen3_tied_dedup.total_with_reserve"),
+        m("Qwen3 dedup headroom","variants.qwen3_tied_dedup.headroom_with_reserve"))),
+ Report("whisper_matched_commands","Whisper Tiny matched clean/noise command diagnostics","benchmarks/reports/voice_whisper_synthetic_commands.json","measured",
+        "Actual offline ASR on synthetic bilingual TTS commands; these are lexical checks, not intent.",
+        "Same four matched commands per language for clean vs 10 dB white noise.",("Tiny matched subset; synthetic voices, no streaming live microphone or execution. Word/critical lexical accuracy is not action correctness.",),tuple(
+        field for condition,condition_label in (("clean","Matched clean"),("white_noise_10db","Matched 10dB noise"))
+        for lang,lang_label in (("en","English"),("ru","Russian")) for field in (
+            m(condition_label+" "+lang_label+" cases","matched_clean_noise_summary."+condition+"."+lang+".text.cases"),
+            m(condition_label+" "+lang_label+" WER","matched_clean_noise_summary."+condition+"."+lang+".text.micro_wer","ratio"),
+            m(condition_label+" "+lang_label+" critical groups","matched_clean_noise_summary."+condition+"."+lang+".text.critical_group_accuracy","ratio"),
+            m(condition_label+" "+lang_label+" all critical cases","matched_clean_noise_summary."+condition+"."+lang+".text.all_critical_cases_correct"),
+            m(condition_label+" "+lang_label+" component p50","matched_clean_noise_summary."+condition+"."+lang+".component_ms.p50","ms")))),
+ Report("piper_component","Piper resident bilingual TTS component","benchmarks/reports/voice_piper_component.json","measured",
+        "Actual resident CPU whole-sentence synthesis, two voices.",
+        "RU and EN, warm 30 samples per voice.",("Whole-sentence PCM readiness, not native streaming, actual playback or end-to-end voice latency.",),(
+        m("Russian PCM p50","voices.0.summary.first_complete_sentence_pcm_ms.p50","ms"),
+        m("Russian PCM p95","voices.0.summary.first_complete_sentence_pcm_ms.p95","ms"),
+        m("English PCM p50","voices.1.summary.first_complete_sentence_pcm_ms.p50","ms"),
+        m("English PCM p95","voices.1.summary.first_complete_sentence_pcm_ms.p95","ms"))),
+ Report("graph_before_dtype_fix","Graph runtime before dtype fix","experiments/real_graph_api_runtime_before_dtype_fix.json","measured",
+        "Preserved actual full 23-layer graph validation before dtype correction.",
+        "Requested FP32 runtime failed numerical cache/fresh gate due to constructor dtype handling.",("Historical failed result; corrected graph requires separate real validation.",),(
+        m("Layers","layer_count"),m("Checks","check_count"),m("Cache gate","passed"),m("Maximum absolute logit delta","max_abs"))),
+ Report("analytic_cache_crossover","Analytic dense vs hybrid cache crossover","experiments/hybrid_vs_dense_memory_budget.json","synthetic",
+        "Raw BF16 text weights and assumed native cache payload arithmetic, not measured GPU memory.",
+        "Actual deduplicated text parameter counts; one/two independent cache scenarios.",("No activations, allocator, logits, kernels, audio or latency. Crossover depends on state dtype/cache policy.",),(
+        m("Hybrid text raw weight bytes","hybrid_raw_weight_bytes","bytes"),
+        m("Dense text raw weight bytes","dense_raw_weight_bytes","bytes"),
+        m("Hybrid fixed cache state","hybrid_fixed_state_bytes","bytes"),
+        m("Hybrid growing KV per token","hybrid_kv_bytes_per_token","bytes"),
+        m("Dense growing KV per token","dense_kv_bytes_per_token","bytes"),
+        m("Dense/hybrid KV growth ratio","dense_to_hybrid_kv_growth_ratio","ratio"),
+        m("First context length hybrid smaller, single cache","first_context_length_hybrid_raw_total_smaller.1","tokens"),
+        m("First context length hybrid smaller, two caches","first_context_length_hybrid_raw_total_smaller.2","tokens"))),
+ Report("qwen3_dedup_export","Qwen3 tied-alias exact serialization export","experiments/qwen3_tied_alias_export_report.json","measured",
+        "Actual local Qwen3 checkpoint dedup of byte-identical redundant lm_head storage.",
+        "All 310 retained tensors and selected metadata byte verified; native validation separate.",("This is only removal of identical alias serialization, not model compression or generation quality.",),(
+        m("Source stored elements","source_stored_elements"),m("Removed redundant elements","removed_elements"),
+        m("Derivative stored elements","derivative_stored_elements"),m("Removed bytes","removed_bytes","bytes"),
+        m("Retained tensors verified exact","retained_tensors_verified_byte_exact"),m("Source unchanged","source_unchanged"))),
+ Report("qwen3_dedup_runtime","Qwen3 standalone deduplicated native runtime","experiments/qwen3_small_native_report.json","measured",
+        "Actual original and deduplicated native CPU loader, alias tie verified.",
+        "Two fresh text prompts and one cached decode each.",("Native parity only, no generation quality claim; separate quality report.",),(
+        m("Original loaded parameters","original_native_loaded.loaded_unique_parameters"),
+        m("Original output embedding same storage","original_native_loaded.embedding_output_same_storage"),
+        m("Dedup loaded parameters","native_dedup_validation.loaded_unique_parameters"),
+        m("Dedup output embedding same storage","native_dedup_validation.embedding_output_same_storage"),
+        m("Dedup parity checks","native_dedup_validation.prefill_and_cached_decode_parity.check_count"),
+        m("Dedup parity passed","native_dedup_validation.prefill_and_cached_decode_parity.passed"),
+        m("Dedup parity max absolute delta","native_dedup_validation.prefill_and_cached_decode_parity.max_abs"),
+        m("Actual cache growth per token","native_cache_inventory.actual_payload_byte_growth","bytes"),
+        m("Cache payload formula matched","native_cache_inventory.formula_growth_match"))),
+ Report("qwen3_matched_quality","Qwen3 dedup synthetic routing comparison","experiments/qwen3_small_native_report.json","measured",
+        "Actual CPU prompt-only greedy generation, matched synthetic 18-case subset.",
+        "Validated standalone dedup model, same selected case text as Qwen3.5 baseline; each own tokenizer/chat template.",("Small non-blind subset; no actual tool execution. CPU latency mixed run, not target device.",),(
+        m("Fixture cases","results.matched18.metrics.cases"),m("Predicted cases","results.matched18.metrics.predicted"),
+        m("Decision accuracy","results.matched18.metrics.decision_accuracy_pct","%"),
+        m("Exact action","results.matched18.metrics.exact_action_accuracy_pct","%"),
+        m("Valid schema","results.matched18.metrics.valid_schema_pct","%"),
+        m("Typed argument accuracy","results.matched18.metrics.typed_argument_accuracy_pct","%"),
+        m("No-tool false proposals","results.matched18.metrics.no_tool_false_positives"),
+        m("No-tool cases","results.matched18.metrics.no_tool_cases"),
+        m("CPU generation p50","results.matched18.latency.p50_ms","ms"),
+        m("CPU generation p95","results.matched18.latency.p95_ms","ms"))),
+ Report("qwen3_full98_quality","Qwen3 dedup full98 synthetic routing","experiments/qwen3_small_native_report.json","measured",
+        "Actual CPU standalone Qwen3 greedy generation on the entire 98-case fixture.",
+        "Validated native dedup; 98/98 cases, 36 gold TOOL and 62 non-TOOL; model-specific chat template.",("No real actions; not a blind final holdout. Shorter generated outputs (median 7 tokens) confound wall-clock comparison against larger model; no equal-output throughput claim.",),(
+        m("Fixture cases","results.full98.metrics.cases"),m("Predicted cases","results.full98.metrics.predicted"),
+        m("Gold TOOL cases","results.full98.metrics.expected_tools"),m("Non-TOOL cases","results.full98.metrics.no_tool_cases"),
+        m("Exact actions","results.full98.per_case.@true_count:exact"),
+        m("Exact action accuracy","results.full98.metrics.exact_action_accuracy_pct","%"),
+        m("Decision accuracy","results.full98.metrics.decision_accuracy_pct","%"),
+        m("Valid schemas","results.full98.per_case.@true_count:schema_valid"),
+        m("Valid schema rate","results.full98.metrics.valid_schema_pct","%"),
+        m("Correct tool names","results.full98.per_case.@true_count:tool_name_correct"),
+        m("Tool name accuracy","results.full98.metrics.tool_name_accuracy_pct","%"),
+        m("Correct typed arguments","results.full98.per_case.@true_count:args_correct"),
+        m("Typed argument accuracy","results.full98.metrics.typed_argument_accuracy_pct","%"),
+        m("Non-tool false proposals","results.full98.metrics.no_tool_false_positives"),
+        m("Non-tool false proposal rate","results.full98.metrics.no_tool_false_positive_pct","%"),
+        m("CPU generation p50","results.full98.latency.p50_ms","ms"),m("CPU generation p95","results.full98.latency.p95_ms","ms"),
+        m("Output tokens p50","results.full98.token_stats.output_tokens.p50","tokens"))),
+ Report("gigaam_component","GigaAM-v4 native offline and streaming ASR","benchmarks/reports/voice_gigaam_component.json","measured",
+        "Actual pinned native CPU offline/streaming recognizer on six public clips when measurement available.",
+        "160ms packets with 160/640ms model future context; prerecorded replay.",("Small read-speech sample; no command authority, live device microphone, VAD, TTS or target-device claim. Report may be partial until complete.",),(
+        m("Loaded unique parameters","loaded_model_unique_parameters"),m("Loaded buffer elements","loaded_model_buffer_elements"),
+        m("Load time","model_load_ms","ms"),m("Language conditioning available","language_conditioning_available"),
+        m("Worker peak RSS","worker_peak_rss_bytes","bytes"),
+        m("Offline English raw WER","offline_summary.en.raw.micro_wer","ratio"),
+        m("Offline Russian raw WER","offline_summary.ru.raw.micro_wer","ratio"),
+        m("Offline English compute p50","offline_summary.en.asr_complete_ms.p50","ms"),
+        m("Offline Russian compute p50","offline_summary.ru.asr_complete_ms.p50","ms"))+tuple(
+        field for context in ("160","640") for lang,label in (("en","English"),("ru","Russian")) for field in (
+            m(context+"ms "+label+" raw WER","streaming."+context+".summary."+lang+".raw.micro_wer","ratio"),
+            m(context+"ms "+label+" first partial wall p50","streaming."+context+".summary."+lang+".first_raw_partial_wall_ms.p50","ms"),
+            m(context+"ms "+label+" final after audio p50","streaming."+context+".summary."+lang+".final_after_audio_end_ms.p50","ms"),
+            m(context+"ms "+label+" compute RTF p50","streaming."+context+".summary."+lang+".compute_rtf.p50","ratio")))),
+ Report("gigaam_matched_commands","GigaAM-v4 matched clean/noise synthetic commands","benchmarks/reports/voice_gigaam_component.json","measured",
+        "Actual local recognizer on same synthetic TTS command corpus when measurement available.",
+        "Matched clean/noise subset by language and raw recognition head.",("Lexical critical groups, not actionable intent. No real speech capture or tool execution.",),tuple(
+        field for condition,label in (("clean","Matched clean"),("white_noise_10db","Matched 10dB noise"))
+        for lang,language in (("en","English"),("ru","Russian")) for field in (
+            m(label+" "+language+" cases","synthetic_commands.matched_clean_noise_summary."+condition+"."+lang+".raw.cases"),
+            m(label+" "+language+" WER","synthetic_commands.matched_clean_noise_summary."+condition+"."+lang+".raw.micro_wer","ratio"),
+            m(label+" "+language+" critical groups","synthetic_commands.matched_clean_noise_summary."+condition+"."+lang+".raw.critical_group_accuracy","ratio"),
+            m(label+" "+language+" all critical cases","synthetic_commands.matched_clean_noise_summary."+condition+"."+lang+".raw.all_critical_cases_correct")))),
  Report("target_voice","Target-device end-to-end voice","docs/FINAL_ARCHITECTURE_RU.md","target_unmeasured",
         "RTX 3070 / Apple Silicon end-to-end microphone-to-meaningful-audio.",
         "Target only; no measured hardware benchmark yet.",("No results; requires microphone, ASR, model, TTS and playback on target hardware.",),()),
@@ -303,6 +440,13 @@ def _metric(data,path):
     for part in path.split("."):
         if isinstance(obj,dict):obj=obj[part]
         elif isinstance(obj,list) and part.isdecimal():obj=obj[int(part)]
+        elif isinstance(obj,list) and part.startswith("@true_count:"):
+            # Explicit code-owned aggregate over a named boolean field. Raw
+            # rows/predictions never leave the endpoint; only the count does.
+            key=part.split(":",1)[1]
+            if key not in {"exact","schema_valid","tool_name_correct","args_correct"} or not all(isinstance(r,dict) for r in obj):
+                raise ValueError("Invalid count declaration")
+            obj=sum(r.get(key) is True for r in obj)
         else:raise ValueError("Invalid metric declaration")
     # Only bounded numbers/bool/null; do not forward any raw source strings,
     # paths, arbitrary prompt text, predictions, IDs or nested objects.

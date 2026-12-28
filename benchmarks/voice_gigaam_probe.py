@@ -123,8 +123,24 @@ def worker(root,demo,threads,paced,report_path,commands_dir=None):
     torch.set_num_threads(threads);torch.set_num_interop_threads(1)
     model_cls,config_cls=load_local_class(root/'modeling_gigaam.py')
     cfg=config_cls.from_dict(config)
+    # HF Transformers 5.3 meta initialization is incompatible with native
+    # torchaudio MelScale's scalar-valued filterbank validation. Construct the
+    # reviewed class on real CPU and strict-copy local Safetensors one tensor at
+    # a time instead. Pin local tokenizer paths explicitly; no cached-file lookup.
+    cfg._tokenizer_paths={name:str(root/name) for name in ('e2e_tokenizer.model','raw_tokenizer.model')}
+    cfg.local_files_only=True
     start=time.perf_counter_ns()
-    model=model_cls.from_pretrained(str(root),config=cfg,local_files_only=True,use_safetensors=True,device='cpu',dtype=torch.float32).eval()
+    model=model_cls(cfg).to(dtype=torch.float32).eval()
+    from safetensors import safe_open
+    target=model.state_dict(keep_vars=True)
+    with safe_open(str(root/'model.safetensors'),framework='pt',device='cpu') as source,torch.no_grad():
+        keys=set(source.keys());expected=set(target)
+        if keys!=expected:raise RuntimeError(f'Native checkpoint mapping mismatch: missing={sorted(expected-keys)[:15]}, extra={sorted(keys-expected)[:15]}')
+        for name in sorted(keys):
+            tensor=source.get_tensor(name)
+            if tensor.shape!=target[name].shape:raise RuntimeError('Native checkpoint shape mismatch: '+name)
+            target[name].copy_(tensor);del tensor
+    del target
     load_ms=(time.perf_counter_ns()-start)/1e6
     params=sum(p.numel() for p in model.parameters());buffers=sum(b.numel() for b in model.buffers())
     language_conditioning=model.model.language_embedding is not None
@@ -136,7 +152,7 @@ def worker(root,demo,threads,paced,report_path,commands_dir=None):
     report={'status':'in_progress','source':manifest,'asset_tensor_ledger':ledger,'loaded_model_unique_parameters':params,'loaded_model_buffer_elements':buffers,
             'source_sha256':REVIEWED_SOURCE_SHA,'config_target_allowlist':sorted(EXPECTED_TARGETS),'device':'CPU Linux cloud','architecture':platform.machine(),
             'versions':{'torch':torch.__version__,'transformers':transformers.__version__,'torchaudio':torchaudio.__version__,'sentencepiece':importlib.metadata.version('sentencepiece')},
-            'threads':threads,'model_dtype':str(next(model.parameters()).dtype),'model_load_ms':load_ms,'language_conditioning_available':language_conditioning,
+            'threads':threads,'model_dtype':str(next(model.parameters()).dtype),'model_load_ms':load_ms,'runtime_loading':'Reviewed native real CPU constructor and strict per-tensor Safetensors copy; HF 5.3 meta MelScale constructor incompatible','language_conditioning_available':language_conditioning,
             'language_note':'Dataset language used for scoring. GigaAM-v4 pinned config lacks language conditioning (bilingual recognizer auto language behavior); no forced language effect assumed.',
             'dataset':{k:m[k] for k in ('dataset','dataset_revision','dataset_license','dataset_card','sampling_rule')},'offline':[], 'streaming':{},
             'limits':['Six small public read-speech dev clips; not a representative WER or command accuracy claim.',

@@ -97,6 +97,35 @@ def inventory(root,p):
             'potential_unique_is_not_loaded_count':True,'whole_stack_budget_stored_only':budget(m['parameters'])}
 
 
+def native_cache_probe(model):
+    """Actual native full-attention K/V payload inventory, 8→9 tokens; no values retained."""
+    import torch
+    def inventory(cache):
+        rows=[]
+        layers=getattr(cache,'layers',None)
+        if layers is None:raise RuntimeError('Unsupported native cache layer layout')
+        for i,layer in enumerate(layers):
+            for role in ('keys','values'):
+                value=getattr(layer,role,None)
+                if not torch.is_tensor(value):raise RuntimeError('Missing native K/V tensor')
+                rows.append({'layer':i,'role':role,'shape':list(value.shape),'dtype':str(value.dtype).removeprefix('torch.'),
+                             'elements':value.numel(),'bytes':value.numel()*value.element_size()})
+        return {'tensor_count':len(rows),'total_elements':sum(x['elements'] for x in rows),'total_payload_bytes':sum(x['bytes'] for x in rows),'tensors':rows}
+    device=next(model.parameters()).device
+    ids=torch.tensor([[1,2,3,4,5,6,7,8]],dtype=torch.long,device=device)
+    with torch.inference_mode():
+        first=model(input_ids=ids,attention_mask=torch.ones_like(ids),use_cache=True,return_dict=True)
+        cache=first.past_key_values;before=inventory(cache)
+        second=model(input_ids=torch.tensor([[9]],dtype=torch.long,device=device),
+                     attention_mask=torch.ones((1,9),dtype=torch.long,device=device),past_key_values=cache,use_cache=True,return_dict=True)
+        after=inventory(second.past_key_values)
+    cfg=model.config;expected_per_token=2*cfg.num_hidden_layers*cfg.num_key_value_heads*cfg.head_dim*next(model.parameters()).element_size()
+    return {'scope':'Actual native K/V tensor payload inventory, batch1 8-token fresh prefill then one cached token; excludes allocator, logits and workspace.',
+            'prefill_8':before,'cached_9':after,'actual_payload_byte_growth':after['total_payload_bytes']-before['total_payload_bytes'],
+            'formula_payload_bytes_per_token':expected_per_token,'formula_growth_match':after['total_payload_bytes']-before['total_payload_bytes']==expected_per_token,
+            'formula_prefill_match':before['total_payload_bytes']==8*expected_per_token,'formula_cached_match':after['total_payload_bytes']==9*expected_per_token}
+
+
 def token_stats(rows):
     result={}
     for key in ('input_tokens','output_tokens'):
@@ -132,8 +161,18 @@ def main():
     load_ms=1000*(time.perf_counter()-started)
     unique=runtime._parameter_count(model);emb=model.model.embed_tokens.weight;head=model.lm_head.weight
     tied=(emb is head);same_storage=(emb.data_ptr()==head.data_ptr())
-    if not tied or not same_storage or unique!=inv['potential_unique_elements_if_config_tie_verified']:
-        raise ValueError('Original native tied alias/count does not match verified storage inventory')
+    potential=inv['potential_unique_elements_if_config_tie_verified']
+    # Some Transformers versions deliberately do NOT tie when both serialized
+    # weights exist, despite tie_word_embeddings=True. That is exactly why this
+    # export matters. Accept only the two expected native layouts with the
+    # embedding/output values still exactly equal, never infer from config.
+    original_values_equal=bool(torch.equal(emb.detach(),head.detach()))
+    original_layout_ok=(unique==potential and tied and same_storage) or (unique==inv['stored_tensor_elements'] and not tied and not same_storage)
+    if not original_values_equal or not original_layout_ok:
+        raise ValueError('Original native embedding/output values or exact parameter count unexpectedly differ')
+    original_native={'loaded_unique_parameters':unique,'embedding_output_same_parameter':tied,
+                     'embedding_output_same_storage':same_storage,'embedding_output_values_equal':original_values_equal,
+                     'layout':'tied' if tied else 'both_serialized_loaded_distinct_despite_config_tie'}
     native_dedup=None
     if args.dedup_model is not None:
         derivative=args.dedup_model.resolve(strict=True)
@@ -153,34 +192,41 @@ def main():
                     digest(root/name)!=md['sha256'] or source['files'][name]['sha256']!=md['sha256']):
                 raise ValueError('Standalone derivative metadata mismatch')
         derived_inspection=modelio.inspect_model(derivative)
-        if derived_inspection['parameters']!=unique or 'lm_head.weight' in {r['name'] for r in derived_inspection['tensors']}:
+        if derived_inspection['parameters']!=potential or 'lm_head.weight' in {r['name'] for r in derived_inspection['tensors']}:
             raise ValueError('Standalone derivative inventory does not match logical native count')
         prompts=['A short local runtime probe.','Короткая проверка локальной модели.']
-        ids=[tok(text,add_special_tokens=False)['input_ids'] for text in prompts]
-        before=runtime.probe_logits(model,ids)
+        probe_ids=[tok(text,add_special_tokens=False)['input_ids'] for text in prompts]
+        before=runtime.probe_logits(model,probe_ids)
         del emb,head,model;gc.collect()
         began=time.perf_counter();model,derivative_info=runtime.load_runtime(derivative,device='cpu',dtype='float32',attention_backend='eager')
         dload=1000*(time.perf_counter()-began)
         d_unique=runtime._parameter_count(model);d_emb=model.model.embed_tokens.weight;d_head=model.lm_head.weight
-        check=runtime.compare_logits(before,runtime.probe_logits(model,ids),atol=5e-5,rtol=5e-5)
+        check=runtime.compare_logits(before,runtime.probe_logits(model,probe_ids),atol=5e-5,rtol=5e-5)
         native_dedup={'derivative_weight_sha256':manifest['derivative_weight_sha256'],'standalone_loaded':True,
             'derivative_stored_elements':derived_inspection['parameters'],'derivative_weight_file_bytes':(derivative/'model.safetensors').stat().st_size,
             'loaded_unique_parameters':d_unique,'embedding_output_same_parameter':d_emb is d_head,
             'embedding_output_same_storage':d_emb.data_ptr()==d_head.data_ptr(),'load_ms':dload,
-            'prefill_and_cached_decode_parity':check,'whole_stack_budget':budget(derived_inspection['parameters'],d_unique),
+            'prefill_and_cached_decode_parity':check,'parity_token_ids':probe_ids,'whole_stack_budget':budget(derived_inspection['parameters'],d_unique),
             'validation_scope':'Two fresh text prompts, full prefill logits and one cached token each; no quality claim from parity.'}
         del before,d_emb,d_head;gc.collect()
-        if d_unique!=unique or not native_dedup['embedding_output_same_parameter'] or not native_dedup['embedding_output_same_storage'] or not check['passed']:
+        if d_unique!=potential or not native_dedup['embedding_output_same_parameter'] or not native_dedup['embedding_output_same_storage'] or not check['passed']:
             args.output.write_text(json.dumps({'source':source,'inventory':inv,'loaded_unique_parameters':unique,'native_dedup':native_dedup,'status':'dedup native validation failed; no generation run'},indent=2,allow_nan=False)+'\n')
             raise ValueError('Standalone tied-alias derivative failed native parity')
         # Use standalone duplicate-free model itself for matched comparison.
         tok=AutoTokenizer.from_pretrained(str(derivative),local_files_only=True,trust_remote_code=False)
-    report={'source':source,'inventory':inv,'loaded_unique_parameters':unique,'embedding_output_same_parameter':tied,
-            'embedding_output_same_storage':same_storage,'whole_stack_budget':budget(inv['stored_tensor_elements'],unique),
+    actual_cache=native_cache_probe(model)
+    generation_unique=runtime._parameter_count(model)
+    generation_tied=model.model.embed_tokens.weight is model.lm_head.weight
+    generation_same_storage=model.model.embed_tokens.weight.data_ptr()==model.lm_head.weight.data_ptr()
+    generation_stored=native_dedup['derivative_stored_elements'] if native_dedup else inv['stored_tensor_elements']
+    report={'source':source,'inventory':inv,'loaded_unique_parameters':generation_unique,'native_cache_inventory':actual_cache,
+            'embedding_output_same_parameter':generation_tied,
+            'embedding_output_same_storage':generation_same_storage,'whole_stack_budget':budget(generation_stored,generation_unique),
+            'original_native_loaded':original_native,'original_official_whole_stack_budget':budget(inv['stored_tensor_elements'],unique),
             'native_dedup_validation':native_dedup,'generation_model':'validated_standalone_dedup' if native_dedup else 'original_official',
             'actual_runtime':{'model_type':info['model_type'],'device':'CPU','dtype':'float32','threads':4,'seed':2026,'torch_version':torch.__version__,'transformers_version':transformers.__version__,'load_ms':load_ms},
             'comparison':{'prompt_sha256':prompt_sha,'fixture_sha256':digest(HERE/'relay_live_cases.jsonl'),'schema_sha256':digest(HERE/'relay_tools.json'),
-                          'matched_case_ids':ids,'max_new_tokens':48,'decode':'greedy','chat_template_nonthinking':True,'warm_up':False,'dedup_parity_probes_before_generation':bool(native_dedup),
+                          'matched_case_ids':ids,'max_new_tokens':48,'decode':'greedy','chat_template_nonthinking':True,'warm_up':False,'dedup_parity_probes_before_generation':bool(native_dedup),'native_cache_probe_before_generation':True,
                           'caveat':'Identical textual prompt semantics and cases, own official nonthinking token template. Unequal tokenizers and architectures mean unequal input/output token counts/FLOPs; CPU host latency not voice/GPU, no prompt tuning or tool actions.'},
             'results':{}}
     def save():args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
@@ -191,6 +237,6 @@ def main():
         if args.full98:
             rows+=run_cases(model,tok,remaining,spec,max_new_tokens=48,device='cpu',warm_up=False,report=handle,callback=progress)
             report['results']['full98']={**evaluate(cases,rows,spec),'token_stats':token_stats(rows),'parse_failures':sum(r.get('parse_error') is not None for r in rows)};save()
-    print(json.dumps({'loaded_unique_parameters':unique,'budget':report['whole_stack_budget'],'results':{k:v['metrics'] for k,v in report['results'].items()}},indent=2),flush=True)
+    print(json.dumps({'loaded_unique_parameters':generation_unique,'original_native_loaded':original_native,'budget':report['whole_stack_budget'],'results':{k:v['metrics'] for k,v in report['results'].items()}},indent=2),flush=True)
 
 if __name__=='__main__':main()

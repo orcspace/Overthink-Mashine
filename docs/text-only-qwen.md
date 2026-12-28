@@ -16,3 +16,12 @@ Real pinned 0.8B checkpoint result:
 - Text-only checkpoint is independent; no weights uploaded or included in this source repository. The actual native FP32 CPU text-only export passed all four EN/RU prefill/cached comparisons against the original conditional runtime, **max absolute difference 0.0**; both tied embeddings preserved, 24 text layers, same token IDs. Original loaded parameters 852,985,920 including 100,592,896 vision; standalone 752,393,024, no vision. The separately serialized MTP was already omitted by the original native inference class. No speech/vision features are inferred.
 
 See [actual export report](../experiments/text_only_export_report.json). The original checkpoint must be retained for multimodal workflows. This is now the reference voice-first text architecture on the tested native CPU path, before risky FFN pruning. See [actual native parity](../experiments/native_text_only_parity_report.json); limited sampled text probes, not broad quality/target device speed.
+
+A separate tokenizer-only comparison also covered all 98 original and 108
+independent bilingual fixture cases: **206/206 raw input-token IDs and
+206/206 single-user chat-template token IDs matched** between the original
+conditional directory and the standalone text-only directory. Tokenizer
+classes differed and the standalone loader emitted a generic regex warning;
+no automatic tokenizer flag adjustment was applied. This is fixture
+compatibility, not proof about all possible Unicode inputs.
+[Tokenizer comparison](../experiments/text_only_tokenizer_parity_report.json).
