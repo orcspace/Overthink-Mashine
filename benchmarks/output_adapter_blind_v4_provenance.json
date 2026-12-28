@@ -1,0 +1,32 @@
+{
+  "blind_sha256": "432a915637b8505870daebd32e4a8a418fa7d7d2f73c16ebfa9362d363ebe4bc",
+  "blind_rows": 48,
+  "blind_normalized_unique": 48,
+  "comparison": {
+    "output_adapter_training.jsonl": {
+      "rows": 116,
+      "extractable": 116,
+      "normalized_exact_hash_overlap": 0,
+      "sha256": "1c78b82154fa7005b863fe081b8fa207f6bec1135351f8ba11590ab669141b76"
+    },
+    "reflex_training.jsonl": {
+      "rows": 230,
+      "extractable": 230,
+      "normalized_exact_hash_overlap": 0,
+      "sha256": "dfa35d0408e6f0088ae3153ef9c0c1244ef2b3374b65fd5a8e5479d849aad250"
+    },
+    "reflex_expanded_training.jsonl": {
+      "rows": 860,
+      "extractable": 860,
+      "normalized_exact_hash_overlap": 0,
+      "sha256": "835f88c033aace8a26eaa03ea3e903e04494c472905460cc46aa1d2d43ccd81e"
+    },
+    "reflex_dev.jsonl": {
+      "rows": 60,
+      "extractable": 60,
+      "normalized_exact_hash_overlap": 0,
+      "sha256": "38d964b2ab1b8a4f07adb328a154c5021a7bb6dceb6ddbf59c48b6d8100537b2"
+    }
+  },
+  "method": "Automated normalized text-hash intersections only. No source text, labels or examples printed/read by blind author."
+}

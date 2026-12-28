@@ -37,6 +37,12 @@ def main():
     pre=json.loads((ROOT/'experiments'/'qwen3_tokenizer_preflight.json').read_text());matched=json.loads((ROOT/'experiments'/'qwen35_phaseweave_routing_report.json').read_text())
     check('tokenizer preflight same prompt/cases',pre['prompt_sha256']==matched['prompt_sha256'] and pre['case_ids']==matched['case_ids'])
     check('dedup stored ledger below nominal 1B with 2M head reserve',budget(b['parameters'])['stored_core_plus_asr_tts_head_reserve']<1_000_000_000)
+    precise_path=HERE/'reports'/'whole_stack_parameter_ledger.json'
+    if precise_path.is_file():
+        ledger=json.loads(precise_path.read_text());q=ledger['variants']['qwen3_tied_dedup'];c=ledger['components']
+        audio=c['ASR_serialized_elements']+c['VAD_serialized_elements']+c['two_TTS_serialized_elements']
+        check('precise audio header ledger arithmetic',audio==q['audio_elements']==272087816)
+        check('precise Qwen3 stored ledger total/headroom',q['text_elements']==b['parameters'] and q['total_with_reserve']==b['parameters']+audio+c['extra_head_and_other_model_reserve']==870137736 and q['headroom_with_reserve']==129862264)
     if args.native_report:
         native=json.loads(args.native_report.read_text());val=native['native_dedup_validation'];check('native unique count and tied alias',native['loaded_unique_parameters']==val['loaded_unique_parameters']==b['parameters'] and native['embedding_output_same_parameter'] and val['embedding_output_same_parameter'])
         check('native standalone parity passed',val['prefill_and_cached_decode_parity']['passed'])

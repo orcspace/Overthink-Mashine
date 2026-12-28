@@ -1,0 +1,46 @@
+{
+  "scope": "Conservative deployed serialized tensor element count (includes constants/buffers, not just trainable weights). Both TTS models counted even if one resident at a time; no vision/MTP. Reserve is engineering allowance, not actual trained count. No quality/latency/VRAM or end-to-end integration claim.",
+  "components": {
+    "ASR_serialized_elements": 239446813,
+    "VAD_serialized_elements": 1339777,
+    "two_TTS_serialized_elements": 31301226,
+    "extra_head_and_other_model_reserve": 2000000
+  },
+  "variants": {
+    "qwen35_full_text": {
+      "text_elements": 752393024,
+      "audio_elements": 272087816,
+      "actual_or_hypothetical": "actual verified text-only export",
+      "total_before_reserve": 1024480840,
+      "headroom_before_reserve": -24480840,
+      "total_with_reserve": 1026480840,
+      "headroom_with_reserve": -26480840
+    },
+    "qwen35_C3072": {
+      "text_elements": 717790016,
+      "audio_elements": 272087816,
+      "actual_or_hypothetical": "hypothetical compact width; not quality validated",
+      "total_before_reserve": 989877832,
+      "headroom_before_reserve": 10122168,
+      "total_with_reserve": 991877832,
+      "headroom_with_reserve": 8122168
+    },
+    "qwen3_tied_dedup": {
+      "text_elements": 596049920,
+      "audio_elements": 272087816,
+      "actual_or_hypothetical": "actual verified alias-only export; native quality separate",
+      "total_before_reserve": 868137736,
+      "headroom_before_reserve": 131862264,
+      "total_with_reserve": 870137736,
+      "headroom_with_reserve": 129862264
+    }
+  },
+  "sources": {
+    "gigaam_revision": "9fe3ebf50c9e0cce5eed60d546938632238b6a96",
+    "gigaam_weight_sha256": "2c38690c38edbd9dfc2190f1a2dacdcfbea2a692078457fc145a6034c031840a",
+    "vad_sha256": "fd8dfeba717992416d7f76689977c4ae9e9cc99737c1853ed625355b9f2bf692",
+    "piper_revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+    "qwen35_text_only": "experiments/text_only_export_report.json",
+    "qwen3_dedup": "experiments/qwen3_tied_alias_export_report.json"
+  }
+}

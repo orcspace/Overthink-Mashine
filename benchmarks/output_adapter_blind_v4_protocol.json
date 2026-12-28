@@ -1,0 +1,34 @@
+{
+  "purpose": "Independent one-shot output-adapter SFT blind holdout; author did not inspect newly authored adapter train examples, exact labels, SFT code or selection.",
+  "fixture_sha256": "432a915637b8505870daebd32e4a8a418fa7d7d2f73c16ebfa9362d363ebe4bc",
+  "schema_sha256": "f46883e47501d0444a310386c28a42d5d8e68106e8085fe02fb4fcb72090bd09",
+  "overlap_provenance_sha256": "e0c058aa56d66a21eabb45437571a1e881551a6ad131f90883418998aea3a244",
+  "cases": 48,
+  "language_counts": {
+    "en": 24,
+    "ru": 24
+  },
+  "gold_tool": 24,
+  "gold_non_tool": 24,
+  "gold_tool_counts": {
+    "open_app": 4,
+    "set_volume": 4,
+    "set_timer": 4,
+    "play_media": 2,
+    "get_weather": 2,
+    "create_note": 2,
+    "search_docs": 2,
+    "show_file": 2,
+    "toggle_mute": 2
+  },
+  "decision_counts": {
+    "TOOL": 24,
+    "TALK": 4,
+    "NO_TOOL": 8,
+    "CLARIFY": 4,
+    "STOP": 2,
+    "HANDOFF": 6
+  },
+  "protocol": "Freeze adapter weights/seed/prompt/model-selection and confidence/decoding settings using only its independent training/dev before accessing this holdout. Use existing strict evaluator; no post-hoc tuning to this blind test. Report raw predictions, exact typed matches, false TOOL, schema/parse validity, fallback or abstention, per-language/category, latency if measured. No actual tool actions.",
+  "limitations": "48 independently authored synthetic cases, small sample, exact normalized text-hash overlap zero is not semantic independence. Not actual voices or deployment safety proof."
+}

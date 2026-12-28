@@ -48,7 +48,7 @@
 
 ## Ссылки
 
-[Детальные вычисления, результаты и ссылки на исследования](relay-design.md) · [Независимое ревью](architecture_review.md) · [Training plan](training-plan.md) · [Численные критерии Alpha](ACCEPTANCE_GATES_RU.md) · [Cache mode protocol](cache-mode-protocol.md) · [Voice benchmark](voice-benchmark.md) · [Native audio roadmap](native-audio-roadmap.md) · [Полный код экспериментов](../experiments/) · [Данные и benchmark reports](../benchmarks/).
+[Детальные вычисления, результаты и ссылки на исследования](relay-design.md) · [Независимое ревью](architecture_review.md) · [Training plan](training-plan.md) · [Численные критерии Alpha](ACCEPTANCE_GATES_RU.md) · [Windows/Metal deployment](DEVICE_RUNTIME_PLAN.md) · [Cache mode protocol](cache-mode-protocol.md) · [Voice benchmark](voice-benchmark.md) · [Native audio roadmap](native-audio-roadmap.md) · [Полный код экспериментов](../experiments/) · [Данные и benchmark reports](../benchmarks/).
 
 [Диаграмма Switchback (исследовательский challenger)](switchback.svg).
 
@@ -121,6 +121,14 @@
 | Prefill | 481.72 / 1063.15 ms | 293.23 / 609.63 ms |
 | Cached decode | 174.86 / 326.45 ms | 126.70 / 318.41 ms |
 
-То есть medians примерно 1.64×/1.38× быстрее для этого backend и набора, а не для полного голоса/GPU. Логический весовой размер FFN 1.057GB FP32→267.39MB INT8 с scale+zero points, не фактическая packed RAM. Но mean relative L2 logits к original **16.54%** и top1 14/16. Хуже всего: у INT8 самой модели cache-vs-fresh средний относительный L2 **27.50%**, top1 только 7/8; у оригинала ошибка порядка 8e−7. Вариант не проходит требуемую consistency и не должен быть default. Возможная причина — динамическая квантизация активаций по разным диапазонам для full sequence и 1-token decode, требует отдельной проверки.
+То есть medians примерно 1.64×/1.38× быстрее для этого backend и набора, а не для полного голоса/GPU. Логический весовой размер FFN 1.057GB FP32→267.39MB INT8 с scale+zero points, не фактическая packed RAM. Но mean relative L2 logits к original **16.54%** и top1 14/16. Хуже всего: у INT8 самой модели cache-vs-fresh средний относительный L2 **27.50%**, top1 только 7/8; у оригинала ошибка порядка 8e−7. Вариант не проходит требуемую consistency и не должен быть default. Возможная причина — динамическая квантизация активаций по разным диапазонам для full sequence и 1-token decode. На независимом tiny native Linear тесте добавление второй строки с 100× диапазоном изменило ответ на ту же первую строку на 0.27083 для dynamic INT8; FP32 и fixed weight-only отличались менее 1.2e−7. Это механизм, а не доказательство единственной причины ошибки полной модели.
 
 Следующий достойный кандидат — fixed weight-only quantization без динамической активационной шкалы и проверка настоящего поддерживаемого backend. [Результат фактического native INT8](../experiments/native_int8_ffn_report.json).
+
+## Если 1B — это жёсткий потолок всего голосового стека
+
+Проверенная инвентаризация GigaAM RNN-T + отдельного VAD + двух Piper: **272 087 816 serialized tensor elements** включая буферы/константы. Независимо от того, какая voice резидентна в RAM, считаем обе. Full text-only + audio = 1 024 480 840; с 2M engineering reserve = 1.02648B. До порога в 1B нужно экономить ~26.5M без ухудшения качества.
+
+Нашли реальную альтернативу: official Qwen3-0.6B в файле фактически содержит **751 632 384** BF16 elements, однако 155 582 464 — полностью идентичная сохранённая копия tied LM head. Отдельный новый checkpoint удаляет только дублированный alias, 310/310 retained tensors побайтно подтверждены, tokenizer/config идентичны source, веса 596 049 920. Таким образом, консервативный ledger с теми же audio models и 2M резервом = **870 137 736**, запас ~129.86M до строгих 1B. Native качество/совместимость сравниваем отдельно. Qwen3 — dense GQA, а Qwen3.5 — гибрид; это разные архитектуры. По аналитике BF16 KV cache растёт у Qwen3 112KiB/token против 12KiB/token у гибридной Qwen3.5. При 3 247 token (один кеш) или 1 720 token (два отдельных кеша) даже raw weights+state гибридной становятся меньше, несмотря на больший text core. Это расчёт, не GPU benchmark.
+
+[Exact alias export](../experiments/qwen3_tied_alias_export_report.json) · [Whole-stack ledger](../benchmarks/reports/whole_stack_parameter_ledger.json) · [Hybrid vs dense memory analysis](../experiments/hybrid_vs_dense_memory_budget.json).

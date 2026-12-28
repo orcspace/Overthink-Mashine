@@ -113,3 +113,13 @@ uses 6,663 total input tokens (p50 366.5, range 354–402) versus Qwen3.5-0.8B
 6,620 (p50 362.5, range 354–396). This small 0.65% input-token difference is
 explicit rather than assuming equivalent tokenizers, and no native weights
 were loaded or generated text measured in this preflight.
+
+Updated precise local header/serialized audio ledger (separate
+`benchmarks/reports/whole_stack_parameter_ledger.json`): GigaAM-v4
+239,446,813 + VAD 1,339,777 + both Piper 31,301,226 = 272,087,816 total
+serialized audio elements. The actual duplicate-free text checkpoint's
+596,049,920 + that audio inventory = **868,137,736**; with 2M head reserve
+= **870,137,736**, leaving 129,862,264 under the strict nominal 1B ceiling.
+This supersedes the earlier vendor-rounded ASR estimate for the inventory
+ledger only. Actual quality, native runtime, memory, licensing and audio
+latency remain separate acceptance criteria; no native generation claim yet.

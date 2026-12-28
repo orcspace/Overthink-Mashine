@@ -1,0 +1,23 @@
+{
+  "scope": "Supplemental exact tokenizer comparison, no model loaded; latest user utterance and single-user chat template prefix.",
+  "source": "Pinned official conditional vs standalone text export",
+  "source_tokenizer_class": "TokenizersBackend",
+  "text_tokenizer_class": "Qwen2Tokenizer",
+  "fixtures": [
+    {
+      "fixture": "relay_live_cases.jsonl",
+      "cases": 98,
+      "raw_id_matches": 98,
+      "template_id_matches": 98
+    },
+    {
+      "fixture": "relay_independent_holdout_v2.jsonl",
+      "cases": 108,
+      "raw_id_matches": 108,
+      "template_id_matches": 108
+    }
+  ],
+  "limitations": [
+    "Across selected synthetic fixtures only, not arbitrary tokenizer compatibility. Standalone loader warning observed; no regex fix applied. Tokenizer sidecars byte-identical by export report."
+  ]
+}

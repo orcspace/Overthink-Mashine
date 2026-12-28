@@ -48,3 +48,54 @@ Reproduce with an authorized local NPZ capture:
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m experiments.quantization_probe capture.npz --output quantization_report.json
 python -m unittest discover -s tests -p 'test_quantization_probe.py' -v
 ```
+
+## Actual native CPU dynamic INT8 challenger
+
+Pinned Qwen3.5 conditional model, native PyTorch x86 dynamic per-channel
+qint8 only in the 72 FFN projections (all 264,241,152 weights). Actual native
+attention/GDN and tied embedding/head retained; all non-FFN module and
+parameter identities verified unchanged. Float32 baseline and INT8 use the
+same eight fixed EN/RU prompts, same fixed next token from baseline, warmed
+all prompt lengths and fixed shuffled timing order, 24 samples per stage.
+The runs are sequential on this host, not interleaved multi-model timing.
+
+| Stage | FP32 p50 / p95 ms | Native dynamic INT8 p50 / p95 ms |
+|---|---:|---:|
+| Prefill | 481.72 / 1063.15 | 293.23 / 609.63 |
+| Cached next token | 174.86 / 326.45 | 126.70 / 318.41 |
+
+FFN logical floating-weight payload 1,056,964,608 bytes vs reconstructed
+qint8 payload + exposed per-channel scales/zero points 267,386,880 bytes.
+Total named parameter storage 3,411,943,680 byte FP32 reference, arithmetic
+candidate logical representation 2,622,365,952 bytes; not measured packed
+backend memory or RSS. No model artifact was exported.
+
+**This dynamic INT8 variant fails numerical cache consistency and is not a
+deployment recommendation.** Versus original, mean relative L2 final-token
+logits 16.54%, 14/16 top1 agreement. Candidate's own cached vs fresh prefix
+mean relative L2 is 27.50%, max absolute delta 3.8915, top1 7/8; baseline
+own cache error ~8.05e-7 mean relative L2 and 8/8 top1. The strict diagnostic
+max absolute tolerance 5e-4 plus all-top1 agreement therefore fails. This
+gate was calculated descriptively from unchanged measurements, not tuned as
+a task-quality threshold. Dynamic activation scale can be dependent on
+sequence/batch ranges; the fixed-weight reconstruction control is designed
+to isolate this explanation. The result does not establish that weight-only
+quantization or a genuine packed weight-only kernel will preserve quality.
+
+`experiments/native_int8_ffn_report.json` contains actual aggregate values and
+per-module logical accounting, not weights. The next fixed INT8 challenger
+uses those same PyTorch qint8 weight quantization parameters, dequantizes once
+into the original Float32 native linears, and preserves all module identities.
+It explicitly provides **no** packed speed or memory reduction claim.
+
+### Mechanism check: changing the dynamic activation range
+
+A separate synthetic native PyTorch 2.9.1 CPU/x86 Linear experiment held the
+first row and all weights fixed, then added a second row with 100× input
+range. The original FP32 same-row difference was 1.19e−7. Dynamic INT8's
+same-row result changed by **0.27083** maximum absolute output; fixed
+per-channel quantized weights dequantized once into FP32 Linear differed by
+only 5.96e−8. This supports the mechanism that batch/sequence activation
+scaling can make cached one-token execution disagree with full prefix
+prefill. It does not establish the only cause for the full Qwen measurement,
+nor packed runtime performance. [Tiny mechanism report](../experiments/dynamic_activation_range_report.json).

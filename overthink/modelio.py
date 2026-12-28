@@ -344,8 +344,8 @@ def _architecture(tensors, config, fmt, metadata):
     text_cfg = config.get("text_config", config)
     if not isinstance(text_cfg, dict):
         text_cfg = {}
-    family = (config.get("model_type") or text_cfg.get("model_type")
-              or metadata.get("general.architecture") or "unknown")
+    family = next((v for v in (config.get("model_type"),text_cfg.get("model_type"),
+                   metadata.get("general.architecture")) if isinstance(v,str) and 0<len(v)<=256),"unknown")
     configured = text_cfg.get("num_hidden_layers", text_cfg.get("n_layer"))
     hidden = text_cfg.get("hidden_size", text_cfg.get("n_embd"))
     if fmt == "gguf":
@@ -356,7 +356,9 @@ def _architecture(tensors, config, fmt, metadata):
     for t in tensors:
         key = _group_name(t["name"])
         m = _LAYER_RE.search(t["name"])
-        layer_index = int(m.group(1)) if m else None
+        # A numeric-looking tensor name is only a hint, not an arbitrary
+        # precision layer ID for UI/JSON consumers.
+        layer_index = int(m.group(1)) if m and len(m.group(1))<=9 else None
         entry = groups.setdefault(key, {
             "id": key, "label": key, "layer_index": layer_index,
             "tensor_count": 0, "parameters": 0, "bytes": 0, "tensors": [],
@@ -383,8 +385,9 @@ def _architecture(tensors, config, fmt, metadata):
     edges = [{"source": a["id"], "target": b["id"], "kind": "inferred_order"}
              for a,b in zip(nodes, nodes[1:])]
     return {"source": "config_and_tensor_names" if config else "tensor_names_and_metadata",
-            "verified_runtime_graph": False, "family": family, "hidden_size": hidden,
-            "layer_count": configured if isinstance(configured, int) else inferred_count,
+            "verified_runtime_graph": False, "family": family,
+            "hidden_size": hidden if type(hidden) is int and 0<hidden<2**53 else None,
+            "layer_count": configured if type(configured) is int and 0<=configured<2**53 else inferred_count,
             "inferred_layer_count": inferred_count, "groups": sorted_groups,
             "nodes": nodes, "edges": edges,
             "note": "Grouping and connections are inferred; not a verified execution graph."}

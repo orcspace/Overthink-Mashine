@@ -33,6 +33,15 @@ class ModelIOTest(unittest.TestCase):
         path.write_bytes(struct.pack("<Q",len(data)) + data + payload)
         return path
 
+    def test_inferred_architecture_sanitizes_noninteger_hints(self):
+        file=self.sample()
+        (self.root/"config.json").write_text('{"model_type":["not","family"],"hidden_size":true,"num_hidden_layers":-1}')
+        model=io.inspect_model(file)
+        self.assertEqual(model["config"]["model_type"],["not","family"])
+        self.assertEqual(model["architecture"]["family"],"unknown")
+        self.assertIsNone(model["architecture"]["hidden_size"])
+        self.assertEqual(model["architecture"]["layer_count"],2)
+
     def test_config_rejects_nonfinite_and_overflow(self):
         file=self.sample()
         for value in ("1e999","-1e999","NaN","Infinity"):

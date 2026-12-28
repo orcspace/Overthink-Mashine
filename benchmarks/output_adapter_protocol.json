@@ -1,0 +1,103 @@
+{
+  "protocol_version": 1,
+  "source_repo": "Qwen/Qwen3.5-0.8B",
+  "source_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "source_weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+  "prompt_sha256": "79c175e582455f3fd313d0b18d14c2d636c940a9b1f5f0bc84107b2fff7aef36",
+  "train_count": 116,
+  "train_sha256": "1c78b82154fa7005b863fe081b8fa207f6bec1135351f8ba11590ab669141b76",
+  "development_count": 36,
+  "development_ids": [
+    "gate-dev-en-tool-00",
+    "gate-dev-en-tool-02",
+    "gate-dev-en-tool-04",
+    "gate-dev-en-tool-06",
+    "gate-dev-en-tool-08",
+    "gate-dev-en-tool-10",
+    "gate-dev-en-tool-12",
+    "gate-dev-en-tool-14",
+    "gate-dev-en-tool-16",
+    "gate-dev-en-non-00",
+    "gate-dev-en-non-04",
+    "gate-dev-en-non-08",
+    "gate-dev-en-non-15",
+    "gate-dev-ru-tool-00",
+    "gate-dev-ru-tool-02",
+    "gate-dev-ru-tool-04",
+    "gate-dev-ru-tool-06",
+    "gate-dev-ru-tool-08",
+    "gate-dev-ru-tool-10",
+    "gate-dev-ru-tool-12",
+    "gate-dev-ru-tool-14",
+    "gate-dev-ru-tool-16",
+    "gate-dev-ru-non-00",
+    "gate-dev-ru-non-04",
+    "gate-dev-ru-non-08",
+    "gate-dev-ru-non-15",
+    "gate-dev-en-non-16",
+    "gate-dev-en-non-18",
+    "gate-dev-en-non-05",
+    "gate-dev-en-non-09",
+    "dev-en-stop-01",
+    "gate-dev-ru-non-16",
+    "gate-dev-ru-non-18",
+    "gate-dev-ru-non-05",
+    "gate-dev-ru-non-09",
+    "dev-ru-stop-01"
+  ],
+  "development_sha256": {
+    "schema_gate_dev.jsonl": "3d9e339dce7f40de9075a223073ab92041d93b0bd50c2425b43a6facdff2c5aa",
+    "reflex_dev.jsonl": "38d964b2ab1b8a4f07adb328a154c5021a7bb6dceb6ddbf59c48b6d8100537b2"
+  },
+  "architecture": {
+    "hidden": 1024,
+    "bottleneck": 64,
+    "residual_parameters": 131072,
+    "bias": false,
+    "activation": "SiLU",
+    "head_input": "final native hidden state before frozen tied LM head",
+    "gate_zero": "no hook/no extra call"
+  },
+  "training": {
+    "teacher_forced": true,
+    "teacher_batch": 4,
+    "max_sequence_tokens": 512,
+    "target_eos_included": true,
+    "seed": 20261229,
+    "optimizer": "AdamW",
+    "lr": 0.002,
+    "weight_decay": 0.001,
+    "case_uniform_token_sampling": true,
+    "batch_tokens": 24,
+    "steps": 180,
+    "checkpoints": [
+      30,
+      90,
+      180
+    ],
+    "gradient_clip_norm": 1.0,
+    "relative_residual_energy_penalty": 0.02,
+    "base_gradients": false
+  },
+  "selection": {
+    "metric": "minimum dev mean per-case target token NLL",
+    "gates": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "dense_gate0_included": true,
+    "tie_break": "less training steps then smaller gate",
+    "blind_used_for_selection": false
+  },
+  "evaluation": {
+    "greedy_max_new_tokens": 48,
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 4,
+    "original98": "common exploratory fixture, full coverage if feasible",
+    "blind": "independent authored set only after frozen checkpoint+gate verified",
+    "retention": "Full-mode gate0 exact sampled logits on ordinary conversational prompts, gate-on drift also reported",
+    "execution": "predictions only; no real tools"
+  }
+}

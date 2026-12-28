@@ -1,0 +1,18 @@
+{
+  "generator": "benchmarks/generate_output_adapter_training.py",
+  "total_cases": 116,
+  "by_decision": {
+    "TOOL": 60,
+    "TALK": 8,
+    "NO_TOOL": 24,
+    "CLARIFY": 8,
+    "STOP": 8,
+    "HANDOFF": 8
+  },
+  "by_language": {
+    "en": 58,
+    "ru": 58
+  },
+  "sha256": "1c78b82154fa7005b863fe081b8fa207f6bec1135351f8ba11590ab669141b76",
+  "origin": "New manually authored templates and synthetic values from tool schema only. No dev/old98/blind fixture was read by generator; no actual tool executed."
+}
