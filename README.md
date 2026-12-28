@@ -1,0 +1,95 @@
+# Overthink Machine
+
+Local-first AI model engineering workbench. Examine and transform neural network checkpoints in a real local environment; preserve the original and validate every derivative. Built as a model laboratory for Lumi Relay, not a trained model or generic execution sandbox.
+
+## Getting started
+
+Requires Python 3.10+, Node.js 20.19+/22.12+, npm. The UI and API bind to loopback only by default.
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+cd frontend
+npm ci
+npm run build
+cd ..
+python -m overthink.cli serve
+```
+
+Open http://127.0.0.1:8765. Click the Tiny Fixture option to create a real miniature Safetensors checkpoint locally, no external services. Explore the tensors, plan a surgery, create a separate derivative, and compare results. Open http://127.0.0.1:8765/docs for the API schema.
+
+## Architecture
+
+```
+React / TypeScript model workbench
+               │ local HTTP
+FastAPI registry & jobs ───────── CLI / agent API
+        │                    │
+Lazy binary inspector    Transactional surgery
+Safetensors / sharded    dry-run → export → manifest
+GGUF metadata            exact unchanged copies
+        │                    │
+        └────── comparison ──┘
+             optional runtime
+    trusted Transformers / pinned HF models
+```
+
+No model format is assumed to be fully editable. The UI visualizes groups inferred from names and available model config; it does not infer arbitrary executable graphs reliably.
+
+| Format | Inspection | Editing / export |
+| --- | --- | --- |
+| Safetensors | Header, shape, dtype, parameter count, bounded tensor samples/statistics | Supported numeric tensors and listed operations; separate derivative |
+| HF directory (sharded Safetensors) | Indexed shards, config, inferred architecture | Export to new Safetensors; structural changes need a compatible runtime |
+| GGUF | Metadata, tensor inventory; supported unquantized numeric types | Read-only in this release |
+| Pickled PyTorch checkpoints | Rejected by default | Not supported |
+| Quantized / arbitrary custom graph formats | Metadata where recognized | Not universal; no silent pretend-conversion |
+
+## Agent and CLI usage
+
+```bash
+python -m overthink.cli inspect /path/to/model.safetensors
+python -m overthink.cli tensor /path/to/model.safetensors 'model.layers.0.mlp.gate_proj.weight' --offset 0 --limit 128
+python -m overthink.cli plan /path/to/model.safetensors '[{"op":"scale","tensor":"model.layers.0.mlp.gate_proj.weight","factor":0.99}]'
+python -m overthink.cli apply /path/to/model.safetensors '[{"op":"scale","tensor":"model.layers.0.mlp.gate_proj.weight","factor":0.99}]' ./derivative.safetensors
+python -m overthink.cli compare /path/to/model.safetensors ./derivative.safetensors
+```
+
+Windows users may put operations in a JSON file to avoid shell quoting. `apply` refuses an existing output. The derivative's manifest records inputs, operations and compatibility warnings. Do not treat a successful checkpoint write as proof of inference equivalence.
+
+Typical operations: `scale`, `add_scalar`, `zero`, `set_slice`, `clone`, `rename`, `split`, `merge`, `grouped_moe`. Example of grouping a bias-free SwiGLU FFN:
+
+```json
+[
+  {"op": "grouped_moe", "prefix": "model.language_model.layers.3.mlp", "groups": 8, "copies": 2}
+]
+```
+
+This slices matching gate/up rows and down columns, duplicates alternatives, and preserves all original channel contributions when one expert from every pair is selected. It is not a standard HF layer format; use an explicit compatible runtime adapter. Dynamic group skipping is a separate training experiment.
+
+## Safety and limitations
+
+- Local-only; there is no production multi-user authentication or remote exposure mode. Run on a trusted private computer.
+- Never load a model's untrusted Python, pickle, or hidden executable configuration.
+- Imports are explicit local files or trusted public pinned revisions; no writing to source or a shared HF cache.
+- Bounded numeric samples are not full-tensor statistical measurements.
+- A custom layer manifest is a topology change proposal, not proof that another inference engine can load it. No universal architecture surgery claim.
+- Weights, personal data, downloaded caches and tokens are intentionally absent from this source repository.
+- No speed, reasoning-quality or voice-latency claim without target-device benchmark. Prototype CPU results are marked separately.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+cd frontend && npm run build
+```
+
+Optional runtime dependencies: `python -m pip install -r requirements-runtime.txt` (choose the PyTorch wheel matching your device). See the runtime capability matrix and architecture notes before loading a large model.
+
+## References
+
+- [Safetensors specification](https://github.com/safetensors/safetensors)
+- [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)
+- [Hugging Face Hub downloads](https://huggingface.co/docs/huggingface_hub/guides/download)
+- [Qwen3.5 model card](https://huggingface.co/Qwen/Qwen3.5-0.8B)
