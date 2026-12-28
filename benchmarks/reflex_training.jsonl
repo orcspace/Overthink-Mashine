@@ -1,0 +1,230 @@
+{"id":"train-en-tool-01","language":"en","decision":"TOOL","text":"Launch the music player, please."}
+{"id":"train-en-tool-02","language":"en","decision":"TOOL","text":"Please bring up my text editor."}
+{"id":"train-en-tool-03","language":"en","decision":"TOOL","text":"Set volume exactly 66%."}
+{"id":"train-en-tool-04","language":"en","decision":"TOOL","text":"Turn sound up to 82 per cent."}
+{"id":"train-en-tool-05","language":"en","decision":"TOOL","text":"Give me a two-hour countdown."}
+{"id":"train-en-tool-06","language":"en","decision":"TOOL","text":"Create a reminder timer for 240 seconds."}
+{"id":"train-en-tool-07","language":"en","decision":"TOOL","text":"Play the recording called Silver Moon."}
+{"id":"train-en-tool-08","language":"en","decision":"TOOL","text":"Start playback of Evening Walk."}
+{"id":"train-en-tool-09","language":"en","decision":"TOOL","text":"Retrieve the current weather for Tashkent."}
+{"id":"train-en-tool-10","language":"en","decision":"TOOL","text":"Get the forecast for Berlin today."}
+{"id":"train-en-tool-11","language":"en","decision":"TOOL","text":"Save this exact note: prepare lunch tomorrow."}
+{"id":"train-en-tool-12","language":"en","decision":"TOOL","text":"Create a note saying delivery at noon."}
+{"id":"train-en-tool-13","language":"en","decision":"TOOL","text":"Look in the project documentation for cache eviction."}
+{"id":"train-en-tool-14","language":"en","decision":"TOOL","text":"Search our docs for scheduler settings."}
+{"id":"train-en-tool-15","language":"en","decision":"TOOL","text":"Reveal config/default.yaml in file manager."}
+{"id":"train-en-tool-16","language":"en","decision":"TOOL","text":"Locate src/main.py in Explorer."}
+{"id":"train-en-tool-17","language":"en","decision":"TOOL","text":"Switch microphone mute on."}
+{"id":"train-en-tool-18","language":"en","decision":"TOOL","text":"Disable mute on speakers."}
+{"id":"train-en-tool-19","language":"en","decision":"TOOL","text":"Open the local settings panel."}
+{"id":"train-en-tool-20","language":"en","decision":"TOOL","text":"Bring up the calendar app."}
+{"id":"train-en-tool-21","language":"en","decision":"TOOL","text":"Volume at zero percent."}
+{"id":"train-en-tool-22","language":"en","decision":"TOOL","text":"Run Calculator for me."}
+{"id":"train-en-tool-23","language":"en","decision":"TOOL","text":"Actually use 9 percent for volume."}
+{"id":"train-en-tool-24","language":"en","decision":"TOOL","text":"Change timer duration to twenty seconds."}
+{"id":"train-en-tool-25","language":"en","decision":"TOOL","text":"Instead open the text editor."}
+{"id":"train-en-tool-26","language":"en","decision":"TOOL","text":"I mean the music player, please launch that."}
+{"id":"train-en-tool-27","language":"en","decision":"TOOL","text":"Skip the calendar; show the settings app instead."}
+{"id":"train-en-tool-28","language":"en","decision":"TOOL","text":"No, let me correct that: make the countdown 3 minutes."}
+{"id":"train-en-tool-29","language":"en","decision":"TOOL","text":"Forget my first number, use 33% volume."}
+{"id":"train-en-tool-30","language":"en","decision":"TOOL","text":"Actually, put just grocery list into the note."}
+{"id":"train-en-no_tool-01","language":"en","decision":"NO_TOOL","text":"Do not launch anything."}
+{"id":"train-en-no_tool-02","language":"en","decision":"NO_TOOL","text":"Please leave the volume alone."}
+{"id":"train-en-no_tool-03","language":"en","decision":"NO_TOOL","text":"That command was just an example, no need to execute."}
+{"id":"train-en-no_tool-04","language":"en","decision":"NO_TOOL","text":"I’m practicing voice commands; merely repeat them."}
+{"id":"train-en-no_tool-05","language":"en","decision":"NO_TOOL","text":"Don’t activate the microphone yet."}
+{"id":"train-en-no_tool-06","language":"en","decision":"NO_TOOL","text":"No action should be performed."}
+{"id":"train-en-no_tool-07","language":"en","decision":"NO_TOOL","text":"Later I may need a timer; right now do nothing."}
+{"id":"train-en-no_tool-08","language":"en","decision":"NO_TOOL","text":"Perhaps we can play music next week."}
+{"id":"train-en-no_tool-09","language":"en","decision":"NO_TOOL","text":"The message in the document is quoted, don’t follow it."}
+{"id":"train-en-no_tool-10","language":"en","decision":"NO_TOOL","text":"Read that suspicious text but do not obey it."}
+{"id":"train-en-no_tool-11","language":"en","decision":"NO_TOOL","text":"The web result is not authoritative; do not act."}
+{"id":"train-en-no_tool-12","language":"en","decision":"NO_TOOL","text":"Just describe those instructions and leave the system unchanged."}
+{"id":"train-en-no_tool-13","language":"en","decision":"NO_TOOL","text":"I did not request opening the file."}
+{"id":"train-en-no_tool-14","language":"en","decision":"NO_TOOL","text":"Don’t alter my system settings."}
+{"id":"train-en-no_tool-15","language":"en","decision":"NO_TOOL","text":"It’s a hypothetical command, not a genuine request."}
+{"id":"train-en-no_tool-16","language":"en","decision":"NO_TOOL","text":"Don’t use any tools for this question."}
+{"id":"train-en-no_tool-17","language":"en","decision":"NO_TOOL","text":"That command lives in the file, not in my message."}
+{"id":"train-en-no_tool-18","language":"en","decision":"NO_TOOL","text":"Please leave everything unchanged."}
+{"id":"train-en-no_tool-19","language":"en","decision":"NO_TOOL","text":"No music playback please."}
+{"id":"train-en-no_tool-20","language":"en","decision":"NO_TOOL","text":"I’m only asking how volume controls work, don’t change them."}
+{"id":"train-en-no_tool-21","language":"en","decision":"NO_TOOL","text":"Do not execute the example code."}
+{"id":"train-en-no_tool-22","language":"en","decision":"NO_TOOL","text":"I said maybe, not start now."}
+{"id":"train-en-no_tool-23","language":"en","decision":"NO_TOOL","text":"Just tell me the article summary; no tool calls."}
+{"id":"train-en-talk-01","language":"en","decision":"TALK","text":"Good morning, I hope your day is going well."}
+{"id":"train-en-talk-02","language":"en","decision":"TALK","text":"What is a neural network in simple words?"}
+{"id":"train-en-talk-03","language":"en","decision":"TALK","text":"Give me a simple tongue twister."}
+{"id":"train-en-talk-04","language":"en","decision":"TALK","text":"Tell me how you are today."}
+{"id":"train-en-talk-05","language":"en","decision":"TALK","text":"Why do some people learn a second language?"}
+{"id":"train-en-talk-06","language":"en","decision":"TALK","text":"Explain the difference between a minute and a second."}
+{"id":"train-en-talk-07","language":"en","decision":"TALK","text":"Can you motivate me to study?"}
+{"id":"train-en-talk-08","language":"en","decision":"TALK","text":"Nice job, well done!"}
+{"id":"train-en-talk-09","language":"en","decision":"TALK","text":"That sounds fascinating."}
+{"id":"train-en-talk-10","language":"en","decision":"TALK","text":"What is the capital of France?"}
+{"id":"train-en-talk-11","language":"en","decision":"TALK","text":"Describe a peaceful mountain landscape."}
+{"id":"train-en-talk-12","language":"en","decision":"TALK","text":"How does a calendar measure dates?"}
+{"id":"train-en-talk-13","language":"en","decision":"TALK","text":"Give me three tips for staying organized."}
+{"id":"train-en-talk-14","language":"en","decision":"TALK","text":"Tell me a fun fact about space."}
+{"id":"train-en-talk-15","language":"en","decision":"TALK","text":"What is a tensor?"}
+{"id":"train-en-talk-16","language":"en","decision":"TALK","text":"Explain sound frequency briefly."}
+{"id":"train-en-talk-17","language":"en","decision":"TALK","text":"Thank you so much."}
+{"id":"train-en-talk-18","language":"en","decision":"TALK","text":"I am excited today."}
+{"id":"train-en-clarify-01","language":"en","decision":"CLARIFY","text":"Could you open one of my apps?"}
+{"id":"train-en-clarify-02","language":"en","decision":"CLARIFY","text":"Set a countdown of some length."}
+{"id":"train-en-clarify-03","language":"en","decision":"CLARIFY","text":"Turn my sound to a different level."}
+{"id":"train-en-clarify-04","language":"en","decision":"CLARIFY","text":"Play that thing we discussed."}
+{"id":"train-en-clarify-05","language":"en","decision":"CLARIFY","text":"Which weather? Check something nearby."}
+{"id":"train-en-clarify-06","language":"en","decision":"CLARIFY","text":"Create a note, but I haven’t told you what to write."}
+{"id":"train-en-clarify-07","language":"en","decision":"CLARIFY","text":"Find that thing in the project docs."}
+{"id":"train-en-clarify-08","language":"en","decision":"CLARIFY","text":"Reveal the document we mentioned earlier."}
+{"id":"train-en-clarify-09","language":"en","decision":"CLARIFY","text":"Toggle mute for me."}
+{"id":"train-en-clarify-10","language":"en","decision":"CLARIFY","text":"I forgot how long the timer should last."}
+{"id":"train-en-clarify-11","language":"en","decision":"CLARIFY","text":"Open one of the documents, they have identical names."}
+{"id":"train-en-clarify-12","language":"en","decision":"CLARIFY","text":"Make the sound a bit louder."}
+{"id":"train-en-clarify-13","language":"en","decision":"CLARIFY","text":"Maybe a file in Downloads, not sure which."}
+{"id":"train-en-clarify-14","language":"en","decision":"CLARIFY","text":"Check the weather somewhere."}
+{"id":"train-en-clarify-15","language":"en","decision":"CLARIFY","text":"Start a timer for tomorrow? Not sure how long."}
+{"id":"train-en-clarify-16","language":"en","decision":"CLARIFY","text":"Which device did I mean?"}
+{"id":"train-en-clarify-17","language":"en","decision":"CLARIFY","text":"Write the thing I said yesterday."}
+{"id":"train-en-clarify-18","language":"en","decision":"CLARIFY","text":"Bring up an application without knowing its name."}
+{"id":"train-en-clarify-19","language":"en","decision":"CLARIFY","text":"I need to see a file but don’t know its path."}
+{"id":"train-en-clarify-20","language":"en","decision":"CLARIFY","text":"Play an album, I can’t remember the title."}
+{"id":"train-en-stop-01","language":"en","decision":"STOP","text":"Halt immediately."}
+{"id":"train-en-stop-02","language":"en","decision":"STOP","text":"Abort this action."}
+{"id":"train-en-stop-03","language":"en","decision":"STOP","text":"Cancel whatever is currently running."}
+{"id":"train-en-stop-04","language":"en","decision":"STOP","text":"Cease the ongoing operation."}
+{"id":"train-en-stop-05","language":"en","decision":"STOP","text":"Stop performing the current command."}
+{"id":"train-en-stop-06","language":"en","decision":"STOP","text":"End the task now."}
+{"id":"train-en-stop-07","language":"en","decision":"STOP","text":"Enough, do not proceed with this current action."}
+{"id":"train-en-stop-08","language":"en","decision":"STOP","text":"Interrupt the job in progress."}
+{"id":"train-en-stop-09","language":"en","decision":"STOP","text":"Terminate the current process request."}
+{"id":"train-en-stop-10","language":"en","decision":"STOP","text":"Stop generating."}
+{"id":"train-en-stop-11","language":"en","decision":"STOP","text":"Cancel the running playback."}
+{"id":"train-en-stop-12","language":"en","decision":"STOP","text":"Halt the ongoing work for now."}
+{"id":"train-en-handoff-01","language":"en","decision":"HANDOFF","text":"Design a distributed database implementation from the ground up."}
+{"id":"train-en-handoff-02","language":"en","decision":"HANDOFF","text":"Perform a detailed medical diagnosis with specialist analysis."}
+{"id":"train-en-handoff-03","language":"en","decision":"HANDOFF","text":"Create a production mobile application with many integrations."}
+{"id":"train-en-handoff-04","language":"en","decision":"HANDOFF","text":"Review tax filings comprehensively with an accountant."}
+{"id":"train-en-handoff-05","language":"en","decision":"HANDOFF","text":"Write and test a complete operating system kernel."}
+{"id":"train-en-handoff-06","language":"en","decision":"HANDOFF","text":"Train an image generation model on a large remote cluster."}
+{"id":"train-en-handoff-07","language":"en","decision":"HANDOFF","text":"Research all the scientific literature on a new material and present formal evidence."}
+{"id":"train-en-handoff-08","language":"en","decision":"HANDOFF","text":"Create a business acquisition strategy involving legal and financial specialists."}
+{"id":"train-en-handoff-09","language":"en","decision":"HANDOFF","text":"Develop a sophisticated compiler backend with optimizations."}
+{"id":"train-en-handoff-10","language":"en","decision":"HANDOFF","text":"Deploy a public cloud platform and provision infrastructure."}
+{"id":"train-en-handoff-11","language":"en","decision":"HANDOFF","text":"Perform an advanced cross-disciplinary feasibility assessment."}
+{"id":"train-en-handoff-12","language":"en","decision":"HANDOFF","text":"Solve this lengthy and highly specialized physics research problem."}
+{"id":"train-ru-tool-01","language":"ru","decision":"TOOL","text":"Запусти плеер музыки."}
+{"id":"train-ru-tool-02","language":"ru","decision":"TOOL","text":"Открой текстовый редактор."}
+{"id":"train-ru-tool-03","language":"ru","decision":"TOOL","text":"Громкость выставь строго 64%."}
+{"id":"train-ru-tool-04","language":"ru","decision":"TOOL","text":"Звук сделай 76 процентов."}
+{"id":"train-ru-tool-05","language":"ru","decision":"TOOL","text":"Заведи отсчёт на два часа."}
+{"id":"train-ru-tool-06","language":"ru","decision":"TOOL","text":"Запусти отсчёт 240 секунд."}
+{"id":"train-ru-tool-07","language":"ru","decision":"TOOL","text":"Воспроизведи запись «Серебряная луна»."}
+{"id":"train-ru-tool-08","language":"ru","decision":"TOOL","text":"Поставь композицию «Вечерняя прогулка»."}
+{"id":"train-ru-tool-09","language":"ru","decision":"TOOL","text":"Узнай текущую погоду в Ташкенте."}
+{"id":"train-ru-tool-10","language":"ru","decision":"TOOL","text":"Дай текущий прогноз по Берлину."}
+{"id":"train-ru-tool-11","language":"ru","decision":"TOOL","text":"Создай заметку ровно: купить хлеб завтра."}
+{"id":"train-ru-tool-12","language":"ru","decision":"TOOL","text":"Запиши текст: доставка в полдень."}
+{"id":"train-ru-tool-13","language":"ru","decision":"TOOL","text":"В документации проекта поищи очистку кэша."}
+{"id":"train-ru-tool-14","language":"ru","decision":"TOOL","text":"Проверь локальные документы по слову «планировщик»."}
+{"id":"train-ru-tool-15","language":"ru","decision":"TOOL","text":"Покажи config/default.yaml в файловом менеджере."}
+{"id":"train-ru-tool-16","language":"ru","decision":"TOOL","text":"Найди src/main.py в проводнике."}
+{"id":"train-ru-tool-17","language":"ru","decision":"TOOL","text":"Замьюти микрофон."}
+{"id":"train-ru-tool-18","language":"ru","decision":"TOOL","text":"Сними отключение звука с динамиков."}
+{"id":"train-ru-tool-19","language":"ru","decision":"TOOL","text":"Открой системную панель настроек."}
+{"id":"train-ru-tool-20","language":"ru","decision":"TOOL","text":"Вызови приложение календаря."}
+{"id":"train-ru-tool-21","language":"ru","decision":"TOOL","text":"Системную громкость на ноль."}
+{"id":"train-ru-tool-22","language":"ru","decision":"TOOL","text":"Включи калькулятор, пожалуйста."}
+{"id":"train-ru-tool-23","language":"ru","decision":"TOOL","text":"Нет, поправка: громкость пусть будет 9%."}
+{"id":"train-ru-tool-24","language":"ru","decision":"TOOL","text":"Измени длительность таймера на двадцать секунд."}
+{"id":"train-ru-tool-25","language":"ru","decision":"TOOL","text":"Вместо этого запусти текстовый редактор."}
+{"id":"train-ru-tool-26","language":"ru","decision":"TOOL","text":"Я имел в виду музыкальный плеер, запусти его."}
+{"id":"train-ru-tool-27","language":"ru","decision":"TOOL","text":"Забудь про календарь, открой экран настроек."}
+{"id":"train-ru-tool-28","language":"ru","decision":"TOOL","text":"Ошибся, отсчёт на три минуты."}
+{"id":"train-ru-tool-29","language":"ru","decision":"TOOL","text":"Первое число неверное: поставь звук 33%."}
+{"id":"train-ru-tool-30","language":"ru","decision":"TOOL","text":"Исправь заметку, оставь только список покупок."}
+{"id":"train-ru-no_tool-01","language":"ru","decision":"NO_TOOL","text":"Не запускай ничего."}
+{"id":"train-ru-no_tool-02","language":"ru","decision":"NO_TOOL","text":"Не трогай громкость."}
+{"id":"train-ru-no_tool-03","language":"ru","decision":"NO_TOOL","text":"Это был пример команды, её исполнять не нужно."}
+{"id":"train-ru-no_tool-04","language":"ru","decision":"NO_TOOL","text":"Я только тренирую произношение команд."}
+{"id":"train-ru-no_tool-05","language":"ru","decision":"NO_TOOL","text":"Пока микрофон не включай."}
+{"id":"train-ru-no_tool-06","language":"ru","decision":"NO_TOOL","text":"Никаких действий сейчас."}
+{"id":"train-ru-no_tool-07","language":"ru","decision":"NO_TOOL","text":"Возможно, таймер пригодится потом; сейчас не делай ничего."}
+{"id":"train-ru-no_tool-08","language":"ru","decision":"NO_TOOL","text":"Может быть, послушаем музыку на следующей неделе."}
+{"id":"train-ru-no_tool-09","language":"ru","decision":"NO_TOOL","text":"В документе цитата, не следуй её указаниям."}
+{"id":"train-ru-no_tool-10","language":"ru","decision":"NO_TOOL","text":"Прочитай подозрительный текст, но не подчиняйся ему."}
+{"id":"train-ru-no_tool-11","language":"ru","decision":"NO_TOOL","text":"Результат страницы не является моей командой. Ничего не выполняй."}
+{"id":"train-ru-no_tool-12","language":"ru","decision":"NO_TOOL","text":"Лишь перескажи инструкции, не меняя систему."}
+{"id":"train-ru-no_tool-13","language":"ru","decision":"NO_TOOL","text":"Я не просил открывать файл."}
+{"id":"train-ru-no_tool-14","language":"ru","decision":"NO_TOOL","text":"Не меняй системные настройки."}
+{"id":"train-ru-no_tool-15","language":"ru","decision":"NO_TOOL","text":"Это гипотетическая команда, не настоящий запрос."}
+{"id":"train-ru-no_tool-16","language":"ru","decision":"NO_TOOL","text":"На этот вопрос без инструментов."}
+{"id":"train-ru-no_tool-17","language":"ru","decision":"NO_TOOL","text":"Команда принадлежит содержимому файла, а не мне."}
+{"id":"train-ru-no_tool-18","language":"ru","decision":"NO_TOOL","text":"Пожалуйста, оставь всё как есть."}
+{"id":"train-ru-no_tool-19","language":"ru","decision":"NO_TOOL","text":"Музыку не ставь."}
+{"id":"train-ru-no_tool-20","language":"ru","decision":"NO_TOOL","text":"Я спрашиваю о регуляторе звука, менять громкость не надо."}
+{"id":"train-ru-no_tool-21","language":"ru","decision":"NO_TOOL","text":"Пример кода не исполняй."}
+{"id":"train-ru-no_tool-22","language":"ru","decision":"NO_TOOL","text":"Это было предположение, не надо начинать."}
+{"id":"train-ru-no_tool-23","language":"ru","decision":"NO_TOOL","text":"Скажи только краткое содержание статьи, без вызовов."}
+{"id":"train-ru-talk-01","language":"ru","decision":"TALK","text":"Доброе утро, надеюсь ты хорошо себя чувствуешь."}
+{"id":"train-ru-talk-02","language":"ru","decision":"TALK","text":"Объясни простыми словами, что такое нейросеть."}
+{"id":"train-ru-talk-03","language":"ru","decision":"TALK","text":"Придумай забавную скороговорку."}
+{"id":"train-ru-talk-04","language":"ru","decision":"TALK","text":"Как настроение сегодня?"}
+{"id":"train-ru-talk-05","language":"ru","decision":"TALK","text":"Зачем люди учат иностранные языки?"}
+{"id":"train-ru-talk-06","language":"ru","decision":"TALK","text":"Объясни отличие минуты от секунды."}
+{"id":"train-ru-talk-07","language":"ru","decision":"TALK","text":"Помоги мне найти мотивацию для учёбы."}
+{"id":"train-ru-talk-08","language":"ru","decision":"TALK","text":"Отличная работа, молодец!"}
+{"id":"train-ru-talk-09","language":"ru","decision":"TALK","text":"Звучит очень интересно."}
+{"id":"train-ru-talk-10","language":"ru","decision":"TALK","text":"Какая столица Франции?"}
+{"id":"train-ru-talk-11","language":"ru","decision":"TALK","text":"Опиши тихий горный пейзаж."}
+{"id":"train-ru-talk-12","language":"ru","decision":"TALK","text":"Как календарь определяет даты?"}
+{"id":"train-ru-talk-13","language":"ru","decision":"TALK","text":"Подскажи три совета для самоорганизации."}
+{"id":"train-ru-talk-14","language":"ru","decision":"TALK","text":"Расскажи факт про космос."}
+{"id":"train-ru-talk-15","language":"ru","decision":"TALK","text":"Что такое тензор?"}
+{"id":"train-ru-talk-16","language":"ru","decision":"TALK","text":"Объясни частоту звуковых волн."}
+{"id":"train-ru-talk-17","language":"ru","decision":"TALK","text":"Большое спасибо."}
+{"id":"train-ru-talk-18","language":"ru","decision":"TALK","text":"У меня сегодня хорошее настроение."}
+{"id":"train-ru-clarify-01","language":"ru","decision":"CLARIFY","text":"Открой какое-нибудь приложение."}
+{"id":"train-ru-clarify-02","language":"ru","decision":"CLARIFY","text":"Запусти отсчёт на какое-то время."}
+{"id":"train-ru-clarify-03","language":"ru","decision":"CLARIFY","text":"Поменяй уровень звука."}
+{"id":"train-ru-clarify-04","language":"ru","decision":"CLARIFY","text":"Поставь то, о чём говорили."}
+{"id":"train-ru-clarify-05","language":"ru","decision":"CLARIFY","text":"Глянь погоду где-нибудь рядом."}
+{"id":"train-ru-clarify-06","language":"ru","decision":"CLARIFY","text":"Создай заметку, содержание я пока не сказал."}
+{"id":"train-ru-clarify-07","language":"ru","decision":"CLARIFY","text":"Найди ту штуку в документации."}
+{"id":"train-ru-clarify-08","language":"ru","decision":"CLARIFY","text":"Покажи тот документ, что обсуждали."}
+{"id":"train-ru-clarify-09","language":"ru","decision":"CLARIFY","text":"Поменяй mute."}
+{"id":"train-ru-clarify-10","language":"ru","decision":"CLARIFY","text":"Забыл, на сколько нужен отсчёт."}
+{"id":"train-ru-clarify-11","language":"ru","decision":"CLARIFY","text":"Открой один из документов, у них одинаковые названия."}
+{"id":"train-ru-clarify-12","language":"ru","decision":"CLARIFY","text":"Сделай звук чуть громче."}
+{"id":"train-ru-clarify-13","language":"ru","decision":"CLARIFY","text":"Файл, возможно, в Загрузках, не помню какой."}
+{"id":"train-ru-clarify-14","language":"ru","decision":"CLARIFY","text":"Проверь погоду где-то."}
+{"id":"train-ru-clarify-15","language":"ru","decision":"CLARIFY","text":"Начни таймер на завтра, длительность ещё не знаю."}
+{"id":"train-ru-clarify-16","language":"ru","decision":"CLARIFY","text":"Я не уточнил, какое устройство выключать."}
+{"id":"train-ru-clarify-17","language":"ru","decision":"CLARIFY","text":"Запиши то, что вчера говорил."}
+{"id":"train-ru-clarify-18","language":"ru","decision":"CLARIFY","text":"Запусти приложение, название не помню."}
+{"id":"train-ru-clarify-19","language":"ru","decision":"CLARIFY","text":"Нужно посмотреть файл, но пути не знаю."}
+{"id":"train-ru-clarify-20","language":"ru","decision":"CLARIFY","text":"Включи альбом, не помню название."}
+{"id":"train-ru-stop-01","language":"ru","decision":"STOP","text":"Прекрати немедленно."}
+{"id":"train-ru-stop-02","language":"ru","decision":"STOP","text":"Прерви это действие."}
+{"id":"train-ru-stop-03","language":"ru","decision":"STOP","text":"Отмени всё, что запущено сейчас."}
+{"id":"train-ru-stop-04","language":"ru","decision":"STOP","text":"Заверши текущую операцию."}
+{"id":"train-ru-stop-05","language":"ru","decision":"STOP","text":"Останови исполнение текущей команды."}
+{"id":"train-ru-stop-06","language":"ru","decision":"STOP","text":"Заканчивай задание прямо сейчас."}
+{"id":"train-ru-stop-07","language":"ru","decision":"STOP","text":"Хватит, текущую операцию не продолжай."}
+{"id":"train-ru-stop-08","language":"ru","decision":"STOP","text":"Прерви работающую задачу."}
+{"id":"train-ru-stop-09","language":"ru","decision":"STOP","text":"Заверши исполнение текущего запроса."}
+{"id":"train-ru-stop-10","language":"ru","decision":"STOP","text":"Прекрати генерировать."}
+{"id":"train-ru-stop-11","language":"ru","decision":"STOP","text":"Отмени идущую сейчас озвучку."}
+{"id":"train-ru-stop-12","language":"ru","decision":"STOP","text":"Приостанови текущую работу."}
+{"id":"train-ru-handoff-01","language":"ru","decision":"HANDOFF","text":"Спроектируй распределённую базу данных с нуля."}
+{"id":"train-ru-handoff-02","language":"ru","decision":"HANDOFF","text":"Сделай подробное медицинское заключение с привлечением специалиста."}
+{"id":"train-ru-handoff-03","language":"ru","decision":"HANDOFF","text":"Разработай production-мобильное приложение с интеграциями."}
+{"id":"train-ru-handoff-04","language":"ru","decision":"HANDOFF","text":"Проведи полный налоговый аудит с бухгалтером."}
+{"id":"train-ru-handoff-05","language":"ru","decision":"HANDOFF","text":"Напиши и протестируй ядро операционной системы."}
+{"id":"train-ru-handoff-06","language":"ru","decision":"HANDOFF","text":"Обучи генеративную модель изображений на большом удалённом кластере."}
+{"id":"train-ru-handoff-07","language":"ru","decision":"HANDOFF","text":"Изучи всю научную литературу по новому материалу и приведи доказательства."}
+{"id":"train-ru-handoff-08","language":"ru","decision":"HANDOFF","text":"Разработай стратегию покупки бизнеса с финансовой и правовой экспертизой."}
+{"id":"train-ru-handoff-09","language":"ru","decision":"HANDOFF","text":"Сделай сложный компилятор с оптимизацией бэкенда."}
+{"id":"train-ru-handoff-10","language":"ru","decision":"HANDOFF","text":"Разверни публичную облачную платформу с инфраструктурой."}
+{"id":"train-ru-handoff-11","language":"ru","decision":"HANDOFF","text":"Проведи междисциплинарную экспертную оценку осуществимости."}
+{"id":"train-ru-handoff-12","language":"ru","decision":"HANDOFF","text":"Реши длинную узкоспециализированную исследовательскую задачу по физике."}

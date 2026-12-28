@@ -50,6 +50,7 @@ def available_capabilities() -> dict[str, Any]:
         "local_only_default": True,
         "remote_code": False,
         "pickle": False,
+        "attention_backends": ["eager","sdpa","flash_attention_2 (CUDA + installed kernel)"],
         "grouped_moe": "Native Qwen 3.5, only explicitly supported grouped-SwiGLU manifests",
         "limitations": ["No training or deployment", "No arbitrary custom HF architecture",
                         "No quantized checkpoints or automatic GPU/Flash speed claims",
@@ -181,7 +182,7 @@ def download_hf(repo_id: str, revision: str, destination: str | Path,
             shutil.rmtree(staging)
 
 
-def _load_dense(model_dir: str | Path, device="cpu", dtype="float32"):
+def _load_dense(model_dir: str | Path, device="cpu", dtype="float32",attention_backend="eager"):
     info=_checkpoint_info(model_dir)
     model_type=info["model_type"]
     if model_type not in SUPPORTED_TYPES:
@@ -197,6 +198,13 @@ def _load_dense(model_dir: str | Path, device="cpu", dtype="float32"):
         raise RuntimeUnavailable("CUDA is not available")
     if dtype=="float16" and device=="cpu":
         raise RuntimeUnavailable("Use float32 or bfloat16 on CPU")
+    if attention_backend not in ("eager","sdpa","flash_attention_2"):
+        raise ValueError("Unsupported attention backend")
+    if attention_backend=="flash_attention_2":
+        if not device.startswith("cuda") or dtype not in ("float16","bfloat16"):
+            raise RuntimeUnavailable("FlashAttention 2 requires CUDA and FP16/BF16")
+        if not _has_module("flash_attn"):
+            raise RuntimeUnavailable("FlashAttention 2 kernel is not installed")
     if info["config"].get("quantization_config"):
         raise RuntimeUnavailable("Runtime does not load quantized checkpoints")
     if model_type=="qwen3_5":
@@ -208,9 +216,9 @@ def _load_dense(model_dir: str | Path, device="cpu", dtype="float32"):
     if cls is None:
         raise RuntimeUnavailable("Installed Transformers does not expose this model implementation")
     kwargs=dict(local_files_only=True, trust_remote_code=False, use_safetensors=True,
-                dtype=getattr(torch,dtype),attn_implementation="eager")
+                dtype=getattr(torch,dtype),attn_implementation=attention_backend)
     model=cls.from_pretrained(info["directory"],**kwargs).eval().to(device)
-    return model,info
+    return model,{**info,"attention_backend":attention_backend}
 
 
 def _parameter_count(module) -> int:
@@ -226,7 +234,7 @@ def inspect_runtime(model_dir: str | Path, device="cpu", dtype="float32",
                 "parameter_count":_parameter_count(model),"model_class":model.__class__.__name__,
                 "weight_files":info["weight_files"],"weight_bytes":info["weight_bytes"],
                 "grouped_moe":info.get("grouped_moe",False),"remote_code":False,
-                "attention_backend":"eager"}
+                "attention_backend":info.get("attention_backend","eager")}
     finally:
         del model
         gc.collect()
@@ -307,13 +315,13 @@ def compare_logits(before, after, atol=5e-4, rtol=5e-4) -> dict[str,Any]:
 
 def validate_runtime(base_dir: str | Path, candidate_dir: str | Path,
                      token_ids=None, device="cpu", dtype="float32",
-                     atol=5e-4, rtol=5e-4, **candidate_options) -> dict[str,Any]:
+                     atol=5e-4, rtol=5e-4, attention_backend="eager", **candidate_options) -> dict[str,Any]:
     """Compare compatible models without holding two full weight sets in RAM.
 
     IDs are explicit numeric probes; this does not establish token semantic
     equivalence if somebody independently changed a tokenizer.
     """
-    base,base_info=load_runtime(base_dir,device=device,dtype=dtype)
+    base,base_info=load_runtime(base_dir,device=device,dtype=dtype,attention_backend=attention_backend)
     base_params=_parameter_count(base)
     vocab=_vocab_size(base)
     try:
@@ -323,7 +331,7 @@ def validate_runtime(base_dir: str | Path, candidate_dir: str | Path,
         gc.collect()
         if device.startswith("cuda"):
             _require("torch").cuda.empty_cache()
-    candidate,candidate_info=load_runtime(candidate_dir,device=device,dtype=dtype,**candidate_options)
+    candidate,candidate_info=load_runtime(candidate_dir,device=device,dtype=dtype,attention_backend=attention_backend,**candidate_options)
     try:
         if _vocab_size(candidate)!=vocab:
             raise ValueError("Candidate vocabulary size differs")
@@ -337,7 +345,7 @@ def validate_runtime(base_dir: str | Path, candidate_dir: str | Path,
     return {**compare_logits(before,after,atol,rtol),"base_parameters":base_params,
             "candidate_parameters":params,"added_parameters":params-base_params,
             "base_model_type":base_info["model_type"],"candidate_model_type":candidate_info["model_type"],
-            "dtype":dtype,"device":device,"attention_backend":"eager",
+            "dtype":dtype,"device":device,"attention_backend":attention_backend,
             "token_input":"explicit numeric IDs" if token_ids is not None else "deterministic default numeric IDs",
             "limitation":"Numerical parity for sampled IDs, not training quality or speed."}
 
@@ -477,7 +485,33 @@ def _sha256(path):
     return digest.hexdigest()
 
 
-def _load_derivative(candidate_file,base_model_dir,device,dtype,manifest_path=None):
+
+def _verify_source_fingerprints(base_model_dir,manifest):
+    import hashlib
+    info=_checkpoint_info(base_model_dir)
+    expected=manifest.get("source_fingerprints")
+    if not isinstance(expected,list) or not expected:
+        raise ValueError("Derivative requires source shard fingerprints")
+    indexed={}
+    for item in expected:
+        if (not isinstance(item,dict) or not isinstance(item.get("name"),str)
+                or not _safe_checkpoint_filename(item["name"]) or item["name"] in indexed):
+            raise ValueError("Invalid source fingerprint record")
+        indexed[item["name"]]=item
+    if set(indexed)!=set(info["weight_files"]):
+        raise ValueError("Source shard names differ from surgery manifest")
+    for name in info["weight_files"]:
+        path=Path(info["directory"])/name
+        item=indexed[name]
+        if path.stat().st_size!=item.get("bytes") or _sha256(path)!=item.get("sha256"):
+            raise ValueError(f"Source fingerprint mismatch: {name}")
+    config_hash=hashlib.sha256(json.dumps(info["config"],sort_keys=True,separators=(",",":"),
+                         ensure_ascii=False,allow_nan=False).encode("utf-8")).hexdigest()
+    if config_hash!=manifest.get("source_config_canonical_sha256"):
+        raise ValueError("Source config fingerprint mismatch")
+    return info
+
+def _load_derivative(candidate_file,base_model_dir,device,dtype,manifest_path=None,attention_backend="eager"):
     """Use exact native base graph + explicit surgery metadata and all derivative tensors.
 
     Never interpret arbitrary graph/config edits. Only grouped MoE plus
@@ -496,6 +530,7 @@ def _load_derivative(candidate_file,base_model_dir,device,dtype,manifest_path=No
     expected_hash=manifest.get("output_sha256")
     if not isinstance(expected_hash,str) or len(expected_hash)!=64 or _sha256(candidate)!=expected_hash:
         raise ValueError("Derivative SHA-256 mismatch")
+    _verify_source_fingerprints(base_model_dir,manifest)
     edits=manifest.get("edits")
     if not isinstance(edits,list):
         raise ValueError("Manifest has invalid edits")
@@ -513,10 +548,10 @@ def _load_derivative(candidate_file,base_model_dir,device,dtype,manifest_path=No
             if any(isinstance(n,bool) or not isinstance(n,int) for n in (groups,copies)):
                 raise ValueError("Invalid group/copy count")
             groups_by_prefix[prefix]=(groups,copies)
-        elif edit.get("op") not in ("scale","add_scalar","zero","set_slice","replace"):
+        elif edit.get("op") not in ("scale","add_scalar","zero","set_slice","replace","cast_dtype"):
             # Unknown graph rewrite semantics have not been validated.
             raise RuntimeUnavailable(f"Unsupported runtime edit {edit.get('op')!r}")
-    model,info=_load_dense(base_model_dir,device,dtype)
+    model,info=_load_dense(base_model_dir,device,dtype,attention_backend)
     torch=_require("torch")
     if groups_by_prefix:
         if info["model_type"] not in ("qwen3_5","qwen3_5_text"):
@@ -587,12 +622,12 @@ def _load_derivative(candidate_file,base_model_dir,device,dtype,manifest_path=No
 
 
 def load_runtime(model_dir: str|Path,device="cpu",dtype="float32",base_model_dir=None,
-                 manifest_path=None, **options):
+                 manifest_path=None, attention_backend="eager", **options):
     if options:
         raise ValueError(f"Unknown runtime options: {sorted(options)}")
     path=Path(model_dir)
     if path.is_file():
-        return _load_derivative(path,base_model_dir,device,dtype,manifest_path)
+        return _load_derivative(path,base_model_dir,device,dtype,manifest_path,attention_backend)
     if base_model_dir is not None or manifest_path is not None:
         raise ValueError("Derivative options require a safetensors file")
-    return _load_dense(path,device,dtype)
+    return _load_dense(path,device,dtype,attention_backend)

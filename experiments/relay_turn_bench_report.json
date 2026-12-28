@@ -1,0 +1,12 @@
+{
+  "scope": "Python state-machine overhead only: full synthetic turn, no external tools/ASR/LLM/TTS/GPU/audio playback",
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "repetitions": 5000,
+  "warmup": 300,
+  "unit": "microseconds",
+  "p50": 33.756,
+  "p95": 123.349,
+  "min": 26.148,
+  "max": 1846.803
+}

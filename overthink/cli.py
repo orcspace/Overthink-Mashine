@@ -5,7 +5,7 @@ import ipaddress
 import json
 from pathlib import Path
 import sys
-from . import modelio, surgery, runtime
+from . import modelio, surgery, runtime, graph_runtime
 
 def _clean(value):
     import numpy as np
@@ -48,11 +48,18 @@ def parser():
     q.add_argument("--download",action="store_true")
     q=sub.add_parser("runtime",help="Actually load a supported native model and inspect runtime")
     q.add_argument("path",type=Path); q.add_argument("--device",default="cpu"); q.add_argument("--dtype",default="float32")
-    q=sub.add_parser("validate",help="Compare native runtime prefill and cached-decode logits")
+    q.add_argument("--attention-backend",choices=["eager","sdpa","flash_attention_2"],default="eager")
+    q.add_argument("--base-model-dir",type=Path,help="Native source directory for a derivative and its sidecar manifest")
+    q.add_argument("--graph-execution",action="store_true",help="Materialize a supported layer/compact FFN graph derivative")
+    q=sub.add_parser("validate",help="Compare native runtime logits or validate derivative graph cache consistency")
     q.add_argument("baseline",type=Path); q.add_argument("modified",type=Path)
     q.add_argument("--device",default="cpu"); q.add_argument("--dtype",default="float32")
     q.add_argument("--token-ids",help="JSON array of numeric token-id sequences")
-    q.add_argument("--grouped-moe",action="store_true",help="Candidate is grouped-surgery safetensors and sidecar manifest")
+    flavor=q.add_mutually_exclusive_group()
+    flavor.add_argument("--grouped-moe",action="store_true",help="Candidate is grouped-surgery safetensors and sidecar manifest")
+    flavor.add_argument("--graph-execution",action="store_true",help="Structural graph validation: changed logits expected, check candidate fresh vs cached")
+    q.add_argument("--steps",type=int,default=3,help="Graph cache validation continuation steps, 1–8")
+    q.add_argument("--attention-backend",choices=["eager","sdpa","flash_attention_2"],default="eager")
     q=sub.add_parser("serve",help="Serve API and frontend on a loopback interface")
     q.add_argument("--host",default="127.0.0.1"); q.add_argument("--port",default=8765,type=int)
     q.add_argument("--data-dir",type=Path)
@@ -76,12 +83,28 @@ def main(argv=None):
         elif args.command=="hf-import":
             _print(runtime.download_hf(args.repo_id,args.revision,args.destination,local_files_only=not args.download))
         elif args.command=="runtime":
-            _print(runtime.inspect_runtime(args.path,device=args.device,dtype=args.dtype))
+            if args.graph_execution:
+                if args.base_model_dir is None or args.attention_backend!="eager":
+                    raise ValueError("Graph runtime requires --base-model-dir and eager attention")
+                _print(graph_runtime.inspect_graph_runtime(args.path,args.base_model_dir,device=args.device,dtype=args.dtype))
+            else:
+                opts={"base_model_dir":args.base_model_dir} if args.base_model_dir else {}
+                _print(runtime.inspect_runtime(args.path,device=args.device,dtype=args.dtype,
+                                               attention_backend=args.attention_backend,**opts))
         elif args.command=="validate":
-            opts={"base_model_dir":args.baseline} if args.grouped_moe else {}
-            _print(runtime.validate_runtime(args.baseline,args.modified,
-                                             token_ids=json.loads(args.token_ids) if args.token_ids else None,
-                                             device=args.device,dtype=args.dtype,**opts))
+            token_ids=json.loads(args.token_ids) if args.token_ids else None
+            if args.graph_execution:
+                if args.attention_backend!="eager":
+                    raise ValueError("Graph validation requires eager attention")
+                report=graph_runtime.validate_graph_execution(args.modified,args.baseline,
+                                token_ids=token_ids,device=args.device,dtype=args.dtype,steps=args.steps)
+                _print({**report,"validation_kind":"graph_execution_cache_consistency",
+                        "parity_with_original":"not_expected"})
+            else:
+                opts={"base_model_dir":args.baseline} if args.grouped_moe else {}
+                report=runtime.validate_runtime(args.baseline,args.modified,token_ids=token_ids,
+                              device=args.device,dtype=args.dtype,attention_backend=args.attention_backend,**opts)
+                _print({**report,"validation_kind":"baseline_logit_parity"})
         elif args.command=="serve":
             import uvicorn
             from .api import create_app

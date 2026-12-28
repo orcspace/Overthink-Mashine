@@ -1,0 +1,123 @@
+{
+  "source": "_phaseweave_real_activations.npz",
+  "split": {
+    "calibration": 126,
+    "held_out": 47
+  },
+  "real_layer_modes": [
+    {
+      "width": 2688,
+      "calibration_choice": {
+        "salience": "relative",
+        "lambda": 0.1
+      },
+      "counts": {
+        "stored": 13762560,
+        "full_active": 11010048,
+        "fast_active": 8257536,
+        "additional_down_fast": 2752512,
+        "fast_gate_is_view": true,
+        "fast_up_is_view": true
+      },
+      "full_vs_dense": {
+        "mean": 4.421936000236943e-07,
+        "median": 4.5506488478520424e-07,
+        "p95": 4.774892278744517e-07,
+        "max": 4.875771017005203e-07,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 4.120407587568027e-07,
+        "samples": 47
+      },
+      "full_vs_dense_max_abs": 1.7881393432617188e-07,
+      "full_allclose_atol_rtol_5e_4": true,
+      "fast_vs_compact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.0,
+        "samples": 47
+      },
+      "fast_vs_compact_max_abs": 0.0,
+      "fast_vs_dense_error": {
+        "mean": 0.23136166754653267,
+        "median": 0.2431044958352738,
+        "p95": 0.3512486570714329,
+        "max": 0.41801620827664177,
+        "under_0_1": 0.1276595744680851,
+        "under_0_25": 0.574468085106383,
+        "relative_frobenius": 0.2171497007355259,
+        "samples": 47
+      }
+    },
+    {
+      "width": 1792,
+      "calibration_choice": {
+        "salience": "relative",
+        "lambda": 0.1
+      },
+      "counts": {
+        "stored": 12845056,
+        "full_active": 11010048,
+        "fast_active": 5505024,
+        "additional_down_fast": 1835008,
+        "fast_gate_is_view": true,
+        "fast_up_is_view": true
+      },
+      "full_vs_dense": {
+        "mean": 4.806963523908663e-07,
+        "median": 4.919037910781866e-07,
+        "p95": 5.402541134798061e-07,
+        "max": 5.463252816582038e-07,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 4.5069072019223173e-07,
+        "samples": 47
+      },
+      "full_vs_dense_max_abs": 1.4901161193847656e-07,
+      "full_allclose_atol_rtol_5e_4": true,
+      "fast_vs_compact": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.0,
+        "samples": 47
+      },
+      "fast_vs_compact_max_abs": 0.0,
+      "fast_vs_dense_error": {
+        "mean": 0.3570868152813343,
+        "median": 0.3791037395477918,
+        "p95": 0.5198202364671612,
+        "max": 0.5877889177552759,
+        "under_0_1": 0.1276595744680851,
+        "under_0_25": 0.1276595744680851,
+        "relative_frobenius": 0.33160699391772,
+        "samples": 47
+      }
+    }
+  ],
+  "architecture_counts": {
+    "basis": "Qwen3.5 text backbone only; tied embeddings counted once; no vision/MTP/ASR/TTS/loop.",
+    "layers": 22,
+    "base_text_unique": 752393024,
+    "extra_stored_down_fast": 60555264,
+    "switchback_stored_text": 812948288,
+    "full_nominal_active_text": 752393024,
+    "fast_nominal_active_text": 691837760,
+    "additional_optional_shared_loop": 1180673,
+    "switchback_plus_optional_loop_stored": 814128961
+  },
+  "limits": [
+    "Single real FFN layer only; no fully calibrated switchback model",
+    "Full mode exact algebraically; floating summation order can differ",
+    "Fast mode shares contiguous gate/up rows, separate down; stored count excludes non-weight metadata",
+    "A switch to Full on prior Fast-conditioned cache is not pristine dense replay; transactional checkpoint and re-prefill required for clean exact fallback",
+    "No runtime GPU/voice/quality claims"
+  ]
+}

@@ -299,8 +299,8 @@ def _source_nodes(path: str | Path) -> tuple[dict[str, _Tensor], dict[str, Any]]
     path = Path(path)
     info = modelio.inspect_model(path)
     fmt = str(info.get("format", "")).lower()
-    if "gguf" in fmt or not all(t.get("dtype") in _DTYPE_SIZE for t in info["tensors"]):
-        raise SurgeryError("Surgery only supports known Safetensors dtypes; GGUF and incompatible quantization are inspection-only")
+    if fmt != "safetensors" or not all(t.get("dtype") in _DTYPE_SIZE for t in info["tensors"]):
+        raise SurgeryError("Surgery only supports known Safetensors dtypes; GGUF, ONNX and incompatible quantization are inspection-only")
     nodes = {}
     for meta in info["tensors"]:
         name = _name(meta["name"])
@@ -444,6 +444,7 @@ def _operations(path: str | Path, operations: list[dict[str, Any]]) -> tuple[dic
     graph_states: dict[str,dict] = {}
     warnings: list[str] = []
     structural = False
+    precision_changed = False
 
     def get(name: Any) -> _Tensor:
         name = _name(name)
@@ -490,6 +491,27 @@ def _operations(path: str | Path, operations: list[dict[str, Any]]) -> tuple[dic
             nodes[name] = _arithmetic_node(node, op, value, start, stop)
             edit.update({"tensor": name, "shape": list(node.shape), "dtype": node.dtype, "value": value})
             add_warning("Value edits preserve storage shapes, not model behavior. Run runtime validation before use.")
+        elif op == "cast_dtype":
+            name = _name(request.get("tensor"))
+            node = get(name)
+            target = request.get("dtype")
+            allowed = {"F32", "F16", "BF16"}
+            if not isinstance(target,str) or target not in allowed or node.dtype not in allowed:
+                raise SurgeryError("cast_dtype supports only F32, F16 and BF16 source/target")
+            if target == node.dtype:
+                raise SurgeryError("cast_dtype target equals source dtype")
+            def cast_raw(node=node,target=target):
+                for chunk in _chunks(node):
+                    a = np.frombuffer(chunk,dtype=_RAW_DTYPES[node.dtype])
+                    if node.dtype == "BF16":
+                        a = (a.astype(np.uint32)<<16).astype("<u4").view("<f4")
+                    # Reject non-finite input and finite values overflowing target.
+                    yield _encode_numeric(a,target)
+            nodes[name] = _Tensor(target,node.shape,node.params*_DTYPE_SIZE[target],cast_raw,name)
+            edit.update({"tensor":name,"shape":list(node.shape),"source_dtype":node.dtype,"dtype":target,
+                         "source_bytes":node.nbytes,"bytes":nodes[name].nbytes})
+            precision_changed = True
+            add_warning("Precision conversion rounds values and can underflow; apply rejects NaN/Inf and overflow. Mixed checkpoint storage dtypes do not guarantee lower inference memory or latency. Native runtime compatibility must be validated.")
         elif op in {"clone", "rename"}:
             name = _name(request.get("tensor"))
             node = get(name)
@@ -714,7 +736,8 @@ def _operations(path: str | Path, operations: list[dict[str, Any]]) -> tuple[dic
             "tensor_count": len(nodes), "structural": structural,
             "ops": len(edits), "edits": edits, "warnings": warnings, "operations": operations,
             "graph_edits": [_graph_manifest(state) for state in graph_states.values()],
-            "validation": "metadata_preflight_only", "runtime_compatible": not structural,
+            "validation": "metadata_preflight_only", "precision_changed": precision_changed,
+            "runtime_compatible": not structural and not precision_changed,
             "tensors": [n.meta(name) for name, n in nodes.items()]}
     return nodes, plan
 

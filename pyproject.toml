@@ -14,7 +14,9 @@ dependencies = [
   "httpx>=0.27,<1",
 ]
 [project.optional-dependencies]
-runtime = ["torch>=2.6", "transformers>=5.3", "safetensors>=0.5", "huggingface_hub>=0.30", "accelerate>=1.3"]
+onnx = ["onnx>=1.17,<2"]
+runtime = ["torch>=2.6", "transformers>=5.3", "safetensors>=0.5", "huggingface_hub>=0.30", "accelerate>=1.3", "httpx[socks]>=0.27,<1"]
+research = ["scikit-learn>=1.3,<2"]
 [project.scripts]
 overthink = "overthink.cli:main"
 [tool.setuptools.packages.find]

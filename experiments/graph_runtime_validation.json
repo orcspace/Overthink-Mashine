@@ -1,0 +1,382 @@
+{
+  "torch": "2.9.1+cpu",
+  "transformers": "5.3.0",
+  "device": "cpu",
+  "dtype": "float32",
+  "source": "Tiny random native Transformer fixtures only (no downloaded weights)",
+  "limitations": [
+    "No production checkpoint graph test",
+    "No training quality or Flash/CUDA performance evidence",
+    "Layer and compact-FFN edits intentionally alter function"
+  ],
+  "models": [
+    {
+      "model_type": "qwen3_5_text",
+      "graph_adapter": true,
+      "parameter_count": 49532,
+      "layer_count": 4,
+      "layer_types": [
+        "full_attention",
+        "linear_attention",
+        "linear_attention",
+        "linear_attention"
+      ],
+      "layer_intermediate_sizes": {
+        "0": 64,
+        "1": 40,
+        "2": 64,
+        "3": 40
+      },
+      "graph_edits": [
+        {
+          "prefix": "model.language_model.layers",
+          "original_count": 4,
+          "final_count": 4,
+          "original_layer_types": [
+            "linear_attention",
+            "linear_attention",
+            "linear_attention",
+            "full_attention"
+          ],
+          "final_layer_types": [
+            "full_attention",
+            "linear_attention",
+            "linear_attention",
+            "linear_attention"
+          ],
+          "layer_types_provenance": "configuration",
+          "final_to_original_layer": [
+            3,
+            1,
+            0,
+            1
+          ],
+          "proposed_config_patch": [
+            {
+              "path": "num_hidden_layers",
+              "value": 4
+            },
+            {
+              "path": "layer_types",
+              "value": [
+                "full_attention",
+                "linear_attention",
+                "linear_attention",
+                "linear_attention"
+              ]
+            }
+          ],
+          "status": "graph_plan_requires_runtime_adapter",
+          "warnings": [
+            "Config patch is a proposal, not an executable derivative config. Validate all layer-specific caches, auxiliary heads and state schedules in a matching runtime."
+          ]
+        }
+      ],
+      "candidate_sha256": "4fd9449fbd8dec9e5bd99e831445f18ee3040e58741a071ef35a025057ae3d7f",
+      "ignored_inference_only_mtp_tensors": 0,
+      "weight_files": [
+        "qwen3_5_text.safetensors"
+      ],
+      "weight_bytes": 204680,
+      "model_class": "Qwen3_5ForCausalLM",
+      "device": "cpu",
+      "dtype": "float32",
+      "attention_backend": "eager",
+      "remote_code": false,
+      "graph_configuration": "derived_in_memory",
+      "runtime_validation": "cache_consistency_passed",
+      "limitations": [
+        "Only explicitly supported native model families and graph transforms",
+        "No grouped-MoE mixed with whole-layer/compact graph edits",
+        "Qwen full variant leaves vision graph unchanged; graph execution probe is text-only",
+        "Qwen MTP head is excluded from native inference and is not architecture-validated",
+        "Source config immutable; derived config lives in memory with per-layer FFN widths",
+        "No arbitrary remote code, quantized graph loading, training or quality guarantee"
+      ],
+      "passed": true,
+      "checks": [
+        {
+          "prompt": 0,
+          "stage": "prefill",
+          "step": 0,
+          "logits_shape": [
+            1,
+            4,
+            128
+          ],
+          "finite": true,
+          "max_abs": 0.0,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        },
+        {
+          "prompt": 0,
+          "stage": "cached_decode_vs_fresh",
+          "step": 1,
+          "logits_shape": [
+            1,
+            1,
+            128
+          ],
+          "finite": true,
+          "max_abs": 4.470348358154297e-08,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        },
+        {
+          "prompt": 0,
+          "stage": "cached_decode_vs_fresh",
+          "step": 2,
+          "logits_shape": [
+            1,
+            1,
+            128
+          ],
+          "finite": true,
+          "max_abs": 8.940696716308594e-08,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        },
+        {
+          "prompt": 0,
+          "stage": "cached_decode_vs_fresh",
+          "step": 3,
+          "logits_shape": [
+            1,
+            1,
+            128
+          ],
+          "finite": true,
+          "max_abs": 5.960464477539063e-08,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        }
+      ],
+      "check_count": 4,
+      "steps": 3,
+      "atol": 0.0005,
+      "rtol": 0.0005,
+      "max_abs": 8.940696716308594e-08,
+      "validation": "candidate_cache_consistency",
+      "parity_with_original": "not_expected_for_structural_edits",
+      "limitation": "Candidate-only numerical prefill/cache probe; not model quality, latency, or parity with original.",
+      "loaded": true,
+      "fixture_model": "qwen3_5_text",
+      "original_parameter_count": 54140,
+      "source_config_unchanged": true,
+      "operations": [
+        {
+          "op": "layer_swap",
+          "prefix": "model.language_model.layers",
+          "a": 0,
+          "b": 3
+        },
+        {
+          "op": "layer_drop",
+          "prefix": "model.language_model.layers",
+          "index": 2
+        },
+        {
+          "op": "compact_ffn",
+          "prefix": "model.language_model.layers.1.mlp",
+          "width": 40
+        },
+        {
+          "op": "layer_clone",
+          "prefix": "model.language_model.layers",
+          "index": 1,
+          "insert_at": 3
+        }
+      ]
+    },
+    {
+      "model_type": "llama",
+      "graph_adapter": true,
+      "parameter_count": 19616,
+      "layer_count": 2,
+      "layer_types": null,
+      "layer_intermediate_sizes": {
+        "0": 32,
+        "1": 64
+      },
+      "graph_edits": [
+        {
+          "prefix": "model.layers",
+          "original_count": 3,
+          "final_count": 2,
+          "original_layer_types": [
+            "full_attention",
+            "full_attention",
+            "full_attention"
+          ],
+          "final_layer_types": [
+            "full_attention",
+            "full_attention"
+          ],
+          "layer_types_provenance": "tensor_name_inference",
+          "final_to_original_layer": [
+            2,
+            1
+          ],
+          "proposed_config_patch": [
+            {
+              "path": "num_hidden_layers",
+              "value": 2
+            }
+          ],
+          "status": "graph_plan_requires_runtime_adapter",
+          "warnings": [
+            "Config patch is a proposal, not an executable derivative config. Validate all layer-specific caches, auxiliary heads and state schedules in a matching runtime."
+          ]
+        }
+      ],
+      "candidate_sha256": "22061b0f58a26dca346295ed70469db2917c2b288857192323625cab53c4fff5",
+      "ignored_inference_only_mtp_tensors": 0,
+      "weight_files": [
+        "llama.safetensors"
+      ],
+      "weight_bytes": 80568,
+      "model_class": "LlamaForCausalLM",
+      "device": "cpu",
+      "dtype": "float32",
+      "attention_backend": "eager",
+      "remote_code": false,
+      "graph_configuration": "derived_in_memory",
+      "runtime_validation": "cache_consistency_passed",
+      "limitations": [
+        "Only explicitly supported native model families and graph transforms",
+        "No grouped-MoE mixed with whole-layer/compact graph edits",
+        "Qwen full variant leaves vision graph unchanged; graph execution probe is text-only",
+        "Qwen MTP head is excluded from native inference and is not architecture-validated",
+        "Source config immutable; derived config lives in memory with per-layer FFN widths",
+        "No arbitrary remote code, quantized graph loading, training or quality guarantee"
+      ],
+      "passed": true,
+      "checks": [
+        {
+          "prompt": 0,
+          "stage": "prefill",
+          "step": 0,
+          "logits_shape": [
+            1,
+            4,
+            128
+          ],
+          "finite": true,
+          "max_abs": 0.0,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        },
+        {
+          "prompt": 0,
+          "stage": "cached_decode_vs_fresh",
+          "step": 1,
+          "logits_shape": [
+            1,
+            1,
+            128
+          ],
+          "finite": true,
+          "max_abs": 5.960464477539063e-08,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        },
+        {
+          "prompt": 0,
+          "stage": "cached_decode_vs_fresh",
+          "step": 2,
+          "logits_shape": [
+            1,
+            1,
+            128
+          ],
+          "finite": true,
+          "max_abs": 5.960464477539063e-08,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        },
+        {
+          "prompt": 0,
+          "stage": "cached_decode_vs_fresh",
+          "step": 3,
+          "logits_shape": [
+            1,
+            1,
+            128
+          ],
+          "finite": true,
+          "max_abs": 8.940696716308594e-08,
+          "allclose": true,
+          "argmax_agreement": 1.0
+        }
+      ],
+      "check_count": 4,
+      "steps": 3,
+      "atol": 0.0005,
+      "rtol": 0.0005,
+      "max_abs": 8.940696716308594e-08,
+      "validation": "candidate_cache_consistency",
+      "parity_with_original": "not_expected_for_structural_edits",
+      "limitation": "Candidate-only numerical prefill/cache probe; not model quality, latency, or parity with original.",
+      "loaded": true,
+      "fixture_model": "llama",
+      "original_parameter_count": 31968,
+      "source_config_unchanged": true,
+      "operations": [
+        {
+          "op": "layer_reorder",
+          "prefix": "model.layers",
+          "order": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "op": "layer_drop",
+          "prefix": "model.layers",
+          "index": 1
+        },
+        {
+          "op": "compact_ffn",
+          "prefix": "model.layers.0.mlp",
+          "indices": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

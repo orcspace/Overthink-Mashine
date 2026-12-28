@@ -168,6 +168,50 @@ class ApiTests(unittest.TestCase):
         self.assertTrue(r.json()["import"]["local_files_only"])
         self.assertEqual(self.client.post("/api/models/hf-import",json={"repo_id":"org/model","revision":"main"}).status_code,422)
 
+    def test_chunked_json_body_limit(self):
+        # Content-Length absent so middleware must count received bytes.
+        def chunks():
+            yield b'{"path":"'
+            yield b'x'*1000
+            yield b'"}'
+        with patch("overthink.api.MAX_JSON",64):
+            response=self.client.post("/api/models/import",content=chunks(),
+                                      headers={"content-type":"application/json"})
+        self.assertEqual(response.status_code,413,response.text)
+
+    def test_chunked_upload_body_limit(self):
+        def multipart():
+            yield b'--XYZ\r\nContent-Disposition: form-data; name="files"; filename="fake.safetensors"\r\nContent-Type: application/octet-stream\r\n\r\n'
+            yield b'x'*4096
+            yield b'\r\n--XYZ--\r\n'
+        with patch("overthink.api.MAX_UPLOAD",64),patch("overthink.api.MULTIPART_OVERHEAD",256):
+            response=self.client.post("/api/models/upload",content=multipart(),
+                                      headers={"content-type":"multipart/form-data; boundary=XYZ"})
+        self.assertEqual(response.status_code,413,response.text)
+        self.assertEqual(self.client.get("/api/models").json()["models"],[])
+
+    def test_graph_runtime_routing_and_label_no_original_parity(self):
+        d=self.demo()
+        mid=d["id"]
+        operations=[{"op":"compact_ffn","prefix":"model.layers.0.mlp","width":16}]
+        r=self.client.post(f"/api/models/{mid}/apply",json={"operations":operations,"name":"compact"})
+        self.assertEqual(r.status_code,200,r.text)
+        nid=r.json()["id"]
+        with patch("overthink.graph_runtime.validate_graph_execution",
+                   return_value={"passed":True,"check_count":4,"max_abs":1e-6}) as graph:
+            res=self.client.post("/api/validate",json={"base_id":mid,"other_id":nid})
+            self.assertEqual(res.status_code,200,res.text)
+            data=res.json()
+            self.assertEqual(data["validation_kind"],"graph_execution_cache_consistency")
+            self.assertEqual(data["parity_with_original"],"not_expected")
+            self.assertTrue(graph.called)
+            explicit=self.client.post(f"/api/models/{nid}/validate-graph",json={"steps":2})
+            self.assertEqual(explicit.status_code,200,explicit.text)
+        with patch("overthink.graph_runtime.inspect_graph_runtime",return_value={"loaded":True}) as graph:
+            result=self.client.post(f"/api/models/{nid}/runtime",json={})
+            self.assertEqual(result.status_code,200,result.text)
+            self.assertTrue(graph.called)
+
     def test_optional_runtime_failure_is_structured(self):
         from overthink import runtime
         d=self.demo()
@@ -231,6 +275,47 @@ class ApiTests(unittest.TestCase):
             status=main(["serve","--host","0.0.0.0"])
         self.assertEqual(status,1)
         self.assertIn("loopback",err.getvalue())
+
+from overthink import runtime
+@unittest.skipUnless(runtime.available_capabilities()["runtime_available"],"Optional native runtime not installed")
+class NativeGraphApiTest(unittest.TestCase):
+    def test_real_tiny_native_graph_through_http(self):
+        import torch
+        from transformers import LlamaConfig,LlamaForCausalLM
+        torch.manual_seed(22)
+        torch.set_num_threads(2)
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td)
+            config=LlamaConfig(vocab_size=128,hidden_size=32,intermediate_size=64,num_hidden_layers=3,
+                              num_attention_heads=4,num_key_value_heads=2,max_position_embeddings=256,
+                              tie_word_embeddings=True)
+            config._attn_implementation="eager"
+            model=LlamaForCausalLM(config).eval()
+            source=root/"base"
+            model.save_pretrained(source,safe_serialization=True)
+            with TestClient(create_app(root/"registry"),base_url="http://localhost") as client:
+                original=client.post("/api/models/import",json={"path":str(source)})
+                self.assertEqual(original.status_code,200,original.text)
+                mid=original.json()["id"]
+                prefix=next(x["name"].split(".0.mlp.gate_proj.weight")[0]
+                            for x in original.json()["tensors"] if x["name"].endswith(".layers.0.mlp.gate_proj.weight"))
+                derivative=client.post(f"/api/models/{mid}/apply",json={"operations":[
+                    {"op":"layer_drop","prefix":prefix,"index":1},
+                    {"op":"compact_ffn","prefix":prefix+".0.mlp","width":32}],"name":"native graph"})
+                self.assertEqual(derivative.status_code,200,derivative.text)
+                did=derivative.json()["id"]
+                validation=client.post("/api/validate",json={"base_id":mid,"other_id":did,
+                                                              "token_ids":[[1,4,5,6]],"steps":3})
+                self.assertEqual(validation.status_code,200,validation.text)
+                report=validation.json()
+                self.assertTrue(report["passed"],report)
+                self.assertEqual(report["layer_count"],2)
+                self.assertEqual(report["layer_intermediate_sizes"],{"0":32,"1":64})
+                self.assertEqual(report["check_count"],4)
+                self.assertEqual(report["parity_with_original"],"not_expected")
+                native=client.post(f"/api/models/{did}/runtime",json={})
+                self.assertEqual(native.status_code,200,native.text)
+                self.assertTrue(native.json()["graph_adapter"])
 
 if __name__=="__main__":
     unittest.main()

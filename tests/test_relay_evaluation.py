@@ -59,6 +59,16 @@ class RelayEvaluatorTest(unittest.TestCase):
         with self.assertRaises(DataError): evaluate(self.cases,[row,row],self.spec)
         with self.assertRaises(DataError): evaluate(self.cases,[row|{'id':'other-fixture'}],self.spec)
 
+    def test_runner_strict_parse_never_salvages_fragments(self):
+        from run_relay_baseline import _parse_output,system_prompt
+        self.assertEqual(_parse_output('{"decision":"TALK"}'),{'decision':'TALK'})
+        for raw in ('`json {"decision":"TALK"}`','prefix {"decision":"TOOL"}',
+                    '{"decision":"TOOL","decision":"NO_TOOL"}','{"decision":"TOOL","arguments":{"x":NaN}}'):
+            self.assertEqual(_parse_output(raw)['decision'],'INVALID')
+        prompt=system_prompt(self.spec)
+        self.assertIn('{"decision":"NO_TOOL"}',prompt)
+        self.assertNotIn('{"decision":"DECISION"}',prompt)
+
     def test_tool_fields_cannot_hide_under_no_tool(self):
         row={'id':'en-no-01','decision':'NO_TOOL','tool':'open_app','arguments':{'app':'calculator'}}
         report=evaluate(self.cases,[row],self.spec)

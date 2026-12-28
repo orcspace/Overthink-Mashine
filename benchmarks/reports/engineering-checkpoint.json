@@ -1,0 +1,24 @@
+{
+  "status": "intermediate engineering checkpoint; not a production model",
+  "date": "2026-12-29",
+  "python_full_optional_unittest": { "total": 130, "passed": 130, "skipped": 0, "failed": 0 },
+  "frontend": {
+    "typescript": "passed",
+    "vite_build": "passed",
+    "actual_api_react_dom_integration": "passed: demo, model architecture, exact sampled tensor scaling, surgery dry run, derivative, history, compare, validation, agent API",
+    "native_visual_browser": "not verified: system Chromium binary absent and browser package download returned HTTP 403"
+  },
+  "source_checkpoint": {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "weight_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "parameter_count": 873438784,
+    "tensor_count": 488
+  },
+  "actual_api_grouped_moe_export": { "parameters": 884465217, "tensors": 535, "source_unchanged": true, "sampled_untouched_bytes_identical": true, "all_expert_slices_reconstruct_original": true },
+  "limitations": [
+    "Host is CPU only; no target RTX 3070/Metal GPU or actual full-duplex audio measured.",
+    "Compact and elastic routes need distillation and full task evaluation.",
+    "No model checkpoint weight files are distributed."
+  ]
+}

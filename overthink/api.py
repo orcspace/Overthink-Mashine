@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 import json
+import importlib.util
 import os
 from pathlib import Path
 import re
@@ -23,16 +24,19 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.background import BackgroundTask
 
-from . import modelio, surgery, runtime
+from . import modelio, surgery, runtime, graph_runtime
 
 PROJECT = Path(__file__).resolve().parents[1]
 MAX_UPLOAD = int(os.environ.get("OVERTHINK_MAX_UPLOAD_BYTES", str(8 * 1024**3)))
 MAX_JSON = 16 * 1024**2
+MAX_ARTIFACT_JSON = 64 * 1024**2
+MULTIPART_OVERHEAD = 32 * 1024**2
 SAFE_NAME = re.compile(r"^[A-Za-z0-9._ +()-]{1,180}$")
 MODEL_ARTIFACT = re.compile(
     r"^(?:config\.json|generation_config\.json|tokenizer(?:_config)?\.json|"
     r"special_tokens_map\.json|added_tokens\.json|vocab\.(?:json|txt)|merges\.txt|tokenizer\.model|spiece\.model|"
-    r".+\.(?:safetensors|gguf)|.+\.safetensors\.index\.json|"
+    r"chat_template\.jinja|preprocessor_config\.json|processor_config\.json|video_preprocessor_config\.json|"
+    r".+\.(?:safetensors|gguf|onnx)|.+\.safetensors\.index\.json|"
     r".+\.safetensors\.manifest\.json|source_config\.json)$", re.I
 )
 
@@ -61,8 +65,8 @@ def _model_path(raw: str) -> Path:
         resolved = candidate.resolve(strict=True)
     except (OSError, ValueError):
         _fail(404, "Model path not found")
-    if resolved.is_file() and resolved.suffix.lower() not in {".safetensors", ".gguf"}:
-        _fail(415, "Only Safetensors/GGUF files or a model directory can be imported")
+    if resolved.is_file() and resolved.suffix.lower() not in {".safetensors", ".gguf", ".onnx"}:
+        _fail(415, "Only Safetensors/GGUF/ONNX files or a model directory can be imported")
     if not (resolved.is_file() or resolved.is_dir()):
         _fail(415, "Path is not a model file or directory")
     return resolved
@@ -173,6 +177,11 @@ class Registry:
             "source_identity": _checkpoint_identity(path,inspection),
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
+        if manifest:
+            manifest_file=Path(manifest).resolve()
+            if not manifest_file.is_file():
+                _fail(422,"Derivative manifest is missing")
+            record["source_identity"][str(manifest_file)]=_stat_identity(manifest_file)
         with self.lock:
             records = self._read()
             if model_id in records:
@@ -220,14 +229,18 @@ class HFImportBody(BaseModel):
 class RuntimeBody(BaseModel):
     device: str = Field(default="cpu",pattern=r"^(cpu|cuda(?::[0-9]+)?)$")
     dtype: Literal["float32","float16","bfloat16"] = "float32"
+    attention_backend: Literal["eager","sdpa","flash_attention_2"] = "eager"
 
-class ValidateBody(RuntimeBody):
-    base_id: str
-    other_id: str
+class ProbeBody(RuntimeBody):
     token_ids: list[list[int]] | None = Field(default=None,max_length=16)
     atol: float = Field(default=5e-4,ge=0,le=1)
     rtol: float = Field(default=5e-4,ge=0,le=1)
+    steps: int = Field(default=3,ge=1,le=8)
     background: bool = False
+
+class ValidateBody(ProbeBody):
+    base_id: str
+    other_id: str
 
 class CompareBody(BaseModel):
     base_id: str
@@ -291,7 +304,9 @@ def _allowed_parts(source: Path, *, manifest: str | None = None) -> list[Path]:
         if source.is_dir() or manifest:
             names += ["generation_config.json", "tokenizer.json", "tokenizer_config.json",
                       "special_tokens_map.json", "added_tokens.json", "vocab.json",
-                      "vocab.txt", "merges.txt", "tokenizer.model", "spiece.model"]
+                      "vocab.txt", "merges.txt", "tokenizer.model", "spiece.model",
+                      "chat_template.jinja","preprocessor_config.json","processor_config.json",
+                      "video_preprocessor_config.json"]
     if source.is_dir() and len(result)>1:
         names.append("model.safetensors.index.json")
     if manifest:
@@ -304,6 +319,49 @@ def _allowed_parts(source: Path, *, manifest: str | None = None) -> list[Path]:
         if p.is_file() and not p.is_symlink():
             result.append(p)
     return sorted(set(result))
+
+class JsonBodyLimit:
+    """Bound chunked JSON before parsing and uploads as their multipart stream arrives."""
+    def __init__(self, app):
+        self.app=app
+
+    async def __call__(self,scope,receive,send):
+        if scope.get("type")!="http" or scope.get("method") not in {"POST","PUT","PATCH","DELETE"}:
+            return await self.app(scope,receive,send)
+        if scope.get("path")=="/api/models/upload":
+            total=0
+            async def bounded_receive():
+                nonlocal total
+                message=await receive()
+                total+=len(message.get("body",b""))
+                if total>MAX_UPLOAD+MULTIPART_OVERHEAD:
+                    # Starlette closes partially spooled UploadFiles when its
+                    # parser receives an exception; FastAPI preserves HTTPException.
+                    raise HTTPException(413,"Multipart request exceeds configured size")
+                return message
+            return await self.app(scope,bounded_receive,send)
+        total=0
+        chunks=[]
+        while True:
+            message=await receive()
+            if message.get("type")!="http.request":
+                return
+            part=message.get("body",b"")
+            total+=len(part)
+            if total>MAX_JSON:
+                return await JSONResponse(status_code=413,content={"detail":"JSON request exceeds configured size"})(scope,receive,send)
+            chunks.append(part)
+            if not message.get("more_body",False): break
+        body=b"".join(chunks)
+        sent=False
+        async def replay():
+            nonlocal sent
+            if not sent:
+                sent=True
+                return {"type":"http.request","body":body,"more_body":False}
+            return await receive()
+        return await self.app(scope,replay,send)
+
 
 def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | None = None) -> FastAPI:
     registry = Registry(Path(data_dir or os.environ.get("OVERTHINK_DATA_DIR",PROJECT/".overthink")))
@@ -322,6 +380,7 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
     app = FastAPI(title="Overthink Machine",version="0.1.0", lifespan=lifespan,
                   description="Checkpoint inspection, reversible surgery and explicit validation.")
     app.state.registry = registry
+    app.add_middleware(JsonBodyLimit)
 
     trusted_hosts={"localhost","127.0.0.1","::1"}
     trusted_hosts.update(h.strip().lower() for h in os.environ.get("OVERTHINK_TRUSTED_HOSTS","").split(",") if h.strip())
@@ -351,7 +410,7 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                                or urlsplit(origin).netloc.lower()!=host.lower()):
                     return JSONResponse(status_code=403,content={"detail":"Cross-origin writes are disabled"})
                 declared_size = int(request.headers.get("content-length","0"))
-                max_request = MAX_UPLOAD + 32*1024**2 if request.url.path=="/api/models/upload" else MAX_JSON
+                max_request = MAX_UPLOAD + MULTIPART_OVERHEAD if request.url.path=="/api/models/upload" else MAX_JSON
                 if declared_size<0 or declared_size>max_request:
                     return JSONResponse(status_code=413,content={"detail":"Request exceeds configured size"})
             except ValueError:
@@ -418,12 +477,16 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             {"format":"Safetensors","inspection":True,"surgery":True,"runtime_graph":False},
             {"format":"HF sharded Safetensors","inspection":True,"surgery":"export to separate model","runtime_graph":False},
             {"format":"GGUF","inspection":True,"tensor_values":"unquantized only; quantized metadata only","surgery":False,"runtime_graph":False},
+            {"format":"ONNX","inspection":importlib.util.find_spec("onnx") is not None,
+             "surgery":False,"runtime_graph":False,"serialized_graph":True,
+             "limitations":"Optional ONNX dependency; read-only graph, no execution or external weights."},
             {"format":"PyTorch pickle","inspection":False,"surgery":False,"runtime_graph":False},
-        ], "operations":["scale","add_scalar","zero","set_slice","clone","rename","split","merge","permute","transpose","reshape","replace","layer_swap","layer_drop","layer_clone","layer_reorder","compact_ffn","grouped_moe"],
+        ], "operations":["scale","add_scalar","zero","set_slice","clone","rename","split","merge","permute","transpose","reshape","replace","cast_dtype","layer_swap","layer_drop","layer_clone","layer_reorder","compact_ffn","grouped_moe"],
             "validation":["tensor metadata","sampled numeric comparison","surgery dry-run"],
             "unsupported":["arbitrary runtime graph execution","untrusted Python","quantized weight surgery"],
             "job_control":"asynchronous apply/HF import/validation; cancellation before registry commit",
-            "runtime":runtime.available_capabilities()}
+            "runtime":runtime.available_capabilities(),
+            "graph_runtime":graph_runtime.available_graph_capabilities()}
 
     @app.get("/api/models")
     def models():
@@ -487,8 +550,8 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
         names = [_safe_filename(f.filename) for f in files]
         if len({n.casefold() for n in names}) != len(names):
             _fail(409,"Duplicate filenames")
-        if not any(n.lower().endswith((".safetensors",".gguf")) for n in names):
-            _fail(415,"No Safetensors or GGUF weight file in upload")
+        if not any(n.lower().endswith((".safetensors",".gguf",".onnx")) for n in names):
+            _fail(415,"No Safetensors, GGUF or ONNX model file in upload")
         model_id = registry.new_id()
         folder = registry.models/model_id
         folder.mkdir()
@@ -500,10 +563,10 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                         total += len(chunk)
                         if total > MAX_UPLOAD:
                             _fail(413,"Upload exceeds configured cumulative model size")
-                        if filename.endswith(".json") and handle.tell()+len(chunk)>MAX_JSON:
-                            _fail(413,"JSON metadata exceeds 16 MiB")
+                        if filename.endswith(".json") and handle.tell()+len(chunk)>MAX_ARTIFACT_JSON:
+                            _fail(413,"JSON model metadata exceeds 64 MiB")
                         handle.write(chunk)
-            fileset = [folder/f for f in names if f.lower().endswith((".safetensors",".gguf"))]
+            fileset = [folder/f for f in names if f.lower().endswith((".safetensors",".gguf",".onnx"))]
             path = fileset[0] if len(fileset)==1 else folder
             inspection = await asyncio.to_thread(_invoke,modelio.inspect_model,path)
             return registry.register(model_id,path,inspection,name=fileset[0].stem if len(fileset)==1 else None)
@@ -536,15 +599,57 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             parent=runtime_path(registry.lookup(record["parent_id"]))
             if not (parent/"config.json").is_file():
                 _fail(422,"Runtime for chained structural derivatives requires a supported native parent")
-            return Path(record["path"]),{"base_model_dir":parent,"manifest_path":Path(record["manifest"])}
-        return runtime_path(record),{}
+            manifest_path=Path(record["manifest"])
+            try:
+                if manifest_path.stat().st_size>MAX_JSON or manifest_path.is_symlink():
+                    _fail(422,"Invalid runtime surgery manifest")
+                manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+                operations={entry.get("op") for entry in manifest.get("edits",[]) if isinstance(entry,dict)}
+            except (OSError,ValueError,TypeError):
+                _fail(422,"Runtime surgery manifest cannot be parsed")
+            is_graph=bool(operations & graph_runtime.GRAPH_OPS)
+            return Path(record["path"]),{"base_model_dir":parent,"manifest_path":manifest_path},is_graph
+        return runtime_path(record),{},False
 
     @app.post("/api/models/{model_id}/runtime")
     def runtime_inspect(model_id:str,body:RuntimeBody):
         record=registry.lookup(model_id)
-        candidate,options=runtime_target(record)
+        candidate,options,is_graph=runtime_target(record)
         with work_lock:
-            return runtime_call(runtime.inspect_runtime,candidate,device=body.device,dtype=body.dtype,**options)
+            if is_graph:
+                if body.attention_backend!="eager":
+                    _fail(422,"Graph runtime only supports eager attention in this release")
+                return runtime_call(graph_runtime.inspect_graph_runtime,candidate,
+                                    device=body.device,dtype=body.dtype,**options)
+            return runtime_call(runtime.inspect_runtime,candidate,device=body.device,dtype=body.dtype,
+                                attention_backend=body.attention_backend,**options)
+
+    def graph_probe(candidate:Path,options:dict,body:ProbeBody):
+        if body.attention_backend!="eager":
+            _fail(422,"Graph runtime only supports eager attention in this release")
+        result=runtime_call(graph_runtime.validate_graph_execution,candidate,
+                            token_ids=body.token_ids,device=body.device,dtype=body.dtype,
+                            atol=body.atol,rtol=body.rtol,steps=body.steps,**options)
+        return {**result,"validation_kind":"graph_execution_cache_consistency",
+                "parity_with_original":"not_expected",
+                "note":"Structural graph edits intentionally change network outputs; this validates cached vs fresh decoding within the derivative only."}
+
+    @app.post("/api/models/{model_id}/validate-graph")
+    def validate_graph(model_id:str,body:ProbeBody):
+        record=registry.lookup(model_id)
+        def action(job=None):
+            if job:
+                with job_lock:
+                    if job.cancel.is_set(): raise InterruptedError("Cancelled before graph validation")
+                    job.phase,job.progress="materializing and validating derivative graph",.2
+            candidate,options,is_graph=runtime_target(record)
+            if not is_graph:
+                _fail(422,"Graph validation requires a registered structural layer/compact-FFN derivative")
+            return graph_probe(candidate,options,body)
+        if body.background:
+            return enqueue(action)
+        with work_lock:
+            return action()
 
     @app.post("/api/validate")
     def validate(body:ValidateBody):
@@ -554,13 +659,20 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             if job:
                 with job_lock:
                     if job.cancel.is_set(): raise InterruptedError("Cancelled before runtime validation")
-                    job.phase,job.progress="loading and comparing runtime",.2
+                    job.phase,job.progress="loading and validating runtime",.2
+            candidate,options,is_graph=runtime_target(other)
+            if is_graph:
+                # A structural derivative is tested against its own fresh
+                # prefix, not the original model's intentionally changed logits.
+                if other.get("parent_id")!=base["id"]:
+                    _fail(422,"Graph execution validation must reference the registered native parent")
+                return graph_probe(candidate,options,body)
             if base.get("manifest") and not (Path(base["path"]).parent/"config.json").is_file():
                 _fail(422,"Baseline must be a native compatible dense model directory")
-            candidate,options=runtime_target(other)
-            return runtime_call(runtime.validate_runtime,runtime_path(base),candidate,
+            out=runtime_call(runtime.validate_runtime,runtime_path(base),candidate,
                                 token_ids=body.token_ids,device=body.device,dtype=body.dtype,
-                                atol=body.atol,rtol=body.rtol,**options)
+                                atol=body.atol,rtol=body.rtol,attention_backend=body.attention_backend,**options)
+            return {**out,"validation_kind":"baseline_logit_parity"}
         if body.background:
             return enqueue(action)
         with work_lock:
@@ -615,7 +727,8 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                     shutil.copyfile(cfg_path,folder/"config.json")
                     for filename in ("generation_config.json","tokenizer.json","tokenizer_config.json",
                                      "special_tokens_map.json","added_tokens.json","vocab.json","vocab.txt",
-                                     "merges.txt","tokenizer.model","spiece.model"):
+                                     "merges.txt","tokenizer.model","spiece.model","chat_template.jinja",
+                                     "preprocessor_config.json","processor_config.json","video_preprocessor_config.json"):
                         accessory=cfg_path.parent/filename
                         if accessory.is_file() and not accessory.is_symlink() and accessory.stat().st_size<=64*1024**2:
                             shutil.copyfile(accessory,folder/filename)

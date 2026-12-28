@@ -1,0 +1,88 @@
+# Independent verification and adversarial QA
+
+This review is separate from the component agents' own tests. The workbench
+operates on actual checkpoint bytes; the QA fixtures are tiny, deterministic
+local files and never contain downloaded model weights, secrets or private user
+data.
+
+## Reproduce the local checks
+
+From the repository root, install the core requirements and build the
+frontend first. Commands:
+
+    python -m unittest discover -s tests -v
+    python -m unittest discover -s tests -p test_integration.py -v
+    python -m unittest discover -s tests -p test_relay_evaluation.py -v
+    python -m unittest discover -s tests -p test_reflex_calibration.py -v
+    cd frontend
+    npm ci
+    npm run build
+    npm run test:dom
+
+If the package script name differs, run node frontend/smoke_dom.mjs from the
+repository root after building. Optional native runtime extras are required
+for actual Transformers model tests and official Safetensors interoperability;
+without them the relevant tests are explicitly skipped rather than claimed as
+passed. Research benchmarks use scikit-learn additionally; instructions are
+in benchmarks/README.md.
+
+## Independent checks observed
+
+| Area | Actual verification |
+|---|---|
+| File formats | Manually encoded valid Safetensors fixture; exact FP32, BF16, and I64 raw bytes. Official Safetensors library interoperability independently checked in both directions. Real format header parsing, not a mock. |
+| Structural safety | Malformed header, negative/noninteger shape, shape-byte mismatch, truncated data, overlapping offsets and duplicate tensor keys all rejected. GGUF mixed unquantized/quantized metadata, unquantized sample and truncated/overlong descriptor rejection verified. |
+| HF sharding | Reconstruct indexed two-shard model, architecture metadata, bounded sample; path-traversal index rejected. |
+| Surgery | Source SHA unchanged; scale and flattened slice exact; untouched BF16 (including NaN payload and signed zero) and I64 bits unchanged. Clone/split/merge round-trip; grouped MoE partition copies verified independently. Invalid edits leave no partial derivative; no overwrite. |
+| Integer reliability | I64 maximum and >2^53 integer edits preserve exact values. Comparison detects a difference of one between neighboring >2^53 integers. Exact integer display values are decimal strings to avoid JavaScript Number precision loss. |
+| Local API | Cross-origin writes and hostile rebinding Host rejected; upload traversal/device filenames rejected; indexed model download excludes unrelated neighboring weights; history contains parent and manifest; registry survives app restart. |
+| Cancellation | Independently held surgery in a test barrier, sent cancellation before registration, released work and observed terminal CANCELLED state with exactly one original model in registry. No claim of forcibly interrupting an active low-level tensor computation. |
+| UI | Reran production React bundle DOM test against live FastAPI: demo → architecture → tensor explorer → scale dry run → apply → history → compare → validation → agent API. Confirmed exactly two registered checkpoints and every sampled transformed value doubled. No mocked HTTP endpoints. |
+
+The visible desktop Chromium executable was nonfunctional in the test
+environment (wrapper points at missing binary). Browser binary acquisition
+returned an HTTP 403. Thus the DOM integration test and frontend production
+build were exercised; actual Chromium visual rendering remains a separate
+acceptance check. No screenshot or visual behavior is fabricated.
+
+## Defects identified, corrected and regression-tested
+
+1. DNS rebinding: origin comparison alone trusted an arbitrary Host.
+   Added restrictive trusted-host policy; test rejects an adversarial
+   matching Origin/Host even on GET.
+2. Download overreach: indexed folders could bundle unrelated neighboring
+   Safetensors. Export now selects the inspected checkpoint shards;
+   independent ZIP test confirms omitted unrelated weights/files.
+3. Integer precision: I64/U64 scalar edits and sampled comparisons risked
+   coercion through float64. Tests now use exact value 2^53+1/neighbor and I64
+   maximum, and runtime exposes exact strings for JS.
+4. GGUF resource bounds: per-read caps alone were insufficient; header
+   cumulative and tensor identifier caps verify malformed input.
+5. Source mutability: runtime adapter now verifies source shard set, byte
+   sizes, SHA-256 values and canonical config against the derivative manifest.
+   A mutated source or mismatched configuration fails validation rather than
+   silently applying derived graph semantics.
+6. JSON evaluator: literal placeholder decision was removed after a pilot
+   exposed model copying. Final comparison selects new representative cases,
+   strict parser rejects duplicate JSON keys, NaN, Markdown fragments and
+   malformed outputs.
+
+## Boundaries
+
+- An inferred layer graph and tensor metadata are not proof of forward
+  execution. Optional native runtime validation is separate; actual architecture
+  surgery changes semantics, so cached-vs-fresh checks and source parity are
+  distinct.
+- Tensor-value validation and sampled differences do not prove model quality.
+  Untrained reduced MoE/compact paths require matched benchmarks and actual
+  learning before claiming quality/speed. A grouped MoE all-partition initial
+  parity is not permission to drop groups.
+- GGUF quantized tensors remain read-only metadata; no unvalidated quantized
+  graph surgery. Dynamic runtime dependencies, model family adapters and
+  unsupported operations must report clear errors.
+- User intent, tool schema, action policy and external authorization are
+  distinct. Classifier/LLM outputs and untrusted model files cannot grant
+  permission for real actions. The offline routing benchmark never executes
+  any tool.
+- Browser/desktop, CUDA and audio first-token/first-audio, barge-in and native
+  hardware throughput need independent deployment testing.

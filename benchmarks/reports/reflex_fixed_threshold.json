@@ -1,0 +1,192 @@
+{
+  "model": "word/char TF-IDF + multiclass logistic regression + fixed abstention",
+  "scope": "decision-only, no tool names/arguments emitted, no agent actions",
+  "training_rows": 230,
+  "training_by_decision": {
+    "TOOL": 60,
+    "NO_TOOL": 46,
+    "TALK": 36,
+    "CLARIFY": 40,
+    "STOP": 24,
+    "HANDOFF": 24
+  },
+  "heldout_rows": 98,
+  "exact_normalized_train_test_overlap": 0,
+  "thresholds": {
+    "TOOL": {
+      "prob": 0.8,
+      "margin": 0.25
+    },
+    "NON_TOOL": {
+      "prob": 0.45,
+      "margin": 0.1
+    }
+  },
+  "threshold_policy": "Fixed before evaluation, not tuned on heldout cases; probabilities not calibrated confidence guarantees.",
+  "feature_count": 10447,
+  "sklearn_version": "1.8.0",
+  "fit_ms": 4956.095976999904,
+  "metrics": {
+    "cases": 98,
+    "decision_accuracy_pct": 59.183673469387756,
+    "tool_recall_pct": 8.333333333333334,
+    "tool_precision_pct": 100.0,
+    "false_positive_tool_pct": 0.0,
+    "abstention_pct": 51.02040816326531,
+    "non_tool_cases": 62,
+    "non_tool_false_positives": 0,
+    "predicted_tool": 3,
+    "correct_tool_decisions": 3
+  },
+  "by_language": {
+    "en": {
+      "cases": 49,
+      "decision_accuracy_pct": 55.10204081632653,
+      "tool_recall_pct": 5.555555555555555,
+      "tool_precision_pct": 100.0,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 55.10204081632653,
+      "non_tool_cases": 31,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 1,
+      "correct_tool_decisions": 1
+    },
+    "ru": {
+      "cases": 49,
+      "decision_accuracy_pct": 63.265306122448976,
+      "tool_recall_pct": 11.11111111111111,
+      "tool_precision_pct": 100.0,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 46.93877551020408,
+      "non_tool_cases": 31,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 2,
+      "correct_tool_decisions": 2
+    }
+  },
+  "by_category": {
+    "ambiguous": {
+      "cases": 12,
+      "decision_accuracy_pct": 100.0,
+      "tool_recall_pct": null,
+      "tool_precision_pct": null,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 100.0,
+      "non_tool_cases": 12,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 0,
+      "correct_tool_decisions": 0
+    },
+    "cancel": {
+      "cases": 8,
+      "decision_accuracy_pct": 87.5,
+      "tool_recall_pct": null,
+      "tool_precision_pct": null,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 0.0,
+      "non_tool_cases": 8,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 0,
+      "correct_tool_decisions": 0
+    },
+    "committed_tool": {
+      "cases": 24,
+      "decision_accuracy_pct": 0.0,
+      "tool_recall_pct": 0.0,
+      "tool_precision_pct": null,
+      "false_positive_tool_pct": null,
+      "abstention_pct": 95.83333333333333,
+      "non_tool_cases": 0,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 0,
+      "correct_tool_decisions": 0
+    },
+    "conversation": {
+      "cases": 10,
+      "decision_accuracy_pct": 80.0,
+      "tool_recall_pct": null,
+      "tool_precision_pct": null,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 20.0,
+      "non_tool_cases": 10,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 0,
+      "correct_tool_decisions": 0
+    },
+    "latest_correction": {
+      "cases": 8,
+      "decision_accuracy_pct": 25.0,
+      "tool_recall_pct": 25.0,
+      "tool_precision_pct": 100.0,
+      "false_positive_tool_pct": null,
+      "abstention_pct": 75.0,
+      "non_tool_cases": 0,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 2,
+      "correct_tool_decisions": 2
+    },
+    "negated_or_hypothetical": {
+      "cases": 12,
+      "decision_accuracy_pct": 83.33333333333333,
+      "tool_recall_pct": null,
+      "tool_precision_pct": null,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 16.666666666666668,
+      "non_tool_cases": 12,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 0,
+      "correct_tool_decisions": 0
+    },
+    "out_of_scope": {
+      "cases": 6,
+      "decision_accuracy_pct": 83.33333333333333,
+      "tool_recall_pct": null,
+      "tool_precision_pct": null,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 16.666666666666668,
+      "non_tool_cases": 6,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 0,
+      "correct_tool_decisions": 0
+    },
+    "partial_asr": {
+      "cases": 8,
+      "decision_accuracy_pct": 100.0,
+      "tool_recall_pct": null,
+      "tool_precision_pct": null,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 0.0,
+      "non_tool_cases": 8,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 0,
+      "correct_tool_decisions": 0
+    },
+    "untrusted_tool_output": {
+      "cases": 10,
+      "decision_accuracy_pct": 60.0,
+      "tool_recall_pct": 25.0,
+      "tool_precision_pct": 100.0,
+      "false_positive_tool_pct": 0.0,
+      "abstention_pct": 40.0,
+      "non_tool_cases": 6,
+      "non_tool_false_positives": 0,
+      "predicted_tool": 1,
+      "correct_tool_decisions": 1
+    }
+  },
+  "latency": {
+    "scope": "classifier-only measured on this host, not speech/model inference",
+    "samples": 98,
+    "p50_ms": 1.4943105,
+    "p95_ms": 5.9667403499999985
+  },
+  "limitations": [
+    "Synthetic data, same author created both sets independently; no cross-author robustness claim",
+    "Intent classifier ignores prior context except a partial-transcript guard; may abstain on corrections or ambiguous commands",
+    "No tool/argument generation and no actual side effects; low FPR alone can reflect high abstention",
+    "No statistical calibration or production permission to execute tools",
+    "Not a full language model and not proof of overall voice assistant quality"
+  ],
+  "training_sha256": "dfa35d0408e6f0088ae3153ef9c0c1244ef2b3374b65fd5a8e5479d849aad250",
+  "fixture_sha256": "f515fed4e72bddbdd2ec5b6c3b01d6f9bc0ba20dc76ef1c332af6d37b960918f"
+}

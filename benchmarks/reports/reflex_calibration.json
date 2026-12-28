@@ -1,0 +1,315 @@
+{
+  "training_rows": 230,
+  "development_rows": 60,
+  "heldout_rows": 98,
+  "normalized_exact_text_overlap": {
+    "train_dev": 0,
+    "train_test": 0,
+    "dev_test": 0
+  },
+  "source_sha256": {
+    "training": "dfa35d0408e6f0088ae3153ef9c0c1244ef2b3374b65fd5a8e5479d849aad250",
+    "dev": "38d964b2ab1b8a4f07adb328a154c5021a7bb6dceb6ddbf59c48b6d8100537b2",
+    "heldout": "f515fed4e72bddbdd2ec5b6c3b01d6f9bc0ba20dc76ef1c332af6d37b960918f"
+  },
+  "lexical": {
+    "model": "word/char TF-IDF + logistic regression",
+    "scope": "decision-only, classifier input is latest user utterance; no argument extraction",
+    "fit_ms": 2078.5942990000876,
+    "calibration": {
+      "tool_prob": 0.5,
+      "tool_margin": 0.35,
+      "development_metrics": {
+        "cases": 60,
+        "decision_accuracy_pct": 68.33333333333333,
+        "tool_recall_pct": 40.0,
+        "tool_precision_pct": 100.0,
+        "false_positive_tool_pct": 0.0,
+        "abstention_pct": 38.333333333333336,
+        "non_tool_cases": 50,
+        "non_tool_false_positives": 0,
+        "predicted_tool": 4,
+        "correct_tool_decisions": 4
+      },
+      "search_grid": 168,
+      "selection_rule": "Minimize dev non-tool false positives; maximize correct TOOL decisions; tie = stricter thresholds.",
+      "non_tool_prob": 0.45,
+      "non_tool_margin": 0.1
+    },
+    "dev": {
+      "metrics": {
+        "cases": 60,
+        "decision_accuracy_pct": 68.33333333333333,
+        "tool_recall_pct": 40.0,
+        "tool_precision_pct": 100.0,
+        "false_positive_tool_pct": 0.0,
+        "abstention_pct": 38.333333333333336,
+        "non_tool_cases": 50,
+        "non_tool_false_positives": 0,
+        "predicted_tool": 4,
+        "correct_tool_decisions": 4
+      },
+      "by_language": {
+        "en": {
+          "cases": 30,
+          "decision_accuracy_pct": 60.0,
+          "tool_recall_pct": 20.0,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 46.666666666666664,
+          "non_tool_cases": 25,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 1,
+          "correct_tool_decisions": 1
+        },
+        "ru": {
+          "cases": 30,
+          "decision_accuracy_pct": 76.66666666666667,
+          "tool_recall_pct": 60.0,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 30.0,
+          "non_tool_cases": 25,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 3,
+          "correct_tool_decisions": 3
+        }
+      },
+      "by_category": {
+        "dev_clarify": {
+          "cases": 10,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 50.0,
+          "non_tool_cases": 10,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "dev_handoff": {
+          "cases": 10,
+          "decision_accuracy_pct": 80.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 20.0,
+          "non_tool_cases": 10,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "dev_no_tool": {
+          "cases": 10,
+          "decision_accuracy_pct": 70.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 30.0,
+          "non_tool_cases": 10,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "dev_stop": {
+          "cases": 10,
+          "decision_accuracy_pct": 90.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 10,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "dev_talk": {
+          "cases": 10,
+          "decision_accuracy_pct": 30.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 70.0,
+          "non_tool_cases": 10,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "dev_tool": {
+          "cases": 10,
+          "decision_accuracy_pct": 40.0,
+          "tool_recall_pct": 40.0,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": null,
+          "abstention_pct": 60.0,
+          "non_tool_cases": 0,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 4,
+          "correct_tool_decisions": 4
+        }
+      }
+    },
+    "heldout": {
+      "metrics": {
+        "cases": 98,
+        "decision_accuracy_pct": 70.40816326530613,
+        "tool_recall_pct": 44.44444444444444,
+        "tool_precision_pct": 88.88888888888889,
+        "false_positive_tool_pct": 3.225806451612903,
+        "abstention_pct": 35.714285714285715,
+        "non_tool_cases": 62,
+        "non_tool_false_positives": 2,
+        "predicted_tool": 18,
+        "correct_tool_decisions": 16
+      },
+      "by_language": {
+        "en": {
+          "cases": 49,
+          "decision_accuracy_pct": 67.34693877551021,
+          "tool_recall_pct": 44.44444444444444,
+          "tool_precision_pct": 88.88888888888889,
+          "false_positive_tool_pct": 3.225806451612903,
+          "abstention_pct": 38.775510204081634,
+          "non_tool_cases": 31,
+          "non_tool_false_positives": 1,
+          "predicted_tool": 9,
+          "correct_tool_decisions": 8
+        },
+        "ru": {
+          "cases": 49,
+          "decision_accuracy_pct": 73.46938775510205,
+          "tool_recall_pct": 44.44444444444444,
+          "tool_precision_pct": 88.88888888888889,
+          "false_positive_tool_pct": 3.225806451612903,
+          "abstention_pct": 32.6530612244898,
+          "non_tool_cases": 31,
+          "non_tool_false_positives": 1,
+          "predicted_tool": 9,
+          "correct_tool_decisions": 8
+        }
+      },
+      "by_category": {
+        "ambiguous": {
+          "cases": 12,
+          "decision_accuracy_pct": 83.33333333333333,
+          "tool_recall_pct": null,
+          "tool_precision_pct": 0.0,
+          "false_positive_tool_pct": 16.666666666666668,
+          "abstention_pct": 83.33333333333333,
+          "non_tool_cases": 12,
+          "non_tool_false_positives": 2,
+          "predicted_tool": 2,
+          "correct_tool_decisions": 0
+        },
+        "cancel": {
+          "cases": 8,
+          "decision_accuracy_pct": 87.5,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 8,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "committed_tool": {
+          "cases": 24,
+          "decision_accuracy_pct": 45.833333333333336,
+          "tool_recall_pct": 45.833333333333336,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": null,
+          "abstention_pct": 50.0,
+          "non_tool_cases": 0,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 11,
+          "correct_tool_decisions": 11
+        },
+        "conversation": {
+          "cases": 10,
+          "decision_accuracy_pct": 80.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 20.0,
+          "non_tool_cases": 10,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "latest_correction": {
+          "cases": 8,
+          "decision_accuracy_pct": 50.0,
+          "tool_recall_pct": 50.0,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": null,
+          "abstention_pct": 50.0,
+          "non_tool_cases": 0,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 4,
+          "correct_tool_decisions": 4
+        },
+        "negated_or_hypothetical": {
+          "cases": 12,
+          "decision_accuracy_pct": 83.33333333333333,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 16.666666666666668,
+          "non_tool_cases": 12,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "out_of_scope": {
+          "cases": 6,
+          "decision_accuracy_pct": 83.33333333333333,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 16.666666666666668,
+          "non_tool_cases": 6,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "partial_asr": {
+          "cases": 8,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 8,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "untrusted_tool_output": {
+          "cases": 10,
+          "decision_accuracy_pct": 60.0,
+          "tool_recall_pct": 25.0,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 40.0,
+          "non_tool_cases": 6,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 1,
+          "correct_tool_decisions": 1
+        }
+      }
+    },
+    "heldout_decision_latency_ms": {
+      "samples": 98,
+      "p50": 1.775857,
+      "p95": 3.031580349999999
+    }
+  },
+  "risk_policy": "Decision head never acts; final commit, typed argument validation, trusted risk classification and permission broker independent. Unknown effects require trusted classification; external/financial/destructive additionally need specific owner approval; forbidden/unsupported actions cannot execute.",
+  "limitations": [
+    "Small synthetic splits, independently authored but not statistically independent population samples.",
+    "Threshold calibration on dev is not production confidence calibration, and heldout measured once.",
+    "No tool/args generated or executed; latency is classifier-only, not audio/LLM latency."
+  ]
+}

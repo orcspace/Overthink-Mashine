@@ -1,5 +1,6 @@
 """Tests for optional runtime and HF import. No tests download weights."""
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -156,6 +157,23 @@ class NativeRuntimeTest(unittest.TestCase):
             self.assertEqual(report["added_parameters"],3*32*64+16*32+1)
             self.assertEqual(runtime.inspect_runtime(candidate,base_model_dir=base)["grouped_moe"],True)
 
+            # Same-sized weights but divergent native config cannot masquerade
+            # as the source checkpoint on which the derivative was based.
+            wrong=root/"wrong-config"
+            shutil.copytree(base,wrong)
+            config_file=wrong/"config.json"
+            cfg=json.loads(config_file.read_text())
+            cfg["rms_norm_eps"]=0.0001
+            config_file.write_text(json.dumps(cfg))
+            with self.assertRaisesRegex(ValueError,"config fingerprint"):
+                runtime.inspect_runtime(candidate,base_model_dir=wrong)
+            # Same filename/size but different bytes are also rejected.
+            weight=next(wrong.glob("*.safetensors"))
+            with weight.open("r+b") as raw:
+                raw.seek(-1,2); value=raw.read(1); raw.seek(-1,2); raw.write(bytes([value[0]^1]))
+            with self.assertRaisesRegex(ValueError,"Source fingerprint"):
+                runtime.inspect_runtime(candidate,base_model_dir=wrong)
+
             # Tampered manifest is rejected before model instantiation.
             sidecar=Path(str(candidate)+".manifest.json")
             d=json.loads(sidecar.read_text())
@@ -163,6 +181,43 @@ class NativeRuntimeTest(unittest.TestCase):
             sidecar.write_text(json.dumps(d))
             with self.assertRaisesRegex(ValueError,"SHA-256"):
                 runtime.inspect_runtime(candidate,base_model_dir=base)
+
+
+    def test_value_edit_candidate_numerically_detected(self):
+        from overthink.surgery import apply_operations
+        model=self.tiny_model()
+        with tempfile.TemporaryDirectory() as name:
+            root=Path(name)
+            base=root/"base"
+            model.save_pretrained(base,safe_serialization=True)
+            candidate=root/"value-edit.safetensors"
+            # A shape-preserving edit is a loadable graph but need not retain
+            # the dense function. Compare actual logits rather than metadata.
+            apply_operations(base,[{"op":"scale","tensor":
+                "model.language_model.layers.3.mlp.down_proj.weight","factor":0.0}],candidate)
+            report=runtime.validate_runtime(base,candidate,base_model_dir=base,
+                                           atol=1e-8,rtol=1e-8)
+            self.assertFalse(report["passed"])
+            self.assertEqual(report["added_parameters"],0)
+            cast=root/"cast.safetensors"
+            apply_operations(base,[{"op":"cast_dtype","tensor":
+                "model.language_model.layers.3.mlp.down_proj.weight","dtype":"BF16"}],cast)
+            cast_report=runtime.validate_runtime(base,cast,base_model_dir=base)
+            self.assertEqual(cast_report["check_count"],4)
+            self.assertEqual(cast_report["added_parameters"],0)
+
+
+    def test_backend_guard_and_sdpa_native(self):
+        model=self.tiny_model()
+        with tempfile.TemporaryDirectory() as name:
+            base=Path(name)/"base"
+            model.save_pretrained(base,safe_serialization=True)
+            with self.assertRaisesRegex(runtime.RuntimeUnavailable,"CUDA"):
+                runtime.inspect_runtime(base,attention_backend="flash_attention_2")
+            loaded,info=runtime.load_runtime(base,attention_backend="sdpa")
+            self.assertEqual(info["attention_backend"],"sdpa")
+            result=runtime.probe_logits(loaded)
+            self.assertEqual(len(result),2)
 
 
 if __name__=="__main__":

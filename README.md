@@ -18,6 +18,8 @@ cd ..
 python -m overthink.cli serve
 ```
 
+Alternatively on Windows run `./start.ps1 -Setup` once (then `./start.ps1`); on macOS/Linux run `bash start.sh --setup` once (then `bash start.sh`). Setup installs application dependencies only; it does not download model weights.
+
 Open http://127.0.0.1:8765. Click the Tiny Fixture option to create a real miniature Safetensors checkpoint locally, no external services. Explore the tensors, plan a surgery, create a separate derivative, and compare results. Open http://127.0.0.1:8765/docs for the API schema.
 
 ## Architecture
@@ -36,13 +38,14 @@ GGUF metadata            exact unchanged copies
     trusted Transformers / pinned HF models
 ```
 
-No model format is assumed to be fully editable. The UI visualizes groups inferred from names and available model config; it does not infer arbitrary executable graphs reliably.
+No model format is assumed to be fully editable. The UI visualizes groups inferred from names and available model config, and actual serialized top-level graphs for supported ONNX files; it does not infer arbitrary executable graphs reliably.
 
 | Format | Inspection | Editing / export |
 | --- | --- | --- |
 | Safetensors | Header, shape, dtype, parameter count, bounded tensor samples/statistics | Supported numeric tensors and listed operations; separate derivative |
 | HF directory (sharded Safetensors) | Indexed shards, config, inferred architecture | Export to new Safetensors; structural changes need a compatible runtime |
 | GGUF | Metadata, tensor inventory; supported unquantized numeric types | Read-only in this release |
+| ONNX (optional parser) | Serialized graph nodes/edges, initializer metadata and bounded supported samples; external data not read | Read-only; no graph execution |
 | Pickled PyTorch checkpoints | Rejected by default | Not supported |
 | Quantized / arbitrary custom graph formats | Metadata where recognized | Not universal; no silent pretend-conversion |
 
@@ -58,7 +61,7 @@ python -m overthink.cli compare /path/to/model.safetensors ./derivative.safetens
 
 Windows users may put operations in a JSON file to avoid shell quoting. `apply` refuses an existing output. The derivative's manifest records inputs, operations and compatibility warnings. Do not treat a successful checkpoint write as proof of inference equivalence.
 
-Typical operations: `scale`, `add_scalar`, `zero`, `set_slice`, `clone`, `rename`, `split`, `merge`, `grouped_moe`. Example of grouping a bias-free SwiGLU FFN:
+Typical operations: `scale`, `add_scalar`, `zero`, `set_slice`, `clone`, `rename`, `split`, `merge`, `permute`, `transpose`, `reshape`, `replace`, `grouped_moe`, `compact_ffn`, `cast_dtype`, decoder layer graph plans. Unsupported native execution is rejected explicitly. Example of grouping a bias-free SwiGLU FFN:
 
 ```json
 [
@@ -85,6 +88,8 @@ python -m unittest discover -s tests -v
 cd frontend && npm run build
 ```
 
+Optional ONNX inspector: `python -m pip install "onnx>=1.17,<2"` (no model execution).
+
 Optional runtime dependencies: `python -m pip install -r requirements-runtime.txt` (choose the PyTorch wheel matching your device). See the runtime capability matrix and architecture notes before loading a large model.
 
 ## References
@@ -93,3 +98,25 @@ Optional runtime dependencies: `python -m pip install -r requirements-runtime.tx
 - [GGUF specification](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md)
 - [Hugging Face Hub downloads](https://huggingface.co/docs/huggingface_hub/guides/download)
 - [Qwen3.5 model card](https://huggingface.co/Qwen/Qwen3.5-0.8B)
+
+## Research and agent workflow
+
+- [Agent workflow](AGENTS.md) — inspect, dry-run, version, validate, compare.
+- [Relay architecture design and real model evidence](docs/relay-design.md).
+- [Independent architecture review](docs/architecture_review.md).
+- [Training and release criteria](docs/training-plan.md).
+- [Experiments](experiments/) and [bilingual Relay tools benchmark harness](benchmarks/).
+
+```mermaid
+flowchart LR
+    UI["React workbench"] --> API["Local FastAPI"]
+    AGENT["Agent CLI"] --> API
+    API --> STORE["Checkpoint registry"]
+    STORE --> INSPECT["Metadata / lazy tensor view"]
+    STORE --> PLAN["Transactional plan"]
+    PLAN --> EXPORT["Separate derivative + manifest"]
+    EXPORT --> VALID["Native runtime validation"]
+    INSPECT --> COMPARE["Model / tensor comparison"]
+    VALID --> COMPARE
+    EXPORT --> STORE
+```

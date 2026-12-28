@@ -89,3 +89,33 @@ z₀=h, zᵢ₊₁=zᵢ+α·B(RMSNorm(zᵢ)).
 5. **Select**: baseline first, B C2688 as product candidate; preserve A as research challenger. Choose A only if it wins by a statistically meaningful quality margin at comparable p95/energy/peak-memory or improves end-to-end p95 ≥10% without critical quality regressions. Otherwise B or original. If neither beats baseline sufficiently, optimize streaming pipeline and runtime, not add experts. 1.3× is a target for full stack, not an asserted FFN gain.
 
 No claim of trained new model, GPU results, native speech ability or all-purpose superiority. Document is design review with reproducible arithmetic and test plan.
+
+## 6. Измеренный промежуточный результат: real Qwen layer 11
+
+Официальные веса layer 11 Qwen3.5-0.8B и реальные активации на 126 calibration / 47 held-out токенах из раздельных синтетических RU/EN prompts. Эксперимент `experiments/compact_ffn_probe.py` выбирает salience только по calibration rows, сравнивает относительную/абсолютную важность, пять случайных масок и первый непрерывный срез. Ridge hyperparameter выбирается ещё внутри calibration split (в обоих width выбран relative salience + λ=.1), затем refit на всех calibration rows. Held-out не используется при выборе. Aggregate report: `experiments/real_compact_ffn_report.json`; исходных тензоров/активаций в репозитории нет. Полная packed width 3584 совпала с dense результатом точно в этом NumPy FP32 тесте.
+
+| Width | First slice error mean/p95 | Relative salience mean/p95 | Compact + selected ridge mean/p95 | Group dynamic utility mean/p95 |
+|---:|---:|---:|---:|---:|
+| 2688 | .358/.439 | .268/.361 | **.231/.351** | .357/.439 |
+| 1792 | .549/.660 | .424/.533 | **.357/.520** | .539/.639 |
+
+Error = per-token L2 residual / dense FFN output L2. Меньше лучше. Compact заметно лучше данного grouped routing control в одном слое, но даже .231 — существенная ошибка, не допускающая вывода «модель сохранила качество».
+
+FP32 NumPy CPU, один BLAS thread, 25 интерливированных замеров, 4 warmup, одни и те же held-out rows каждого раунда; настоящие матричные вычисления gate/up/down, без полной dense работы в sparse пути. Медиана batch=1: original dense 2060 µs; compact2688 1627 µs (1.266×) vs grouped dynamic 1765 µs; compact1792 1051 µs (1.961×) vs grouped dynamic 1115 µs. Batch=8: оригинал 6873 µs, compact2688 5197 vs grouped 6691, compact1792 3530 vs grouped 4618. Это **один CPU FFN**, не whole-model GPU, не ускорение продукта Lumi, не voice first-audio.
+
+Следующий эксперимент `experiments/compact_native_probe.py` физически уменьшает все 22 middle FFN до 2688, распределив отдельные train/dev prompts. Он проверяет реальные полные logits(prefill/cache), count и timing до/после; ожидается ненулевая деградация, затем требуется полноценная distillation. Код проверен synthetic PyTorch tests, не считать это заменой реальному тесту модели.
+
+## 7. Новый компромисс: Switchback FFN (~813M stored text)
+
+Вместо жёсткого выбора Sparse A vs Compact B предлагается **dual-width dense**: физически переставить строки gate/up так, чтобы 2688 важных каналов стали непрерывным префиксом; соответственно переставить столбцы полного down. Хранить отдельный узкий down_fast (в него свёрнут обученный residual correction). Fast выполняет только prefix gate/up и down_fast, Full выполняет оригинальные 3584 канала и соответствующий полный down. Gate/up не дублируются, prefix — view, экспертных gather/scatter нет. Полный режим сохраняет математическую исходную функцию, но возможны FP-округления из-за перестановки суммы.
+
+- 22 × 1024 × 2688 = **60,555,264** дополнительных весов down_fast.
+- **812,948,288 stored text**, если не добавлять loop/heads (vision/MTP/audio вне этого бюджета).
+- Fast nominal 691,837,760; Full nominal 752,393,024. С опциональным shared loop всё ещё **814,128,961 stored text**.
+- В режиме Fast качество зависит от calibration/distillation. В режиме Full после предыдущих Fast токенов собственный cache/state всё ещё построен изменёнными активациями; для восстановления pristine Full sequence требуется повторный prefill от согласованного committed snapshot. Не выполнять переключение посреди подтверждённой транзакции инструмента, не повторять side effect при replay.
+
+Проверка формы на real layer 11: `experiments/switchback_ffn_probe.py` + aggregate `experiments/real_switchback_ffn_report.json`, 126 calibration / 47 held-out. На 2688 Full vs dense max abs 1.788e−7, normalized p95 4.775e−7, allclose (5e−4) pass. Fast vs standalone Compact с теми же матрицами — точно 0.0. На 1792 Full max abs 1.49e−7, Fast vs Compact 0.0. Shared memory views и physical/active count тестируются отдельно. Но Fast vs teacher сохраняет те же существенные ошибки Compact (.231 mean/.351 p95 для width2688); без distillation доверять Fast нельзя.
+
+**Обновлённая рекомендация:** Switchback — наиболее полезный компромисс для последующего эксперимента, поскольку сохраняет Full path и позволяет проверять узкий dense Fast без отдельного полного набора FFN. Compact остаётся контролем стоимости, MoE — исследовательским контролем качества. До полноценной проверки Switchback/Compact на всей модели и целевом оборудовании base Qwen остаётся безопасным default.
+
+Related prior art: [MatFormer: Nested Transformer for Elastic Inference](https://arxiv.org/abs/2310.07707) trains nested FFN blocks jointly and reports a 850M decoder with submodels 582M–850M; [DynaBERT](https://arxiv.org/abs/2004.04037) uses importance-based rewiring and distillation to support multiple widths; [MatMamba](https://arxiv.org/abs/2410.06718) applies nested dimensions to SSMs. Поэтому не заявляем изобретение общей идеи dynamic/elastic FFN. Конкретная гипотеза Switchback — ретрофит предобученной гибридной Qwen3.5 с отдельной calibrated down_fast и сохранённым исходным Full path, а успешность проверяем описанным опытом.

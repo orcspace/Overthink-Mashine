@@ -376,7 +376,13 @@ def inspect_model(path: str | Path) -> dict:
     files: list[Path] = []
     records = []
     metadata = {}
-    if source.is_file() and source.suffix.lower() == ".gguf":
+    architecture = None
+    if source.is_file() and source.suffix.lower() == ".onnx":
+        from .onnx_adapter import inspect
+        fmt = "onnx"
+        files = [source]
+        records, metadata, architecture = inspect(source)
+    elif source.is_file() and source.suffix.lower() == ".gguf":
         fmt = "gguf"
         files = [source]
         records, metadata = _gguf(source)
@@ -418,8 +424,13 @@ def inspect_model(path: str | Path) -> dict:
                     fmt = "gguf"
                     files = [_safe_member(directory, ggufs[0].name)]
                     records, metadata = _gguf(files[0])
+                elif not ggufs and len(onnxs := sorted(directory.glob("*.onnx"))) == 1:
+                    from .onnx_adapter import inspect
+                    fmt = "onnx"
+                    files = [_safe_member(directory, onnxs[0].name)]
+                    records, metadata, architecture = inspect(files[0])
                 else:
-                    raise ModelFormatError("Select a Safetensors checkpoint, indexed HF folder or GGUF file")
+                    raise ModelFormatError("Select a Safetensors checkpoint, indexed HF folder, GGUF or ONNX file")
             else:
                 files = [_safe_member(directory, candidates[0].name)]
                 records, metadata = _safetensors(files[0])
@@ -435,7 +446,7 @@ def inspect_model(path: str | Path) -> dict:
         "tensors": records, "tensor_count": len(records),
         "parameters": params, "bytes": nbytes, "file_bytes": sum(p.stat().st_size for p in files),
         "files": [str(p) for p in files], "config": config, "metadata": metadata,
-        "architecture": _architecture(records, config, fmt, metadata),
+        "architecture": architecture or _architecture(records, config, fmt, metadata),
         "quantized": any(t["quantized"] for t in records),
         "editable": fmt == "safetensors",
         "bytes_exact": all(t["exact_bytes"] for t in records),
@@ -479,13 +490,16 @@ def _decode(raw, dtype):
 
 
 def read_tensor(path: str | Path, name: str) -> np.ndarray:
-    _, t = _tensor(path, name)
+    model, t = _tensor(path, name)
     if not t["readable"]:
         raise ModelFormatError(f"Quantized or unsupported tensor dtype: {t['dtype']}")
     # BF16 expands to float32 in memory.
     bytes_out = t["nbytes"] * (2 if t["dtype"] == "BF16" else 1)
     if max(bytes_out, t["nbytes"]) > MAX_COMPUTE_BYTES:
         raise ModelFormatError("Tensor exceeds bounded compute limit; inspect a sample instead")
+    if model["format"] == "onnx":
+        from .onnx_adapter import sample
+        return sample(Path(t["source"]),name,0,t["params"]).reshape(t["shape"])
     start, length = _range(t)
     return _decode(_read_exact(t, start, length), t["dtype"]).reshape(t["shape"])
 
@@ -493,7 +507,7 @@ def read_tensor(path: str | Path, name: str) -> np.ndarray:
 def stream_tensor(path: str | Path, name: str):
     model, t = _tensor(path, name)
     if model["format"] != "safetensors":
-        raise ModelFormatError("GGUF is read-only; raw Safetensors export unsupported")
+        raise ModelFormatError("This format is read-only; raw Safetensors export unsupported")
     def chunks():
         with Path(t["source"]).open("rb") as fp:
             fp.seek(t["data_offset"])
@@ -510,14 +524,14 @@ def stream_tensor(path: str | Path, name: str):
 def raw_tensor(path: str | Path, name: str):
     model, t = _tensor(path, name)
     if model["format"] != "safetensors":
-        raise ModelFormatError("GGUF is read-only; raw Safetensors export unsupported")
+        raise ModelFormatError("This format is read-only; raw Safetensors export unsupported")
     if t["nbytes"] > MAX_RAW_BYTES:
         raise ModelFormatError("Tensor exceeds raw materialization limit; stream instead")
     return t["dtype"], t["shape"], _read_exact(t, t["data_offset"], t["nbytes"])
 
 
 def tensor_view(path: str | Path, name: str, offset: int = 0, limit: int = 256) -> dict:
-    _, t = _tensor(path, name)
+    model, t = _tensor(path, name)
     if not t["readable"]:
         raise ModelFormatError(f"Numerical view unsupported for dtype: {t['dtype']}")
     offset, limit = _integer(offset, "offset"), _integer(limit, "limit")
@@ -526,8 +540,12 @@ def tensor_view(path: str | Path, name: str, offset: int = 0, limit: int = 256) 
     if offset > t["params"]:
         raise ModelFormatError("Tensor view offset beyond tensor")
     count = min(limit, t["params"] - offset)
-    start, length = _range(t, offset, count)
-    a = _decode(_read_exact(t, start, length), t["dtype"])
+    if model["format"] == "onnx":
+        from .onnx_adapter import sample
+        a = sample(Path(t["source"]),name,offset,count)
+    else:
+        start, length = _range(t, offset, count)
+        a = _decode(_read_exact(t, start, length), t["dtype"])
     f = a.astype(np.float64)
     finite = np.isfinite(f)
     usable = f[finite]

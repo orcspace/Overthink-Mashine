@@ -170,6 +170,23 @@ class ModelIOIntegration(unittest.TestCase):
         p.write_bytes(b'GGUF'+struct.pack('<IQQ',3,1,0)+struct.pack('<Q',len(name))+name+struct.pack('<I',1)+struct.pack('<Q',1)+struct.pack('<IQ',0,0)+b'\x00'*64)
         with self.assertRaises(ValueError): self.io.inspect_model(p)
 
+    def test_official_safetensors_library_interoperability(self):
+        try:
+            from safetensors.numpy import save_file,load_file
+        except ImportError:
+            self.skipTest("Optional official safetensors package unavailable")
+        path=self.base/'official.safetensors'
+        save_file({'f32':self.f32,'int64':self.i64},str(path))
+        info=self.io.inspect_model(path)
+        self.assertEqual(info["parameters"],8)
+        np.testing.assert_array_equal(self.io.read_tensor(path,'f32'),self.f32)
+        np.testing.assert_array_equal(self.io.read_tensor(path,'int64'),self.i64)
+        output=self.base/'workbench-export.safetensors'
+        self.io.write_safetensors(output,[(name,*self.io.raw_tensor(path,name)) for name in ('f32','int64')])
+        decoded=load_file(str(output))
+        np.testing.assert_array_equal(decoded['f32'],self.f32)
+        np.testing.assert_array_equal(decoded['int64'],self.i64)
+
     def test_writer_never_overwrites(self):
         original_hash=digest(self.path)
         with self.assertRaises((ValueError,OSError)):

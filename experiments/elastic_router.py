@@ -164,6 +164,54 @@ def _split_indices(n,seed,train_idx=None,test_idx=None,train_count=None):
     return train_idx,test_idx
 
 
+def compact_dense_comparison(x,gate,up,down,train,test,ridge=1.0):
+    """Compare a fixed-width dense SwiGLU with matched active MoE width.
+
+    Salience is calibrated on train rows only. Optional down-projection ridge
+    correction is an offline refit, not a claim about full-model retraining.
+    """
+    activated=silu(x @ gate.T) * (x @ up.T)
+    dense=activated @ down.T
+    denom=np.linalg.norm(dense,axis=-1).astype(np.float64)
+    floor=max(float(np.median(denom))*1e-6,1e-12)
+    denom=np.maximum(denom,floor)
+    hidden,width=gate.shape[1],gate.shape[0]
+    # Approximate relative importance of each channel's output contribution.
+    # Cancellation/interactions mean this is a heuristic, not the global optimum.
+    importance=((activated[train].astype(np.float64)/denom[train,None])**2).mean(axis=0)
+    importance*=np.sum(down.astype(np.float64)**2,axis=0)
+    def residual(output,indices):
+        return np.linalg.norm(dense[indices].astype(np.float64)-output,axis=-1)/denom[indices]
+    result=[]
+    for keep in (width//2,width*3//4):
+        first=np.arange(keep)
+        salience=np.sort(np.argsort(-importance,kind="stable")[:keep])
+        fixed_first=activated[test][:,first]@down[:,first].T
+        fixed_salience=activated[test][:,salience]@down[:,salience].T
+        # Fit a residual correction to selected down columns using dual ridge;
+        # gate/up unchanged and no held-out signal enters the fit.
+        a_train=activated[train][:,salience].astype(np.float64)
+        a_test=activated[test][:,salience].astype(np.float64)
+        d=down[:,salience].T.astype(np.float64)
+        relative_a=a_train/denom[train,None]
+        targets=(dense[train].astype(np.float64)-a_train@d)/denom[train,None]
+        gram=relative_a@relative_a.T
+        scale=max(float(np.diag(gram).mean()),1e-12)
+        correction=relative_a.T@np.linalg.solve(gram+ridge*scale*np.eye(len(train)),targets)
+        refit=a_test@(d+correction)
+        result.append({
+            "width":keep,"fraction_dense_FFN_width":keep/width,
+            "parameters":3*hidden*keep,"parameters_removed_vs_dense":3*hidden*(width-keep),
+            "held_out_error":{"first_channels":_metrics(residual(fixed_first,test)),
+                              "calibration_salience":_metrics(residual(fixed_salience,test)),
+                              "calibration_salience_down_ridge":_metrics(residual(refit,test))},
+            "salience_selected_indices":salience.tolist(),
+            "down_ridge":ridge,
+            "limitations":"Single-layer output residual only; down correction is fitted on calibration rows, unproven on full-model generation. No latency evidence."
+        })
+    return result
+
+
 def run_experiment(x,gate,up,down, *, seed=20261229,ridge=1.0,
                    train_idx=None,test_idx=None,train_count=None,
                    source_label="synthetic"):
@@ -214,6 +262,7 @@ def run_experiment(x,gate,up,down, *, seed=20261229,ridge=1.0,
                   "learned_oracle_exact_subset":float((prediction==target[test]).all(axis=1).mean()),
                   "learned_group_selection_rate":prediction.mean(axis=0).tolist()}
             report["modes"].append(mode)
+    report["compact_dense_baselines"]=compact_dense_comparison(x,gate,up,down,train,test,ridge)
     return report,routers
 
 

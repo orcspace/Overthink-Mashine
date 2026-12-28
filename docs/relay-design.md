@@ -109,3 +109,113 @@ Primary references reviewed as of 29 December 2026:
 - [FlashAttention](https://github.com/Dao-AILab/flash-attention), [GatedDeltaNet](https://github.com/NVlabs/GatedDeltaNet), [GigaAM](https://github.com/salute-developers/GigaAM), [Smart Turn](https://github.com/pipecat-ai/smart-turn), [Moshi](https://github.com/kyutai-labs/moshi).
 
 **Current conclusion:** keep native hybrid backbone and validated function-preserving conversion as a reversible research starting point; prioritize real live-action control, then select the sparse or dense student implementation based on measured quality/latency. The best shipping architecture is not necessarily the most complex.
+
+## 11. Measured results — why we changed the recommendation
+
+These results were produced on the official pinned Qwen3.5-0.8B checkpoint revision `2fc06364715b967f1860aea9cf38778875588b17`, source weights SHA-256 `04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696`. PyTorch 2.9.1 CPU / Transformers 5.3.0, FP32 eager (GPU unavailable in this experiment). The official 1,746,942,600-byte file was deliberately not uploaded to this repository.
+
+### V2 numerical conversion and latency
+
+| Variant | Loaded params, incl vision/no MTP | 4 parity checks | CPU p50 short prefill+cached decode** |
+|---|---:|---|---:|
+| Original | 852,985,920 | reference | 579.9 ms |
+| V2 pilot / 12 FFNs, 8 groups | 985,303,116 | pass; 100% argmax | 630.3 ms |
+| V2 final / middle 22 FFNs, 8 groups | 1,095,567,446 | pass; 100% argmax | 800.1 ms |
+| V2 / 22 FFNs, untrained 6 groups | same stored | fail; max logit delta 9.8081 | 676.8 ms |
+| V2 / 22 FFNs, untrained 4 groups | same stored | fail; max logit delta 10.5499 | 762.2 ms |
+
+**Three CPU repetitions per mode, short bilingual prompts, including CPU logit copy. Not a production benchmark, not RTX/Metal, not speed measured over speech. The final 22-layer **text-only count** is 994,974,550 including per-layer scalar gates. Eight-group final max absolute logit difference ≈2.24e-5. Returning to all eight groups after experimental drops retained parity. See `experiments/qwen35_phaseweave_real_report.json`.
+
+This falsifies an easy assumption: even the full parity old/new comparison is **slower** in the research kernel, while immediately reducing active groups changes logits materially. We must not ship the reduced groups based on their calculated active parameter count.
+
+### Real layer-11 compact vs elastic routing
+
+126 calibration rows and 47 held-out rows from distinct harmless bilingual prompt groups. The comparison uses normalized L2 reconstruction residual of FFN output. All original groups reconstruct the full dense output within FP32 rounding. Lower is better.
+
+| Active FFN width | Elastic learned routing mean / p95 | Physically compact salience + train-only ridge mean / p95 |
+|---|---:|---:|
+| 2688 (75%) | 0.357 / 0.439 | 0.231 / 0.351 |
+| 1792 (50%) | 0.539 / 0.639 | 0.357 / 0.520 |
+
+A separately interleaved single-thread NumPy FFN microbenchmark on the same source layer, batch=1, 25 repetitions: dense 2060 µs; compact C2688 1627 µs (1.266×), C1792 1051 µs; group dynamic 1765 / 1115 µs respectively. This favors dense compact at matched width for one layer, NOT a whole-model result; the residuals are still high and require full-model distillation. The synthetic fixture gave much lower residual, demonstrating why synthetic parity by itself cannot choose our architecture. See `experiments/real_router_report.json` and `experiments/real_compact_ffn_report.json`.
+
+### Actual workbench export
+
+The API imported the pinned model, inspected 488 tensors and 873,438,784 stored parameters, read BF16 values from layer 11 and dry-planned an 8-group/16-expert conversion. Real API apply created a new safetensors artifact with 535 tensors, 884,465,217 parameters (+11,026,433), no source overwrite. Both copies of every expert slice and their inverse concatenation matched original BF16 tensor bits. Three separately sampled untouched original tensors were byte-identical. Export time 14.23 s on this cloud host, not a production guarantee. Hashes and precise evidence in `experiments/qwen35_actual_api_export.json`.
+
+### Reflex classification caution
+
+Independent lexical classifier pilot: 230 training / 60 development / 98 held-out RU/EN cases, disjoint normalized exact text. Threshold chosen on development only. Decision accuracy 70.41%, tool precision 88.89%, recall 44.44%, 2 false positives among 62 non-tool cases (ambiguous requests); abstain fraction 35.71%. Classifier-only CPU p50 1.78 ms, p95 3.03 ms. This is **not safe for direct action** even if fast. Use as a possible speculative routing hint only, with explicit policy and language-model fallback. Frozen-native hidden-state classifier and whole-model benchmarks are separate experiments.
+
+**Interim decision:** PhaseWeave V2 is a valid reversible research control but not today's deployment winner. Compact dense FFN has better single-layer reconstruction and useful kernel properties; baseline Qwen retains known pretrained quality. Proceed with Compact+Switchboard distillation and validate the complete stack; retain PhaseWeave as an optional challenger, never enable untrained pruning or direct tool execution.
+
+## 12. Refined candidate: PhaseWeave Switchback (dual-width dense + full rescue)
+
+The measured one-layer result suggests a more useful conditional compute design than 16 independent experts: **two coherent dense execution widths**, using the original FFN as a guaranteed full-mode reference.
+
+For each of the 22 middle FFNs, choose 2688 retained channels from calibration, reorder them consistently to the prefix of the gate/up rows and corresponding down columns. Remaining 896 channels are the rescue suffix. Keep the original gate/up/down weights, all 3584 channels. Fast mode computes only the retained contiguous block and uses a separately trained/folded `down_fast` of shape 1024×2688 to compensate for omitted contributions. Full mode executes all original channels with the original down projection and bypasses the correction. The full mode is mathematically identical to the original FFN at conversion (subject to floating-point reordering), fast mode is explicitly approximate and must be distilled. No duplicate expert storage or per-token scatter in the fast path. A corrected down matrix can be precomputed/fused so the fast path remains a normal dense SwiGLU.
+
+One plausible storage accounting (separate `down_fast` on each of 22 layers):
+- Original text weights: 752,393,024
+- Additional fast down matrices: 22×1024×2688 = 60,555,264
+- Stored core: **812,948,288** before utility heads/loop.
+- Fast nominal text weights: **691,837,760** (same executed width as C2688 dense student); full nominal original text weights: 752,393,024.
+- Optional 1,180,673 shared stateless latent loop + ≤2M Switchboard within the ~1B ceiling.
+- If useful, a second 1792 width can be installed as a separate experiment after 2688 clears quality; do not add it solely to claim tiny active counts.
+
+Do not keep one mixed-prefix cache and call a mid-turn switch to full mode 'exact'. Even if each full FFN is exact, previous compact token states differ. Tag caches with mode and version; when escalating, restore the last known full checkpoint and replay committed tokens (or re-prefill a bounded committed history). The default mode can be full for difficult or ambiguous turns; select compact for easy, predictable conversations only after measured quality. No external effect is executed from a branch while it remains speculative.
+
+This design converts a measured single-layer advantage of compact dense into a reversible safe research direction. It is a *proposed product architecture*, not a trained result. It should compete against pure Compact and original dense, and against PhaseWeave 16/8 under matched data, quality, runtime and target-device constraints. The primary objective is end-to-end live interaction, not maximizing the raw parameter count.
+
+## 13. What if the 1B budget means **all** model weights?
+
+The user originally discussed a full size near 1B. Be explicit about two distinct budgets: for *language core* under 1B, Switchback fits; for the *entire offline speech stack* under 1B, it does not fit with a 238M ASR alone.
+
+[GigaAM published evaluation](https://github.com/salute-developers/GigaAM/blob/main/evaluation.md) lists a 238M RNN-T GigaAM-v4 model, including streaming tests at 160/320/640 ms chunks. On the nominal parameter budget:
+- Switchback 812.95M + ASR 238M = 1,050.95M **before** TTS, endpointing and extra heads.
+- Compact-C2688 691.84M + ASR 238M = 929.84M, leaving about 70.16M for TTS and extra learned heads/models. This is an allocation, not verified end-to-end model size; actual architecture and voice licenses need confirmation.
+- Original Qwen text 752.39M + 238M = 990.39M, leaving insufficient room for most separate neural TTS under a strict 1B total.
+
+A local RU/EN TTS candidate such as [Piper](https://github.com/OHF-Voice/piper1-gpl) is useful for prototyping, but file size is not parameter count and voices/engine have separate licensing terms. Verify the exact models and licenses before commercial bundling. Windows/macOS OS-native TTS could be a baseline (not a jointly trained model). If a single native speech-text model is ultimately required, [LFM2.5-Audio-1.5B](https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B) and [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B) illustrate audio encoder + language backbone + streaming audio token decoder; both exceed the strict 1B budget, and the current 2B card notes English voice chat while other multilingual speech capabilities are broader. Neither is an assumption of Russian real-time tool reliability.
+
+**Recommendation for a hard all-weights cap:** use the Compact language variant only after quality gates; choose an explicit ~238M speech recognizer and ≤70M combined remaining model budget, or separately optimize/distill the audio stack. Otherwise keep a larger total system budget and prioritize genuine conversational quality over forcing the marketing parameter count.
+
+### Prior work for Switchback
+
+Nested width is not globally novel: [MatFormer](https://arxiv.org/abs/2310.07707) jointly trains nested FFNs; [DynaBERT](https://arxiv.org/abs/2004.04037) orders and distills widths; [MatMamba](https://arxiv.org/abs/2410.06718) explores nested state-space models. Our specific research direction is a safe **retrofit of pretrained Qwen3.5**, with a frozen full-width fallback and a separately corrected fast down projection plus transactional mode replay. No patent-like novelty or superiority claim.
+
+## Architecture at a glance
+
+```mermaid
+flowchart TD
+    MIC["Microphone PCM<br/>AEC + VAD"] --> ASR["Streaming RU/EN ASR<br/>stable prefix / provisional suffix"]
+    ASR --> TX["Turn transaction<br/>generation ID + commit barrier"]
+    TX --> ROUTE["Calibrated intent / mode proposal<br/>abstain or full fallback"]
+    TX --> TOK["Tokenizer + tied embedding<br/>1024 hidden"]
+    ROUTE -. "mode before commit" .-> FFN
+    TOK --> CORE["24 native text layers<br/>18 DeltaNet · 6 gated GQA"]
+    CORE --> FFN{"Middle 22 FFNs<br/>Switchback proposed"}
+    FFN -->|"compact 2688"| FAST["Dense fast down correction<br/>approximate; distill"]
+    FFN -->|"rescue 3584"| FULL["Original full weights<br/>parity control"]
+    FAST --> H["Final hidden state"]
+    FULL --> H
+    H --> ARL["Optional stateless refinement<br/>0–2 steps · no cache writes"]
+    H --> SB["Switchboard candidate<br/>TALK / TOOL / CLARIFY / NO_TOOL"]
+    ARL --> LM["Tied LM head<br/>constrained output if needed"]
+    SB --> VALID["Typed schema + policy + permissions"]
+    LM --> VALID
+    VALID --> TOOL["Tool broker<br/>only committed intent"]
+    TOOL --> RESULT["Independently verified result"]
+    RESULT --> VOICE["Streaming TTS<br/>audible delivery"]
+    LM --> VOICE
+    TX -. "Stop / generation fence" .-> VOICE
+    TX -. "Stop / generation fence" .-> TOOL
+```
+
+The attention and FFN operations are interleaved inside each decoder layer in actual execution; the diagram separates their roles conceptually. The first and last FFNs remain dense. The fast and full branches share the immutable source parameters but require versioned cache state. Measured conversion parity and latency apply to the workbench's research probes, not the entire architecture shown.
+
+### Actual one-layer Switchback proof
+
+On the same real layer-11 calibration and disjoint held-out prompt capture, full fallback reconstruction max absolute difference from original was 1.788e-7 at C2688 and 1.49e-7 at C1792 (FP32 rounding, allclose). The fast branch exactly matched the corresponding independently calibrated compact corrected output in this probe (max difference 0). Gate/up fast matrices were contiguous shared views, not separate cloned experts. At width 2688 the fast-vs-original residual remained 0.231/0.351 mean/p95. See `experiments/real_switchback_ffn_report.json`.
+
+This establishes two-mode local compatibility, not acceptable fast-mode whole-model quality. Full model tests are separate, and the cache-replay requirement remains essential.
