@@ -1,0 +1,170 @@
+{
+  "scope": "Analytic raw text weights+cache payload estimate, batch1, one committed sequence, NOT measured GPU memory or performance",
+  "config_sha256": {
+    "qwen3": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd",
+    "qwen35": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204"
+  },
+  "parameters": {
+    "qwen3_dedup": 596049920,
+    "qwen35_native_text": 752393024,
+    "qwen35_C3072_hypothetical": 717790016
+  },
+  "qwen35_linear_layers": 18,
+  "qwen35_full_attention_layers": 6,
+  "qwen3_full_attention_layers": 28,
+  "qwen3_kv_elements_per_token": 57344,
+  "qwen35_kv_elements_per_token": 6144,
+  "qwen35_fixed_recurrent_elements": 4718592,
+  "qwen35_fixed_conv_elements": 442368,
+  "recurrent_dtype_assumption": "FP32 torch fallback native implementation; optimized kernel state dtype may differ",
+  "crossing_context_tokens_where_qwen3_weights_cache_equals_qwen35": {
+    "BF16": {
+      "qwen35_native_text": 3246.53625,
+      "qwen35_C3072_hypothetical": 2570.69625
+    },
+    "FP32": {
+      "qwen35_native_text": 3154.37625,
+      "qwen35_C3072_hypothetical": 2478.53625
+    }
+  },
+  "rows": {
+    "BF16": [
+      {
+        "tokens": 512,
+        "qwen3_cache_bytes": 58720256,
+        "qwen35_hybrid_cache_bytes": 26050560,
+        "qwen3_weights_plus_cache_bytes": 1250820096,
+        "qwen35_full_text_weights_plus_cache_bytes": 1530836608,
+        "qwen35_C3072_weights_plus_cache_bytes": 1461630592
+      },
+      {
+        "tokens": 1024,
+        "qwen3_cache_bytes": 117440512,
+        "qwen35_hybrid_cache_bytes": 32342016,
+        "qwen3_weights_plus_cache_bytes": 1309540352,
+        "qwen35_full_text_weights_plus_cache_bytes": 1537128064,
+        "qwen35_C3072_weights_plus_cache_bytes": 1467922048
+      },
+      {
+        "tokens": 2048,
+        "qwen3_cache_bytes": 234881024,
+        "qwen35_hybrid_cache_bytes": 44924928,
+        "qwen3_weights_plus_cache_bytes": 1426980864,
+        "qwen35_full_text_weights_plus_cache_bytes": 1549710976,
+        "qwen35_C3072_weights_plus_cache_bytes": 1480504960
+      },
+      {
+        "tokens": 4096,
+        "qwen3_cache_bytes": 469762048,
+        "qwen35_hybrid_cache_bytes": 70090752,
+        "qwen3_weights_plus_cache_bytes": 1661861888,
+        "qwen35_full_text_weights_plus_cache_bytes": 1574876800,
+        "qwen35_C3072_weights_plus_cache_bytes": 1505670784
+      },
+      {
+        "tokens": 8192,
+        "qwen3_cache_bytes": 939524096,
+        "qwen35_hybrid_cache_bytes": 120422400,
+        "qwen3_weights_plus_cache_bytes": 2131623936,
+        "qwen35_full_text_weights_plus_cache_bytes": 1625208448,
+        "qwen35_C3072_weights_plus_cache_bytes": 1556002432
+      },
+      {
+        "tokens": 16384,
+        "qwen3_cache_bytes": 1879048192,
+        "qwen35_hybrid_cache_bytes": 221085696,
+        "qwen3_weights_plus_cache_bytes": 3071148032,
+        "qwen35_full_text_weights_plus_cache_bytes": 1725871744,
+        "qwen35_C3072_weights_plus_cache_bytes": 1656665728
+      },
+      {
+        "tokens": 32768,
+        "qwen3_cache_bytes": 3758096384,
+        "qwen35_hybrid_cache_bytes": 422412288,
+        "qwen3_weights_plus_cache_bytes": 4950196224,
+        "qwen35_full_text_weights_plus_cache_bytes": 1927198336,
+        "qwen35_C3072_weights_plus_cache_bytes": 1857992320
+      },
+      {
+        "tokens": 40960,
+        "qwen3_cache_bytes": 4697620480,
+        "qwen35_hybrid_cache_bytes": 523075584,
+        "qwen3_weights_plus_cache_bytes": 5889720320,
+        "qwen35_full_text_weights_plus_cache_bytes": 2027861632,
+        "qwen35_C3072_weights_plus_cache_bytes": 1958655616
+      }
+    ],
+    "FP32": [
+      {
+        "tokens": 512,
+        "qwen3_cache_bytes": 117440512,
+        "qwen35_hybrid_cache_bytes": 33226752,
+        "qwen3_weights_plus_cache_bytes": 2501640192,
+        "qwen35_full_text_weights_plus_cache_bytes": 3042798848,
+        "qwen35_C3072_weights_plus_cache_bytes": 2904386816
+      },
+      {
+        "tokens": 1024,
+        "qwen3_cache_bytes": 234881024,
+        "qwen35_hybrid_cache_bytes": 45809664,
+        "qwen3_weights_plus_cache_bytes": 2619080704,
+        "qwen35_full_text_weights_plus_cache_bytes": 3055381760,
+        "qwen35_C3072_weights_plus_cache_bytes": 2916969728
+      },
+      {
+        "tokens": 2048,
+        "qwen3_cache_bytes": 469762048,
+        "qwen35_hybrid_cache_bytes": 70975488,
+        "qwen3_weights_plus_cache_bytes": 2853961728,
+        "qwen35_full_text_weights_plus_cache_bytes": 3080547584,
+        "qwen35_C3072_weights_plus_cache_bytes": 2942135552
+      },
+      {
+        "tokens": 4096,
+        "qwen3_cache_bytes": 939524096,
+        "qwen35_hybrid_cache_bytes": 121307136,
+        "qwen3_weights_plus_cache_bytes": 3323723776,
+        "qwen35_full_text_weights_plus_cache_bytes": 3130879232,
+        "qwen35_C3072_weights_plus_cache_bytes": 2992467200
+      },
+      {
+        "tokens": 8192,
+        "qwen3_cache_bytes": 1879048192,
+        "qwen35_hybrid_cache_bytes": 221970432,
+        "qwen3_weights_plus_cache_bytes": 4263247872,
+        "qwen35_full_text_weights_plus_cache_bytes": 3231542528,
+        "qwen35_C3072_weights_plus_cache_bytes": 3093130496
+      },
+      {
+        "tokens": 16384,
+        "qwen3_cache_bytes": 3758096384,
+        "qwen35_hybrid_cache_bytes": 423297024,
+        "qwen3_weights_plus_cache_bytes": 6142296064,
+        "qwen35_full_text_weights_plus_cache_bytes": 3432869120,
+        "qwen35_C3072_weights_plus_cache_bytes": 3294457088
+      },
+      {
+        "tokens": 32768,
+        "qwen3_cache_bytes": 7516192768,
+        "qwen35_hybrid_cache_bytes": 825950208,
+        "qwen3_weights_plus_cache_bytes": 9900392448,
+        "qwen35_full_text_weights_plus_cache_bytes": 3835522304,
+        "qwen35_C3072_weights_plus_cache_bytes": 3697110272
+      },
+      {
+        "tokens": 40960,
+        "qwen3_cache_bytes": 9395240960,
+        "qwen35_hybrid_cache_bytes": 1027276800,
+        "qwen3_weights_plus_cache_bytes": 11779440640,
+        "qwen35_full_text_weights_plus_cache_bytes": 4036848896,
+        "qwen35_C3072_weights_plus_cache_bytes": 3898436864
+      }
+    ]
+  },
+  "limits": [
+    "No activations, memory allocator, logits, kernel workspaces, attention matrix, ASR/TTS/VAD, GPU transfer, beam or speculative duplicate caches included.",
+    "Qwen3 dedup stored count actual; Qwen3.5 full text-only stored count actual, C3072 hypothetical pending native validation.",
+    "Formula for native hybrid FP32 state was separately verified on actual source in experiments/native_cache_inventory_report.json; BF16 estimates assume dtype per K/V+conv from model weights and recurrent FP32 fallback.",
+    "Qwen3 full attention per-token cache shape derived from official config; native Qwen3 cache not yet separately measured."
+  ]
+}

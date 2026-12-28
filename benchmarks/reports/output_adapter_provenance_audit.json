@@ -1,0 +1,39 @@
+{
+  "scope": "Read-only recomputation on saved synthetic predictions and hashes. No model inference or retraining. Cannot prove independent sampling or production safety.",
+  "checks": {
+    "frozen_selection_recorded": true,
+    "base_no_gradients": true,
+    "base_parameter_versions_unchanged": true,
+    "blind_complete": true,
+    "fixture_sha": true,
+    "blind_protocol_sha": true,
+    "train_sha": true,
+    "training_protocol_sha": true,
+    "frozen_adapter_same_hash": true,
+    "unique_paired_ids": true,
+    "no_weights_in_report": true,
+    "dense_all_metrics_exact": true,
+    "adapter_all_metrics_exact": true,
+    "paired_exact_counts": true,
+    "paired_false_proposal_counts": true
+  },
+  "passed": 15,
+  "total": 15,
+  "all_pass": true,
+  "report_sha256": "97ac54413fcc22c8f1c7806bebf4708c3ef2510980bfe967434b06778b32a5f6",
+  "predictions_sha256": "0875a3cd85c6412abc24062a7337c0c4317efdbe7b89740c8b83e03c00be1e44",
+  "paired": {
+    "both_exact": 9,
+    "dense_only_exact": 7,
+    "adapter_only_exact": 8,
+    "neither_exact": 24,
+    "paired_cases": 48
+  },
+  "paired_non_tool": {
+    "both_proposed_tool": 3,
+    "dense_only_proposed_tool": 13,
+    "adapter_only_proposed_tool": 0,
+    "neither_proposed_tool": 8,
+    "paired_non_tool_cases": 24
+  }
+}

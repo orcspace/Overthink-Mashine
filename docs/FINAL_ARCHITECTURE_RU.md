@@ -132,3 +132,45 @@
 Нашли реальную альтернативу: official Qwen3-0.6B в файле фактически содержит **751 632 384** BF16 elements, однако 155 582 464 — полностью идентичная сохранённая копия tied LM head. Отдельный новый checkpoint удаляет только дублированный alias, 310/310 retained tensors побайтно подтверждены, tokenizer/config идентичны source, веса 596 049 920. Таким образом, консервативный ledger с теми же audio models и 2M резервом = **870 137 736**, запас ~129.86M до строгих 1B. Native качество/совместимость сравниваем отдельно. Qwen3 — dense GQA, а Qwen3.5 — гибрид; это разные архитектуры. По аналитике BF16 KV cache растёт у Qwen3 112KiB/token против 12KiB/token у гибридной Qwen3.5. При 3 247 token (один кеш) или 1 720 token (два отдельных кеша) даже raw weights+state гибридной становятся меньше, несмотря на больший text core. Это расчёт, не GPU benchmark.
 
 [Exact alias export](../experiments/qwen3_tied_alias_export_report.json) · [Whole-stack ledger](../benchmarks/reports/whole_stack_parameter_ledger.json) · [Hybrid vs dense memory analysis](../experiments/hybrid_vs_dense_memory_budget.json).
+
+## Малый Output Adapter: реальное supervised обучение, не новая LLM с нуля
+
+Отдельный эксперимент проверяет, можно ли улучшить структурированный вывод
+без обучения всего 752M backbone. Замороженный Qwen, отдельный residual
+1024→64→1024 (131 072 обучаемых параметра), 116 независимых typed train cases,
+36 dev, 180 AdamW steps. По dev-only teacher-forced NLL выбраны step180,
+gate1.0. Freeze hash зафиксирован до доступа к original98 и независимому
+blind48. Все базовые параметры остались без градиентов/изменений; bypass mode
+прошёл 6/6 точных логитных проверок. Gate-on изменяет обычный диалог (max
+drift 8.56), поэтому адаптер не следует применять к Full/TALK без отдельной
+квалификации. Dev case NLL .26417→.16874, но token-argmax слегка ухудшился;
+teacher forcing не заменяет greedy output тест.
+
+На прежних 98 exploratory сценариях exact actions **33/98→48/98**,
+decision 45.92→55.10%, schema 91.84→98.98%. Неверные TOOL на 62 non-tool
+сократились 33→14 (53.23→22.58%). При этом gold tool-name accuracy
+72.22→44.44%, typed args 50→38.89%: adapter стал консервативнее, но всё ещё
+ошибается. Ambiguous subset не решён. Это кандидат специализированного
+proposal decoder, не аргумент за автоматическое действие. Решение о
+переносе принимается только после нового frozen blind48; правила и веса
+после freeze не изменяются.
+
+**Новый blind48, frozen paired test:** исходный Full exact 16/48 (33.33%),
+адаптер 17/48 (35.42%). Decision 50→47.92%; schema 87.5→100%. TOOL false
+proposals среди 24 non-tool снизились 16→3 (66.67→12.5%), но точное имя
+gold tool упало 17→12/24 и typed arguments 13→6/24 (54.17→25%). EN exact
+41.67→33.33%, RU 25→37.5%. Таким образом, обученный adapter повысил
+структурную валидность и осторожность, но **не доказал превосходство по
+реально завершённым задачам** на новой выборке; +1 точный случай из 48 не
+повод для выбора универсального нового decoder. Не включаем gate-on
+по умолчанию; оставляем adapter отдельным research branch. Полный bypass
+не меняет исходное ядро.
+
+В blind48 оба варианта exact в 9 случаях, только dense в 7, только adapter
+в 8, оба неверны в 24. Wilson95 exact: dense 21.68–47.46%, adapter 23.43–49.56%,
+интервалы относятся к малой synthetic выборке. Из 24 non-tool оба предложили
+инструмент в 3 случаях, только dense в 13, только adapter ни в одном, оба
+отказались от TOOL в 8. Сохранены paired raw synthetic predictions;
+независимый пересчёт 15/15 проверок прошёл, включая hashes, frozen base,
+полные метрики и paired counts. [SFT report](../experiments/qwen35_output_adapter_sft_report.json) ·
+[Read-only provenance audit](../benchmarks/reports/output_adapter_provenance_audit.json).
