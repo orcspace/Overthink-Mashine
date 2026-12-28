@@ -1,0 +1,371 @@
+{
+  "source": "captured activations: _phaseweave_real_activations.npz",
+  "seed": 20261229,
+  "shape": {
+    "samples": 173,
+    "hidden": 1024,
+    "intermediate": 3584
+  },
+  "split": {
+    "train": 126,
+    "held_out": 47,
+    "provided": true
+  },
+  "ridge": 1.0,
+  "metric": "Per-row L2 residual / max(L2 dense output, relative epsilon)",
+  "modes": [
+    {
+      "groups": 4,
+      "stored_experts": 8,
+      "active_experts": 4,
+      "expert_width": 896,
+      "active_width": 3584,
+      "fraction_dense_FFN_width": 1.0,
+      "route": "all_groups",
+      "max_abs_dense_difference": 8.940696716308594e-08,
+      "held_out_error": {
+        "mean": 7.140485014614801e-08,
+        "median": 7.119907508013057e-08,
+        "p90": 7.785887845557227e-08,
+        "p95": 8.360244194705043e-08,
+        "max": 9.916143284272039e-08,
+        "samples": 47,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0
+      }
+    },
+    {
+      "groups": 4,
+      "stored_experts": 8,
+      "active_experts": 2,
+      "expert_width": 896,
+      "active_width": 1792,
+      "fraction_dense_FFN_width": 0.5,
+      "route": "reduced",
+      "router_parameters": 4100,
+      "fixed_group_indices": [
+        0,
+        1
+      ],
+      "held_out_error": {
+        "learned_ridge": {
+          "mean": 0.5482728639815716,
+          "median": 0.5669496655464172,
+          "p90": 0.6344055652618408,
+          "p95": 0.6532526493072509,
+          "max": 0.6653280854225159,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "fixed_calibration": {
+          "mean": 0.5486584223331289,
+          "median": 0.5594432353973389,
+          "p90": 0.6400805830955505,
+          "p95": 0.6597298502922058,
+          "max": 0.7021837830543518,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "random": {
+          "mean": 0.7122116342503974,
+          "median": 0.8021608591079712,
+          "p90": 0.8677186727523803,
+          "p95": 0.882480388879776,
+          "max": 0.9101364016532898,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "top_norm_oracle": {
+          "mean": 0.5361280783693841,
+          "median": 0.5530081987380981,
+          "p90": 0.6152374505996704,
+          "p95": 0.6329276323318481,
+          "max": 0.6550054550170898,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "exhaustive_oracle": {
+          "mean": 0.5352798066240676,
+          "median": 0.5530081987380981,
+          "p90": 0.610569167137146,
+          "p95": 0.624569171667099,
+          "max": 0.6550054550170898,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        }
+      },
+      "learned_oracle_exact_subset": 0.6595744680851063,
+      "learned_group_selection_rate": [
+        1.0,
+        0.5957446694374084,
+        0.40425533056259155,
+        0.0
+      ]
+    },
+    {
+      "groups": 4,
+      "stored_experts": 8,
+      "active_experts": 3,
+      "expert_width": 896,
+      "active_width": 2688,
+      "fraction_dense_FFN_width": 0.75,
+      "route": "reduced",
+      "router_parameters": 4100,
+      "fixed_group_indices": [
+        0,
+        1,
+        2
+      ],
+      "held_out_error": {
+        "learned_ridge": {
+          "mean": 0.35794532679496927,
+          "median": 0.3628697395324707,
+          "p90": 0.42254413962364196,
+          "p95": 0.43852604329586026,
+          "max": 0.48938676714897156,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        },
+        "fixed_calibration": {
+          "mean": 0.35794532679496927,
+          "median": 0.3628697395324707,
+          "p90": 0.42254413962364196,
+          "p95": 0.43852604329586026,
+          "max": 0.48938676714897156,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        },
+        "random": {
+          "mean": 0.4864025350580824,
+          "median": 0.4397302567958832,
+          "p90": 0.7316312789916992,
+          "p95": 0.7580317854881286,
+          "max": 0.8710166215896606,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.06382978723404255
+        },
+        "top_norm_oracle": {
+          "mean": 0.35162575067357815,
+          "median": 0.3628697395324707,
+          "p90": 0.40068219900131224,
+          "p95": 0.40392925739288327,
+          "max": 0.42698171734809875,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        },
+        "exhaustive_oracle": {
+          "mean": 0.35162575067357815,
+          "median": 0.3628697395324707,
+          "p90": 0.40068219900131224,
+          "p95": 0.40392925739288327,
+          "max": 0.42698171734809875,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        }
+      },
+      "learned_oracle_exact_subset": 0.8297872340425532,
+      "learned_group_selection_rate": [
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "groups": 8,
+      "stored_experts": 16,
+      "active_experts": 8,
+      "expert_width": 448,
+      "active_width": 3584,
+      "fraction_dense_FFN_width": 1.0,
+      "route": "all_groups",
+      "max_abs_dense_difference": 0.0,
+      "held_out_error": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "samples": 47,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0
+      }
+    },
+    {
+      "groups": 8,
+      "stored_experts": 16,
+      "active_experts": 4,
+      "expert_width": 448,
+      "active_width": 1792,
+      "fraction_dense_FFN_width": 0.5,
+      "route": "reduced",
+      "router_parameters": 8200,
+      "fixed_group_indices": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "held_out_error": {
+        "learned_ridge": {
+          "mean": 0.5388128966727155,
+          "median": 0.5594432353973389,
+          "p90": 0.6187169075012207,
+          "p95": 0.6392692148685455,
+          "max": 0.667360782623291,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "fixed_calibration": {
+          "mean": 0.5472849119216838,
+          "median": 0.5629501938819885,
+          "p90": 0.6311497092247009,
+          "p95": 0.646358746290207,
+          "max": 0.667360782623291,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "random": {
+          "mean": 0.6895506572216115,
+          "median": 0.6863313317298889,
+          "p90": 0.8311982393264771,
+          "p95": 0.8385007262229919,
+          "max": 0.9078142642974854,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "top_norm_oracle": {
+          "mean": 0.5269833746108603,
+          "median": 0.5457006096839905,
+          "p90": 0.5990143775939941,
+          "p95": 0.6284455537796021,
+          "max": 0.6447443962097168,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        },
+        "exhaustive_oracle": {
+          "mean": 0.522906614110825,
+          "median": 0.5396333932876587,
+          "p90": 0.5954856753349305,
+          "p95": 0.6079858839511871,
+          "max": 0.6428240537643433,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0
+        }
+      },
+      "learned_oracle_exact_subset": 0.3617021276595745,
+      "learned_group_selection_rate": [
+        1.0,
+        1.0,
+        0.8936170339584351,
+        0.23404255509376526,
+        0.12765957415103912,
+        0.7446808218955994,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "groups": 8,
+      "stored_experts": 16,
+      "active_experts": 6,
+      "expert_width": 448,
+      "active_width": 2688,
+      "fraction_dense_FFN_width": 0.75,
+      "route": "reduced",
+      "router_parameters": 8200,
+      "fixed_group_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "held_out_error": {
+        "learned_ridge": {
+          "mean": 0.35729816714499857,
+          "median": 0.3628697395324707,
+          "p90": 0.41926873922348024,
+          "p95": 0.43852604329586026,
+          "max": 0.48938676714897156,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        },
+        "fixed_calibration": {
+          "mean": 0.35794533091656705,
+          "median": 0.3628697395324707,
+          "p90": 0.4225441575050354,
+          "p95": 0.43852604329586026,
+          "max": 0.48938676714897156,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        },
+        "random": {
+          "mean": 0.508306048651959,
+          "median": 0.5074191689491272,
+          "p90": 0.6826228618621826,
+          "p95": 0.7072850108146668,
+          "max": 0.7663244605064392,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.06382978723404255
+        },
+        "top_norm_oracle": {
+          "mean": 0.3447403796809785,
+          "median": 0.3611650764942169,
+          "p90": 0.3982433557510376,
+          "p95": 0.40183272361755373,
+          "max": 0.4160650372505188,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        },
+        "exhaustive_oracle": {
+          "mean": 0.3439336136934605,
+          "median": 0.3611650764942169,
+          "p90": 0.39650466442108157,
+          "p95": 0.40107978284358975,
+          "max": 0.4160650372505188,
+          "samples": 47,
+          "under_0_1": 0.0,
+          "under_0_25": 0.0851063829787234
+        }
+      },
+      "learned_oracle_exact_subset": 0.6170212765957447,
+      "learned_group_selection_rate": [
+        1.0,
+        1.0,
+        1.0,
+        0.957446813583374,
+        0.957446813583374,
+        1.0,
+        0.0,
+        0.08510638028383255
+      ]
+    }
+  ],
+  "warnings": [
+    "One stateless FFN layer only. Residual error does not measure dialogue accuracy, model quality, downstream logits, cache consistency, or latency.",
+    "Top-norm and exhaustive oracle need all group outputs and are upper-bound diagnostics, not deployable sparse routing.",
+    "A learned router decides from the pre-FFN input only; a future runtime must apply routing before FFN execution, maintaining each attention/DeltaNet cache transition exactly once per token.",
+    "This experiment tests untrained paired clones; pair specialization and end-to-end distillation are not covered."
+  ]
+}
