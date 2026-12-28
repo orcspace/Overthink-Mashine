@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import threading
-from typing import Any, Literal
+from typing import Any, Annotated, Literal
 from urllib.parse import urlsplit
 import uuid
 import zipfile
@@ -21,10 +21,11 @@ import numpy as np
 from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from starlette.background import BackgroundTask
 
-from . import modelio, surgery, runtime, graph_runtime
+from . import modelio, surgery, runtime, graph_runtime, research, diagnostics
+from .path_policy import portable_component
 
 PROJECT = Path(__file__).resolve().parents[1]
 MAX_UPLOAD = int(os.environ.get("OVERTHINK_MAX_UPLOAD_BYTES", str(8 * 1024**3)))
@@ -46,14 +47,16 @@ def _fail(code: int, message: str):
 def _safe_filename(name: str | None) -> str:
     if not name or not SAFE_NAME.fullmatch(name) or name in {".", ".."}:
         _fail(400, "Invalid model filename")
-    # Windows device names and trailing spaces/periods are invalid.
-    if name[-1] in " ." or name.split('.')[0].upper() in {
-        "CON", "PRN", "AUX", "NUL", *("COM" + str(i) for i in range(1, 10)),
-        *("LPT" + str(i) for i in range(1, 10)),
-    }:
+    # Apply identical portable policy to uploads and native/CLI exports.
+    if not portable_component(name):
         _fail(400, "Invalid model filename")
     if not MODEL_ARTIFACT.fullmatch(name):
         _fail(415, "Unsupported model artifact; executable and pickle files are not accepted")
+    # Known metadata names have one canonical spelling on Windows/POSIX.
+    # Duplicates are rejected after this normalization.
+    folded=name.casefold()
+    if folded in {"config.json","model.safetensors.index.json","source_config.json",*ACCESSORIES}:
+        return folded
     return name
 
 def _model_path(raw: str) -> Path:
@@ -111,22 +114,33 @@ def _invoke(func, *args, **kwargs):
     except MemoryError:
         _fail(413, "Requested operation exceeded available memory")
 
+# Fixed artifact names are the only metadata eligible for snapshots/bundles.
+ACCESSORIES=("generation_config.json","tokenizer.json","tokenizer_config.json",
+             "special_tokens_map.json","added_tokens.json","vocab.json","vocab.txt",
+             "merges.txt","tokenizer.model","spiece.model","chat_template.jinja",
+             "preprocessor_config.json","processor_config.json","video_preprocessor_config.json")
+
 def _stat_identity(path: Path) -> dict:
-    stat=path.stat()
+    stat=path.lstat()
     return {"size":stat.st_size,"mtime_ns":stat.st_mtime_ns,
             "ctime_ns":stat.st_ctime_ns,"dev":stat.st_dev,"ino":stat.st_ino}
 
 def _checkpoint_identity(path:Path,inspection:dict) -> dict:
     paths={Path(raw).resolve() for raw in inspection.get("files",[])}
     directory=path if path.is_dir() else path.parent
-    for filename in ("config.json","model.safetensors.index.json"):
+    result={str(p):_stat_identity(p) for p in sorted(paths)}
+    # Include an absent sentinel for each named sidecar. An addition or
+    # replacement after import (including a symlink) invalidates the snapshot.
+    for filename in ("config.json","model.safetensors.index.json",*ACCESSORIES):
         p=directory/filename
-        if p.is_file() and not p.is_symlink():
-            paths.add(p.resolve())
-    return {str(p):_stat_identity(p) for p in sorted(paths)}
+        try:
+            result[str(p)]=_stat_identity(p)
+        except FileNotFoundError:
+            result[str(p)]=None
+    return result
 
 def _brief(record: dict) -> dict:
-    return {key: record[key] for key in ("id","name","format","parameters","bytes","parent_id","created_at") if key in record}
+    return {key: record[key] for key in ("id","name","format","parameters","bytes","parent_id","created_at","source_revision") if key in record}
 
 class Registry:
     def __init__(self, root: Path):
@@ -163,7 +177,8 @@ class Registry:
             return [_brief(r) for r in self._read().values()]
 
     def register(self, model_id: str, path: Path, inspection: dict, *, name: str | None = None,
-                 parent_id: str | None = None, manifest: str | None = None) -> dict:
+                 parent_id: str | None = None, manifest: str | None = None,
+                 source_revision: str | None = None, bundle_metadata: bool = False) -> dict:
         from datetime import datetime, timezone
         record = {
             "id": model_id,
@@ -174,9 +189,14 @@ class Registry:
             "bytes": inspection.get("bytes",0),
             "parent_id": parent_id,
             "manifest": manifest,
+            "bundle_metadata": bundle_metadata,
             "source_identity": _checkpoint_identity(path,inspection),
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
+        if source_revision:
+            if not re.fullmatch(r"[0-9a-fA-F]{40}",source_revision):
+                _fail(422,"Invalid source revision")
+            record["source_revision"]=source_revision.lower()
         if manifest:
             manifest_file=Path(manifest).resolve()
             if not manifest_file.is_file():
@@ -194,10 +214,16 @@ class Registry:
         saved=record.get("source_identity")
         if not saved:
             return False # older registry record; apply still validates actual bytes
-        try:
-            return any(_stat_identity(Path(raw))!=identity for raw,identity in saved.items())
-        except OSError:
-            return True
+        for raw,identity in saved.items():
+            try:
+                actual=_stat_identity(Path(raw))
+            except FileNotFoundError:
+                actual=None
+            except OSError:
+                return True
+            if actual!=identity:
+                return True
+        return False
 
     def ensure_unchanged(self,record:dict):
         if self.source_changed(record):
@@ -236,6 +262,22 @@ class ProbeBody(RuntimeBody):
     atol: float = Field(default=5e-4,ge=0,le=1)
     rtol: float = Field(default=5e-4,ge=0,le=1)
     steps: int = Field(default=3,ge=1,le=8)
+    background: bool = False
+
+ActivationModule=Annotated[str,Field(min_length=1,max_length=256,pattern=r"^[A-Za-z0-9_.]+$")]
+ActivationIndex=Annotated[int,Field(strict=True,ge=0,le=2**31-1)]
+
+class AblationBody(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    module: ActivationModule
+    channels: list[ActivationIndex] = Field(min_length=1,max_length=32)
+
+class ActivationBody(RuntimeBody):
+    model_config=ConfigDict(extra="forbid")
+    modules: list[ActivationModule] = Field(min_length=1,max_length=4)
+    token_ids: list[ActivationIndex] = Field(min_length=1,max_length=64)
+    max_samples: int = Field(default=256,ge=1,le=1024,strict=True)
+    ablation: AblationBody | None = None
     background: bool = False
 
 class ValidateBody(ProbeBody):
@@ -285,7 +327,7 @@ def _demo(path: Path):
         "note":"Deterministic synthetic tensor fixture; not a trained or runnable language model.",
     })
 
-def _allowed_parts(source: Path, *, manifest: str | None = None) -> list[Path]:
+def _allowed_parts(source: Path, *, manifest: str | None = None, bundle_metadata: bool = False) -> list[Path]:
     """Bundle exactly the inspected checkpoint shards plus associated metadata."""
     inspection = _invoke(modelio.inspect_model, source)
     directory = source if source.is_dir() else source.parent
@@ -301,13 +343,16 @@ def _allowed_parts(source: Path, *, manifest: str | None = None) -> list[Path]:
     names = []
     if inspection.get("config"):
         names.append("config.json")
-        if source.is_dir() or manifest:
-            names += ["generation_config.json", "tokenizer.json", "tokenizer_config.json",
-                      "special_tokens_map.json", "added_tokens.json", "vocab.json",
-                      "vocab.txt", "merges.txt", "tokenizer.model", "spiece.model",
-                      "chat_template.jinja","preprocessor_config.json","processor_config.json",
-                      "video_preprocessor_config.json"]
-    if source.is_dir() and len(result)>1:
+        if source.is_dir() or manifest or bundle_metadata:
+            names += ACCESSORIES
+    if source.is_dir() and (directory/"model.safetensors.index.json").is_file():
+        names.append("model.safetensors.index.json")
+    # Explicit uploads may contain a single-shard index as well. Only include
+    # the supported standard index, not arbitrary sibling JSON files.
+    if bundle_metadata and len(result)==1 and (directory/"model.safetensors.index.json").is_file():
+        verified=_invoke(modelio.inspect_model,directory)
+        if {Path(p).resolve() for p in verified.get("files",[])} != set(result):
+            _fail(422,"Uploaded index does not describe the selected model")
         names.append("model.safetensors.index.json")
     if manifest:
         p = Path(manifest)
@@ -482,11 +527,15 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
              "limitations":"Optional ONNX dependency; read-only graph, no execution or external weights."},
             {"format":"PyTorch pickle","inspection":False,"surgery":False,"runtime_graph":False},
         ], "operations":["scale","add_scalar","zero","set_slice","clone","rename","split","merge","permute","transpose","reshape","replace","cast_dtype","layer_swap","layer_drop","layer_clone","layer_reorder","compact_ffn","grouped_moe"],
-            "validation":["tensor metadata","sampled numeric comparison","surgery dry-run"],
+            "validation":["tensor metadata","sampled numeric comparison","bounded rank-2 diagnostics (up to 64x64)","native activation samples / temporary in-memory ablation","surgery dry-run"],
             "unsupported":["arbitrary runtime graph execution","untrusted Python","quantized weight surgery"],
             "job_control":"asynchronous apply/HF import/validation; cancellation before registry commit",
             "runtime":runtime.available_capabilities(),
             "graph_runtime":graph_runtime.available_graph_capabilities()}
+
+    @app.get("/api/research")
+    def research_reports():
+        return research.list_research()
 
     @app.get("/api/models")
     def models():
@@ -514,7 +563,8 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                 with job_lock:
                     if job and job.cancel.is_set():
                         raise InterruptedError("Cancelled before commit; staged HF checkpoint discarded")
-                    registered=registry.register(model_id,folder,inspection,name=body.repo_id+"@"+body.revision[:7])
+                    registered=registry.register(model_id,folder,inspection,name=body.repo_id+"@"+body.revision[:7],
+                                                 source_revision=body.revision)
                     registered["import"]=report
                     if job:
                         job.result=registered
@@ -563,13 +613,19 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                         total += len(chunk)
                         if total > MAX_UPLOAD:
                             _fail(413,"Upload exceeds configured cumulative model size")
-                        if filename.endswith(".json") and handle.tell()+len(chunk)>MAX_ARTIFACT_JSON:
+                        if filename.lower().endswith(".json") and handle.tell()+len(chunk)>MAX_ARTIFACT_JSON:
                             _fail(413,"JSON model metadata exceeds 64 MiB")
                         handle.write(chunk)
             fileset = [folder/f for f in names if f.lower().endswith((".safetensors",".gguf",".onnx"))]
             path = fileset[0] if len(fileset)==1 else folder
             inspection = await asyncio.to_thread(_invoke,modelio.inspect_model,path)
-            return registry.register(model_id,path,inspection,name=fileset[0].stem if len(fileset)==1 else None)
+            # Preserve explicitly uploaded HF package metadata even for a single weight shard.
+            if len(fileset)==1 and "model.safetensors.index.json" in {name.casefold() for name in names}:
+                verified=await asyncio.to_thread(_invoke,modelio.inspect_model,folder)
+                if {Path(p).resolve() for p in verified.get("files",[])} != {fileset[0].resolve()}:
+                    _fail(422,"Uploaded index does not describe the selected model")
+            return registry.register(model_id,path,inspection,name=fileset[0].stem if len(fileset)==1 else None,
+                                     bundle_metadata=len(names)>len(fileset))
         except Exception:
             shutil.rmtree(folder,ignore_errors=True)
             raise
@@ -623,6 +679,53 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                                     device=body.device,dtype=body.dtype,**options)
             return runtime_call(runtime.inspect_runtime,candidate,device=body.device,dtype=body.dtype,
                                 attention_backend=body.attention_backend,**options)
+
+    def activation_runtime_kwargs(record:dict,body:RuntimeBody):
+        candidate,options,is_graph=runtime_target(record)
+        if is_graph and body.attention_backend!="eager":
+            _fail(422,"Graph runtime only supports eager attention in this release")
+        return candidate,{**options,"graph_execution":is_graph,"device":body.device,"dtype":body.dtype,
+                          "attention_backend":body.attention_backend,"source_revision":record.get("source_revision")}
+
+    @app.post("/api/models/{model_id}/activation-modules")
+    def activation_modules(model_id:str,body:RuntimeBody):
+        from . import activations
+        record=registry.lookup(model_id)
+        with work_lock:
+            candidate,kwargs=activation_runtime_kwargs(record,body)
+            result=runtime_call(activations.list_activation_modules,candidate,**kwargs)
+            registry.ensure_unchanged(record)
+            if record.get("parent_id"):
+                registry.ensure_unchanged(registry.lookup(record["parent_id"]))
+            return result
+
+    @app.post("/api/models/{model_id}/activations")
+    def activation_probe(model_id:str,body:ActivationBody):
+        from . import activations
+        record=registry.lookup(model_id)
+        # Structural bounds before loading any model.
+        if len(set(body.modules))!=len(body.modules):
+            _fail(422,"Activation modules must be distinct")
+        if body.ablation and (body.ablation.module not in body.modules or
+                              len(set(body.ablation.channels))!=len(body.ablation.channels)):
+            _fail(422,"Ablation must select a listed module and distinct channels")
+        def action(job=None):
+            if job:
+                with job_lock:
+                    if job.cancel.is_set():raise InterruptedError("Cancelled before activation diagnostic")
+                    job.phase,job.progress="loading and inspecting native activations",.2
+            candidate,kwargs=activation_runtime_kwargs(record,body)
+            result=runtime_call(activations.inspect_activations,candidate,body.modules,body.token_ids,
+                                max_samples=body.max_samples,ablation=body.ablation.model_dump() if body.ablation else None,
+                                **kwargs)
+            registry.ensure_unchanged(record)
+            if record.get("parent_id"):
+                registry.ensure_unchanged(registry.lookup(record["parent_id"]))
+            return result
+        if body.background:
+            return enqueue(action)
+        with work_lock:
+            return action()
 
     def graph_probe(candidate:Path,options:dict,body:ProbeBody):
         if body.attention_backend!="eager":
@@ -685,6 +788,15 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
         registry.ensure_unchanged(record)
         return _invoke(modelio.tensor_view,Path(record["path"]),name,offset,limit)
 
+    @app.get("/api/models/{model_id}/tensor/diagnostics")
+    def tensor_diagnostics(model_id:str,name:str=Query(min_length=1,max_length=4096),
+                           max_rows:int=Query(default=32,ge=1,le=64),max_cols:int=Query(default=32,ge=1,le=64)):
+        record=registry.lookup(model_id)
+        registry.ensure_unchanged(record)
+        result=_invoke(diagnostics.matrix_diagnostics,Path(record["path"]),name,max_rows,max_cols)
+        registry.ensure_unchanged(record)
+        return result
+
     @app.post("/api/models/{model_id}/plan")
     def plan(model_id: str,body: OperationsBody):
         record=registry.lookup(model_id)
@@ -725,10 +837,7 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                 cfg_path=(source_path if source_path.is_dir() else source_path.parent)/"config.json"
                 if cfg_path.is_file() and not cfg_path.is_symlink() and cfg_path.stat().st_size<=MAX_JSON:
                     shutil.copyfile(cfg_path,folder/"config.json")
-                    for filename in ("generation_config.json","tokenizer.json","tokenizer_config.json",
-                                     "special_tokens_map.json","added_tokens.json","vocab.json","vocab.txt",
-                                     "merges.txt","tokenizer.model","spiece.model","chat_template.jinja",
-                                     "preprocessor_config.json","processor_config.json","video_preprocessor_config.json"):
+                    for filename in ACCESSORIES:
                         accessory=cfg_path.parent/filename
                         if accessory.is_file() and not accessory.is_symlink() and accessory.stat().st_size<=64*1024**2:
                             shutil.copyfile(accessory,folder/filename)
@@ -741,7 +850,8 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             with job_lock:
                 if cancelled():
                     raise InterruptedError("Cancelled before commit")
-                registered=registry.register(new_id,output,inspection,name=body.name,parent_id=model_id,manifest=manifest)
+                registered=registry.register(new_id,output,inspection,name=body.name,parent_id=model_id,manifest=manifest,
+                                             source_revision=source.get("source_revision"))
                 if job:
                     job.result=registered
                     job.status,job.phase,job.progress="complete","complete",1
@@ -813,7 +923,7 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
         source=Path(r["path"])
         if not source.exists():
             _fail(404,"Source checkpoint no longer exists")
-        parts=_allowed_parts(source,manifest=r.get("manifest"))
+        parts=_allowed_parts(source,manifest=r.get("manifest"),bundle_metadata=r.get("bundle_metadata",False))
         if not parts:
             _fail(404,"No downloadable model artifacts")
         # A standalone tensor file can be returned directly. A derivative's manifest
@@ -828,6 +938,7 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             with zipfile.ZipFile(temp,"x",compression=zipfile.ZIP_STORED,allowZip64=True) as archive:
                 for p in parts:
                     archive.write(p,arcname=p.name)
+            registry.ensure_unchanged(r)
         except Exception:
             temp.unlink(missing_ok=True)
             raise

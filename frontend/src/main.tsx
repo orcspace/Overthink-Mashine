@@ -80,6 +80,7 @@ type Page =
   | "compare"
   | "benchmark"
   | "history"
+  | "research"
   | "api";
 const NAV = [
   { id: "workspace", label: "Models", icon: Database },
@@ -89,6 +90,7 @@ const NAV = [
   { id: "compare", label: "Compare", icon: GitCompareArrows },
   { id: "benchmark", label: "Validation", icon: Activity },
   { id: "history", label: "History", icon: History },
+  { id: "research", label: "Research", icon: Microscope },
   { id: "api", label: "Agent API", icon: Terminal },
 ] as const;
 const FmtProgress = (progress: unknown) =>
@@ -103,6 +105,7 @@ const labels: Record<Page, string> = {
   compare: "Checkpoint comparison",
   benchmark: "Validation lab",
   history: "Version history",
+  research: "Research & benchmarks",
   api: "Agent API",
 };
 const endpoint = (id: string, suffix = "") =>
@@ -576,6 +579,8 @@ function App() {
               onImported={openImported}
               onNavigate={changePage}
             />
+          ) : page === "research" ? (
+            <ResearchPage />
           ) : page === "api" ? (
             <ApiPage />
           ) : page === "compare" ? (
@@ -1731,6 +1736,66 @@ function Histogram({ histogram }: { histogram: Dict }) {
     </div>
   );
 }
+function MatrixBars({values,indices,label}:{values:any[];indices:any[];label:string}){
+  const finite=values.filter(v=>typeof v==="number"&&Number.isFinite(v)&&v>=0);
+  if(!values.length||!finite.length)return <div className="visual-empty">No finite {label.toLowerCase()} values reported.</div>;
+  const max=Math.max(...finite,0);
+  return <div role="group" aria-label={label}>
+    <div className="matrix-chart" aria-hidden="true">
+      {values.map((v,i)=><div key={i} title={String(indices[i]??i)+": "+scientific(v)} className={typeof v==="number"&&Number.isFinite(v)?"":"missing"} style={{height:(typeof v==="number"&&Number.isFinite(v)&&max>0?Math.max(0,v/max*100):0)+"%"}}/>)}
+    </div>
+    <div className="matrix-chart-labels"><span>{indices[0]??0}</span><span>max {scientific(max)}</span><span>{indices[indices.length-1]??values.length-1}</span></div>
+    <details className="details"><summary>{label} values ({values.length})</summary><div className="matrix-value-list">{values.map((v,i)=><div key={i}><span>{indices[i]??i}</span><strong>{scientific(v)}</strong></div>)}</div></details>
+  </div>;
+}
+function MatrixDiagnostics({model,tensor}:{model:Model;tensor:Tensor}){
+  const [data,setData]=useState<Dict|null>(null);
+  const [loading,setLoading]=useState(false);
+  const [error,setError]=useState("");
+  const [size,setSize]=useState("32");
+  const generation=useRef(0);
+  useEffect(()=>()=>{generation.current++;},[]);
+  const run=async()=>{
+    const token=++generation.current;
+    setLoading(true);setError("");setData(null);
+    try{
+      const params=new URLSearchParams({name:tensor.name,max_rows:size,max_cols:size});
+      const result=await request(endpoint(model.id,"/tensor/diagnostics?"+params.toString()));
+      if(token===generation.current)setData(result);
+    }catch(e){if(token===generation.current)setError(textError(e));}
+    finally{if(token===generation.current)setLoading(false);}
+  };
+  const enabled=tensor.readable!==false && !/onnx/i.test(model.format) && tensor.shape.every(n=>n>0) && /^(BOOL|F32|F16|BF16|F64|[IU](8|16|32)|Q4_0|Q4_1|Q8_0)$/.test(tensor.dtype);
+  const sampleShape=data?.sampled_shape??data?.sample_shape;
+  const rowRms=arrayOf(data?.row_rms),colRms=arrayOf(data?.col_rms??data?.column_rms);
+  const rowIndices=arrayOf(data?.row_indices),colIndices=arrayOf(data?.col_indices??data?.column_indices);
+  const singular=arrayOf(data?.singular_values);
+  return <section className="visual-card matrix-diagnostics">
+    <div className="matrix-diagnostics-heading"><div><h4>Matrix diagnostics</h4><p className="muted small-text">Deterministic bounded row/column sample · {shapeText(tensor.shape)}</p></div><Chip tone="amber">{tensor.quantized?"Decoded approximation":"Sample scope"}</Chip></div>
+    {enabled?<><div className="matrix-controls"><label className="field"><span>Maximum sampled side</span><select value={size} disabled={loading} onChange={e=>{setSize(e.target.value);setData(null);setError("");}}>{["8","16","32","64"].map(n=><option value={n} key={n}>{n}</option>)}</select></label><button className="button secondary" disabled={loading} onClick={()=>void run()}>{loading?<LoaderCircle size={15} className="spin"/>:<Activity size={15}/>} Analyze matrix</button></div>
+    <p className="muted small-text">RMS and singular spectrum describe the selected submatrix only (or the complete matrix when explicitly reported as full). They are not inference-quality or training conclusions.</p>
+    <InlineError message={error}/>
+    {loading&&<Busy label="Analyzing bounded matrix"/>}
+    {data&&<div className="matrix-result">
+      <div className="sample-status"><span className="tiny-dot"/> Analyzed {shapeText(sampleShape)} · {data.scope==="full"?"complete small matrix":"bounded submatrix"}{data.approximate?" · dequantized":""} <span className="muted">{data.sample_count!==undefined?fmt(data.sample_count)+" values":""}</span></div>
+      {typeof data.bytes_read==="number"&&<p className="muted small-text">{bytes(data.bytes_read)} actual payload read{typeof data.blocks_read==="number"?" · "+fmt(data.blocks_read)+" compressed blocks":""}</p>}
+      <div className="stats-grid matrix-stats">
+        <div><span>Sample effective rank</span><strong>{scientific(data.effective_rank)}</strong></div>
+        <div><span>Sample sparsity</span><strong>{typeof data.sparsity==="number"?fmt(data.sparsity*100,2)+"%":"—"}</strong></div>
+        <div><span>Non-finite values</span><strong>{fmt(data.nonfinite_count)}</strong></div>
+        <div><span>Finite values</span><strong>{fmt(data.finite_count)}</strong></div>
+        <div><span>Zero values</span><strong>{fmt(data.zero_count)}</strong></div>
+        <div><span>Singular values</span><strong>{data.singular_values===null?"Unavailable":fmt(singular.length)}</strong></div>
+      </div>
+      <div className="visual-card"><h4>Sample row RMS</h4><MatrixBars values={rowRms} indices={rowIndices} label="Sample row RMS"/></div>
+      <div className="visual-card"><h4>Sample column RMS</h4><MatrixBars values={colRms} indices={colIndices} label="Sample column RMS"/></div>
+      <div className="visual-card"><h4>Sample singular spectrum</h4>{data.singular_values===null?<p className="muted small-text">Spectrum and effective rank unavailable when the sample contains nonfinite values; no imputation is performed.</p>:<MatrixBars values={singular} indices={singular.map((_,i)=>i+1)} label="Singular values"/>}</div>
+      {arrayOf(data.limitations).length>0&&<div className="callout info"><CircleAlert size={16}/><div>{arrayOf(data.limitations).map((l,i)=><p key={i}>{printValue(l)}</p>)}</div></div>}
+      <details className="details"><summary>Diagnostic response and sample indices</summary><JsonView value={data}/></details>
+    </div>}
+    </>:<p className="muted small-text">Matrix diagnostics supports selected readable numeric encodings including Q4_0/Q4_1/Q8_0. ONNX, complex/float8 and 64-bit integers are unsupported here; metadata or ordinary sampling may remain available.</p>}
+  </section>;
+}
 function TensorPage({
   model,
   selected,
@@ -2083,6 +2148,7 @@ function TensorPage({
                   )}
                 </>
               )}
+              {picked.shape?.length===2 && <MatrixDiagnostics key={model.id+":"+picked.name} model={model} tensor={picked}/>}
             </div>
           ) : (
             <Empty
@@ -3906,6 +3972,8 @@ const API_ROUTES = [
   ["GET", "/api/models/{id}/history", "Read checkpoint lineage."],
   ["GET", "/api/models/{id}/download", "Download model derivative."],
   ["GET", "/api/capabilities", "Discover real supported features."],
+  ["GET", "/api/research", "Read whitelisted repository aggregate research reports."],
+  ["GET", "/api/models/{id}/tensor/diagnostics", "Bounded deterministic rank-2 matrix sample diagnostics."],
   [
     "POST",
     "/api/models/hf-import",
@@ -3921,6 +3989,52 @@ const API_ROUTES = [
   ["GET", "/api/jobs/{id}", "Inspect cancellable background jobs."],
   ["POST", "/api/jobs/{id}/cancel", "Request cancellation before commit."],
 ];
+function ResearchPage(){
+  const [data,setData]=useState<Dict[]>([]);
+  const [busy,setBusy]=useState(true);
+  const [error,setError]=useState("");
+  const [query,setQuery]=useState("");
+  const [filter,setFilter]=useState("all");
+  const [stamp,setStamp]=useState("");
+  const refresh=async()=>{
+    setBusy(true);setError("");
+    try {
+      const response=await request("/api/research");
+      if(!Array.isArray(response?.reports))throw new Error("Research report manifest is unavailable.");
+      setData(response.reports);setStamp(new Date().toLocaleTimeString());
+    }catch(e){setError(textError(e));setData([]);}
+    finally{setBusy(false);}
+  };
+  useEffect(()=>{void refresh();},[]);
+  const matches=data.filter(r=>(filter==="all"||r.status===filter)&&[r.title,r.scope,r.provenance,r.source,...arrayOf(r.metrics).map(m=>m.label)].some(v=>printValue(v).toLowerCase().includes(query.toLowerCase())));
+  const statusLabel=(s:string)=>s==="measured"?"Measured":s==="synthetic"?"Synthetic / simulated":s==="target_unmeasured"?"Target · not measured":"Status not reported";
+  const statusTone=(s:string):"amber"|"green"|"blue"=>s==="measured"?"green":s==="synthetic"?"blue":"amber";
+  const metricValue=(m:Dict)=>typeof m.value==="number"?(m.value!==0&&Math.abs(m.value)<.001?scientific(m.value):fmt(m.value,4)):typeof m.value==="boolean"?(m.value?"Yes":"No"):m.value===null?"Not reported":String(m.value??"Not reported");
+  return <>
+    <SectionTitle eyebrow="EVIDENCE LAB" title="Research & benchmarks" desc="Compare measured engineering evidence, synthetic experiments and unmeasured targets from whitelisted repository reports." actions={<button className="button secondary" onClick={()=>void refresh()} disabled={busy}>{busy?<LoaderCircle size={16} className="spin"/>:<Activity size={16}/>} Refresh reports</button>}/>
+    <div className="metrics">
+      <Metric label="Repository reports" value={busy?"—":fmt(data.length)} icon={Database}/>
+      <Metric label="Measured" value={busy?"—":fmt(data.filter(r=>r.status==="measured").length)} icon={Activity}/>
+      <Metric label="Synthetic / simulated" value={busy?"—":fmt(data.filter(r=>r.status==="synthetic").length)} icon={Microscope}/>
+      <Metric label="Unmeasured targets" value={busy?"—":fmt(data.filter(r=>r.status==="target_unmeasured").length)} icon={Settings2}/>
+    </div>
+    <div className="callout info"><CircleAlert size={17}/><div><strong>Evidence boundaries</strong><p>These results are stored aggregate experiment reports, not a new benchmark run. Compare only like-for-like metrics within the stated scope, hardware and workload. A synthetic experiment or unmeasured target is not evidence of production performance.</p></div></div>
+    <InlineError message={error}/>
+    <section className="panel"><div className="panel-body research-filter">
+      <label className="field"><span>Find a research report</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="V2, compact, quantization, voice..."/></label>
+      <label className="field"><span>Evidence status</span><select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All reports</option><option value="measured">Measured</option><option value="synthetic">Synthetic / simulated</option><option value="target_unmeasured">Target · not measured</option></select></label>
+      <p className="muted small-text" role="status">{stamp?"Last retrieved "+stamp:"No reports loaded"} · {matches.length} shown</p>
+    </div></section>
+    {busy?<Busy label="Reading research reports"/>:matches.length? <div className="research-grid">{matches.map((r,i)=><section className="panel research-card" key={r.id??i}>
+      <div className="panel-head"><div><h3>{printValue(r.title)}</h3><p>{printValue(r.scope)}</p></div><Chip tone={statusTone(r.status)}>{statusLabel(r.status)}</Chip></div>
+      <div className="panel-body">
+        <div className="research-provenance"><span className="small-heading">PROVENANCE</span><p>{printValue(r.provenance)}</p><code>{printValue(r.source)}</code>{r.sha256&&<code>SHA-256: {r.sha256}</code>}</div>
+        {arrayOf(r.metrics).length ? <table className="research-metrics"><thead><tr><th scope="col">Metric / variant</th><th scope="col">Reported value</th></tr></thead><tbody>{arrayOf(r.metrics).map((m,j)=><tr key={j}><td>{printValue(m.label)}</td><td className="mono">{metricValue(m)}{m.value!==null && m.unit?<small> {m.unit}</small>:null}</td></tr>)}</tbody></table>:<div className="visual-empty">{r.status==="target_unmeasured"?"Not measured; no results claimed.":"No aggregate measurements available."}</div>}
+        {!!arrayOf(r.limitations).length&&<details className="details"><summary>Limitations</summary><ul>{arrayOf(r.limitations).map((l,k)=><li key={k}>{printValue(l)}</li>)}</ul></details>}
+      </div>
+    </section>)}</div>:<section className="panel"><Empty icon={Microscope} title={error?"Research reports unavailable":"No matching reports"} detail={error?"The local API did not return a report manifest. No results are shown.":"Change the search or evidence filter."}/></section>}
+  </>;
+}
 function ApiPage() {
   const [data, setData] = useState<Dict | null>(null);
   const [error, setError] = useState("");

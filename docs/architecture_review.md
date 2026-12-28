@@ -184,3 +184,52 @@ pruning и KL distillation при сохранении глубины; их ма
 `experiments/heterogeneous_ffn_probe.py` и
 `experiments/sequential_switchback_probe.py`. Качество оценивается
 отдельно, Full исходные веса остаются заморожены.
+
+Для неоднородной ширины с бюджетом Σ w_i = 22×2688 номинальный
+Fast остаётся 691,837,760 text params. Если f средних слоёв получили
+исходную ширину 3584 и их native MLP используется без второго down,
+stored text = 812,948,288 − 3,670,016 × f. Уменьшение stored params
+не является автоматическим ускорением: width choices кратны 448/64,
+но не все кратны 128; нужны совместимые quantized kernels и замеры.
+Не вводим token-level width switching в релиз. Выбор режима безопасно
+делать на новом turn/session state либо с bounded replay; при малом
+реальном выигрыше сохраняем dense+reflex baseline и оставляем Switchback
+экспериментом, а не усложняем production ради красивого счёта параметров.
+
+### Реальный dev-only heterogeneous budget (22 layers)
+
+Отчёт `experiments/real_heterogeneous_ffn_report.json`: одинаковый
+суммарный width 59,136. Поиск среди 5 разрешённых ширин выбрал
+3584 для 1–9, 15–16 и 1792 для 10–14, 17–22. Dev proxy —
+средняя ошибка восстановления MLP output, нормализованная на
+teacher postlayer norm, среди кандидатов с заранее выбранным
+по MLP-relative dev loss lambda. 0.10000 (uniform) → 0.05251
+(heterogeneous), −47.5%. Это **локальный surrogate**, не общая
+точность. Uniform path был восстановлен в исходную модель до
+второго сравнения; max absolute logit delta = 0.0, 4/4 parity.
+
+При одинаковом actual числе text params 691,837,760 heterogeneous
+на двух контрольных фразах дал mixed результат: четыре RMS
+uniform 0.559/0.562/0.666/0.739 → heterogeneous 0.596/0.473/0.673/0.406;
+максимальный logit drift вырос 4.813→7.079. Prefill argmax EN
+100%→87.5%, RU 88.9%→88.9%, cached top-1 100%→100% обеих фраз.
+Обе compact конфигурации не прошли strict allclose. Нельзя объявлять
+неоднородное распределение победителем; local dev proxy может быть
+неадекватным для накопленной ошибки модели. Dev-selected heterogeneous
+используем как заранее определённый следующий learning candidate.
+В Switchback-варианте он хранит 772,578,112 text params при том же
+691,837,760 nominal active Fast; 11 full middle MLP не требуют
+отдельного fast down. Full до обучения прошёл 4/4 сравнения,
+max delta 2.38e-5.
+
+### Измеренный native cache
+
+В официальном checkpoint при FP32 CPU, batch=1, 8 tokens:
+18 conv states формы [1,6144,4] =1,769,472 bytes суммарно,
+18 recurrent states [1,16,128,128] =18,874,368 bytes,
+6 K и 6 V [1,2,8,256] =196,608 bytes суммарно.
+Total 20,840,448 bytes (unique underlying tensor storage совпадает).
+После 9-го cached token K/V увеличились на 24,576 bytes, total
+20,865,024; GDN conv/recurrent формы и размеры неизменны.
+Это размер измеренных dtype/state tensors, а не весь runtime RAM,
+не quantized weights и не GPU allocator reservation.

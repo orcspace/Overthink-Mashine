@@ -7,6 +7,20 @@ from experiments import compact_native_probe as probe
 
 
 class CompactNativeCalibrationTests(unittest.TestCase):
+    def test_source_fingerprint_only_known_inputs(self):
+        import tempfile,hashlib
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/"model.safetensors").write_bytes(b"weights")
+            (root/"config.json").write_text("{}")
+            (root/"tokenizer.json").write_text("{}")
+            (root/"private.txt").write_text("irrelevant")
+            found=probe.source_fingerprint(root)
+            self.assertEqual([x["name"] for x in found],["config.json","model.safetensors","tokenizer.json"])
+            self.assertEqual(found[1]["sha256"],hashlib.sha256(b"weights").hexdigest())
+            self.assertNotIn(directory,str(found))
+
     def test_dev_selection_uses_declared_candidates(self):
         rng=np.random.default_rng(81)
         down=rng.normal(size=(5,16)).astype(np.float32)

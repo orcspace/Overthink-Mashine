@@ -1,0 +1,23 @@
+{
+  "predeclared": true,
+  "purpose": "Nine-tool finite grammar scope/name/typed argument proposal gate, separately authored after previous final holdout outcomes, not tuned using their sentences.",
+  "source_sha256": {
+    "schema_proposal_gate.py": "fcc8b7dc79f7f80707ac8c03b6a19cfdd15c0c77b59cf66601cc8fc5ec2eb918",
+    "schema_gate_evaluate.py": "aea8a130c89f4898335ad2a93ffa5c286969701db51f7faea61ad542c658cc91",
+    "generate_schema_gate_dev.py": "349bf484e2f15fcc9c4ec6107ad8ebd6b964541c0237aeefd637c41f5da88987",
+    "schema_gate_dev.jsonl": "3d9e339dce7f40de9075a223073ab92041d93b0bd50c2425b43a6facdff2c5aa",
+    "reflex_dev.jsonl": "38d964b2ab1b8a4f07adb328a154c5021a7bb6dceb6ddbf59c48b6d8100537b2",
+    "relay_tools.json": "f46883e47501d0444a310386c28a42d5d8e68106e8085fe02fb4fcb72090bd09",
+    "reflex_argument_binder.py": "be671e1cda3cddb5e49caa54c5280e9bf0fd253ee529d64a3866aa16e694b7f6",
+    "evaluate_relay.py": "c8a1f3f62f9f90c7eff26b0f19e7c21a7b3547553f51e1e9a1d65574096418e0",
+    "reflex_benchmark.py": "30601f425d271f12bead61f5627a3aff8abcbe1c895050ed96bdd4572a3bbd1d",
+    "reflex_training.jsonl": "dfa35d0408e6f0088ae3153ef9c0c1244ef2b3374b65fd5a8e5479d849aad250",
+    "reflex_expanded_training.jsonl": "835f88c033aace8a26eaa03ea3e903e04494c472905460cc46aa1d2d43ccd81e"
+  },
+  "allowed_development": "Existing training/dev schemas and newly independently authored 84 synthetic dev rows (36 TOOL exact,48 non-tool); previous original98 and independent108 not used for rule development or calibration. No model inference or fitted thresholds.",
+  "gate": "Final fresh single-user turn, no multi-turn/prior tool context; reject leading negation/correction/hypothetical, invalid controls; anchored grammar known catalogue and exactly one typed candidate. Candidate optional but blind standalone scan all nine; no model confidence/authorization.",
+  "payload": "Closed schemas and bounds; explicit delimiter/quotes or constrained titles/city/path; no unescaped repeated quote delimiter or extra command chain; unknown/missing values abstain, no freeform repair. Unquoted final .!? serves command delimiter, quoted punctuation literal; unknown Russian inflection abstains. Portable relative file paths only.",
+  "evaluation": "Freeze source and protocol hashes before independent author reveals new holdout. Verify supplied fixture SHA, no expected labels/category used in gate, score exact tool+all typed args, wrong proposals, coverage, fallback, non-tool and expected HANDOFF false proposal rate, by language/category/tool, Wilson 95% descriptive interval. Do not modify rules after blind evaluation. Old98/new108 if subsequently examined are exploratory only, not tuning.",
+  "overlap": "Report normalized exact text-hash overlap between blind and training/dev; no text surfaced. Exact overlap does not imply independence. Preserve blind set; if overlap present report count and interpret accordingly.",
+  "limitations": "Synthetic grammar coverage is deliberately narrow and can still misparse semantically unsupported user text. No actual execution or permissions, stage metadata assumed trusted from application. No ASR/TTS/general semantic scope or real tool broker. Wilson intervals are sample descriptions, not deployment risk bounds."
+}

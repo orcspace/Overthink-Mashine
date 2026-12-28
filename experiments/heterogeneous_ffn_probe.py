@@ -103,7 +103,7 @@ def run(model,tokenizer,widths=(1792,2240,2688,3136,3584),uniform_width=2688,rep
             "heterogeneous_cost":choice["cost"]/len(layers),
             "per_layer_development_costs":details,"train_rows":len(train[1][0]),
             "development_rows":len(dev[1][0]),"eval_prompts":compact.FIXED_EVAL_PROMPTS,
-            "objective":"Sum development-only MLP output residual normalized by actual teacher post-layer hidden norm; additive local proxy, not logit sensitivity.",
+            "objective":"Sum development-only MLP output residual normalized by actual teacher post-layer hidden norm, among width-specific lambda candidates selected by MLP-relative development error; restricted-candidate additive local proxy, not jointly optimized lambda or logit sensitivity.",
             "limits":"Dev-only additive layer-local reconstruction proxy; cannot establish end-to-end quality. Model selection fixed prior to heldout probes. Uniform uses packed Switchback fast while heterogeneous is physically shrunk; timings are diagnostic, not an apples-to-apples implementation comparison."}
     # Evaluate uniform width with exact full restoration before heterogeneous path.
     uniform_masks={}
@@ -151,11 +151,13 @@ def main():
     from transformers import AutoTokenizer
     from threadpoolctl import threadpool_limits
     torch.set_num_threads(a.threads)
+    fingerprint=compact.source_fingerprint(a.model)
     with threadpool_limits(limits=a.threads,user_api="blas"):
         model,_=runtime.load_runtime(a.model,device="cpu",dtype="float32")
         tok=AutoTokenizer.from_pretrained(str(a.model),local_files_only=True,trust_remote_code=False)
         r=run(model,tok,repeats=a.repeats)
-        r.update({"revision":a.revision,"dtype":"float32","device":"cpu","threads":a.threads})
+        r.update({"revision":a.revision,"revision_basis":"Caller-supplied pin; local file digests identify loaded bytes",
+                  "source_files":fingerprint,"dtype":"float32","device":"cpu","threads":a.threads})
         a.report.write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
         print("REPORT",a.report,flush=True)
 

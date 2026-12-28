@@ -18,6 +18,8 @@ from typing import Iterable, Any
 
 import numpy as np
 
+from .path_policy import portable_component
+
 
 MiB = 1024 ** 2
 MAX_HEADER = 100 * MiB
@@ -78,12 +80,22 @@ def _strict_pairs(items):
     return result
 
 
+def _finite_json_float(value: str):
+    number=float(value)
+    if not math.isfinite(number):
+        raise ModelFormatError("JSON floating-point value is not finite")
+    return number
+
+
 def _json_bytes(buffer: bytes):
     try:
         return json.loads(buffer, object_pairs_hook=_strict_pairs,
+                          parse_float=_finite_json_float,
                           parse_constant=lambda value: (_ for _ in ()).throw(
                               ModelFormatError(f"Invalid JSON constant: {value}")))
-    except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+    except ModelFormatError:
+        raise
+    except (UnicodeError, ValueError, RecursionError) as exc:
         raise ModelFormatError("Malformed JSON header") from exc
 
 
@@ -117,8 +129,7 @@ def _shape(shape):
 
 def _safe_member(directory: Path, name: str) -> Path:
     """Only direct regular shard files inside selected directory, no escape."""
-    if (not isinstance(name, str) or not name or Path(name).name != name
-            or "/" in name or "\\" in name or name in {".", ".."}):
+    if (not portable_component(name) or Path(name).name != name):
         raise ModelFormatError("Invalid checkpoint shard path")
     candidate = directory / name
     resolved = candidate.resolve(strict=True)
@@ -287,6 +298,8 @@ def _gguf(path: Path):
         type_info = GGUF_TYPES.get(ggtype)
         if type_info is None:
             dtype, nbytes, exact = f"GGML_{ggtype}", next_offset - start, False
+            if params and nbytes == 0:
+                raise ModelFormatError(f"Unknown GGUF tensor has no byte span: {name}")
             readable = False
             quantized = True
             block = block_bytes = None
@@ -707,9 +720,11 @@ def encode_tensor(array, dtype: str) -> bytes:
 
 
 def write_safetensors(path: str | Path, tensors: Iterable[tuple[str,str,list[int],Any]],
-                      metadata: dict[str,str] | None = None):
+                      metadata: dict[str,str] | None = None, *, publication_identity: bool = False):
     """Write a new file, accepting streamed chunks. No overwrite, no pickle."""
     out = Path(path).expanduser()
+    if not portable_component(out.name):
+        raise ModelFormatError("Unsafe portable output filename")
     if out.exists() or out.is_symlink():
         raise FileExistsError(f"Refusing to overwrite: {out}")
     parent = out.parent.resolve(strict=True)
@@ -761,8 +776,9 @@ def write_safetensors(path: str | Path, tensors: Iterable[tuple[str,str,list[int
             os.fsync(final.fileno())
         # Hardlink is atomic and fails if someone creates the destination while
         # the transaction is being prepared. Temp and destination share a FS.
+        st = final_path.lstat()
         os.link(final_path, out)
-        return out
+        return (out,(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)) if publication_identity else out
     finally:
         for temp in (payload_path, final_path):
             if temp:

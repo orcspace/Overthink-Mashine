@@ -1,0 +1,251 @@
+"""Read-only curated aggregate benchmark view; never a general report file API."""
+from __future__ import annotations
+import hashlib
+import json
+import math
+from pathlib import Path
+from dataclasses import dataclass
+
+_REPO=Path(__file__).resolve().parents[1]
+_MAX_REPORT_BYTES=8*1024*1024
+
+@dataclass(frozen=True)
+class Report:
+    id: str
+    title: str
+    source: str
+    status: str
+    scope: str
+    provenance: str
+    limitations: tuple[str,...]
+    fields: tuple[tuple[str,str,str],...]
+
+def m(label,path,unit=""):
+    return label,path,unit
+
+REPORTS=(
+ Report("inspection","Real model inspection","benchmarks/reports/real_inspection_bench.json","measured",
+        "Pinned Qwen checkpoint metadata and bounded tensor read on CPU.",
+        "Actual local checkpoint; 30 warm samples.",("Not model inference or GPU latency.",),(
+        m("Stored parameters","params"),m("Tensors","tensor_count"),
+        m("Warm inspection p50","warm_inspect_ms.p50","ms"),m("Warm inspection p95","warm_inspect_ms.p95","ms"),
+        m("256-value view p50","bounded_256_tensor_view_ms.p50","ms"),m("256-value view p95","bounded_256_tensor_view_ms.p95","ms"))),
+ Report("matrix_sample","Real checkpoint bounded matrix diagnostics","experiments/real_matrix_diagnostics_report.json","measured",
+        "Actual API sample of pinned Qwen layer-11 gate matrix.",
+        "Deterministic 64×64 BF16 grid; single local CPU API call.",("Spectrum/effective rank is only for sampled matrix; no inference speed or global rank claim.",),(
+        m("Sampled values","sample_count"),m("Bytes read","bytes_read","bytes"),m("Full tensor bytes","full_tensor_bytes","bytes"),
+        m("Sample effective rank","effective_rank"),m("Nonfinite count","nonfinite_count"),
+        m("Single API wall time","api_elapsed_ms","ms"))),
+ Report("phaseweave","PhaseWeave 16/8 full-model conversion","experiments/qwen35_phaseweave_real_report.json","measured",
+        "Pinned Qwen, native CPU FP32, 22 middle FFNs converted; sampled numerical parity.",
+        "Real checkpoint, two diagnostic prompts and cache probes.",("No end-to-end task quality or GPU speed measured.","Reduced group routes not parity-preserving."),(
+        m("Full native loaded parameters","baseline.loaded_parameter_count"),
+        m("Converted loaded parameters","final_22.loaded_parameter_count"),m("Parity gate","final_22.passed"),
+        m("Parity checks","final_22.check_count"),m("Max absolute logit delta","final_22.max_abs"),
+        m("Dense p50","baseline.timing.p50_ms","ms"),m("Converted p50","final_22.timing.p50_ms","ms"),
+        m("6 active groups parity","experimental_drop_to_6.passed"),m("4 active groups parity","experimental_drop_to_4.passed"))),
+ Report("full98_generation","Qwen prompt-only generation baseline (98 cases)","experiments/qwen35_full98_baseline_report.json","measured",
+        "Actual native CPU prompt-only generation; synthetic routing fixture.",
+        "98/98 synthetic cases; not a blind final holdout.",("No real tools; bounded generation and mixed CPU latency, not voice timing or production accuracy.",),(
+        m("Predicted cases","metrics.predicted"),m("Decision accuracy","metrics.decision_accuracy_pct","%"),
+        m("Exact action accuracy","metrics.exact_action_accuracy_pct","%"),m("Valid schema","metrics.valid_schema_pct","%"),
+        m("Typed argument accuracy","metrics.typed_argument_accuracy_pct","%"),
+        m("No-tool false positives","metrics.no_tool_false_positives"),m("No-tool cases","metrics.no_tool_cases"),
+        m("CPU generation p50","latency.p50_ms","ms"),m("CPU generation p95","latency.p95_ms","ms"))),
+ Report("phaseweave_routing","PhaseWeave routing comparison (18 cases)","experiments/qwen35_phaseweave_routing_report.json","measured",
+        "Actual native CPU generation comparison on small synthetic routing subset.",
+        "Same 18 selected cases across four variants.",("No real tools; not a blind final holdout. Small subset, CPU generation only.",),tuple(
+        field for key,label in (("dense","Dense"),("all8","All eight groups"),("drop6","Six groups"),("drop4","Four groups")) for field in (
+            m(label+" exact action","variants."+key+".metrics.exact_action_accuracy_pct","%"),
+            m(label+" valid schema","variants."+key+".metrics.valid_schema_pct","%"),
+            m(label+" p50","variants."+key+".latency.p50_ms","ms")))),
+ Report("api_grouped","Actual grouped FFN export","experiments/qwen35_actual_api_export.json","measured",
+        "Actual API checkpoint derivative; original source retained.",
+        "Real Qwen, one grouped native FFN.",("Serialized tensor counts are not active inference parameters.",),(
+        m("Source parameters","source_parameters"),m("Derivative parameters","derivative_parameters"),
+        m("Source tensors","source_tensors"),m("Derivative tensors","derivative_tensors"),m("Source unchanged","source_unchanged"),
+        m("Export time","elapsed_seconds","s"))),
+ Report("api_grouped_runtime","Grouped export native cache validation","experiments/qwen35_api_export_runtime_validation.json","measured",
+        "Real exported Qwen derivative, fixed native CPU logit checks.",
+        "Actual API-generated derivative.",("Parity only for sampled input IDs.",),(
+        m("Parity gate","passed"),m("Checks","check_count"),m("Max absolute logit delta","max_abs"))),
+ Report("api_layer_drop","Actual graph surgery: one decoder layer drop","experiments/real_graph_api_export.json","measured",
+        "Real pinned Qwen API layer-drop; exhaustive remapped tensor-byte verification.",
+        "Actual safetensors derivative; 24→23 native layer proposal.",("No parity expected after structural edits; runtime validation is separate.",),(
+        m("Original layers","source_count"),m("Derivative layers","final_count"),m("Parameters removed","removed_parameters"),
+        m("Original parameters","source_parameters"),m("Derivative parameters","derivative_parameters"),
+        m("Verified tensor payloads","verified_tensor_count"),m("Exact all remapped bytes","all_remapped_tensor_payloads_exact"),
+        m("Source unchanged","source_unchanged"),m("Apply time","apply_seconds","s"))),
+ Report("switchback_native","Native C2688 / Switchback","experiments/real_compact_native_report.json","measured",
+        "Real pinned Qwen 22 middle FFNs; full and fast CPU diagnostics.",
+        "Train-only salience, dev-selected refit; fixed diagnostic prompts.",("Fast branch not parity preserving; no speedup versus original guaranteed.",),(
+        m("Dense text parameters","baseline.text_unique"),m("Switchback stored text parameters","switchback.stored_counts.text_unique"),
+        m("Fast nominal active text","switchback.nominal_fast_active_text"),m("Full parity","switchback.full_vs_baseline.passed"),
+        m("Full max logit delta","switchback.full_vs_baseline.max_abs"),m("Dense p50","baseline.timing.p50_ms","ms"),
+        m("Switchback full p50","switchback.interleaved_warm_timing.full.p50_ms","ms"),
+        m("Switchback fast p50","switchback.interleaved_warm_timing.fast.p50_ms","ms"),
+        m("Compact text parameters","narrow_counts.text_unique"),m("Compact no-refit parity","no_refit.passed"),
+        m("Compact dev refit parity","dev_selected_ridge.passed"))),
+ Report("quantization_reference","Qwen layer INT8 / INT4 diagnostic","experiments/real_quantization_report.json","measured",
+        "Actual captured layer weights, NumPy float32 reconstructed computation.",
+        "126 train / 47 heldout activation rows, BF16 source, actual packed reference.",("No native quantized kernel, model quality, GGUF or inference speed claim.",),tuple(
+        field for i,title in enumerate(("Full BF16","Full INT8","Full INT4 group32","Full INT4 group64","Compact BF16","Compact INT8","Compact INT4 group32","Compact INT4 group64")) for field in (
+            m(title+" representation","variants."+str(i)+".representation_bytes","bytes"),
+            m(title+" mean relative FFN residual","variants."+str(i)+".vs_full_bf16_reference.mean","ratio"),
+            m(title+" p95 relative FFN residual","variants."+str(i)+".vs_full_bf16_reference.p95","ratio")))),
+ Report("reflex6","Frozen Qwen Reflex6","benchmarks/reports/frozen_qwen_reflex.json","measured",
+        "Native frozen Qwen prefix classifier, synthetic EN/RU decision fixture, CPU.",
+        "Training/development/heldout disjoint; depth selected on dev only.",("Decision-only; no actual action authorization or voice timing.","Small synthetic fixture."),(
+        m("Train rows","training_rows"),m("Dev rows","development_rows"),m("Heldout rows","heldout_rows"),
+        m("Selected depth","selected_depth_on_dev_only"),m("Decision accuracy","heads.6.heldout.metrics.decision_accuracy_pct","%"),
+        m("TOOL precision","heads.6.heldout.metrics.tool_precision_pct","%"),
+        m("TOOL recall","heads.6.heldout.metrics.tool_recall_pct","%"),
+        m("Non-tool false positives","heads.6.heldout.metrics.non_tool_false_positives"),
+        m("Abstention","heads.6.heldout.metrics.abstention_pct","%"),
+        m("Depth 6 p50","standalone_latency_probes.6.p50_ms","ms"),m("Depth 6 p95","standalone_latency_probes.6.p95_ms","ms"),
+        m("Depth 24 p50","standalone_latency_probes.24.p50_ms","ms"),m("Depth 24 p95","standalone_latency_probes.24.p95_ms","ms"))),
+ Report("reflex_joint_native","Frozen Reflex decision, tool name and typed binder","benchmarks/reports/frozen_qwen_reflex_joint.json","measured",
+        "Actual frozen native Qwen decision/tool retrieval plus conservative grammar on synthetic cases.",
+        "Heldout decision and tool name; grammar proposal is separate.",("No real tool execution or production authorization.",),(
+        m("Raw tool name accuracy","selected_tool_retrieval_head.heldout.gold_tool_raw_name_accuracy_pct","%"),
+        m("Decision + name exact","selected_tool_retrieval_head.heldout.decision_and_name_exact"),
+        m("Decision + name wrong","selected_tool_retrieval_head.heldout.decision_and_name_wrong_proposals"),
+        m("Decision + name gold coverage","selected_tool_retrieval_head.heldout.decision_and_name_gold_coverage_pct","%"),
+        m("Typed binder exact","selected_tool_retrieval_head.heldout.typed_candidate_binder_exact"),
+        m("Typed binder wrong","selected_tool_retrieval_head.heldout.typed_candidate_binder_wrong"),
+        m("Typed binder gold coverage","selected_tool_retrieval_head.heldout.typed_candidate_binder_gold_coverage_pct","%"))),
+ Report("structural_guard","Dense generation structural guard","benchmarks/reports/dense_full98_structural_guard.json","synthetic",
+        "Inert application-side structural gate on dense 98-case predictions.",
+        "Post-hoc synthetic fixture diagnostic; policy does not execute tools.",("Remaining candidates are not authorization; semantic errors can survive.",),(
+        m("Raw tool proposals","metrics.raw_tool_proposals"),m("Raw wrong proposals","metrics.raw_wrong_proposals"),
+        m("Blocked wrong proposals","metrics.blocked_wrong_proposals"),m("Blocked exact proposals","metrics.blocked_exact_proposals"),
+        m("Remaining candidates","metrics.remaining_tool_candidates"),m("Remaining exact","metrics.remaining_exact_candidates"),
+        m("Remaining wrong","metrics.remaining_wrong_candidates"),m("Remaining non-tool false","metrics.remaining_non_tool_false_candidates"))),
+ Report("reflex_v2","Independent Reflex holdout V2","benchmarks/reports/frozen_qwen_reflex_expanded.json","measured",
+        "Native frozen Qwen classifier on independently authored synthetic holdout.",
+        "108 new synthetic cases (40 gold TOOL, 68 non-TOOL); development-only variant selection chose expanded training.",("Synthetic prompts; no real tool execution. Decision/tool name proposals still contain false positives, typed binder accepted none on the independent holdout.",),tuple(
+        field for variant,title in (("small_original_only","Original training"),("expanded_new_only","Expanded training"))
+        for field in (m(title+" decision accuracy","variants."+variant+".independent_holdout.decision.metrics.decision_accuracy_pct","%"),
+                      m(title+" TOOL precision","variants."+variant+".independent_holdout.decision.metrics.tool_precision_pct","%"),
+                      m(title+" TOOL recall","variants."+variant+".independent_holdout.decision.metrics.tool_recall_pct","%"),
+                      m(title+" correct TOOL decisions","variants."+variant+".independent_holdout.decision.metrics.correct_tool_decisions"),
+                      m(title+" non-tool false positives","variants."+variant+".independent_holdout.decision.metrics.non_tool_false_positives"),
+                      m(title+" false positive TOOL rate","variants."+variant+".independent_holdout.decision.metrics.false_positive_tool_pct","%"),
+                      m(title+" raw tool name accuracy","variants."+variant+".independent_holdout.tool_retrieval_and_binder.gold_tool_raw_name_accuracy_pct","%"),
+                      m(title+" joint decision/name exact","variants."+variant+".independent_holdout.tool_retrieval_and_binder.decision_and_name_exact"),
+                      m(title+" joint decision/name wrong","variants."+variant+".independent_holdout.tool_retrieval_and_binder.decision_and_name_wrong_proposals"),
+                      m(title+" typed proposals","variants."+variant+".independent_holdout.tool_retrieval_and_binder.typed_candidate_binder_proposals")))),
+ Report("typed_binder","Abstaining argument grammar","benchmarks/reports/reflex_argument_binder_heldout.json","synthetic",
+        "Four synthetic tool schemas; always-TOOL stress test, no execution.",
+        "Frozen finite grammar tested against 98 heldout cases.",("Low coverage; no general semantic or production safety claim.",),(
+        m("Heldout cases","metrics.cases"),m("Supported gold cases","metrics.supported_gold_tool_cases"),
+        m("Exact proposals","metrics.exact"),m("Wrong proposals","metrics.invalid_or_false_candidates"),
+        m("Coverage","metrics.coverage_pct","%"),m("Exact precision","metrics.exact_precision_pct","%"),
+        m("Grammar p50","latency_us.p50","µs"),m("Grammar p95","latency_us.p95","µs"))),
+ Report("joint_gate","Joint lexical and typed argument proposal","benchmarks/reports/reflex_joint_gate.json","synthetic",
+        "Existing dev-calibrated lexical TOOL gate AND one exact typed grammar candidate.",
+        "Unchanged heldout fixture; no threshold changes.",("No actual execution; fallback cases remain necessary.",),(
+        m("Gold tool cases","variants.dev_calibrated.gold_tool_cases"),m("Exact proposals","variants.dev_calibrated.exact_proposals"),
+        m("Wrong proposals","variants.dev_calibrated.wrong_proposals"),m("Fallback","variants.dev_calibrated.fallback_cases"),
+        m("Coverage","variants.dev_calibrated.gold_tool_coverage_pct","%"),
+        m("Exact precision","variants.dev_calibrated.exact_precision_pct","%"))),
+ Report("turn_controller","Voice transactional state controller","experiments/relay_turn_bench_report.json","synthetic",
+        "Python state machine overhead, synthetic complete transitions on CPU.",
+        "5,000 warmed synthetic turn transitions.",("No actual audio, ASR, LLM, TTS or external action.",),(
+        m("Repetitions","repetitions"),m("p50 state overhead","p50","µs"),m("p95 state overhead","p95","µs"))),
+ Report("voice_tts_component","Flite TTS component","benchmarks/reports/voice_flite_component.json","measured",
+        "Actual offline CPU English whole-waveform synthesis, not streaming.",
+        "Flite in-process and FFmpeg subprocess; 30 warm samples.",("No ASR, LLM, actual speaker playback, Russian quality or end-to-end voice latency.",),(
+        m("Resident waveform ready p50","resident.summary.whole_waveform_ready_ms.p50","ms"),
+        m("Resident waveform ready p95","resident.summary.whole_waveform_ready_ms.p95","ms"),
+        m("Subprocess first PCM pipe p50","cold_subprocess.summary.first_pcm_pipe_ms.p50","ms"),
+        m("Subprocess first PCM pipe p95","cold_subprocess.summary.first_pcm_pipe_ms.p95","ms"))),
+ Report("voice_trace","Voice trace protocol fixture","benchmarks/reports/voice_trace_fixture_report.json","synthetic",
+        "Simulated timestamps, no physical microphone or playback.",
+        "Deterministic trace replay.",("Numbers demonstrate instrumentation only; do not represent real voice latency.",),(
+        m("Synthetic turns","groups.0.turn_count"),m("Synthetic interrupted","groups.0.interrupted"),
+        m("Synthetic stale PCM events","groups.0.stale_pcm_events"),
+        m("Synthetic speech-end to playback p50","groups.0.metrics.speech_end_to_first_meaningful_playback_ms.p50_ms","ms"))),
+ Report("native_int8","Native CPU INT8 FFN","experiments/native_int8_ffn_report.json","measured",
+        "Real PyTorch CPU dynamic per-channel INT8 FFN, preserving widths.",
+        "Pinned local Qwen, fixed synthetic diagnostic prompts.",("Not GPU or deployable GGUF. Weight representation bytes are not packed-runtime RAM.","Final token numerical diagnostics, not task accuracy."),(
+        m("Converted projections","surgery.converted_projections"),m("Quantized logical representation","quantized_logical_weight_repr_bytes","bytes"),
+        m("Dense prefill p50","baseline.prefill.p50_ms","ms"),m("Dense prefill p95","baseline.prefill.p95_ms","ms"),
+        m("INT8 prefill p50","candidate.prefill.p50_ms","ms"),m("INT8 prefill p95","candidate.prefill.p95_ms","ms"),
+        m("Dense decode p50","baseline.cached_decode.p50_ms","ms"),m("INT8 decode p50","candidate.cached_decode.p50_ms","ms"),
+        m("Top1 agreement","numerical_comparison.top1_agreement","ratio"),m("Mean relative logit L2","numerical_comparison.mean_relative_l2","ratio"))),
+ Report("native_graph_runtime","Actual layer-drop native runtime validation","experiments/real_graph_api_runtime_report.json","measured",
+        "Actual Qwen graph derivative, native CPU prefill/cached vs fresh validation.",
+        "Fixed benign synthetic token IDs, candidate-only consistency.",("No parity with original after structural edits; no quality claim.",),(
+        m("Native layers","layer_count"),m("Cache checks","check_count"),m("Cache gate","passed"),m("Maximum absolute logit delta","max_abs"))),
+ Report("heterogeneous_ffn","Heterogeneous FFN budgets","experiments/real_heterogeneous_ffn_report.json","measured",
+        "Real native Qwen width allocation under a matched parameter budget.",
+        "Development-only layer-local allocation, heldout diagnostic probes.",("Not end-to-end task quality. Timings can reflect distinct implementations.",),(
+        m("Uniform width","uniform_width"),m("Sum allocated width","sum_width"),m("Uniform dev proxy cost","uniform_cost","ratio"),
+        m("Heterogeneous dev proxy cost","heterogeneous_cost","ratio"),m("Matched budget","matched_budget_verified"),
+        m("Uniform max logit delta","uniform_refit.max_abs"),m("Heterogeneous max logit delta","heterogeneous_refit.max_abs"))),
+ Report("sequential_switchback","Sequential Switchback calibration and distillation","experiments/real_sequential_switchback_report.json","measured",
+        "Actual local native Qwen Fast adapters with frozen Full route.",
+        "Teacher/student calibration and development-selected training.",("Partial reporting possible while running; no unmeasured quality/latency claims.",),(
+        m("Teacher-only max logit delta","teacher_only_refit.max_abs"),m("Student-aware max logit delta","student_aware_refit.max_abs"),
+        m("Distilled Fast max logit delta","distilled_fast.max_abs"),m("Full parity after training","full_after.passed"),
+        m("Frozen Full exact bytes","frozen_full_exact_bytes_match"))),
+ Report("target_voice","Target-device end-to-end voice","docs/FINAL_ARCHITECTURE_RU.md","target_unmeasured",
+        "RTX 3070 / Apple Silicon end-to-end microphone-to-meaningful-audio.",
+        "Target only; no measured hardware benchmark yet.",("No results; requires microphone, ASR, model, TTS and playback on target hardware.",),()),
+)
+
+def _fixed_report_bytes(path):
+    # Filename is code-owned, never user input. Reject symlinks in all path
+    # components and resolve within repo, preventing accidental external reads.
+    p=_REPO
+    for part in Path(path).parts:
+        if part in ("..",".") or not part:raise ValueError("Invalid report declaration")
+        p=p/part
+        if p.is_symlink():raise ValueError("Report symlink rejected")
+    if not p.is_file() or _REPO not in p.resolve().parents:
+        raise ValueError("Report unavailable")
+    if p.stat().st_size>_MAX_REPORT_BYTES:raise ValueError("Report exceeds size limit")
+    with p.open("rb") as f: raw=f.read(_MAX_REPORT_BYTES+1)
+    if len(raw)>_MAX_REPORT_BYTES:raise ValueError("Report exceeds size limit")
+    return raw
+
+def _metric(data,path):
+    obj=data
+    for part in path.split("."):
+        if isinstance(obj,dict):obj=obj[part]
+        elif isinstance(obj,list) and part.isdecimal():obj=obj[int(part)]
+        else:raise ValueError("Invalid metric declaration")
+    # Only bounded numbers/bool/null; do not forward any raw source strings,
+    # paths, arbitrary prompt text, predictions, IDs or nested objects.
+    if obj is None or type(obj) is bool:return obj
+    if type(obj) is int and abs(obj)<2**63:return obj
+    if type(obj) is float and math.isfinite(obj):return obj
+    raise ValueError("Non-scalar report value")
+
+def list_research():
+    reports=[]
+    for report in REPORTS:
+        item={"id":report.id,"title":report.title,"source":report.source,"status":report.status,
+              "scope":report.scope,"provenance":report.provenance,"limitations":list(report.limitations),"sha256":None,"metrics":[]}
+        if report.status!="target_unmeasured":
+            try:
+                raw=_fixed_report_bytes(report.source)
+                obj=json.loads(raw)
+                item["sha256"]=hashlib.sha256(raw).hexdigest()
+                for label,path,unit in report.fields:
+                    try:
+                        value=_metric(obj,path)
+                    except (KeyError,IndexError,TypeError,ValueError):
+                        continue  # incomplete report: never invent missing values
+                    metric={"label":label,"value":value}
+                    if unit:metric["unit"]=unit
+                    item["metrics"].append(metric)
+                if not item["metrics"]:raise ValueError("No approved metrics")
+            except (OSError,ValueError,TypeError):
+                item["status"]="target_unmeasured"
+                item["sha256"]=None
+                item["metrics"]=[]
+                item["limitations"].append("Aggregate report not available; no measurement displayed.")
+        reports.append(item)
+    return {"reports":reports}

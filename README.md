@@ -134,6 +134,6 @@ The benchmark `python -m benchmarks.inspect_checkpoint SOURCE TENSOR --revision 
 
 ![Lumi Relay Switchback research architecture](docs/switchback.svg)
 
-[GGUF quantized inspection limits](docs/gguf-quantized-inspection.md).
+[GGUF quantized inspection limits](docs/gguf-quantized-inspection.md). [Matrix diagnostics: deterministic bounded sampling, RMS and singular spectrum](docs/matrix-diagnostics.md). [Hybrid state memory/MAC estimates](docs/hybrid-cache-budget.md).
 
 The actual official checkpoint also passed a structural `layer_drop` export (24→23 decoder layers, 873.44M→851.88M serialized parameters). The 474 remapped tensor payloads were verified byte-for-byte against the correct source counterparts. This proves the export itself; independent graph runtime validation checks cache consistency, **not** original-model quality or parity. See [QA](docs/QA.md).

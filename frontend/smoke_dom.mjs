@@ -132,6 +132,24 @@ try {
   click(name);
   await wait(() => heading(name));
   await wait(() => heading("Weight distribution"));
+  const matrixResponse=await fetch(BASE+"/api/models/"+original+"/tensor/diagnostics?"+new URLSearchParams({name,max_rows:"8",max_cols:"8"}));
+  if(matrixResponse.ok){
+    const matrix=await matrixResponse.json();
+    assert.deepEqual(matrix.sampled_shape,[8,8]);
+    assert.equal(matrix.sample_count,64);
+    assert.equal(matrix.row_rms.length,8);
+    assert.equal(matrix.col_rms.length,8);
+    assert.equal(matrix.singular_values.length,8);
+    assert.ok(matrix.effective_rank>0);
+    await wait(()=>heading("Matrix diagnostics"));
+    change(getByRole(b,"combobox",{name:"Maximum sampled side"}),"8");
+    click("Analyze matrix");
+    await wait(()=>heading("Sample singular spectrum"));
+    assert.ok(getByText(b,/Analyzed 8 × 8.*bounded submatrix/));
+    assert.ok(getByText(b,"Sample effective rank",{exact:true}));
+    assert.ok(getByText(b,/actual payload read/));
+    console.log("PASS: real bounded matrix diagnostics 8x8, RMS profiles, spectrum and sample-scope UI.");
+  }
   click("Modify");
   await wait(() => heading("Construct an operation"));
   const factor = getByRole(b, "spinbutton", { name: "Scale factor" });
@@ -249,7 +267,7 @@ import sys,struct
 def st(s):return struct.pack("<Q",len(s.encode()))+s.encode()
 header=b"GGUF"+struct.pack("<IQQ",3,3,1)
 header+=st("general.architecture")+struct.pack("<I",8)+st("llama")
-header+=st(sys.argv[2])+struct.pack("<IQIQ",1,32,2,0)
+header+=st(sys.argv[2])+struct.pack("<IQQIQ",2,32,1,2,0)
 header+=st("q8.weight")+struct.pack("<IQIQ",1,32,8,32)
 header+=st("unsupported_k.weight")+struct.pack("<IQIQ",1,256,12,96)
 header+=bytes((-len(header))%32)
@@ -282,6 +300,15 @@ open(sys.argv[1],"wb").write(header+q4+bytes(32-len(q4))+q8+bytes(64-len(q8))+by
     assert.equal(q4.approximate,true);
     assert.deepEqual(q4.values.slice(0,16),Array(16).fill(0));
     assert.deepEqual(q4.values.slice(16),Array(16).fill(1));
+    const q4Diag=await fetch(BASE+"/api/models/"+ggId+"/tensor/diagnostics?"+new URLSearchParams({name:q4name,max_rows:"8",max_cols:"8"}));
+    if(q4Diag.ok){
+      const d=await q4Diag.json();
+      assert.equal(d.approximate,true);
+      assert.deepEqual(d.sampled_shape,[1,8]);
+      click("Analyze matrix");
+      await wait(()=>heading("Sample singular spectrum"));
+      assert.ok(b.querySelector(".matrix-result").textContent.includes("dequantized"));
+    }
     click("q8.weight");
     await wait(()=>heading("q8.weight"));
     await wait(()=>getByText(b,/Storage Q8_0 → decoded F32/));
@@ -301,6 +328,19 @@ open(sys.argv[1],"wb").write(header+q4+bytes(32-len(q4))+q8+bytes(64-len(q8))+by
   await sleep(200);
   assert.ok(b.textContent.includes("Editing unavailable"));
   console.log("PASS: unsupported GGUF K encoding is metadata-only, sampling controls and surgery disabled.");
+  const researchResponse=await fetch(BASE+"/api/research");
+  if(researchResponse.ok){
+    const research=await researchResponse.json();
+    assert.ok(Array.isArray(research.reports)&&research.reports.length>0);
+    click("Research");
+    await wait(()=>heading("Research & benchmarks"));
+    await wait(()=>heading(research.reports[0].title));
+    const first=research.reports[0];
+    assert.ok(b.querySelector(".research-provenance").textContent.includes(first.source));
+    change(getByRole(b,"combobox",{name:"Evidence status"}),"target_unmeasured");
+    await wait(()=>assert.ok(b.querySelectorAll(".research-card").length===research.reports.filter(r=>r.status==="target_unmeasured").length));
+    console.log("PASS: Research dashboard reads real whitelisted reports, source provenance and evidence status filter.");
+  }
   assert.deepEqual(errors, []);
   console.log(
     "PASS: production React DOM + real FastAPI: demo → import capabilities → architecture → visual clone + cast plans → tensor sample → scale plan → apply → history → compare + tensor delta → graph validation affordance → API, exactly two model files and every sampled weight scaled by 2.",

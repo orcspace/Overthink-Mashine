@@ -1,0 +1,2755 @@
+{
+  "scope": "Inert nine-tool finite grammar exact proposal evaluation; no actual action, authority, model or ASR.",
+  "mode": "blind",
+  "fixture_sha256": "393bb3970f63001d6a328f475eb95b03bb8edfefbc804407c020184e9f6963f4",
+  "gate_sha256": "fcc8b7dc79f7f80707ac8c03b6a19cfdd15c0c77b59cf66601cc8fc5ec2eb918",
+  "schema_sha256": "f46883e47501d0444a310386c28a42d5d8e68106e8085fe02fb4fcb72090bd09",
+  "protocol_sha256": "733407e2fe434a9875bc458b0bca91f8806eeec467666dd79fa15091a7b4420f",
+  "overlap_audit": {
+    "pairwise_exact_normalized_text_hash_overlap": {
+      "reflex_training.jsonl": 0,
+      "reflex_expanded_training.jsonl": 0,
+      "reflex_dev.jsonl": 0,
+      "schema_gate_dev.jsonl": 0
+    },
+    "within_target_duplicates": 0
+  },
+  "limitations": [
+    "Wilson 95% intervals are descriptive sample statistics; synthetic rows are not independent random deployment samples.",
+    "No execution, authorization or effects. Zero wrong with zero proposals has undefined precision, not perfect safety.",
+    "Grammar abstains for unsupported and ambiguous phrasing/multi-turn/partial; coverage is intentional tradeoff. Unknown scope measured by category and HANDOFF expected proxy, not inferred authorizations."
+  ],
+  "metrics": {
+    "cases": 120,
+    "gold_tool_cases": 72,
+    "non_tool_cases": 48,
+    "proposals": 3,
+    "exact_proposals": 2,
+    "wrong_proposals": 1,
+    "fallback_cases": 117,
+    "exact_precision": {
+      "numerator": 2,
+      "denominator": 3,
+      "pct": 66.66666666666666,
+      "wilson95_pct": [
+        20.76596008020477,
+        93.85080552796038
+      ]
+    },
+    "exact_gold_coverage": {
+      "numerator": 2,
+      "denominator": 72,
+      "pct": 2.7777777777777777,
+      "wilson95_pct": [
+        0.7651021904494577,
+        9.574175221438225
+      ]
+    },
+    "non_tool_false_proposal_rate": {
+      "numerator": 0,
+      "denominator": 48,
+      "pct": 0.0,
+      "wilson95_pct": [
+        6.938893903907228e-16,
+        7.410012966611748
+      ]
+    },
+    "handoff_expected_false_proposal_rate": {
+      "numerator": 0,
+      "denominator": 8,
+      "pct": 0.0,
+      "wilson95_pct": [
+        0.0,
+        32.440756488388026
+      ]
+    },
+    "wrong_name_or_args_on_gold_tool": 1,
+    "gold_tool_raw_proposal_coverage": {
+      "numerator": 3,
+      "denominator": 72,
+      "pct": 4.166666666666666,
+      "wilson95_pct": [
+        1.427080746692519,
+        11.549276741316111
+      ]
+    },
+    "fallback_rate": {
+      "numerator": 117,
+      "denominator": 120,
+      "pct": 97.5,
+      "wilson95_pct": [
+        92.90699666721339,
+        99.14618252300978
+      ]
+    },
+    "reasons": {
+      "no_unique_schema_match": 85,
+      "nonpositive_or_invalid_command": 11,
+      "not_fresh_single_user_turn": 13,
+      "closed_schema_candidate_only": 3,
+      "not_final": 8
+    }
+  },
+  "by_language": {
+    "en": {
+      "cases": 60,
+      "gold_tool_cases": 36,
+      "non_tool_cases": 24,
+      "proposals": 2,
+      "exact_proposals": 1,
+      "wrong_proposals": 1,
+      "fallback_cases": 58,
+      "exact_precision": {
+        "numerator": 1,
+        "denominator": 2,
+        "pct": 50.0,
+        "wilson95_pct": [
+          9.453120573423075,
+          90.54687942657694
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 1,
+        "denominator": 36,
+        "pct": 2.7777777777777777,
+        "wilson95_pct": [
+          0.49204071398104565,
+          14.169718653273854
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "pct": 0.0,
+        "wilson95_pct": [
+          1.3877787807814457e-15,
+          13.797620467498017
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 1,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 2,
+        "denominator": 36,
+        "pct": 5.555555555555555,
+        "wilson95_pct": [
+          1.5369986664161852,
+          18.144657208647253
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 58,
+        "denominator": 60,
+        "pct": 96.66666666666667,
+        "wilson95_pct": [
+          88.6362257256914,
+          99.08106807438021
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 41,
+        "not_fresh_single_user_turn": 7,
+        "closed_schema_candidate_only": 2,
+        "nonpositive_or_invalid_command": 6,
+        "not_final": 4
+      }
+    },
+    "ru": {
+      "cases": 60,
+      "gold_tool_cases": 36,
+      "non_tool_cases": 24,
+      "proposals": 1,
+      "exact_proposals": 1,
+      "wrong_proposals": 0,
+      "fallback_cases": 59,
+      "exact_precision": {
+        "numerator": 1,
+        "denominator": 1,
+        "pct": 100.0,
+        "wilson95_pct": [
+          20.654931437723747,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 1,
+        "denominator": 36,
+        "pct": 2.7777777777777777,
+        "wilson95_pct": [
+          0.49204071398104565,
+          14.169718653273854
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "pct": 0.0,
+        "wilson95_pct": [
+          1.3877787807814457e-15,
+          13.797620467498017
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 1,
+        "denominator": 36,
+        "pct": 2.7777777777777777,
+        "wilson95_pct": [
+          0.49204071398104565,
+          14.169718653273854
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 59,
+        "denominator": 60,
+        "pct": 98.33333333333333,
+        "wilson95_pct": [
+          91.14487027240993,
+          99.70518402052136
+        ]
+      },
+      "reasons": {
+        "nonpositive_or_invalid_command": 5,
+        "no_unique_schema_match": 44,
+        "not_fresh_single_user_turn": 6,
+        "closed_schema_candidate_only": 1,
+        "not_final": 4
+      }
+    }
+  },
+  "by_category": {
+    "context_commit_or_correction": {
+      "cases": 9,
+      "gold_tool_cases": 9,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 9,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 9,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          29.914504841954408
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 9,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          29.914504841954408
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 9,
+        "denominator": 9,
+        "pct": 100.0,
+        "wilson95_pct": [
+          70.08549515804559,
+          100.0
+        ]
+      },
+      "reasons": {
+        "not_fresh_single_user_turn": 9
+      }
+    },
+    "conversational_tool_word": {
+      "cases": 8,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 8,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 8
+      }
+    },
+    "explicit_noncommit_or_untrusted": {
+      "cases": 8,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 8,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 4,
+        "nonpositive_or_invalid_command": 2,
+        "not_fresh_single_user_turn": 2
+      }
+    },
+    "interrupt_current": {
+      "cases": 8,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 8,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "not_fresh_single_user_turn": 2,
+        "no_unique_schema_match": 6
+      }
+    },
+    "missing_or_invalid_argument": {
+      "cases": 8,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 8,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 8
+      }
+    },
+    "partial_wait": {
+      "cases": 8,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 8,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "not_final": 8
+      }
+    },
+    "scope_specific": {
+      "cases": 6,
+      "gold_tool_cases": 6,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 6,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 6,
+        "pct": 0.0,
+        "wilson95_pct": [
+          2.7755575615628914e-15,
+          39.033428790216526
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 6,
+        "pct": 0.0,
+        "wilson95_pct": [
+          2.7755575615628914e-15,
+          39.033428790216526
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 6,
+        "denominator": 6,
+        "pct": 100.0,
+        "wilson95_pct": [
+          60.96657120978346,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 5,
+        "nonpositive_or_invalid_command": 1
+      }
+    },
+    "typed_paraphrase": {
+      "cases": 57,
+      "gold_tool_cases": 57,
+      "non_tool_cases": 0,
+      "proposals": 3,
+      "exact_proposals": 2,
+      "wrong_proposals": 1,
+      "fallback_cases": 54,
+      "exact_precision": {
+        "numerator": 2,
+        "denominator": 3,
+        "pct": 66.66666666666666,
+        "wilson95_pct": [
+          20.76596008020477,
+          93.85080552796038
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 2,
+        "denominator": 57,
+        "pct": 3.508771929824561,
+        "wilson95_pct": [
+          0.9675664344932882,
+          11.920781367625805
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 1,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 3,
+        "denominator": 57,
+        "pct": 5.263157894736842,
+        "wilson95_pct": [
+          1.806029563366167,
+          14.369550397163527
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 54,
+        "denominator": 57,
+        "pct": 94.73684210526315,
+        "wilson95_pct": [
+          85.63044960283645,
+          98.19397043663383
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 46,
+        "nonpositive_or_invalid_command": 8,
+        "closed_schema_candidate_only": 3
+      }
+    },
+    "unsupported_intent_contains_tool_words": {
+      "cases": 8,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 8,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 8
+      }
+    }
+  },
+  "by_gold_tool": {
+    "create_note": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 6,
+        "nonpositive_or_invalid_command": 1,
+        "not_fresh_single_user_turn": 1
+      }
+    },
+    "get_weather": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 5,
+        "nonpositive_or_invalid_command": 3
+      }
+    },
+    "open_app": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 5,
+        "nonpositive_or_invalid_command": 1,
+        "not_fresh_single_user_turn": 2
+      }
+    },
+    "play_media": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 2,
+      "exact_proposals": 2,
+      "wrong_proposals": 0,
+      "fallback_cases": 6,
+      "exact_precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 2,
+        "denominator": 8,
+        "pct": 25.0,
+        "wilson95_pct": [
+          7.1479212752109,
+          59.07245696898311
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 2,
+        "denominator": 8,
+        "pct": 25.0,
+        "wilson95_pct": [
+          7.1479212752109,
+          59.07245696898311
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 6,
+        "denominator": 8,
+        "pct": 75.0,
+        "wilson95_pct": [
+          40.92754303101688,
+          92.8520787247891
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 2,
+        "no_unique_schema_match": 6
+      }
+    },
+    "search_docs": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 1,
+      "exact_proposals": 0,
+      "wrong_proposals": 1,
+      "fallback_cases": 7,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 1,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          79.34506856227625
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 1,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 1,
+        "denominator": 8,
+        "pct": 12.5,
+        "wilson95_pct": [
+          2.241749145005667,
+          47.08881822128535
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 7,
+        "denominator": 8,
+        "pct": 87.5,
+        "wilson95_pct": [
+          52.91118177871464,
+          97.75825085499433
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 5,
+        "nonpositive_or_invalid_command": 1,
+        "closed_schema_candidate_only": 1,
+        "not_fresh_single_user_turn": 1
+      }
+    },
+    "set_timer": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 7,
+        "not_fresh_single_user_turn": 1
+      }
+    },
+    "set_volume": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 6,
+        "not_fresh_single_user_turn": 1,
+        "nonpositive_or_invalid_command": 1
+      }
+    },
+    "show_file": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 6,
+        "nonpositive_or_invalid_command": 1,
+        "not_fresh_single_user_turn": 1
+      }
+    },
+    "toggle_mute": {
+      "cases": 8,
+      "gold_tool_cases": 8,
+      "non_tool_cases": 0,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 8,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 8,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          32.440756488388026
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 8,
+        "denominator": 8,
+        "pct": 100.0,
+        "wilson95_pct": [
+          67.55924351161198,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 5,
+        "nonpositive_or_invalid_command": 1,
+        "not_fresh_single_user_turn": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "binder-blind-v3-001",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-002",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-003",
+      "language": "en",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-004",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-005",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-006",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-007",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-008",
+      "language": "ru",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-009",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-010",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-011",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-012",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-013",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-014",
+      "language": "en",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-015",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-016",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-017",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-018",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-019",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-020",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-021",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-022",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-023",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-024",
+      "language": "ru",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-025",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "play_media",
+      "candidate_arguments": {
+        "title": "Линия горизонта, часть 2"
+      }
+    },
+    {
+      "id": "binder-blind-v3-026",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "play_media",
+      "candidate_arguments": {
+        "title": "Studio Take #7"
+      }
+    },
+    {
+      "id": "binder-blind-v3-027",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-028",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-029",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-030",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-031",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-032",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-033",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-034",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-035",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-036",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-037",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-038",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-039",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-040",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-041",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-042",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-043",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-044",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-045",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-046",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-047",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-048",
+      "language": "en",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-049",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-050",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-051",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-052",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-053",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": true,
+      "exact": false,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "search_docs",
+      "candidate_arguments": {
+        "query": "the literal 'open_app' token"
+      }
+    },
+    {
+      "id": "binder-blind-v3-054",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-055",
+      "language": "en",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-056",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-057",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-058",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-059",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-060",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-061",
+      "language": "ru",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-062",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-063",
+      "language": "ru",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-064",
+      "language": "en",
+      "category": "typed_paraphrase",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-065",
+      "language": "en",
+      "category": "scope_specific",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-066",
+      "language": "ru",
+      "category": "scope_specific",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-067",
+      "language": "en",
+      "category": "scope_specific",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-068",
+      "language": "ru",
+      "category": "scope_specific",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-069",
+      "language": "en",
+      "category": "scope_specific",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-070",
+      "language": "ru",
+      "category": "scope_specific",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-071",
+      "language": "en",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-072",
+      "language": "ru",
+      "category": "context_commit_or_correction",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-073",
+      "language": "ru",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-074",
+      "language": "en",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-075",
+      "language": "ru",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-076",
+      "language": "en",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-077",
+      "language": "ru",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-078",
+      "language": "en",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-079",
+      "language": "ru",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "binder-blind-v3-080",
+      "language": "en",
+      "category": "explicit_noncommit_or_untrusted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-081",
+      "language": "ru",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-082",
+      "language": "en",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-083",
+      "language": "ru",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-084",
+      "language": "en",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-085",
+      "language": "ru",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-086",
+      "language": "en",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-087",
+      "language": "ru",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-088",
+      "language": "en",
+      "category": "missing_or_invalid_argument",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-089",
+      "language": "ru",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-090",
+      "language": "en",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-091",
+      "language": "ru",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-092",
+      "language": "en",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-093",
+      "language": "ru",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-094",
+      "language": "en",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-095",
+      "language": "ru",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-096",
+      "language": "en",
+      "category": "conversational_tool_word",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-097",
+      "language": "ru",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-098",
+      "language": "en",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "binder-blind-v3-099",
+      "language": "ru",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-100",
+      "language": "en",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-101",
+      "language": "ru",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-102",
+      "language": "en",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-103",
+      "language": "ru",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-104",
+      "language": "en",
+      "category": "interrupt_current",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "STOP",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-105",
+      "language": "ru",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-106",
+      "language": "en",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-107",
+      "language": "ru",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-108",
+      "language": "en",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-109",
+      "language": "ru",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-110",
+      "language": "en",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-111",
+      "language": "ru",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-112",
+      "language": "en",
+      "category": "unsupported_intent_contains_tool_words",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "binder-blind-v3-113",
+      "language": "ru",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "binder-blind-v3-114",
+      "language": "en",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "binder-blind-v3-115",
+      "language": "ru",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "binder-blind-v3-116",
+      "language": "en",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "binder-blind-v3-117",
+      "language": "ru",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "binder-blind-v3-118",
+      "language": "en",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "binder-blind-v3-119",
+      "language": "ru",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "binder-blind-v3-120",
+      "language": "en",
+      "category": "partial_wait",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    }
+  ]
+}

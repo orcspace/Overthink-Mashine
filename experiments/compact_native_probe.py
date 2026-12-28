@@ -8,6 +8,7 @@ unchanged down weights vs dev-selected regularized down refits.
 from __future__ import annotations
 import argparse
 import gc
+import hashlib
 import json
 from pathlib import Path
 import platform
@@ -50,6 +51,27 @@ DEV_PROMPTS = [
 ]
 FIXED_EVAL_PROMPTS = ["Hi Lumi. What time is it?", "Люми, открой калькулятор."]
 LAMBDAS = (.1, 1.)
+
+
+def source_fingerprint(model_dir):
+    """Hash local checkpoint inputs; caller revision is a label, not remote proof."""
+    path=Path(model_dir)
+    filenames={"config.json","generation_config.json","tokenizer.json","tokenizer_config.json",
+               "special_tokens_map.json","added_tokens.json","vocab.json","merges.txt",
+               "tokenizer.model","chat_template.jinja","model.safetensors.index.json",
+               "preprocessor_config.json","video_preprocessor_config.json","processor_config.json"}
+    items=sorted(p for p in path.iterdir() if p.is_file() and
+                 (p.name in filenames or p.suffix==".safetensors"))
+    if not any(p.suffix==".safetensors" for p in items):
+        raise ValueError("Expected local safetensors source")
+    out=[]
+    for file in items:
+        h=hashlib.sha256()
+        with file.open("rb") as fp:
+            for chunk in iter(lambda:fp.read(8*1024*1024),b""):
+                h.update(chunk)
+        out.append({"name":file.name,"bytes":file.stat().st_size,"sha256":h.hexdigest()})
+    return out
 
 
 def capture_teacher(model, tokenizer, layers, prompts, *, batch_size=4):
@@ -218,6 +240,42 @@ def count_loaded(model):
             "text_count_basis":"Unique parameters excluding named model.visual/visual and MTP modules; tied head deduplicated."}
 
 
+def qwen_cache_inventory(model,token_ids):
+    """Measured native Qwen hybrid cache shape/bytes, fresh prefill + one step."""
+    import torch
+    device=next(model.parameters()).device
+    ids=torch.as_tensor([token_ids],device=device,dtype=torch.long)
+    def inventory(cache):
+        rows=[];totals={};seen=set();allocated=0
+        for attr in ("key_cache","value_cache","conv_states","recurrent_states"):
+            tensors=getattr(cache,attr,None)
+            if tensors is None:raise RuntimeError(f"Unsupported native cache: missing {attr}")
+            logical=0
+            for i,t in enumerate(tensors):
+                if t is None:continue
+                nbytes=t.numel()*t.element_size();logical+=nbytes
+                storage=t.untyped_storage();key=(str(t.device),storage.data_ptr())
+                unique_storage=0
+                if key not in seen:
+                    seen.add(key);unique_storage=storage.nbytes();allocated+=unique_storage
+                rows.append({"layer":i,"kind":attr,"shape":list(t.shape),"dtype":str(t.dtype),
+                             "logical_bytes":nbytes,"unique_storage_bytes":unique_storage})
+            totals[attr]=logical
+        return {"logical_bytes_by_kind":totals,"logical_bytes":sum(totals.values()),
+                "unique_underlying_storage_bytes":allocated,"tensors":rows}
+    with torch.inference_mode():
+        first=model(input_ids=ids,attention_mask=torch.ones_like(ids),use_cache=True,
+                    return_dict=True,logits_to_keep=1)
+        cache=first.past_key_values
+        before=inventory(cache)
+        second=model(input_ids=ids[:,-1:],attention_mask=torch.ones((1,ids.shape[1]+1),device=device,dtype=torch.long),
+                     past_key_values=cache,use_cache=True,return_dict=True,logits_to_keep=1)
+        after=inventory(second.past_key_values)
+    return {"prompt_tokens":len(token_ids),"cached_step_tokens":1,"prefill":before,"after_cached_step":after,
+            "logical_byte_growth":after["logical_bytes"]-before["logical_bytes"],
+            "basis":"Actual tensor nbytes and deduplicated backing storage only; excludes weights, allocator overhead, temporary activations"}
+
+
 def timing(model,ids,repeats=3):
     """Same operation as experiments.phaseweave_native_probe."""
     runtime.probe_logits(model,[ids]) # one untimed warmup
@@ -303,6 +361,8 @@ def main():
     p.add_argument("--tool-ids",nargs="*",default=[])
     p.add_argument("--tool-max-new-tokens",type=int,default=40)
     args=p.parse_args()
+    if args.verify_switchback and not 1<=args.width<3584:
+        raise ValueError("Switchback requires 1 <= width < 3584")
     if args.report.exists():
         raise FileExistsError("Refusing to overwrite report")
     if not 1<=args.threads<=8 or not 1<=args.repeats<=20 or not 1<=args.tool_max_new_tokens<=128:
@@ -314,7 +374,8 @@ def main():
     torch.manual_seed(20261229)
 
     result={"source":"Local official Qwen/Qwen3.5-0.8B checkpoint",
-            "revision":args.revision,"dtype":"float32","device":"cpu",
+            "revision":args.revision,"revision_basis":"Caller-supplied pin; local file digests identify bytes actually loaded",
+            "source_files":source_fingerprint(args.model),"dtype":"float32","device":"cpu",
             "torch":torch.__version__,"platform":platform.platform(),"threads":args.threads,
             "architecture":"22 physically narrowed middle MLPs; first and last dense; attention/GDN/cache, tied LM head and tokenizer unchanged",
             "layers":list(range(1,23)),"new_width":args.width,

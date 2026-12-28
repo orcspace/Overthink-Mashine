@@ -63,7 +63,7 @@ class RelayEvaluatorTest(unittest.TestCase):
         from run_relay_baseline import _parse_output,system_prompt
         self.assertEqual(_parse_output('{"decision":"TALK"}'),{'decision':'TALK'})
         for raw in ('`json {"decision":"TALK"}`','prefix {"decision":"TOOL"}',
-                    '{"decision":"TOOL","decision":"NO_TOOL"}','{"decision":"TOOL","arguments":{"x":NaN}}'):
+                    '{"decision":"TOOL","decision":"NO_TOOL"}','{"decision":"TOOL","arguments":{"x":NaN}}','{"decision":"TOOL","arguments":{"x":1e999}}'):
             self.assertEqual(_parse_output(raw)['decision'],'INVALID')
         prompt=system_prompt(self.spec)
         self.assertIn('{"decision":"NO_TOOL"}',prompt)

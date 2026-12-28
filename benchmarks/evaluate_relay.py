@@ -30,7 +30,11 @@ def _pairs(pairs):
 
 
 def _json(s: str):
-    return json.loads(s, object_pairs_hook=_pairs,
+    def finite_float(token):
+        value=float(token)
+        if not math.isfinite(value):raise DataError("Non-finite/overflow JSON number")
+        return value
+    return json.loads(s, object_pairs_hook=_pairs, parse_float=finite_float,
                       parse_constant=lambda c: (_ for _ in ()).throw(DataError(f"Invalid JSON value {c}")))
 
 

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       native:
-        description: Also install CPU native runtime, ONNX, and research dependencies
+        description: Also install CPU native runtime, ONNX, MCP, and research dependencies
         type: boolean
         required: false
         default: false
@@ -47,7 +47,7 @@ jobs:
         run: npm run test:dom
 
   native-optional:
-    name: Optional CPU native, ONNX and research tests
+    name: Optional CPU native, ONNX, MCP and research tests
     if: ${{ inputs.native }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -64,9 +64,9 @@ jobs:
       - name: Install CPU-only Torch and optional runtime packages
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6'
-          python -m pip install -e '.[runtime,onnx,research]'
+          python -m pip install -e '.[runtime,onnx,research,mcp]'
       - name: Require optional dependency imports
-        run: python -c "import torch, transformers, safetensors, onnx, sklearn; assert not torch.cuda.is_available()"
+        run: python -c "import torch, transformers, safetensors, onnx, sklearn, mcp; assert not torch.cuda.is_available()"
       - name: Full local unittest suite with native tiny fixtures
         run: python -m unittest discover -s tests -v
       - name: Validate offline fixture and run small classifier calibration

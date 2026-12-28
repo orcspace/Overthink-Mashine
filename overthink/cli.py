@@ -60,6 +60,20 @@ def parser():
     flavor.add_argument("--graph-execution",action="store_true",help="Structural graph validation: changed logits expected, check candidate fresh vs cached")
     q.add_argument("--steps",type=int,default=3,help="Graph cache validation continuation steps, 1–8")
     q.add_argument("--attention-backend",choices=["eager","sdpa","flash_attention_2"],default="eager")
+    q=sub.add_parser("activations",help="Bounded native activation inspection or transient channel ablation")
+    q.add_argument("path",type=Path)
+    q.add_argument("--list-modules",action="store_true",help="List exact inspectable native paths instead of running a probe")
+    q.add_argument("--module",action="append",help="Exact native module path; repeat up to four times")
+    q.add_argument("--token-ids",help="JSON array of 1–64 numeric token IDs")
+    q.add_argument("--max-samples",type=int,default=256,help="Maximum observed values per module, 1–1024")
+    q.add_argument("--ablate-module",help="Selected output module whose channels are temporarily zeroed")
+    q.add_argument("--ablate-channels",help="JSON array of 1–32 feature-channel indices")
+    q.add_argument("--device",default="cpu"); q.add_argument("--dtype",default="float32")
+    q.add_argument("--attention-backend",choices=["eager","sdpa","flash_attention_2"],default="eager")
+    q.add_argument("--base-model-dir",type=Path)
+    q.add_argument("--manifest-path",type=Path)
+    q.add_argument("--graph-execution",action="store_true")
+    q.add_argument("--source-revision",help="Optional full pinned source commit SHA, not remotely rechecked")
     q=sub.add_parser("serve",help="Serve API and frontend on a loopback interface")
     q.add_argument("--host",default="127.0.0.1"); q.add_argument("--port",default=8765,type=int)
     q.add_argument("--data-dir",type=Path)
@@ -105,6 +119,24 @@ def main(argv=None):
                 report=runtime.validate_runtime(args.baseline,args.modified,token_ids=token_ids,
                               device=args.device,dtype=args.dtype,attention_backend=args.attention_backend,**opts)
                 _print({**report,"validation_kind":"baseline_logit_parity"})
+        elif args.command=="activations":
+            from . import activations
+            options={"device":args.device,"dtype":args.dtype,"attention_backend":args.attention_backend,
+                     "base_model_dir":args.base_model_dir,"manifest_path":args.manifest_path,
+                     "graph_execution":args.graph_execution,"source_revision":args.source_revision}
+            if args.list_modules:
+                if args.module or args.token_ids or args.ablate_module or args.ablate_channels:
+                    raise ValueError("--list-modules does not run an activation or ablation probe")
+                _print(activations.list_activation_modules(args.path,**options))
+            else:
+                if not args.module or not args.token_ids:
+                    raise ValueError("Select --module and --token-ids (or --list-modules)")
+                if (args.ablate_module is None)!=(args.ablate_channels is None):
+                    raise ValueError("Ablation requires both --ablate-module and --ablate-channels")
+                ablation=({"module":args.ablate_module,"channels":json.loads(args.ablate_channels)}
+                          if args.ablate_module is not None else None)
+                _print(activations.inspect_activations(args.path,args.module,json.loads(args.token_ids),
+                           max_samples=args.max_samples,ablation=ablation,**options))
         elif args.command=="serve":
             import uvicorn
             from .api import create_app

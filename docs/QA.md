@@ -105,7 +105,7 @@ After publishing it, the owner can open repository Actions → Manual verificati
 → Run workflow and choose the branch. The initial core job installs the package,
 runs unit tests, builds the UI and exercises the production React DOM against
 live local FastAPI. Select the optional `native` toggle for CPU-only Torch,
-Transformers, ONNX and scikit-learn tests with tiny local fixtures. The native
+Transformers, ONNX, MCP and scikit-learn tests with tiny local fixtures. The native
 job sets offline-model flags and downloads software dependencies, not model
 checkpoints. It does not benchmark the official Qwen weights, require a GPU or
 assert a visual browser result. This workflow was authored but not dispatched;

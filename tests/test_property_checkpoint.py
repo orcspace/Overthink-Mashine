@@ -195,6 +195,15 @@ class CheckpointProperties(unittest.TestCase):
                 self.assertEqual(modelio.raw_tensor(dest,'bits'),('BF16',list(shape),a.tobytes()))
                 self.assertEqual(digest(source),before)
 
+    def test_overflow_and_nonfinite_json_config_rejected(self):
+        source=fixture(self.base/'config-model.safetensors',[('a','F32',(1,),np.array([1.],dtype='<f4').tobytes())])
+        config=self.base/'config.json'
+        for number in ('1e999','-1e999','NaN','Infinity','-Infinity'):
+            config.write_text('{"value":'+number+'}')
+            with self.subTest(number=number),self.assertRaises(ValueError):modelio.inspect_model(source)
+        config.write_text('{"value":1e-12}')
+        self.assertEqual(modelio.inspect_model(source)['config']['value'],1e-12)
+
     def test_actual_stream_chunk_boundary_and_exact_integer_slice(self):
         n=1024*1024//8+11  # first I64 chunk boundary plus eleven values
         ints=np.arange(n,dtype='<i8')+2**53+7

@@ -1,0 +1,108 @@
+{
+  "scope": "Analytical tensor allocation only, not measured runtime/RSS/VRAM/FLOP or latency. Assumes contiguous cache tensors, one state per GDN layer and unquantized KV. Backend may use different dtypes/layouts or allocate extra scratch.",
+  "assumptions": {
+    "batch": 1,
+    "kv_bytes_per_element": 2,
+    "conv_bytes_per_element": 2,
+    "gdn_state_bytes_per_element": 4,
+    "middle_ffns": 22,
+    "fast_width": 2688
+  },
+  "linear_layers": 18,
+  "full_attention_layers": 6,
+  "gdn_conv_shape_per_layer": [
+    1,
+    6144,
+    4
+  ],
+  "gdn_recurrent_shape_per_layer": [
+    1,
+    16,
+    128,
+    128
+  ],
+  "kv_bytes_per_token_all_full_attention_layers": 12288,
+  "cache": [
+    {
+      "context_tokens": 128,
+      "kv_bytes": 1572864,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 21331968,
+      "two_independent_cache_total_bytes": 42663936
+    },
+    {
+      "context_tokens": 512,
+      "kv_bytes": 6291456,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 26050560,
+      "two_independent_cache_total_bytes": 52101120
+    },
+    {
+      "context_tokens": 1024,
+      "kv_bytes": 12582912,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 32342016,
+      "two_independent_cache_total_bytes": 64684032
+    },
+    {
+      "context_tokens": 2048,
+      "kv_bytes": 25165824,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 44924928,
+      "two_independent_cache_total_bytes": 89849856
+    },
+    {
+      "context_tokens": 4096,
+      "kv_bytes": 50331648,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 70090752,
+      "two_independent_cache_total_bytes": 140181504
+    },
+    {
+      "context_tokens": 8192,
+      "kv_bytes": 100663296,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 120422400,
+      "two_independent_cache_total_bytes": 240844800
+    },
+    {
+      "context_tokens": 16384,
+      "kv_bytes": 201326592,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 221085696,
+      "two_independent_cache_total_bytes": 442171392
+    },
+    {
+      "context_tokens": 32768,
+      "kv_bytes": 402653184,
+      "conv_bytes": 884736,
+      "gdn_state_bytes": 18874368,
+      "one_cache_total_bytes": 422412288,
+      "two_independent_cache_total_bytes": 844824576
+    }
+  ],
+  "weights": {
+    "dense_text_params": 752393024,
+    "switchback_stored_text_params": 812948288,
+    "fast_nominal_text_params": 691837760,
+    "dense_bf16_raw_bytes": 1504786048,
+    "switchback_bf16_raw_bytes": 1625896576,
+    "compact_bf16_raw_bytes": 1383675520
+  },
+  "macs_per_generated_token": {
+    "dense_ffn_only": 264241152,
+    "fast_ffn_only": 203685888,
+    "saved_ffn_only": 60555264,
+    "dense_lm_head_only": 254279680,
+    "note": "One multiply-accumulate per weight in each FFN projection or final logit projection; no embedding lookup/Mixer/attention costs, no speculative verification. Omitting LM head for a decision-only prefix is not complete-model generation."
+  },
+  "source_config_sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+  "source_revision": "2fc06364715b967f1860aea9cf38778875588b17"
+}

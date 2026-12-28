@@ -34,3 +34,16 @@ weights/
 hf_cache/
 .cache/
 *.safetensors.manifest.json
+# Private credentials, downloaded speech samples, and serialized runtime artifacts.
+*.pem
+*.key
+*.p12
+*.pfx
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.tar
+*.tar.gz
+*.safetensors.index.json

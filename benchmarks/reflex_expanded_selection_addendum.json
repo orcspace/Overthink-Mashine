@@ -1,0 +1,13 @@
+{
+  "predeclared_before_holdout_scoring": true,
+  "purpose": "Optional development-only recommended training variant selection in addition to the predeclared equal reporting of both variants.",
+  "ranking": [
+    "Minimize development non-tool false-positive TOOL decisions",
+    "Minimize development wrong typed binder proposals (retrieved candidate only)",
+    "Maximize development exact typed binder proposals",
+    "Maximize development correct TOOL decisions",
+    "Maximize development decision accuracy",
+    "Tie selects original small corpus"
+  ],
+  "rule": "Select using only development results before extracting either heldout; report both heldout results once regardless of selection. The new independent heldout must never tune this rule or any model/threshold."
+}

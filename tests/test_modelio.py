@@ -33,6 +33,17 @@ class ModelIOTest(unittest.TestCase):
         path.write_bytes(struct.pack("<Q",len(data)) + data + payload)
         return path
 
+    def test_config_rejects_nonfinite_and_overflow(self):
+        file=self.sample()
+        for value in ("1e999","-1e999","NaN","Infinity"):
+            with self.subTest(value=value):
+                (self.root/"config.json").write_text('{"some_float":'+value+'}')
+                with self.assertRaises(io.ModelFormatError):
+                    io.inspect_model(file)
+        (self.root/"config.json").write_text('{"some_float":1e-12}')
+        model=io.inspect_model(file)
+        self.assertEqual(model["config"]["some_float"],1e-12)
+
     def test_inspect_and_architecture(self):
         file = self.sample()
         (self.root / "config.json").write_text(json.dumps({"model_type":"qwen3_5","text_config":{
@@ -126,6 +137,16 @@ class ModelIOTest(unittest.TestCase):
             io.write_safetensors(bad,[("a","U8",[4],iter([b"ab"]))])
         self.assertFalse(bad.exists())
         self.assertEqual([p.name for p in self.root.iterdir()],["new.safetensors"])
+
+    def test_gguf_unknown_dtype_requires_positive_span(self):
+        st=lambda s:struct.pack("<Q",len(s.encode()))+s.encode()
+        h=b"GGUF"+struct.pack("<IQQ",3,2,0)
+        h+=st("unknown")+struct.pack("<IQIQ",1,32,999,0)
+        h+=st("known")+struct.pack("<IQIQ",1,1,0,0)
+        h+=bytes((-len(h))%32)
+        path=self.root/"overlapping.gguf"
+        path.write_bytes(h+struct.pack("<f",1.0))
+        with self.assertRaises(io.ModelFormatError):io.inspect_model(path)
 
     def test_gguf_metadata_and_read(self):
         st=lambda s: struct.pack("<Q",len(s.encode()))+s.encode()

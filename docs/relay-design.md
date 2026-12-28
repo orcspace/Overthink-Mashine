@@ -301,3 +301,9 @@ The critical result is that retaining full FFN width and using INT8 numerically 
 
 ### Voice component timing (not end-to-end voice)
 On the cloud CPU, a fresh offline FFmpeg/Flite English process produced first PCM at p50 138.34ms/p95 214.47ms; a resident local Flite whole-waveform path measured p50 29.00ms/p95 49.35ms. Outputs differ in duration; the comparison is indicative and not real streaming/device presentation, Russian speech, GigaAM ASR or an end-to-end interaction. This motivates keeping TTS resident and making audible first meaningful PCM an explicit metric. See `docs/voice-benchmark.md` and `benchmarks/reports/voice_flite_component.json`.
+
+### Full 98-case structural broker audit
+
+On 98 actual pinned-source prompt-only predictions (not trained or externally executed): 63 raw TOOL proposals, 18 exact, 45 wrong including 33 non-tool false proposals. Predeclared structural guards (final-stage only, latest user origin, known tool, strict typed schema) blocked 16/45 wrong proposals, zero exact, leaving 47 structurally eligible candidates: 18 exact, 29 still wrong. Among 29 were 20 false proposals in non-tool cases and nine wrong tool/argument combinations. No semantic authorization was inferred from schema validity. These guards use only runtime-origin/stage/schema facts, not expected labels, and the fixture does not exercise stale real callbacks or actual owner approvals. See `benchmarks/reports/dense_full98_structural_guard.json`.
+
+This is precisely why typed schema validation plus a model alone is not enough: use calibrated Reflex6/intent proposal, explicit finality, trusted policy, ambiguity handling and independently verified results; otherwise clarify/abstain. Even the improved head is not authorization.

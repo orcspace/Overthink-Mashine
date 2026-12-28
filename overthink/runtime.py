@@ -25,7 +25,7 @@ SAFE_NAMES = {
     "chat_template.jinja", "preprocessor_config.json", "processor_config.json",
     "video_preprocessor_config.json",
 }
-SUPPORTED_TYPES = {"qwen2", "qwen3", "qwen3_5_text", "qwen3_5"}
+SUPPORTED_TYPES = {"qwen2", "qwen3", "qwen3_5_text", "qwen3_5", "llama"}
 DEFAULT_MAX_DOWNLOAD_BYTES = 6 * 1024**3
 
 
@@ -214,7 +214,7 @@ def _load_dense(model_dir: str | Path, device="cpu", dtype="float32",attention_b
     info=_checkpoint_info(model_dir)
     model_type=info["model_type"]
     if model_type not in SUPPORTED_TYPES:
-        raise RuntimeUnavailable(f"Unsupported model_type {model_type!r}; runtime only supports known Qwen types.")
+        raise RuntimeUnavailable(f"Unsupported model_type {model_type!r}; runtime only supports known Qwen and Llama types.")
     torch=_require("torch")
     tf=_require("transformers")
     _require("safetensors")
@@ -239,6 +239,8 @@ def _load_dense(model_dir: str | Path, device="cpu", dtype="float32",attention_b
         cls=getattr(tf,"Qwen3_5ForConditionalGeneration",None)
     elif model_type=="qwen3_5_text":
         cls=getattr(tf,"Qwen3_5ForCausalLM",None)
+    elif model_type=="llama":
+        cls=getattr(tf,"LlamaForCausalLM",None)
     else:
         cls=tf.AutoModelForCausalLM
     if cls is None:

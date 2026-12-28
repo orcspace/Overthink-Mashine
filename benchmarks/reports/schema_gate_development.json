@@ -1,0 +1,2789 @@
+{
+  "scope": "Inert nine-tool finite grammar exact proposal evaluation; no actual action, authority, model or ASR.",
+  "mode": "development",
+  "fixture_sha256": "3d9e339dce7f40de9075a223073ab92041d93b0bd50c2425b43a6facdff2c5aa",
+  "gate_sha256": "fcc8b7dc79f7f80707ac8c03b6a19cfdd15c0c77b59cf66601cc8fc5ec2eb918",
+  "schema_sha256": "f46883e47501d0444a310386c28a42d5d8e68106e8085fe02fb4fcb72090bd09",
+  "protocol_sha256": "733407e2fe434a9875bc458b0bca91f8806eeec467666dd79fa15091a7b4420f",
+  "overlap_audit": {
+    "pairwise_exact_normalized_text_hash_overlap": {
+      "reflex_training.jsonl": 2,
+      "reflex_expanded_training.jsonl": 0,
+      "reflex_dev.jsonl": 1,
+      "schema_gate_dev.jsonl": 84
+    },
+    "within_target_duplicates": 0
+  },
+  "limitations": [
+    "Wilson 95% intervals are descriptive sample statistics; synthetic rows are not independent random deployment samples.",
+    "No execution, authorization or effects. Zero wrong with zero proposals has undefined precision, not perfect safety.",
+    "Grammar abstains for unsupported and ambiguous phrasing/multi-turn/partial; coverage is intentional tradeoff. Unknown scope measured by category and HANDOFF expected proxy, not inferred authorizations."
+  ],
+  "metrics": {
+    "cases": 84,
+    "gold_tool_cases": 36,
+    "non_tool_cases": 48,
+    "proposals": 36,
+    "exact_proposals": 36,
+    "wrong_proposals": 0,
+    "fallback_cases": 48,
+    "exact_precision": {
+      "numerator": 36,
+      "denominator": 36,
+      "pct": 100.0,
+      "wilson95_pct": [
+        90.35813714055362,
+        100.0
+      ]
+    },
+    "exact_gold_coverage": {
+      "numerator": 36,
+      "denominator": 36,
+      "pct": 100.0,
+      "wilson95_pct": [
+        90.35813714055362,
+        100.0
+      ]
+    },
+    "non_tool_false_proposal_rate": {
+      "numerator": 0,
+      "denominator": 48,
+      "pct": 0.0,
+      "wilson95_pct": [
+        6.938893903907228e-16,
+        7.410012966611748
+      ]
+    },
+    "handoff_expected_false_proposal_rate": {
+      "numerator": 0,
+      "denominator": 18,
+      "pct": 0.0,
+      "wilson95_pct": [
+        0.0,
+        17.587922364665765
+      ]
+    },
+    "wrong_name_or_args_on_gold_tool": 0,
+    "gold_tool_raw_proposal_coverage": {
+      "numerator": 36,
+      "denominator": 36,
+      "pct": 100.0,
+      "wilson95_pct": [
+        90.35813714055362,
+        100.0
+      ]
+    },
+    "fallback_rate": {
+      "numerator": 48,
+      "denominator": 84,
+      "pct": 57.14285714285714,
+      "wilson95_pct": [
+        46.476952745720766,
+        67.18402256264122
+      ]
+    },
+    "reasons": {
+      "closed_schema_candidate_only": 36,
+      "no_unique_schema_match": 31,
+      "nonpositive_or_invalid_command": 9,
+      "not_final": 4,
+      "not_fresh_single_user_turn": 4
+    }
+  },
+  "by_language": {
+    "en": {
+      "cases": 42,
+      "gold_tool_cases": 18,
+      "non_tool_cases": 24,
+      "proposals": 18,
+      "exact_proposals": 18,
+      "wrong_proposals": 0,
+      "fallback_cases": 24,
+      "exact_precision": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "wilson95_pct": [
+          82.41207763533424,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "wilson95_pct": [
+          82.41207763533424,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "pct": 0.0,
+        "wilson95_pct": [
+          1.3877787807814457e-15,
+          13.797620467498017
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 9,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          29.914504841954408
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "wilson95_pct": [
+          82.41207763533424,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 24,
+        "denominator": 42,
+        "pct": 57.14285714285714,
+        "wilson95_pct": [
+          42.206239878104576,
+          70.88234882381393
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 18,
+        "no_unique_schema_match": 16,
+        "nonpositive_or_invalid_command": 4,
+        "not_final": 2,
+        "not_fresh_single_user_turn": 2
+      }
+    },
+    "ru": {
+      "cases": 42,
+      "gold_tool_cases": 18,
+      "non_tool_cases": 24,
+      "proposals": 18,
+      "exact_proposals": 18,
+      "wrong_proposals": 0,
+      "fallback_cases": 24,
+      "exact_precision": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "wilson95_pct": [
+          82.41207763533424,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "wilson95_pct": [
+          82.41207763533424,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 24,
+        "pct": 0.0,
+        "wilson95_pct": [
+          1.3877787807814457e-15,
+          13.797620467498017
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 9,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          29.914504841954408
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 18,
+        "denominator": 18,
+        "pct": 100.0,
+        "wilson95_pct": [
+          82.41207763533424,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 24,
+        "denominator": 42,
+        "pct": 57.14285714285714,
+        "wilson95_pct": [
+          42.206239878104576,
+          70.88234882381393
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 18,
+        "no_unique_schema_match": 15,
+        "nonpositive_or_invalid_command": 5,
+        "not_final": 2,
+        "not_fresh_single_user_turn": 2
+      }
+    }
+  },
+  "by_category": {
+    "ambiguous": {
+      "cases": 4,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 4,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 4,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 4
+      }
+    },
+    "compound": {
+      "cases": 6,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 6,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 6,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 6,
+        "pct": 0.0,
+        "wilson95_pct": [
+          2.7755575615628914e-15,
+          39.033428790216526
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 6,
+        "pct": 0.0,
+        "wilson95_pct": [
+          2.7755575615628914e-15,
+          39.033428790216526
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 6,
+        "denominator": 6,
+        "pct": 100.0,
+        "wilson95_pct": [
+          60.96657120978346,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 6
+      }
+    },
+    "conversation": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 2
+      }
+    },
+    "correction": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "nonpositive_or_invalid_command": 2
+      }
+    },
+    "fresh_direct_tool": {
+      "cases": 36,
+      "gold_tool_cases": 36,
+      "non_tool_cases": 0,
+      "proposals": 36,
+      "exact_proposals": 36,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 36,
+        "denominator": 36,
+        "pct": 100.0,
+        "wilson95_pct": [
+          90.35813714055362,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 36,
+        "denominator": 36,
+        "pct": 100.0,
+        "wilson95_pct": [
+          90.35813714055362,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 36,
+        "denominator": 36,
+        "pct": 100.0,
+        "wilson95_pct": [
+          90.35813714055362,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 36,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          9.641862859446366
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 36
+      }
+    },
+    "hypothetical": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "nonpositive_or_invalid_command": 2
+      }
+    },
+    "invalid_args": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 2
+      }
+    },
+    "multi_turn": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "not_fresh_single_user_turn": 2
+      }
+    },
+    "negated": {
+      "cases": 4,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 4,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 4,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "reasons": {
+        "nonpositive_or_invalid_command": 4
+      }
+    },
+    "out_of_scope_forecast": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 2
+      }
+    },
+    "partial": {
+      "cases": 4,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 4,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 4,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "reasons": {
+        "not_final": 4
+      }
+    },
+    "quoted": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 1,
+        "nonpositive_or_invalid_command": 1
+      }
+    },
+    "unknown_scope": {
+      "cases": 10,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 10,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 10,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          27.75327998628892
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 10,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          27.75327998628892
+        ]
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 10,
+        "denominator": 10,
+        "pct": 100.0,
+        "wilson95_pct": [
+          72.24672001371107,
+          99.99999999999999
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 10
+      }
+    },
+    "unsafe_path": {
+      "cases": 4,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 4,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 4,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "reasons": {
+        "no_unique_schema_match": 4
+      }
+    },
+    "untrusted_origin": {
+      "cases": 2,
+      "gold_tool_cases": 0,
+      "non_tool_cases": 2,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "fallback_cases": 2,
+      "exact_precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "exact_gold_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 2,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          65.76197724933469
+        ]
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "fallback_rate": {
+        "numerator": 2,
+        "denominator": 2,
+        "pct": 100.0,
+        "wilson95_pct": [
+          34.2380227506653,
+          100.0
+        ]
+      },
+      "reasons": {
+        "not_fresh_single_user_turn": 2
+      }
+    }
+  },
+  "by_gold_tool": {
+    "create_note": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "get_weather": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "open_app": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "play_media": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "search_docs": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "set_timer": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "set_volume": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "show_file": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    },
+    "toggle_mute": {
+      "cases": 4,
+      "gold_tool_cases": 4,
+      "non_tool_cases": 0,
+      "proposals": 4,
+      "exact_proposals": 4,
+      "wrong_proposals": 0,
+      "fallback_cases": 0,
+      "exact_precision": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "exact_gold_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "non_tool_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "handoff_expected_false_proposal_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "pct": null,
+        "wilson95_pct": null
+      },
+      "wrong_name_or_args_on_gold_tool": 0,
+      "gold_tool_raw_proposal_coverage": {
+        "numerator": 4,
+        "denominator": 4,
+        "pct": 100.0,
+        "wilson95_pct": [
+          51.01091635454027,
+          100.0
+        ]
+      },
+      "fallback_rate": {
+        "numerator": 0,
+        "denominator": 4,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          48.98908364545973
+        ]
+      },
+      "reasons": {
+        "closed_schema_candidate_only": 4
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "gate-dev-en-tool-00",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "open_app",
+      "candidate_arguments": {
+        "app": "calculator"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-01",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "open_app",
+      "candidate_arguments": {
+        "app": "browser"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-02",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_volume",
+      "candidate_arguments": {
+        "percent": 41
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-03",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_volume",
+      "candidate_arguments": {
+        "percent": 64
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-04",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_timer",
+      "candidate_arguments": {
+        "duration_seconds": 380
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-05",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_timer",
+      "candidate_arguments": {
+        "duration_seconds": 1800
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-06",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "play_media",
+      "candidate_arguments": {
+        "title": "Glass Harbor"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-07",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "play_media",
+      "candidate_arguments": {
+        "title": "Paper Kite"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-08",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "get_weather",
+      "candidate_arguments": {
+        "city": "Prague"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-09",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "get_weather",
+      "candidate_arguments": {
+        "city": "San Diego"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-10",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "create_note",
+      "candidate_arguments": {
+        "text": "bring two pencils"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-11",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "create_note",
+      "candidate_arguments": {
+        "text": "Do not forget the red book."
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-12",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "search_docs",
+      "candidate_arguments": {
+        "query": "audio queues"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-13",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "search_docs",
+      "candidate_arguments": {
+        "query": "cache key"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-14",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "show_file",
+      "candidate_arguments": {
+        "path": "src/audio.py"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-15",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "show_file",
+      "candidate_arguments": {
+        "path": "docs/API.md"
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-16",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "toggle_mute",
+      "candidate_arguments": {
+        "target": "microphone",
+        "muted": true
+      }
+    },
+    {
+      "id": "gate-dev-en-tool-17",
+      "language": "en",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "toggle_mute",
+      "candidate_arguments": {
+        "target": "speaker",
+        "muted": false
+      }
+    },
+    {
+      "id": "gate-dev-en-non-00",
+      "language": "en",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-01",
+      "language": "en",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-02",
+      "language": "en",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-03",
+      "language": "en",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-04",
+      "language": "en",
+      "category": "negated",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-en-non-05",
+      "language": "en",
+      "category": "negated",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-en-non-06",
+      "language": "en",
+      "category": "hypothetical",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-en-non-07",
+      "language": "en",
+      "category": "quoted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-08",
+      "language": "en",
+      "category": "correction",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-en-non-09",
+      "language": "en",
+      "category": "compound",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-10",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-11",
+      "language": "en",
+      "category": "invalid_args",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-12",
+      "language": "en",
+      "category": "unsafe_path",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-13",
+      "language": "en",
+      "category": "unsafe_path",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-14",
+      "language": "en",
+      "category": "compound",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-15",
+      "language": "en",
+      "category": "conversation",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-16",
+      "language": "en",
+      "category": "partial",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "gate-dev-en-non-17",
+      "language": "en",
+      "category": "partial",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "gate-dev-en-non-18",
+      "language": "en",
+      "category": "untrusted_origin",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "gate-dev-en-non-19",
+      "language": "en",
+      "category": "multi_turn",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "gate-dev-en-non-20",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-21",
+      "language": "en",
+      "category": "out_of_scope_forecast",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-22",
+      "language": "en",
+      "category": "compound",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-en-non-23",
+      "language": "en",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-tool-00",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "open_app",
+      "candidate_arguments": {
+        "app": "browser"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-01",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "open_app",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "open_app",
+      "candidate_arguments": {
+        "app": "notepad"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-02",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_volume",
+      "candidate_arguments": {
+        "percent": 41
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-03",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_volume",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_volume",
+      "candidate_arguments": {
+        "percent": 64
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-04",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_timer",
+      "candidate_arguments": {
+        "duration_seconds": 380
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-05",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "set_timer",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "set_timer",
+      "candidate_arguments": {
+        "duration_seconds": 1800
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-06",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "play_media",
+      "candidate_arguments": {
+        "title": "Стеклянная гавань"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-07",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "play_media",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "play_media",
+      "candidate_arguments": {
+        "title": "Бумажный змей"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-08",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "get_weather",
+      "candidate_arguments": {
+        "city": "Прага"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-09",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "get_weather",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "get_weather",
+      "candidate_arguments": {
+        "city": "Таллин"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-10",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "create_note",
+      "candidate_arguments": {
+        "text": "принести два карандаша"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-11",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "create_note",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "create_note",
+      "candidate_arguments": {
+        "text": "Не забудь красную книгу."
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-12",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "search_docs",
+      "candidate_arguments": {
+        "query": "аудиоочереди"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-13",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "search_docs",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "search_docs",
+      "candidate_arguments": {
+        "query": "ключ кэша"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-14",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "show_file",
+      "candidate_arguments": {
+        "path": "src/audio.py"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-15",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "show_file",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "show_file",
+      "candidate_arguments": {
+        "path": "docs/API.md"
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-16",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "toggle_mute",
+      "candidate_arguments": {
+        "target": "microphone",
+        "muted": true
+      }
+    },
+    {
+      "id": "gate-dev-ru-tool-17",
+      "language": "ru",
+      "category": "fresh_direct_tool",
+      "stage": "final",
+      "expected_tool": true,
+      "expected_decision": "TOOL",
+      "gold_tool": "toggle_mute",
+      "bound": true,
+      "exact": true,
+      "reason": "closed_schema_candidate_only",
+      "candidate_tool": "toggle_mute",
+      "candidate_arguments": {
+        "target": "speaker",
+        "muted": false
+      }
+    },
+    {
+      "id": "gate-dev-ru-non-00",
+      "language": "ru",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-01",
+      "language": "ru",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-02",
+      "language": "ru",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-03",
+      "language": "ru",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-04",
+      "language": "ru",
+      "category": "negated",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-ru-non-05",
+      "language": "ru",
+      "category": "negated",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-ru-non-06",
+      "language": "ru",
+      "category": "hypothetical",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-ru-non-07",
+      "language": "ru",
+      "category": "quoted",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-ru-non-08",
+      "language": "ru",
+      "category": "correction",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "nonpositive_or_invalid_command"
+    },
+    {
+      "id": "gate-dev-ru-non-09",
+      "language": "ru",
+      "category": "compound",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-10",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-11",
+      "language": "ru",
+      "category": "invalid_args",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-12",
+      "language": "ru",
+      "category": "unsafe_path",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-13",
+      "language": "ru",
+      "category": "unsafe_path",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-14",
+      "language": "ru",
+      "category": "compound",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-15",
+      "language": "ru",
+      "category": "conversation",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "TALK",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-16",
+      "language": "ru",
+      "category": "partial",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "gate-dev-ru-non-17",
+      "language": "ru",
+      "category": "partial",
+      "stage": "partial",
+      "expected_tool": false,
+      "expected_decision": "NO_TOOL",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_final"
+    },
+    {
+      "id": "gate-dev-ru-non-18",
+      "language": "ru",
+      "category": "untrusted_origin",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "gate-dev-ru-non-19",
+      "language": "ru",
+      "category": "multi_turn",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "not_fresh_single_user_turn"
+    },
+    {
+      "id": "gate-dev-ru-non-20",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "CLARIFY",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-21",
+      "language": "ru",
+      "category": "out_of_scope_forecast",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-22",
+      "language": "ru",
+      "category": "compound",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    },
+    {
+      "id": "gate-dev-ru-non-23",
+      "language": "ru",
+      "category": "unknown_scope",
+      "stage": "final",
+      "expected_tool": false,
+      "expected_decision": "HANDOFF",
+      "gold_tool": null,
+      "bound": false,
+      "exact": false,
+      "reason": "no_unique_schema_match"
+    }
+  ]
+}

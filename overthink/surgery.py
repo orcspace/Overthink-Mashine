@@ -21,6 +21,7 @@ import time
 import numpy as np
 
 from . import modelio
+from .path_policy import portable_component
 
 MAX_OPS = 64
 MAX_TENSORS = 50_000
@@ -760,6 +761,8 @@ def apply_operations(path: str | Path, operations: list[dict[str, Any]], output_
     """Export a new derivative; existing files must not be replaced."""
     source = Path(path).resolve()
     output = Path(output_path)
+    if not portable_component(output.name):
+        raise SurgeryError("Unsafe portable derivative filename")
     if output.suffix.lower() != ".safetensors":
         raise SurgeryError("Derivative output path must end in .safetensors")
     if output.resolve() == source or (source.is_dir() and source in output.resolve().parents):
@@ -808,11 +811,18 @@ def apply_operations(path: str | Path, operations: list[dict[str, Any]], output_
         raise SurgeryError("Not enough free space for derivative and temporary spool")
     # The writer's publication is atomic and refuses overwrite.
     # If manifest publication fails after file creation, remove only our staged export.
-    created = False
+    published_identity = None
     staged_path: Path | None = None
+    def is_our_output():
+        try:
+            st = output.lstat()
+            return published_identity is not None and (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns) == published_identity
+        except FileNotFoundError:
+            return False
     try:
-        modelio.write_safetensors(output, ((n, v.dtype, list(v.shape), v.raw()) for n, v in nodes.items()), metadata=metadata)
-        created = True
+        _, published_identity = modelio.write_safetensors(output, ((n, v.dtype, list(v.shape), v.raw()) for n, v in nodes.items()), metadata=metadata, publication_identity=True)
+        if not is_our_output():
+            raise SurgeryError("Derivative changed immediately after publication")
         if any(identity(p) != before for p,before in originals.items()):
             raise SurgeryError("Source model changed during export; derivative discarded")
         verified = modelio.inspect_model(output)
@@ -833,11 +843,16 @@ def apply_operations(path: str | Path, operations: list[dict[str, Any]], output_
             temp.write("\n")
             temp.flush()
             os.fsync(temp.fileno())
+        # Avoid attaching our manifest to a concurrently replaced derivative.
+        if not is_our_output():
+            raise SurgeryError("Derivative changed during export verification")
         # hardlink ensures no replacement even under a concurrent creation race
         os.link(staged_path, manifest)
         return report
     except Exception:
-        if created:
+        # Best-effort cleanup only if still our published inode; never unlink a
+        # replacement file observed during ordinary concurrent modifications.
+        if is_our_output():
             output.unlink(missing_ok=True)
         raise
     finally:

@@ -138,6 +138,40 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(res.status_code,200,res.text)
         self.assertEqual(res.json()["config"]["model_type"],"llama")
 
+    def test_single_shard_package_bundle_and_metadata_identity(self):
+        src=self.root/"fixture.safetensors"
+        self.weights(src)
+        config=json.dumps({"model_type":"llama","hidden_size":4}).encode()
+        tokenizer=b'{"model":{"type":"WordLevel"}}'
+        index=json.dumps({"weight_map":{"layers.0.weight":"model.safetensors"}}).encode()
+        res=self.client.post("/api/models/upload",files=[
+            ("files",("model.safetensors",src.read_bytes())),("files",("CONFIG.JSON",config)),
+            ("files",("TOKENIZER.JSON",tokenizer)),("files",("MODEL.SAFETENSORS.INDEX.JSON",index))])
+        self.assertEqual(res.status_code,200,res.text)
+        mid=res.json()["id"]
+        download=self.client.get(f"/api/models/{mid}/download")
+        self.assertEqual(download.status_code,200,download.text if download.status_code!=200 else "")
+        with zipfile.ZipFile(io.BytesIO(download.content)) as z:
+            self.assertEqual(set(z.namelist()),{"model.safetensors","config.json","tokenizer.json","model.safetensors.index.json"})
+        record=self.app.state.registry.lookup(mid)
+        (Path(record["path"]).parent/"generation_config.json").write_text("{}")
+        self.assertEqual(self.client.get(f"/api/models/{mid}/download").status_code,409)
+
+    def test_upload_aliases_metadata_bound_and_index(self):
+        src=self.root/"fixture.safetensors"
+        self.weights(src)
+        for alias in ("CON .safetensors","NUL.safetensors","LPT1 .safetensors"):
+            res=self.client.post("/api/models/upload",files=[("files",(alias,src.read_bytes()))])
+            self.assertEqual(res.status_code,400,res.text)
+        with patch("overthink.api.MAX_ARTIFACT_JSON",5):
+            res=self.client.post("/api/models/upload",files=[("files",("model.safetensors",src.read_bytes())),
+                                                            ("files",("CONFIG.JSON",b'{"hidden_size":2}'))])
+            self.assertEqual(res.status_code,413,res.text)
+        bad_index=json.dumps({"weight_map":{"missing.weight":"model.safetensors"}}).encode()
+        res=self.client.post("/api/models/upload",files=[("files",("model.safetensors",src.read_bytes())),
+                                                        ("files",("model.safetensors.index.json",bad_index))])
+        self.assertEqual(res.status_code,422,res.text)
+
     def test_download_omits_unreferenced_shards(self):
         folder=self.root/"indexed";folder.mkdir()
         a=folder/"model-00001-of-00002.safetensors"

@@ -60,7 +60,9 @@ def decontaminate(small,expanded,dev,old,new):
     clean_dev=[r for r in dev if case_hash(r) not in holdouts]
     clean_small=[r for r in small if text_hash(r['text']) not in dh|holdouts]
     clean_expanded=[r for r in expanded if text_hash(r['text']) not in sh|dh|holdouts]
-    result={'pairwise_normalized_exact_hash_overlap':overlaps,'removed_small':len(small)-len(clean_small),
+    result={'pairwise_normalized_exact_hash_overlap':overlaps,
+            'within_split_normalized_duplicate_counts':{'small':len(small)-len(sh),'expanded':len(expanded)-len(eh),'dev':len(dev)-len(dh),'original_holdout':len(old)-len(oh),'independent_holdout':len(new)-len(nh)},
+            'removed_small':len(small)-len(clean_small),
             'removed_expanded':len(expanded)-len(clean_expanded),'removed_dev':len(dev)-len(clean_dev),
             'preserved_original_holdout':len(old),'preserved_independent_holdout':len(new)}
     return clean_small,clean_expanded,clean_dev,result
@@ -113,6 +115,15 @@ def score_variant(fit,cases,features,spec):
             'decision_rows':decisions,'tool_candidate_rows':names}
 
 
+def select_training_variant(dev_reports):
+    def rank(name):
+        report=dev_reports[name];d=report['decision']['metrics'];t=report['tool_retrieval_and_binder']
+        return (-d['non_tool_false_positives'],-t['typed_candidate_binder_wrong'],
+                t['typed_candidate_binder_exact'],d['correct_tool_decisions'],
+                d['decision_accuracy_pct'],name=='small_original_only')
+    return max(dev_reports,key=rank)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--model',type=Path,required=True);p.add_argument('--independent-cases',type=Path,required=True)
@@ -120,6 +131,7 @@ def main():
     args=p.parse_args()
     if args.output.exists():raise FileExistsError('Refusing overwrite of one-shot report')
     protocol_path=HERE/'reflex_expanded_protocol.json'; protocol=json.loads(protocol_path.read_text())
+    addendum_path=HERE/'reflex_expanded_selection_addendum.json'; addendum=json.loads(addendum_path.read_text())
     paths={
         'small_training_sha256':HERE/'reflex_training.jsonl','expanded_training_sha256':HERE/'reflex_expanded_training.jsonl',
         'expanded_generator_sha256':HERE/'generate_reflex_expanded_training.py','dev_sha256':HERE/'reflex_dev.jsonl',
@@ -130,7 +142,9 @@ def main():
     small=load_jsonl(paths['small_training_sha256']);expanded=load_jsonl(paths['expanded_training_sha256'])
     dev=load_jsonl(paths['dev_sha256']);old=load_jsonl(paths['original_heldout_sha256']);new=load_jsonl(args.independent_cases)
     validate_training(small,spec);validate_training(expanded,spec,True)
-    for c in (dev,old,new):validate_cases(c,spec)
+    validate_cases(dev,spec)
+    # Holdout rows are loaded only for exact text-hash overlap before fitting;
+    # their expected labels are not examined until gates are frozen.
     old_labels=retrieval.load_tool_labels(small,spec)
     small,expanded,dev,overlap=decontaminate(small,expanded,dev,old,new)
     print('Exact normalized hash overlap audit',json.dumps(overlap),flush=True)
@@ -158,7 +172,10 @@ def main():
     dev_feat,dev_ms=extract_capped(extractor,[r['conversation'][-1]['content'] for r in dev],depth,batch,'dev')
     fits={'small_original_only':fit_variant(small,small_feat,small_labels,dev,dev_feat),
           'expanded_new_only':fit_variant(expanded,expanded_feat,expanded_labels,dev,dev_feat)}
-    print('Both variants fitted/calibrated on development only; thresholds frozen',flush=True)
+    dev_reports={name:score_variant(fit,dev,dev_feat,spec) for name,fit in fits.items()}
+    recommended=select_training_variant(dev_reports)
+    print(f'Both variants fitted/calibrated on development only; thresholds frozen; development selects {recommended}',flush=True)
+    validate_cases(old,spec);validate_cases(new,spec)
     old_feat,old_ms=extract_capped(extractor,[r['conversation'][-1]['content'] for r in old],depth,batch,'original heldout')
     new_feat,new_ms=extract_capped(extractor,[r['conversation'][-1]['content'] for r in new],depth,batch,'independent heldout')
     reports={}
@@ -168,11 +185,14 @@ def main():
         reports[name]={'training_rows':len(train),'training_decisions':dict(Counter(r['decision'] for r in train)),
                        'training_tool_names':dict(Counter(labels.values())),
                        'decision_calibration':fit['decision_gate'],'tool_name_calibration':fit['tool_gate'],
-                       'dev':score_variant(fit,dev,dev_feat,spec),
+                       'dev':dev_reports[name],
                        'original_holdout':score_variant(fit,old,old_feat,spec),
                        'independent_holdout':score_variant(fit,new,new_feat,spec)}
     result={'scope':'Predeclared frozen depth6 decision/name head comparison, inert grammar proposals; no actions, no test tuning',
-            'protocol':protocol,'protocol_sha256':digest(protocol_path),'overlap':overlap,'checkpoint_files':provenance,
+            'protocol':protocol,'protocol_sha256':digest(protocol_path),'selection_addendum':addendum,
+            'selection_addendum_sha256':digest(addendum_path),'development_selected_variant':recommended,
+            'overlap':overlap,'checkpoint_files':provenance,
+            'schema_sha256':digest(HERE/'relay_tools.json'),'binder_sha256':digest(HERE/'reflex_argument_binder.py'),
             'torch_version':torch.__version__,'transformers_version':transformers.__version__,
             'loaded_unique_parameters':runtime._parameter_count(model),'load_ms':load_ms,'batch_used':batch,'capped_feature_parity':parity,
             'feature_extraction_ms':{'small_train':sm_ms,'expanded_train':ex_ms,'dev':dev_ms,'original_holdout':old_ms,'independent_holdout':new_ms},

@@ -27,3 +27,25 @@ class ExportSnapshotTest(unittest.TestCase):
             with patch.object(modelio,'write_safetensors',side_effect=concurrent):
                 with self.assertRaisesRegex(ValueError,'changed during export'):surgery.apply_operations(p,[{'op':'zero','tensor':'x'}],out)
             self.assertFalse(out.exists())
+
+    def test_export_cleanup_does_not_remove_replacement(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'source.safetensors';out=root/'out.safetensors';replacement=root/'other.safetensors'
+            modelio.write_safetensors(source,[('x','F32',[1],np.array([1.],dtype='<f4').tobytes())])
+            modelio.write_safetensors(replacement,[('x','F32',[1],np.array([99.],dtype='<f4').tobytes())]);expected=replacement.read_bytes()
+            writer=modelio.write_safetensors
+            def replace_after_write(*args,**kwargs):
+                receipt=writer(*args,**kwargs);os.replace(replacement,out);return receipt
+            with patch.object(modelio,'write_safetensors',side_effect=replace_after_write):
+                with self.assertRaisesRegex(ValueError,'changed immediately after publication'):surgery.apply_operations(source,[{'op':'zero','tensor':'x'}],out)
+            self.assertEqual(out.read_bytes(),expected)
+            self.assertFalse(Path(str(out)+'.manifest.json').exists())
+
+    def test_direct_writer_and_surgery_reject_windows_alias_output(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);source=root/'source.safetensors';payload=[('x','F32',[1],np.array([1.],dtype='<f4').tobytes())]
+            modelio.write_safetensors(source,payload)
+            for name in ('base:stream.safetensors','NUL.safetensors','file.safetensors.'):
+                out=root/name
+                with self.assertRaisesRegex(ValueError,'Unsafe portable'):modelio.write_safetensors(out,payload)
+                with self.assertRaisesRegex(ValueError,'Unsafe portable'):surgery.apply_operations(source,[{'op':'zero','tensor':'x'}],out)
