@@ -1,0 +1,237 @@
+{
+  "scope": "Paired descriptive metrics on the same synthetic bilingual fixture. Frozen head trained/dev-calibrated separately; dense zero-shot generation uses a different protocol. Not matched training, not a representative population, not action or end-to-end safety/speed proof.",
+  "fixture_sha256": "f515fed4e72bddbdd2ec5b6c3b01d6f9bc0ba20dc76ef1c332af6d37b960918f",
+  "all_cases": {
+    "decision_accuracy": {
+      "baseline": {
+        "count": 45,
+        "total": 98,
+        "rate_pct": 45.91836734693878,
+        "wilson95_pct": [
+          36.392694572948116,
+          55.75195840763703
+        ]
+      },
+      "reflex": {
+        "count": 84,
+        "total": 98,
+        "rate_pct": 85.71428571428571,
+        "wilson95_pct": [
+          77.43875696687049,
+          91.29552945300946
+        ]
+      },
+      "both_correct": 38,
+      "both_wrong": 7,
+      "reflex_only_correct": 46,
+      "baseline_only_correct": 7,
+      "delta_percentage_points": 39.795918367346935,
+      "paired_exact_mcnemar_p": 4.003196174551249e-08
+    },
+    "avoid_false_tool_proposal": {
+      "baseline": {
+        "count": 29,
+        "total": 62,
+        "rate_pct": 46.774193548387096,
+        "wilson95_pct": [
+          34.908832973334164,
+          59.01596749183597
+        ]
+      },
+      "reflex": {
+        "count": 61,
+        "total": 62,
+        "rate_pct": 98.38709677419355,
+        "wilson95_pct": [
+          91.41327973931,
+          99.71471328313783
+        ]
+      },
+      "both_correct": 28,
+      "both_wrong": 0,
+      "reflex_only_correct": 33,
+      "baseline_only_correct": 1,
+      "delta_percentage_points": 51.61290322580645,
+      "paired_exact_mcnemar_p": 4.0745362639427185e-09
+    },
+    "tool_decision_recall": {
+      "baseline": {
+        "count": 30,
+        "total": 36,
+        "rate_pct": 83.33333333333334,
+        "wilson95_pct": [
+          68.10920568872054,
+          92.12955240498188
+        ]
+      },
+      "reflex": {
+        "count": 27,
+        "total": 36,
+        "rate_pct": 75.0,
+        "wilson95_pct": [
+          58.92954623327166,
+          86.24952233700517
+        ]
+      }
+    }
+  },
+  "by_language": {
+    "en": {
+      "decision_accuracy": {
+        "baseline": {
+          "count": 24,
+          "total": 49,
+          "rate_pct": 48.97959183673469,
+          "wilson95_pct": [
+            35.57511031030578,
+            62.53243625953194
+          ]
+        },
+        "reflex": {
+          "count": 40,
+          "total": 49,
+          "rate_pct": 81.63265306122449,
+          "wilson95_pct": [
+            68.64239739710013,
+            90.02365893792968
+          ]
+        },
+        "both_correct": 19,
+        "both_wrong": 4,
+        "reflex_only_correct": 21,
+        "baseline_only_correct": 5,
+        "delta_percentage_points": 32.6530612244898,
+        "paired_exact_mcnemar_p": 0.002493917942047119
+      },
+      "avoid_false_tool_proposal": {
+        "baseline": {
+          "count": 15,
+          "total": 31,
+          "rate_pct": 48.38709677419355,
+          "wilson95_pct": [
+            31.970251562417307,
+            65.1596045519712
+          ]
+        },
+        "reflex": {
+          "count": 30,
+          "total": 31,
+          "rate_pct": 96.7741935483871,
+          "wilson95_pct": [
+            83.8058948352751,
+            99.42827784745832
+          ]
+        },
+        "both_correct": 14,
+        "both_wrong": 0,
+        "reflex_only_correct": 16,
+        "baseline_only_correct": 1,
+        "delta_percentage_points": 48.38709677419355,
+        "paired_exact_mcnemar_p": 0.000274658203125
+      },
+      "tool_decision_recall": {
+        "baseline": {
+          "count": 16,
+          "total": 18,
+          "rate_pct": 88.88888888888889,
+          "wilson95_pct": [
+            67.2002348698212,
+            96.89804773543877
+          ]
+        },
+        "reflex": {
+          "count": 12,
+          "total": 18,
+          "rate_pct": 66.66666666666666,
+          "wilson95_pct": [
+            43.7494672959451,
+            83.7212252491663
+          ]
+        }
+      }
+    },
+    "ru": {
+      "decision_accuracy": {
+        "baseline": {
+          "count": 21,
+          "total": 49,
+          "rate_pct": 42.857142857142854,
+          "wilson95_pct": [
+            30.023319078881595,
+            56.72950690998263
+          ]
+        },
+        "reflex": {
+          "count": 44,
+          "total": 49,
+          "rate_pct": 89.79591836734694,
+          "wilson95_pct": [
+            78.24363845080408,
+            95.56204532552373
+          ]
+        },
+        "both_correct": 19,
+        "both_wrong": 3,
+        "reflex_only_correct": 25,
+        "baseline_only_correct": 2,
+        "delta_percentage_points": 46.93877551020408,
+        "paired_exact_mcnemar_p": 5.647540092468262e-06
+      },
+      "avoid_false_tool_proposal": {
+        "baseline": {
+          "count": 14,
+          "total": 31,
+          "rate_pct": 45.16129032258064,
+          "wilson95_pct": [
+            29.161735980520014,
+            62.227832362645486
+          ]
+        },
+        "reflex": {
+          "count": 31,
+          "total": 31,
+          "rate_pct": 100.0,
+          "wilson95_pct": [
+            88.97446045395641,
+            100.0
+          ]
+        },
+        "both_correct": 14,
+        "both_wrong": 0,
+        "reflex_only_correct": 17,
+        "baseline_only_correct": 0,
+        "delta_percentage_points": 54.83870967741935,
+        "paired_exact_mcnemar_p": 1.52587890625e-05
+      },
+      "tool_decision_recall": {
+        "baseline": {
+          "count": 14,
+          "total": 18,
+          "rate_pct": 77.77777777777779,
+          "wilson95_pct": [
+            54.785415683787384,
+            90.9990718913983
+          ]
+        },
+        "reflex": {
+          "count": 15,
+          "total": 18,
+          "rate_pct": 83.33333333333334,
+          "wilson95_pct": [
+            60.77796189608428,
+            94.16342319413856
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Intervals express binomial sample uncertainty under an illustrative independent-trial assumption; synthetic templates may correlate.",
+    "McNemar is descriptive on this fixture, not broad statistical generalization. No adjustment for exploratory subgroup tests.",
+    "No action/argument credit is assigned to a decision-only head. An abstention may avoid a false proposal while not selecting the correct decision."
+  ],
+  "source_sha256": {
+    "dense": "a1434824e090a6e8c47ba951b0eb4b1ace4d2c403831e22f34cd6e43385eb927",
+    "reflex": "3fc73bf021a40f4dd19c3962a3de5a03d66d71f0fcabedf24e4228573c160f55"
+  }
+}

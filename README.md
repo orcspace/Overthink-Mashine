@@ -22,14 +22,14 @@ python -m overthink.cli serve
 
 Alternatively on Windows run `./start.ps1 -Setup` once (then `./start.ps1`); on macOS/Linux run `bash start.sh --setup` once (then `bash start.sh`). Setup installs application dependencies only; it does not download model weights.
 
-Open http://127.0.0.1:8765. Click the Tiny Fixture option to create a real miniature Safetensors checkpoint locally, no external services. Explore the tensors, plan a surgery, create a separate derivative, and compare results. Open http://127.0.0.1:8765/docs for the API schema.
+Open http://127.0.0.1:8765. Click the Tiny Fixture option to create a real miniature Safetensors checkpoint locally, no external services. Explore the tensors, plan a surgery, create a separate derivative, and compare results. Open http://127.0.0.1:8765/docs for the API schema. The Research screen exposes allowlisted aggregate experiment reports with provenance and source hashes, distinguishing measured, synthetic, and unmeasured targets.
 
 ## Architecture
 
 ```
 React / TypeScript model workbench
                │ local HTTP
-FastAPI registry & jobs ───────── CLI / agent API
+FastAPI registry & jobs ───────── CLI / local stdio MCP
         │                    │
 Lazy binary inspector    Transactional surgery
 Safetensors / sharded    dry-run → export → manifest
@@ -52,6 +52,8 @@ No model format is assumed to be fully editable. The UI visualizes groups inferr
 | Quantized / arbitrary custom graph formats | Metadata where recognized | Not universal; no silent pretend-conversion |
 
 ## Agent and CLI usage
+
+For direct connection from a local coding agent, see the [optional stdio MCP server](docs/mcp-agent-interface.md), read-only by default. Derivative export is an explicit opt-in; model files stay inside the chosen workspace.
 
 ```bash
 python -m overthink.cli inspect /path/to/model.safetensors
@@ -89,6 +91,8 @@ This slices matching gate/up rows and down columns, duplicates alternatives, and
 python -m unittest discover -s tests -v
 cd frontend && npm run build
 ```
+
+Optional MCP: `python -m pip install -e ".[mcp]"` (stdio only).
 
 Optional ONNX inspector: `python -m pip install "onnx>=1.17,<2"` (no model execution).
 

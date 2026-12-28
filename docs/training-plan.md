@@ -21,7 +21,7 @@ Start with reviewed task schemas in `benchmarks/relay_tools.json`. Generate trai
 
 Use a split by task template, speaker/semantic scenario and tool family. Remove near-duplicates, freeze final test. A separate development set calibrates classifier thresholds, abstention and route mode. The current 98 cases establish an engineering fixture, not broad generalization. Build a larger external held-out corpus before marketing claims.
 
-Train a frozen-backbone Switchboard decision head for TALK / TOOL / CLARIFY / NO_TOOL / HANDOFF / WAIT or STOP. Predict retrieved tool choice and bounded argument spans separately; do not flatten unknown tools into a memorized classifier. Evaluate exact decisions, no-tool false positives, calibration / coverage, tool name/argument exactness and latency. Classification is advisory only, not permission to execute. Keep deterministic typed policy and confirmation outside the model.
+Train a frozen-backbone Reflex decision head for TALK / TOOL / CLARIFY / NO_TOOL / HANDOFF / WAIT or STOP. Predict retrieved tool choice and bounded argument spans separately; do not flatten unknown tools into a memorized classifier. Evaluate exact decisions, no-tool false positives, calibration / coverage, tool name/argument exactness and latency. Classification is advisory only, not permission to execute. Keep deterministic typed policy and confirmation outside the model.
 
 ## Phase B: recover compact fast path
 
@@ -37,7 +37,7 @@ Optional elastic expert challenger additionally needs group-utility supervision,
 
 ## Phase C: optional recurrent refinement
 
-Prototype zero-gated shared stateless residual adapter after backbone. Train on verified short task plans and correction problems with depth budget 0/1/2. Freeze reference route while optimizing refinement; compare equal training data and equal overall compute. Drop it if cost or p95 grows without robust measured decision/reasoning improvement. Do not repeat stateful native layers or write extra tokens' state invisibly.
+Prototype one or two zero-gated untied stateless residual adapters after backbone; keep a parameter-matched shared adapter as a challenger, not the default. Train on verified short task plans and correction problems with depth budget 0/1/2. Freeze reference route while optimizing refinement; compare equal training data and equal overall compute. Drop it if cost or p95 grows without robust measured decision/reasoning improvement. Do not repeat stateful native layers or write extra tokens' state invisibly.
 
 ## Phase D: execution stack
 

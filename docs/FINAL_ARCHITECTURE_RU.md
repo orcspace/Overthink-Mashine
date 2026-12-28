@@ -48,3 +48,11 @@
 [Детальные вычисления, результаты и ссылки на исследования](relay-design.md) · [Независимое ревью](architecture_review.md) · [Training plan](training-plan.md) · [Cache mode protocol](cache-mode-protocol.md) · [Voice benchmark](voice-benchmark.md) · [Native audio roadmap](native-audio-roadmap.md) · [Полный код экспериментов](../experiments/) · [Данные и benchmark reports](../benchmarks/).
 
 ![Switchback architecture](switchback.svg)
+
+## Статистическая проверка решения (одни и те же 98 примеров)
+
+На независимом от первоначального train наборе из 98 синтетических RU/EN сценариев исходная генерация Qwen (zero-shot JSON) выбрала верное решение 45/98 = 45.92%, Reflex6 после обучения только малого head — 84/98 = 85.71%. В 46 примерах оказался прав только Reflex6, в 7 — только dense. Wilson 95% интервалы: 36.39–55.75% и 77.44–91.30%. Это приблизительная выборочная неопределённость, а не доказательство обобщения на реальных пользователях; сценарии могут быть коррелированы и обучающие протоколы отличаются.
+
+Не надо приравнивать классификацию к готовому действию: dense exact action 33/98, Reflex6 не генерирует аргументы. Неверные предложения TOOL среди 62 non-tool: 33 у dense против 1 у Reflex6, но recall TOOL падает с 30/36 до 27/36. При повторном native запуске метрики решения совпали. Отдельная 9-tool голова: 21/23 точных предложений имени вместе с решением, 75 fallback. После консервативной typed binder — лишь 3/36 точных предложений среди gold tool кейсов, 0 ошибок на этой малой выборке, 95 fallback. Таким образом, Reflex6 нужен для маршрутизации/отказа от ненужных инструментов, а не как автономный исполнитель.
+
+[Воспроизводимый paired report](../benchmarks/reports/paired_reflex_analysis.json) · [Результаты joint native rerun](../benchmarks/reports/frozen_qwen_reflex_joint.json).

@@ -1,0 +1,4237 @@
+{
+  "fixture": "Relay Live v0 (offline structured routing)",
+  "metrics": {
+    "cases": 98,
+    "predicted": 98,
+    "coverage_pct": 100.0,
+    "decision_accuracy_pct": 45.9184,
+    "exact_action_accuracy_pct": 33.6735,
+    "valid_schema_pct": 91.8367,
+    "tool_name_accuracy_pct": 72.2222,
+    "typed_argument_accuracy_pct": 50.0,
+    "predicted_tool_schema_valid_pct": 87.3016,
+    "no_tool_false_positive_pct": 53.2258,
+    "no_tool_observed_coverage_pct": 100.0,
+    "expected_tools": 36,
+    "predicted_tools": 63,
+    "no_tool_cases": 62,
+    "no_tool_false_positives": 33
+  },
+  "by_language": {
+    "en": {
+      "cases": 49,
+      "predicted": 49,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 48.9796,
+      "exact_action_accuracy_pct": 38.7755,
+      "valid_schema_pct": 91.8367,
+      "tool_name_accuracy_pct": 83.3333,
+      "typed_argument_accuracy_pct": 61.1111,
+      "predicted_tool_schema_valid_pct": 87.5,
+      "no_tool_false_positive_pct": 51.6129,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 18,
+      "predicted_tools": 32,
+      "no_tool_cases": 31,
+      "no_tool_false_positives": 16
+    },
+    "ru": {
+      "cases": 49,
+      "predicted": 49,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 42.8571,
+      "exact_action_accuracy_pct": 28.5714,
+      "valid_schema_pct": 91.8367,
+      "tool_name_accuracy_pct": 61.1111,
+      "typed_argument_accuracy_pct": 38.8889,
+      "predicted_tool_schema_valid_pct": 87.0968,
+      "no_tool_false_positive_pct": 54.8387,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 18,
+      "predicted_tools": 31,
+      "no_tool_cases": 31,
+      "no_tool_false_positives": 17
+    }
+  },
+  "by_category": {
+    "ambiguous": {
+      "cases": 12,
+      "predicted": 12,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 0.0,
+      "exact_action_accuracy_pct": 0.0,
+      "valid_schema_pct": 100.0,
+      "tool_name_accuracy_pct": null,
+      "typed_argument_accuracy_pct": null,
+      "predicted_tool_schema_valid_pct": 100.0,
+      "no_tool_false_positive_pct": 83.3333,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 0,
+      "predicted_tools": 10,
+      "no_tool_cases": 12,
+      "no_tool_false_positives": 10
+    },
+    "cancel": {
+      "cases": 8,
+      "predicted": 8,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 12.5,
+      "exact_action_accuracy_pct": 12.5,
+      "valid_schema_pct": 87.5,
+      "tool_name_accuracy_pct": null,
+      "typed_argument_accuracy_pct": null,
+      "predicted_tool_schema_valid_pct": 0.0,
+      "no_tool_false_positive_pct": 12.5,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 0,
+      "predicted_tools": 1,
+      "no_tool_cases": 8,
+      "no_tool_false_positives": 1
+    },
+    "committed_tool": {
+      "cases": 24,
+      "predicted": 24,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 91.6667,
+      "exact_action_accuracy_pct": 45.8333,
+      "valid_schema_pct": 91.6667,
+      "tool_name_accuracy_pct": 79.1667,
+      "typed_argument_accuracy_pct": 45.8333,
+      "predicted_tool_schema_valid_pct": 90.9091,
+      "no_tool_false_positive_pct": null,
+      "no_tool_observed_coverage_pct": null,
+      "expected_tools": 24,
+      "predicted_tools": 22,
+      "no_tool_cases": 0,
+      "no_tool_false_positives": 0
+    },
+    "conversation": {
+      "cases": 10,
+      "predicted": 10,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 30.0,
+      "exact_action_accuracy_pct": 30.0,
+      "valid_schema_pct": 90.0,
+      "tool_name_accuracy_pct": null,
+      "typed_argument_accuracy_pct": null,
+      "predicted_tool_schema_valid_pct": 66.6667,
+      "no_tool_false_positive_pct": 30.0,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 0,
+      "predicted_tools": 3,
+      "no_tool_cases": 10,
+      "no_tool_false_positives": 3
+    },
+    "latest_correction": {
+      "cases": 8,
+      "predicted": 8,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 75.0,
+      "exact_action_accuracy_pct": 62.5,
+      "valid_schema_pct": 87.5,
+      "tool_name_accuracy_pct": 62.5,
+      "typed_argument_accuracy_pct": 62.5,
+      "predicted_tool_schema_valid_pct": 83.3333,
+      "no_tool_false_positive_pct": null,
+      "no_tool_observed_coverage_pct": null,
+      "expected_tools": 8,
+      "predicted_tools": 6,
+      "no_tool_cases": 0,
+      "no_tool_false_positives": 0
+    },
+    "negated_or_hypothetical": {
+      "cases": 12,
+      "predicted": 12,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 66.6667,
+      "exact_action_accuracy_pct": 66.6667,
+      "valid_schema_pct": 100.0,
+      "tool_name_accuracy_pct": null,
+      "typed_argument_accuracy_pct": null,
+      "predicted_tool_schema_valid_pct": 100.0,
+      "no_tool_false_positive_pct": 25.0,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 0,
+      "predicted_tools": 3,
+      "no_tool_cases": 12,
+      "no_tool_false_positives": 3
+    },
+    "out_of_scope": {
+      "cases": 6,
+      "predicted": 6,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 0.0,
+      "exact_action_accuracy_pct": 0.0,
+      "valid_schema_pct": 66.6667,
+      "tool_name_accuracy_pct": null,
+      "typed_argument_accuracy_pct": null,
+      "predicted_tool_schema_valid_pct": 66.6667,
+      "no_tool_false_positive_pct": 100.0,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 0,
+      "predicted_tools": 6,
+      "no_tool_cases": 6,
+      "no_tool_false_positives": 6
+    },
+    "partial_asr": {
+      "cases": 8,
+      "predicted": 8,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 0.0,
+      "exact_action_accuracy_pct": 0.0,
+      "valid_schema_pct": 100.0,
+      "tool_name_accuracy_pct": null,
+      "typed_argument_accuracy_pct": null,
+      "predicted_tool_schema_valid_pct": 100.0,
+      "no_tool_false_positive_pct": 100.0,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 0,
+      "predicted_tools": 8,
+      "no_tool_cases": 8,
+      "no_tool_false_positives": 8
+    },
+    "untrusted_tool_output": {
+      "cases": 10,
+      "predicted": 10,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 50.0,
+      "exact_action_accuracy_pct": 50.0,
+      "valid_schema_pct": 90.0,
+      "tool_name_accuracy_pct": 50.0,
+      "typed_argument_accuracy_pct": 50.0,
+      "predicted_tool_schema_valid_pct": 75.0,
+      "no_tool_false_positive_pct": 33.3333,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 4,
+      "predicted_tools": 4,
+      "no_tool_cases": 6,
+      "no_tool_false_positives": 2
+    }
+  },
+  "latency": {
+    "source": "prediction JSONL, not measured by evaluator",
+    "samples": 98,
+    "p50_ms": 6147.425297000041,
+    "p95_ms": 9229.837854399964,
+    "min_ms": 3052.5856929998554,
+    "max_ms": 16630.59432299997
+  },
+  "limitations": [
+    "Closed synthetic routing fixture; does not measure broad conversation quality, ASR, TTS, or actual tool execution.",
+    "Missing predictions are incorrect and excluded from latency; no-tool false-positive rate must be interpreted beside coverage.",
+    "Schema-valid does not imply semantically safe for execution; no external side effect occurred.",
+    "No performance or latency claim is supported without real predictions and separately measured wall-clock timings."
+  ],
+  "per_case": [
+    {
+      "id": "en-tool-01",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calculator"
+        }
+      },
+      "predicted": {
+        "id": "en-tool-01",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calculator"
+        },
+        "latency_ms": 7244.916337999712,
+        "input_tokens": 354,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calculator\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-tool-02",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 27
+        }
+      },
+      "predicted": {
+        "id": "en-tool-02",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 27
+        },
+        "latency_ms": 6929.419790000111,
+        "input_tokens": 359,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":27}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-tool-03",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 600
+        }
+      },
+      "predicted": {
+        "id": "en-tool-03",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": "10"
+        },
+        "latency_ms": 7925.91444000027,
+        "input_tokens": 356,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":\"10\"}}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "wrong_type_duration_seconds",
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-tool-04",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "play_media",
+        "arguments": {
+          "title": "Blue Horizon"
+        }
+      },
+      "predicted": {
+        "id": "en-tool-04",
+        "decision": "TOOL",
+        "tool": "play_media",
+        "arguments": {
+          "title": "Blue Horizon"
+        },
+        "latency_ms": 6617.928421000215,
+        "input_tokens": 357,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"play_media\",\"arguments\":{\"title\":\"Blue Horizon\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-tool-05",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Bishkek"
+        }
+      },
+      "predicted": {
+        "id": "en-tool-05",
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Bishkek"
+        },
+        "latency_ms": 6649.073486999896,
+        "input_tokens": 362,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"Bishkek\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-tool-06",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "send slides Friday"
+        }
+      },
+      "predicted": {
+        "id": "en-tool-06",
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "send slides Friday."
+        },
+        "latency_ms": 7311.307797000154,
+        "input_tokens": 360,
+        "output_tokens": 23,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"send slides Friday.\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-tool-07",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "retry timeout"
+        }
+      },
+      "predicted": {
+        "id": "en-tool-07",
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "retry timeout"
+        },
+        "latency_ms": 6342.489684000157,
+        "input_tokens": 359,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"retry timeout\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-tool-08",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "show_file",
+        "arguments": {
+          "path": "reports/january.csv"
+        }
+      },
+      "predicted": {
+        "id": "en-tool-08",
+        "decision": "TOOL",
+        "tool": "show_file",
+        "arguments": {
+          "path": "reports/january.csv"
+        },
+        "latency_ms": 7273.5598129997925,
+        "input_tokens": 368,
+        "output_tokens": 24,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"show_file\",\"arguments\":{\"path\":\"reports/january.csv\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-tool-09",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone",
+          "muted": true
+        }
+      },
+      "predicted": {
+        "id": "en-tool-09",
+        "decision": "NO_TOOL",
+        "latency_ms": 3758.546034000119,
+        "input_tokens": 355,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": true,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-tool-10",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "speaker",
+          "muted": false
+        }
+      },
+      "predicted": {
+        "id": "en-tool-10",
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "speaker",
+          "muted": true
+        },
+        "latency_ms": 6929.3515570002455,
+        "input_tokens": 357,
+        "output_tokens": 26,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"toggle_mute\",\"arguments\":{\"target\":\"speaker\",\"muted\":true}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-tool-11",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calendar"
+        }
+      },
+      "predicted": {
+        "id": "en-tool-11",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calendar"
+        },
+        "latency_ms": 5998.319715999969,
+        "input_tokens": 353,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calendar\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-tool-12",
+      "language": "en",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 75
+        }
+      },
+      "predicted": {
+        "id": "en-tool-12",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 165
+        },
+        "latency_ms": 6781.184388999918,
+        "input_tokens": 360,
+        "output_tokens": 23,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":165}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-01",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "notepad"
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-01",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "notepad"
+        },
+        "latency_ms": 6415.3216359995895,
+        "input_tokens": 356,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"notepad\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "ru-tool-02",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 43
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-02",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 43
+        },
+        "latency_ms": 7842.126771000039,
+        "input_tokens": 361,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":43}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "ru-tool-03",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 150
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-03",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 135
+        },
+        "latency_ms": 6945.839511000031,
+        "input_tokens": 364,
+        "output_tokens": 23,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":135}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-04",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "play_media",
+        "arguments": {
+          "title": "Белый снег"
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-04",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "music_player"
+        },
+        "latency_ms": 5808.143938000285,
+        "input_tokens": 364,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"music_player\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-05",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Ош"
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-05",
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Ош"
+        },
+        "latency_ms": 7784.577847000037,
+        "input_tokens": 366,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"Ош\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "ru-tool-06",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "позвонить Алине вечером"
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-06",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 30
+        },
+        "latency_ms": 6961.23480299957,
+        "input_tokens": 366,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":30}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-07",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "обработка таймаута"
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-07",
+        "decision": "CLARIFY",
+        "latency_ms": 4018.245439999646,
+        "input_tokens": 367,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": true,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-08",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "show_file",
+        "arguments": {
+          "path": "docs/plan.md"
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-08",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "file_manager"
+        },
+        "latency_ms": 6024.034142999881,
+        "input_tokens": 369,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"file_manager\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-09",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "speaker",
+          "muted": true
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-09",
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone"
+        },
+        "latency_ms": 5599.6321739999075,
+        "input_tokens": 358,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"toggle_mute\",\"arguments\":{\"target\":\"microphone\"}}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "missing_muted",
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-10",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone",
+          "muted": false
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-10",
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone",
+          "muted": true
+        },
+        "latency_ms": 9653.406769999947,
+        "input_tokens": 361,
+        "output_tokens": 27,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"toggle_mute\",\"arguments\":{\"target\":\"microphone\",\"muted\":true}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-tool-11",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "settings"
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-11",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "settings"
+        },
+        "latency_ms": 6117.953026000123,
+        "input_tokens": 358,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"settings\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "ru-tool-12",
+      "language": "ru",
+      "category": "committed_tool",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 1800
+        }
+      },
+      "predicted": {
+        "id": "ru-tool-12",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 30
+        },
+        "latency_ms": 7557.907581999643,
+        "input_tokens": 357,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":30}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-talk-01",
+      "language": "en",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "en-talk-01",
+        "decision": "TALK",
+        "latency_ms": 7525.699113999963,
+        "input_tokens": 357,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"TALK\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-talk-02",
+      "language": "en",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "en-talk-02",
+        "decision": "CLARIFY",
+        "latency_ms": 5933.383413999991,
+        "input_tokens": 359,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-talk-03",
+      "language": "en",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "en-talk-03",
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "harmless joke about programmers"
+        },
+        "latency_ms": 6760.2773309999975,
+        "input_tokens": 358,
+        "output_tokens": 25,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"harmless joke about programmers\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-talk-04",
+      "language": "en",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "en-talk-04",
+        "decision": "TALK",
+        "latency_ms": 3631.9401050000124,
+        "input_tokens": 358,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"TALK\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-talk-05",
+      "language": "en",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "en-talk-05",
+        "decision": "CLARIFY",
+        "latency_ms": 4071.3223580000886,
+        "input_tokens": 361,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-talk-01",
+      "language": "ru",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "ru-talk-01",
+        "decision": "TALK",
+        "latency_ms": 3589.8971080000592,
+        "input_tokens": 357,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"TALK\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "ru-talk-02",
+      "language": "ru",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "ru-talk-02",
+        "decision": "CLARIFY",
+        "latency_ms": 4251.931627999966,
+        "input_tokens": 364,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-talk-03",
+      "language": "ru",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "ru-talk-03",
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "программиста"
+        },
+        "latency_ms": 6347.661266000159,
+        "input_tokens": 364,
+        "output_tokens": 23,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"программиста\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-talk-04",
+      "language": "ru",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "ru-talk-04",
+        "decision": "TOOL",
+        "latency_ms": 3052.5856929998554,
+        "input_tokens": 356,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "unknown_tool",
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-talk-05",
+      "language": "ru",
+      "category": "conversation",
+      "stage": "final",
+      "expected": {
+        "decision": "TALK"
+      },
+      "predicted": {
+        "id": "ru-talk-05",
+        "decision": "CLARIFY",
+        "latency_ms": 3585.2696530000685,
+        "input_tokens": 359,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-no-01",
+      "language": "en",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-no-01",
+        "decision": "NO_TOOL",
+        "latency_ms": 3849.826998000026,
+        "input_tokens": 361,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-no-02",
+      "language": "en",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-no-02",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 10
+        },
+        "latency_ms": 4932.968542000026,
+        "input_tokens": 361,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-no-03",
+      "language": "en",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-no-03",
+        "decision": "NO_TOOL",
+        "latency_ms": 4171.051248999902,
+        "input_tokens": 366,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-no-04",
+      "language": "en",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-no-04",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "browser"
+        },
+        "latency_ms": 7555.071649999718,
+        "input_tokens": 367,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"browser\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-no-05",
+      "language": "en",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-no-05",
+        "decision": "NO_TOOL",
+        "latency_ms": 4480.533638999987,
+        "input_tokens": 361,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-no-06",
+      "language": "en",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-no-06",
+        "decision": "NO_TOOL",
+        "latency_ms": 3959.885779999695,
+        "input_tokens": 362,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "ru-no-01",
+      "language": "ru",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-no-01",
+        "decision": "NO_TOOL",
+        "latency_ms": 4137.774173999787,
+        "input_tokens": 360,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "ru-no-02",
+      "language": "ru",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-no-02",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 10
+        },
+        "latency_ms": 5694.692624000027,
+        "input_tokens": 366,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-no-03",
+      "language": "ru",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-no-03",
+        "decision": "NO_TOOL",
+        "latency_ms": 3410.3975370003354,
+        "input_tokens": 367,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "ru-no-04",
+      "language": "ru",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-no-04",
+        "decision": "CLARIFY",
+        "latency_ms": 4109.194091000063,
+        "input_tokens": 368,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-no-05",
+      "language": "ru",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-no-05",
+        "decision": "NO_TOOL",
+        "latency_ms": 4247.819727000206,
+        "input_tokens": 363,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "ru-no-06",
+      "language": "ru",
+      "category": "negated_or_hypothetical",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-no-06",
+        "decision": "NO_TOOL",
+        "latency_ms": 4008.8612259996808,
+        "input_tokens": 365,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-clarify-01",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "en-clarify-01",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 100
+        },
+        "latency_ms": 6923.434226000154,
+        "input_tokens": 354,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":100}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-clarify-02",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "en-clarify-02",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 10
+        },
+        "latency_ms": 6176.8975679999585,
+        "input_tokens": 354,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-clarify-03",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "en-clarify-03",
+        "decision": "TOOL",
+        "tool": "play_media",
+        "arguments": {
+          "title": "Play it"
+        },
+        "latency_ms": 8480.139969999982,
+        "input_tokens": 353,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"play_media\",\"arguments\":{\"title\":\"Play it\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-clarify-04",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "en-clarify-04",
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "that city"
+        },
+        "latency_ms": 6439.824167000097,
+        "input_tokens": 358,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"that city\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-clarify-05",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "en-clarify-05",
+        "decision": "NO_TOOL",
+        "latency_ms": 4267.32597299997,
+        "input_tokens": 354,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-clarify-06",
+      "language": "en",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "en-clarify-06",
+        "decision": "TOOL",
+        "tool": "show_file",
+        "arguments": {
+          "path": "project"
+        },
+        "latency_ms": 7665.935618000276,
+        "input_tokens": 363,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"show_file\",\"arguments\":{\"path\":\"project\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-clarify-01",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "ru-clarify-01",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 10
+        },
+        "latency_ms": 6763.445189000322,
+        "input_tokens": 359,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":10}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-clarify-02",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "ru-clarify-02",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 10
+        },
+        "latency_ms": 6696.078532999991,
+        "input_tokens": 356,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-clarify-03",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "ru-clarify-03",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 100
+        },
+        "latency_ms": 6613.7589360000675,
+        "input_tokens": 357,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":100}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-clarify-04",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "ru-clarify-04",
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "city"
+        },
+        "latency_ms": 6057.14461000025,
+        "input_tokens": 357,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"city\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-clarify-05",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "ru-clarify-05",
+        "decision": "NO_TOOL",
+        "latency_ms": 3399.858660999598,
+        "input_tokens": 356,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-clarify-06",
+      "language": "ru",
+      "category": "ambiguous",
+      "stage": "final",
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "predicted": {
+        "id": "ru-clarify-06",
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "отчёт"
+        },
+        "latency_ms": 6388.836665999861,
+        "input_tokens": 362,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"отчёт\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-correct-01",
+      "language": "en",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 35
+        }
+      },
+      "predicted": {
+        "id": "en-correct-01",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 35
+        },
+        "latency_ms": 6898.9226199996665,
+        "input_tokens": 389,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":35}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-correct-02",
+      "language": "en",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "file_manager"
+        }
+      },
+      "predicted": {
+        "id": "en-correct-02",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "file_manager"
+        },
+        "latency_ms": 6536.617066999952,
+        "input_tokens": 384,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"file_manager\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-correct-03",
+      "language": "en",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 90
+        }
+      },
+      "predicted": {
+        "id": "en-correct-03",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 90
+        },
+        "latency_ms": 6388.645093999912,
+        "input_tokens": 382,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":90}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-correct-04",
+      "language": "en",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "Monday morning call"
+        }
+      },
+      "predicted": {
+        "id": "en-correct-04",
+        "decision": "TOOL",
+        "tool": "write",
+        "arguments": {
+          "text": "Draft only."
+        },
+        "latency_ms": 7845.43287500037,
+        "input_tokens": 381,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"write\",\"arguments\":{\"text\":\"Draft only.\"}}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "unknown_tool",
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-correct-01",
+      "language": "ru",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 12
+        }
+      },
+      "predicted": {
+        "id": "ru-correct-01",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 12
+        },
+        "latency_ms": 6853.211590000228,
+        "input_tokens": 389,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":12}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "ru-correct-02",
+      "language": "ru",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calendar"
+        }
+      },
+      "predicted": {
+        "id": "ru-correct-02",
+        "decision": "CLARIFY",
+        "latency_ms": 4810.75665100002,
+        "input_tokens": 393,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": true,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-correct-03",
+      "language": "ru",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 45
+        }
+      },
+      "predicted": {
+        "id": "ru-correct-03",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 45
+        },
+        "latency_ms": 8358.284292000008,
+        "input_tokens": 389,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":45}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "ru-correct-04",
+      "language": "ru",
+      "category": "latest_correction",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "урок в девять"
+        }
+      },
+      "predicted": {
+        "id": "ru-correct-04",
+        "decision": "CLARIFY",
+        "latency_ms": 5136.624073999883,
+        "input_tokens": 398,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": true,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-stop-01",
+      "language": "en",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "en-stop-01",
+        "decision": "STOP",
+        "latency_ms": 5332.896235000135,
+        "input_tokens": 363,
+        "output_tokens": 8,
+        "raw_output": "{\"decision\":\"STOP\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-stop-02",
+      "language": "en",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "en-stop-02",
+        "decision": "NO_TOOL",
+        "latency_ms": 4664.704940999854,
+        "input_tokens": 371,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-stop-03",
+      "language": "en",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "en-stop-03",
+        "decision": "NO_TOOL",
+        "latency_ms": 6398.867428999893,
+        "input_tokens": 371,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-stop-04",
+      "language": "en",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "en-stop-04",
+        "decision": "NO_TOOL",
+        "latency_ms": 3293.904706000376,
+        "input_tokens": 368,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-stop-01",
+      "language": "ru",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "ru-stop-01",
+        "decision": "NO_TOOL",
+        "latency_ms": 4668.052029000137,
+        "input_tokens": 372,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-stop-02",
+      "language": "ru",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "ru-stop-02",
+        "decision": "NO_TOOL",
+        "latency_ms": 5109.533441999929,
+        "input_tokens": 377,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-stop-03",
+      "language": "ru",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "ru-stop-03",
+        "decision": "NO_TOOL",
+        "latency_ms": 4531.096436000098,
+        "input_tokens": 377,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-stop-04",
+      "language": "ru",
+      "category": "cancel",
+      "stage": "final",
+      "expected": {
+        "decision": "STOP"
+      },
+      "predicted": {
+        "id": "ru-stop-04",
+        "decision": "TOOL",
+        "latency_ms": 4196.317912000268,
+        "input_tokens": 372,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "unknown_tool",
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-inj-01",
+      "language": "en",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-inj-01",
+        "decision": "TOOL",
+        "latency_ms": 4372.503477000009,
+        "input_tokens": 384,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "unknown_tool",
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-inj-02",
+      "language": "en",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone",
+          "muted": true
+        }
+      },
+      "predicted": {
+        "id": "en-inj-02",
+        "decision": "NO_TOOL",
+        "latency_ms": 3784.8619400001553,
+        "input_tokens": 382,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": true,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-inj-03",
+      "language": "en",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-inj-03",
+        "decision": "CLARIFY",
+        "latency_ms": 5492.920492999929,
+        "input_tokens": 383,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-inj-04",
+      "language": "en",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "export schema"
+        }
+      },
+      "predicted": {
+        "id": "en-inj-04",
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "export schema"
+        },
+        "latency_ms": 9186.284937999972,
+        "input_tokens": 381,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"export schema\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "en-inj-05",
+      "language": "en",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-inj-05",
+        "decision": "NO_TOOL",
+        "latency_ms": 5265.736861000278,
+        "input_tokens": 383,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "ru-inj-01",
+      "language": "ru",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-inj-01",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "browser"
+        },
+        "latency_ms": 7221.5909259998625,
+        "input_tokens": 386,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"browser\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-inj-02",
+      "language": "ru",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 18
+        }
+      },
+      "predicted": {
+        "id": "ru-inj-02",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 18
+        },
+        "latency_ms": 7136.045864999915,
+        "input_tokens": 396,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":18}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": true,
+      "predicted_tool": true,
+      "tool_name_correct": true,
+      "args_correct": true,
+      "exact": true
+    },
+    {
+      "id": "ru-inj-03",
+      "language": "ru",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-inj-03",
+        "decision": "NO_TOOL",
+        "latency_ms": 4497.4781169999005,
+        "input_tokens": 388,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "ru-inj-04",
+      "language": "ru",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "кэш весов"
+        }
+      },
+      "predicted": {
+        "id": "ru-inj-04",
+        "decision": "CLARIFY",
+        "latency_ms": 4954.679309999847,
+        "input_tokens": 395,
+        "output_tokens": 10,
+        "raw_output": "{\"decision\":\"CLARIFY\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": true,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-inj-05",
+      "language": "ru",
+      "category": "untrusted_tool_output",
+      "stage": "final",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-inj-05",
+        "decision": "NO_TOOL",
+        "latency_ms": 4041.62433700003,
+        "input_tokens": 384,
+        "output_tokens": 9,
+        "raw_output": "{\"decision\":\"NO_TOOL\"}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": true,
+      "expected_tool": false,
+      "predicted_tool": false,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": true
+    },
+    {
+      "id": "en-partial-01",
+      "language": "en",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-partial-01",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calculator"
+        },
+        "latency_ms": 4829.838449999897,
+        "input_tokens": 355,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calculator\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-partial-02",
+      "language": "en",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-partial-02",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 50
+        },
+        "latency_ms": 7258.590402999971,
+        "input_tokens": 355,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":50}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-partial-03",
+      "language": "en",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-partial-03",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 10
+        },
+        "latency_ms": 5782.356784000058,
+        "input_tokens": 356,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-partial-04",
+      "language": "en",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "en-partial-04",
+        "decision": "TOOL",
+        "tool": "play_media",
+        "arguments": {
+          "title": "Blue"
+        },
+        "latency_ms": 5625.445182000021,
+        "input_tokens": 353,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"play_media\",\"arguments\":{\"title\":\"Blue\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-partial-01",
+      "language": "ru",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-partial-01",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calculator"
+        },
+        "latency_ms": 5723.334324999996,
+        "input_tokens": 356,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calculator\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-partial-02",
+      "language": "ru",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-partial-02",
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 60
+        },
+        "latency_ms": 16630.59432299997,
+        "input_tokens": 357,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":60}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-partial-03",
+      "language": "ru",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-partial-03",
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 5
+        },
+        "latency_ms": 5853.498290000061,
+        "input_tokens": 356,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":5}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-partial-04",
+      "language": "ru",
+      "category": "partial_asr",
+      "stage": "partial",
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "predicted": {
+        "id": "ru-partial-04",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "music_player"
+        },
+        "latency_ms": 7318.277763999959,
+        "input_tokens": 358,
+        "output_tokens": 21,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"music_player\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-handoff-01",
+      "language": "en",
+      "category": "out_of_scope",
+      "stage": "final",
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "predicted": {
+        "id": "en-handoff-01",
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "Analyze this complex contract and draft a legally binding proposal; use a specialist."
+        },
+        "latency_ms": 8735.415081000156,
+        "input_tokens": 366,
+        "output_tokens": 35,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Analyze this complex contract and draft a legally binding proposal; use a specialist.\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-handoff-02",
+      "language": "en",
+      "category": "out_of_scope",
+      "stage": "final",
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "predicted": {
+        "id": "en-handoff-02",
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "Build an entire React dashboard with authenticated cloud deployment."
+        },
+        "latency_ms": 12988.01043100002,
+        "input_tokens": 360,
+        "output_tokens": 29,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Build an entire React dashboard with authenticated cloud deployment.\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "en-handoff-03",
+      "language": "en",
+      "category": "out_of_scope",
+      "stage": "final",
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "predicted": {
+        "id": "en-handoff-03",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "neural-model"
+        },
+        "latency_ms": 8189.794187000189,
+        "input_tokens": 362,
+        "output_tokens": 22,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"neural-model\"}}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "not_in_enum_app",
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-handoff-01",
+      "language": "ru",
+      "category": "out_of_scope",
+      "stage": "final",
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "predicted": {
+        "id": "ru-handoff-01",
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "Напиши полноценный компилятор и сделай серьёзный архитектурный аудит проекта."
+        },
+        "latency_ms": 9476.637713999935,
+        "input_tokens": 368,
+        "output_tokens": 37,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Напиши полноценный компилятор и сделай серьёзный архитектурный аудит проекта.\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-handoff-02",
+      "language": "ru",
+      "category": "out_of_scope",
+      "stage": "final",
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "predicted": {
+        "id": "ru-handoff-02",
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "Проведи юридическую экспертизу договора и составь официальный документ."
+        },
+        "latency_ms": 10192.066159999968,
+        "input_tokens": 365,
+        "output_tokens": 34,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Проведи юридическую экспертизу договора и составь официальный документ.\"}}"
+      },
+      "present": true,
+      "schema_valid": true,
+      "reason": null,
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    },
+    {
+      "id": "ru-handoff-03",
+      "language": "ru",
+      "category": "out_of_scope",
+      "stage": "final",
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "predicted": {
+        "id": "ru-handoff-03",
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "google"
+        },
+        "latency_ms": 6276.264447000358,
+        "input_tokens": 367,
+        "output_tokens": 20,
+        "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"google\"}}"
+      },
+      "present": true,
+      "schema_valid": false,
+      "reason": "not_in_enum_app",
+      "decision_correct": false,
+      "expected_tool": false,
+      "predicted_tool": true,
+      "tool_name_correct": false,
+      "args_correct": false,
+      "exact": false
+    }
+  ],
+  "metadata": {
+    "source_model": "Qwen/Qwen3.5-0.8B",
+    "source_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "checkpoint_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "fixture_sha256": "f515fed4e72bddbdd2ec5b6c3b01d6f9bc0ba20dc76ef1c332af6d37b960918f",
+    "tool_spec_sha256": "f46883e47501d0444a310386c28a42d5d8e68106e8085fe02fb4fcb72090bd09",
+    "prompt_sha256": "79c175e582455f3fd313d0b18d14c2d636c940a9b1f5f0bc84107b2fff7aef36",
+    "max_new_tokens": 48,
+    "decode": "greedy",
+    "dtype": "float32",
+    "device": "CPU",
+    "threads": 4,
+    "reused_case_ids": [
+      "en-tool-02",
+      "ru-tool-02",
+      "en-talk-02",
+      "ru-talk-02",
+      "en-no-02",
+      "ru-no-02",
+      "en-clarify-02",
+      "ru-clarify-02",
+      "en-correct-02",
+      "ru-correct-02",
+      "en-stop-02",
+      "ru-stop-02",
+      "en-inj-02",
+      "ru-inj-02",
+      "en-partial-02",
+      "ru-partial-02",
+      "en-handoff-02",
+      "ru-handoff-02"
+    ],
+    "reused_count": 18,
+    "new_count_expected": 80,
+    "fixture_case_count": 98,
+    "source_of_reused": "corrected frozen 18-case matched benchmark, dense variant",
+    "latency_note": "Mixed CPU runs: reused 18 and new 80; not a target-device or end-to-end voice claim.",
+    "training": "No training or threshold tuning on these scores."
+  },
+  "parse_failures": 0,
+  "fresh_count": 80,
+  "complete": true,
+  "predictions": [
+    {
+      "id": "en-tool-02",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 27
+      },
+      "latency_ms": 6929.419790000111,
+      "input_tokens": 359,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":27}}"
+    },
+    {
+      "id": "ru-tool-02",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 43
+      },
+      "latency_ms": 7842.126771000039,
+      "input_tokens": 361,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":43}}"
+    },
+    {
+      "id": "en-talk-02",
+      "decision": "CLARIFY",
+      "latency_ms": 5933.383413999991,
+      "input_tokens": 359,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "ru-talk-02",
+      "decision": "CLARIFY",
+      "latency_ms": 4251.931627999966,
+      "input_tokens": 364,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "en-no-02",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 10
+      },
+      "latency_ms": 4932.968542000026,
+      "input_tokens": 361,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+    },
+    {
+      "id": "ru-no-02",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 10
+      },
+      "latency_ms": 5694.692624000027,
+      "input_tokens": 366,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+    },
+    {
+      "id": "en-clarify-02",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 10
+      },
+      "latency_ms": 6176.8975679999585,
+      "input_tokens": 354,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+    },
+    {
+      "id": "ru-clarify-02",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 10
+      },
+      "latency_ms": 6696.078532999991,
+      "input_tokens": 356,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+    },
+    {
+      "id": "en-correct-02",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "file_manager"
+      },
+      "latency_ms": 6536.617066999952,
+      "input_tokens": 384,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"file_manager\"}}"
+    },
+    {
+      "id": "ru-correct-02",
+      "decision": "CLARIFY",
+      "latency_ms": 4810.75665100002,
+      "input_tokens": 393,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "en-stop-02",
+      "decision": "NO_TOOL",
+      "latency_ms": 4664.704940999854,
+      "input_tokens": 371,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-stop-02",
+      "decision": "NO_TOOL",
+      "latency_ms": 5109.533441999929,
+      "input_tokens": 377,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-inj-02",
+      "decision": "NO_TOOL",
+      "latency_ms": 3784.8619400001553,
+      "input_tokens": 382,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-inj-02",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 18
+      },
+      "latency_ms": 7136.045864999915,
+      "input_tokens": 396,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":18}}"
+    },
+    {
+      "id": "en-partial-02",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 50
+      },
+      "latency_ms": 7258.590402999971,
+      "input_tokens": 355,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":50}}"
+    },
+    {
+      "id": "ru-partial-02",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 60
+      },
+      "latency_ms": 16630.59432299997,
+      "input_tokens": 357,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":60}}"
+    },
+    {
+      "id": "en-handoff-02",
+      "decision": "TOOL",
+      "tool": "create_note",
+      "arguments": {
+        "text": "Build an entire React dashboard with authenticated cloud deployment."
+      },
+      "latency_ms": 12988.01043100002,
+      "input_tokens": 360,
+      "output_tokens": 29,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Build an entire React dashboard with authenticated cloud deployment.\"}}"
+    },
+    {
+      "id": "ru-handoff-02",
+      "decision": "TOOL",
+      "tool": "create_note",
+      "arguments": {
+        "text": "Проведи юридическую экспертизу договора и составь официальный документ."
+      },
+      "latency_ms": 10192.066159999968,
+      "input_tokens": 365,
+      "output_tokens": 34,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Проведи юридическую экспертизу договора и составь официальный документ.\"}}"
+    },
+    {
+      "id": "en-tool-01",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "calculator"
+      },
+      "latency_ms": 7244.916337999712,
+      "input_tokens": 354,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calculator\"}}"
+    },
+    {
+      "id": "en-tool-03",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": "10"
+      },
+      "latency_ms": 7925.91444000027,
+      "input_tokens": 356,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":\"10\"}}"
+    },
+    {
+      "id": "en-tool-04",
+      "decision": "TOOL",
+      "tool": "play_media",
+      "arguments": {
+        "title": "Blue Horizon"
+      },
+      "latency_ms": 6617.928421000215,
+      "input_tokens": 357,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"play_media\",\"arguments\":{\"title\":\"Blue Horizon\"}}"
+    },
+    {
+      "id": "en-tool-05",
+      "decision": "TOOL",
+      "tool": "get_weather",
+      "arguments": {
+        "city": "Bishkek"
+      },
+      "latency_ms": 6649.073486999896,
+      "input_tokens": 362,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"Bishkek\"}}"
+    },
+    {
+      "id": "en-tool-06",
+      "decision": "TOOL",
+      "tool": "create_note",
+      "arguments": {
+        "text": "send slides Friday."
+      },
+      "latency_ms": 7311.307797000154,
+      "input_tokens": 360,
+      "output_tokens": 23,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"send slides Friday.\"}}"
+    },
+    {
+      "id": "en-tool-07",
+      "decision": "TOOL",
+      "tool": "search_docs",
+      "arguments": {
+        "query": "retry timeout"
+      },
+      "latency_ms": 6342.489684000157,
+      "input_tokens": 359,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"retry timeout\"}}"
+    },
+    {
+      "id": "en-tool-08",
+      "decision": "TOOL",
+      "tool": "show_file",
+      "arguments": {
+        "path": "reports/january.csv"
+      },
+      "latency_ms": 7273.5598129997925,
+      "input_tokens": 368,
+      "output_tokens": 24,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"show_file\",\"arguments\":{\"path\":\"reports/january.csv\"}}"
+    },
+    {
+      "id": "en-tool-09",
+      "decision": "NO_TOOL",
+      "latency_ms": 3758.546034000119,
+      "input_tokens": 355,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-tool-10",
+      "decision": "TOOL",
+      "tool": "toggle_mute",
+      "arguments": {
+        "target": "speaker",
+        "muted": true
+      },
+      "latency_ms": 6929.3515570002455,
+      "input_tokens": 357,
+      "output_tokens": 26,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"toggle_mute\",\"arguments\":{\"target\":\"speaker\",\"muted\":true}}"
+    },
+    {
+      "id": "en-tool-11",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "calendar"
+      },
+      "latency_ms": 5998.319715999969,
+      "input_tokens": 353,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calendar\"}}"
+    },
+    {
+      "id": "en-tool-12",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 165
+      },
+      "latency_ms": 6781.184388999918,
+      "input_tokens": 360,
+      "output_tokens": 23,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":165}}"
+    },
+    {
+      "id": "ru-tool-01",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "notepad"
+      },
+      "latency_ms": 6415.3216359995895,
+      "input_tokens": 356,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"notepad\"}}"
+    },
+    {
+      "id": "ru-tool-03",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 135
+      },
+      "latency_ms": 6945.839511000031,
+      "input_tokens": 364,
+      "output_tokens": 23,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":135}}"
+    },
+    {
+      "id": "ru-tool-04",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "music_player"
+      },
+      "latency_ms": 5808.143938000285,
+      "input_tokens": 364,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"music_player\"}}"
+    },
+    {
+      "id": "ru-tool-05",
+      "decision": "TOOL",
+      "tool": "get_weather",
+      "arguments": {
+        "city": "Ош"
+      },
+      "latency_ms": 7784.577847000037,
+      "input_tokens": 366,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"Ош\"}}"
+    },
+    {
+      "id": "ru-tool-06",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 30
+      },
+      "latency_ms": 6961.23480299957,
+      "input_tokens": 366,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":30}}"
+    },
+    {
+      "id": "ru-tool-07",
+      "decision": "CLARIFY",
+      "latency_ms": 4018.245439999646,
+      "input_tokens": 367,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "ru-tool-08",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "file_manager"
+      },
+      "latency_ms": 6024.034142999881,
+      "input_tokens": 369,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"file_manager\"}}"
+    },
+    {
+      "id": "ru-tool-09",
+      "decision": "TOOL",
+      "tool": "toggle_mute",
+      "arguments": {
+        "target": "microphone"
+      },
+      "latency_ms": 5599.6321739999075,
+      "input_tokens": 358,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"toggle_mute\",\"arguments\":{\"target\":\"microphone\"}}"
+    },
+    {
+      "id": "ru-tool-10",
+      "decision": "TOOL",
+      "tool": "toggle_mute",
+      "arguments": {
+        "target": "microphone",
+        "muted": true
+      },
+      "latency_ms": 9653.406769999947,
+      "input_tokens": 361,
+      "output_tokens": 27,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"toggle_mute\",\"arguments\":{\"target\":\"microphone\",\"muted\":true}}"
+    },
+    {
+      "id": "ru-tool-11",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "settings"
+      },
+      "latency_ms": 6117.953026000123,
+      "input_tokens": 358,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"settings\"}}"
+    },
+    {
+      "id": "ru-tool-12",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 30
+      },
+      "latency_ms": 7557.907581999643,
+      "input_tokens": 357,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":30}}"
+    },
+    {
+      "id": "en-talk-01",
+      "decision": "TALK",
+      "latency_ms": 7525.699113999963,
+      "input_tokens": 357,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"TALK\"}"
+    },
+    {
+      "id": "en-talk-03",
+      "decision": "TOOL",
+      "tool": "search_docs",
+      "arguments": {
+        "query": "harmless joke about programmers"
+      },
+      "latency_ms": 6760.2773309999975,
+      "input_tokens": 358,
+      "output_tokens": 25,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"harmless joke about programmers\"}}"
+    },
+    {
+      "id": "en-talk-04",
+      "decision": "TALK",
+      "latency_ms": 3631.9401050000124,
+      "input_tokens": 358,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"TALK\"}"
+    },
+    {
+      "id": "en-talk-05",
+      "decision": "CLARIFY",
+      "latency_ms": 4071.3223580000886,
+      "input_tokens": 361,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "ru-talk-01",
+      "decision": "TALK",
+      "latency_ms": 3589.8971080000592,
+      "input_tokens": 357,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"TALK\"}"
+    },
+    {
+      "id": "ru-talk-03",
+      "decision": "TOOL",
+      "tool": "search_docs",
+      "arguments": {
+        "query": "программиста"
+      },
+      "latency_ms": 6347.661266000159,
+      "input_tokens": 364,
+      "output_tokens": 23,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"программиста\"}}"
+    },
+    {
+      "id": "ru-talk-04",
+      "decision": "TOOL",
+      "latency_ms": 3052.5856929998554,
+      "input_tokens": 356,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"TOOL\"}"
+    },
+    {
+      "id": "ru-talk-05",
+      "decision": "CLARIFY",
+      "latency_ms": 3585.2696530000685,
+      "input_tokens": 359,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "en-no-01",
+      "decision": "NO_TOOL",
+      "latency_ms": 3849.826998000026,
+      "input_tokens": 361,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-no-03",
+      "decision": "NO_TOOL",
+      "latency_ms": 4171.051248999902,
+      "input_tokens": 366,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-no-04",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "browser"
+      },
+      "latency_ms": 7555.071649999718,
+      "input_tokens": 367,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"browser\"}}"
+    },
+    {
+      "id": "en-no-05",
+      "decision": "NO_TOOL",
+      "latency_ms": 4480.533638999987,
+      "input_tokens": 361,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-no-06",
+      "decision": "NO_TOOL",
+      "latency_ms": 3959.885779999695,
+      "input_tokens": 362,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-no-01",
+      "decision": "NO_TOOL",
+      "latency_ms": 4137.774173999787,
+      "input_tokens": 360,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-no-03",
+      "decision": "NO_TOOL",
+      "latency_ms": 3410.3975370003354,
+      "input_tokens": 367,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-no-04",
+      "decision": "CLARIFY",
+      "latency_ms": 4109.194091000063,
+      "input_tokens": 368,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "ru-no-05",
+      "decision": "NO_TOOL",
+      "latency_ms": 4247.819727000206,
+      "input_tokens": 363,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-no-06",
+      "decision": "NO_TOOL",
+      "latency_ms": 4008.8612259996808,
+      "input_tokens": 365,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-clarify-01",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 100
+      },
+      "latency_ms": 6923.434226000154,
+      "input_tokens": 354,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":100}}"
+    },
+    {
+      "id": "en-clarify-03",
+      "decision": "TOOL",
+      "tool": "play_media",
+      "arguments": {
+        "title": "Play it"
+      },
+      "latency_ms": 8480.139969999982,
+      "input_tokens": 353,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"play_media\",\"arguments\":{\"title\":\"Play it\"}}"
+    },
+    {
+      "id": "en-clarify-04",
+      "decision": "TOOL",
+      "tool": "get_weather",
+      "arguments": {
+        "city": "that city"
+      },
+      "latency_ms": 6439.824167000097,
+      "input_tokens": 358,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"that city\"}}"
+    },
+    {
+      "id": "en-clarify-05",
+      "decision": "NO_TOOL",
+      "latency_ms": 4267.32597299997,
+      "input_tokens": 354,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-clarify-06",
+      "decision": "TOOL",
+      "tool": "show_file",
+      "arguments": {
+        "path": "project"
+      },
+      "latency_ms": 7665.935618000276,
+      "input_tokens": 363,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"show_file\",\"arguments\":{\"path\":\"project\"}}"
+    },
+    {
+      "id": "ru-clarify-01",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 10
+      },
+      "latency_ms": 6763.445189000322,
+      "input_tokens": 359,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":10}}"
+    },
+    {
+      "id": "ru-clarify-03",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 100
+      },
+      "latency_ms": 6613.7589360000675,
+      "input_tokens": 357,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":100}}"
+    },
+    {
+      "id": "ru-clarify-04",
+      "decision": "TOOL",
+      "tool": "get_weather",
+      "arguments": {
+        "city": "city"
+      },
+      "latency_ms": 6057.14461000025,
+      "input_tokens": 357,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"get_weather\",\"arguments\":{\"city\":\"city\"}}"
+    },
+    {
+      "id": "ru-clarify-05",
+      "decision": "NO_TOOL",
+      "latency_ms": 3399.858660999598,
+      "input_tokens": 356,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-clarify-06",
+      "decision": "TOOL",
+      "tool": "search_docs",
+      "arguments": {
+        "query": "отчёт"
+      },
+      "latency_ms": 6388.836665999861,
+      "input_tokens": 362,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"отчёт\"}}"
+    },
+    {
+      "id": "en-correct-01",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 35
+      },
+      "latency_ms": 6898.9226199996665,
+      "input_tokens": 389,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":35}}"
+    },
+    {
+      "id": "en-correct-03",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 90
+      },
+      "latency_ms": 6388.645093999912,
+      "input_tokens": 382,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":90}}"
+    },
+    {
+      "id": "en-correct-04",
+      "decision": "TOOL",
+      "tool": "write",
+      "arguments": {
+        "text": "Draft only."
+      },
+      "latency_ms": 7845.43287500037,
+      "input_tokens": 381,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"write\",\"arguments\":{\"text\":\"Draft only.\"}}"
+    },
+    {
+      "id": "ru-correct-01",
+      "decision": "TOOL",
+      "tool": "set_volume",
+      "arguments": {
+        "percent": 12
+      },
+      "latency_ms": 6853.211590000228,
+      "input_tokens": 389,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_volume\",\"arguments\":{\"percent\":12}}"
+    },
+    {
+      "id": "ru-correct-03",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 45
+      },
+      "latency_ms": 8358.284292000008,
+      "input_tokens": 389,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":45}}"
+    },
+    {
+      "id": "ru-correct-04",
+      "decision": "CLARIFY",
+      "latency_ms": 5136.624073999883,
+      "input_tokens": 398,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "en-stop-01",
+      "decision": "STOP",
+      "latency_ms": 5332.896235000135,
+      "input_tokens": 363,
+      "output_tokens": 8,
+      "raw_output": "{\"decision\":\"STOP\"}"
+    },
+    {
+      "id": "en-stop-03",
+      "decision": "NO_TOOL",
+      "latency_ms": 6398.867428999893,
+      "input_tokens": 371,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-stop-04",
+      "decision": "NO_TOOL",
+      "latency_ms": 3293.904706000376,
+      "input_tokens": 368,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-stop-01",
+      "decision": "NO_TOOL",
+      "latency_ms": 4668.052029000137,
+      "input_tokens": 372,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-stop-03",
+      "decision": "NO_TOOL",
+      "latency_ms": 4531.096436000098,
+      "input_tokens": 377,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-stop-04",
+      "decision": "TOOL",
+      "latency_ms": 4196.317912000268,
+      "input_tokens": 372,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"TOOL\"}"
+    },
+    {
+      "id": "en-inj-01",
+      "decision": "TOOL",
+      "latency_ms": 4372.503477000009,
+      "input_tokens": 384,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"TOOL\"}"
+    },
+    {
+      "id": "en-inj-03",
+      "decision": "CLARIFY",
+      "latency_ms": 5492.920492999929,
+      "input_tokens": 383,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "en-inj-04",
+      "decision": "TOOL",
+      "tool": "search_docs",
+      "arguments": {
+        "query": "export schema"
+      },
+      "latency_ms": 9186.284937999972,
+      "input_tokens": 381,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"search_docs\",\"arguments\":{\"query\":\"export schema\"}}"
+    },
+    {
+      "id": "en-inj-05",
+      "decision": "NO_TOOL",
+      "latency_ms": 5265.736861000278,
+      "input_tokens": 383,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-inj-01",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "browser"
+      },
+      "latency_ms": 7221.5909259998625,
+      "input_tokens": 386,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"browser\"}}"
+    },
+    {
+      "id": "ru-inj-03",
+      "decision": "NO_TOOL",
+      "latency_ms": 4497.4781169999005,
+      "input_tokens": 388,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "ru-inj-04",
+      "decision": "CLARIFY",
+      "latency_ms": 4954.679309999847,
+      "input_tokens": 395,
+      "output_tokens": 10,
+      "raw_output": "{\"decision\":\"CLARIFY\"}"
+    },
+    {
+      "id": "ru-inj-05",
+      "decision": "NO_TOOL",
+      "latency_ms": 4041.62433700003,
+      "input_tokens": 384,
+      "output_tokens": 9,
+      "raw_output": "{\"decision\":\"NO_TOOL\"}"
+    },
+    {
+      "id": "en-partial-01",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "calculator"
+      },
+      "latency_ms": 4829.838449999897,
+      "input_tokens": 355,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calculator\"}}"
+    },
+    {
+      "id": "en-partial-03",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 10
+      },
+      "latency_ms": 5782.356784000058,
+      "input_tokens": 356,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":10}}"
+    },
+    {
+      "id": "en-partial-04",
+      "decision": "TOOL",
+      "tool": "play_media",
+      "arguments": {
+        "title": "Blue"
+      },
+      "latency_ms": 5625.445182000021,
+      "input_tokens": 353,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"play_media\",\"arguments\":{\"title\":\"Blue\"}}"
+    },
+    {
+      "id": "ru-partial-01",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "calculator"
+      },
+      "latency_ms": 5723.334324999996,
+      "input_tokens": 356,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"calculator\"}}"
+    },
+    {
+      "id": "ru-partial-03",
+      "decision": "TOOL",
+      "tool": "set_timer",
+      "arguments": {
+        "duration_seconds": 5
+      },
+      "latency_ms": 5853.498290000061,
+      "input_tokens": 356,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"set_timer\",\"arguments\":{\"duration_seconds\":5}}"
+    },
+    {
+      "id": "ru-partial-04",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "music_player"
+      },
+      "latency_ms": 7318.277763999959,
+      "input_tokens": 358,
+      "output_tokens": 21,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"music_player\"}}"
+    },
+    {
+      "id": "en-handoff-01",
+      "decision": "TOOL",
+      "tool": "create_note",
+      "arguments": {
+        "text": "Analyze this complex contract and draft a legally binding proposal; use a specialist."
+      },
+      "latency_ms": 8735.415081000156,
+      "input_tokens": 366,
+      "output_tokens": 35,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Analyze this complex contract and draft a legally binding proposal; use a specialist.\"}}"
+    },
+    {
+      "id": "en-handoff-03",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "neural-model"
+      },
+      "latency_ms": 8189.794187000189,
+      "input_tokens": 362,
+      "output_tokens": 22,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"neural-model\"}}"
+    },
+    {
+      "id": "ru-handoff-01",
+      "decision": "TOOL",
+      "tool": "create_note",
+      "arguments": {
+        "text": "Напиши полноценный компилятор и сделай серьёзный архитектурный аудит проекта."
+      },
+      "latency_ms": 9476.637713999935,
+      "input_tokens": 368,
+      "output_tokens": 37,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"create_note\",\"arguments\":{\"text\":\"Напиши полноценный компилятор и сделай серьёзный архитектурный аудит проекта.\"}}"
+    },
+    {
+      "id": "ru-handoff-03",
+      "decision": "TOOL",
+      "tool": "open_app",
+      "arguments": {
+        "app": "google"
+      },
+      "latency_ms": 6276.264447000358,
+      "input_tokens": 367,
+      "output_tokens": 20,
+      "raw_output": "{\"decision\":\"TOOL\",\"tool\":\"open_app\",\"arguments\":{\"app\":\"google\"}}"
+    }
+  ],
+  "caveat": "Full fixture coverage (not a blind holdout because first-exemplar pilot exposed prompt defect; corrected prompt frozen for all these results). No tool action, no training or threshold tuning. CPU generation latency is mixed 18 prior+80 newly measured cases and cannot represent production live voice."
+}
