@@ -1,0 +1,17 @@
+{
+  "scope": "Post-freeze stored-row/source-hash arithmetic audit only; no model refit or inference, no tuning",
+  "checks": {
+    "frozen_source_hashes": true,
+    "protocol_sha": true,
+    "independent_fixture_sha": true,
+    "independent_protocol_sha": true,
+    "dev_gate_reproduced": true,
+    "dev_metrics_reproduced": true,
+    "complete_blind_ids": true,
+    "overlap_zero": true,
+    "candidate_exact_flags": true,
+    "aggregate_counts": true
+  },
+  "passed": 10,
+  "failed": 0
+}

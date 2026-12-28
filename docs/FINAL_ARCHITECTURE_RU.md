@@ -235,3 +235,91 @@ argument accuracy и не естественные реальные голоса
 убедительно выбирает GigaAM-v4 raw head как основной **ASR candidate**,
 formatted head для отображения, независимое typed normalization/confirmation
 для действий. [Полный native ASR report](../benchmarks/reports/voice_gigaam_component.json).
+
+## Root-cause fix в настоящем runtime модели
+
+Проверка реального layer-drop (24→23, 474 retained payloads exact) впервые
+показала failure cached-vs-fresh: max logit delta 0.20483 несмотря на запрос
+FP32. Найдена причина: source BF16 config влиял на constructor, а runtime
+пропускал cast для requested FP32; также изолирован mutable rotary state.
+Исправили actual dtype check/cast и повторили именно реальный checkpoint:
+**8/8 native cache checks PASS**, max delta **9.179e−6**, actual FP32 и
+неизменный SHA производной. Это доказывает корректность исполнения изменённого
+графа, не прежнее качество исходной модели. Ошибочная попытка сохранена в
+отдельном отчёте, не скрыта. [До исправления](../experiments/real_graph_api_runtime_before_dtype_fix.json) · [После](../experiments/real_graph_api_runtime_report.json).
+
+**Контрольная ветка fixed weight-only INT8 реально проверена.** Взяли именно
+те же per-channel INT8 веса 72 FFN projections (quantization relative L2
+0.90136%), но один раз реконструировали их в обычные неизменённые FP32 Linear,
+без динамической квантизации input activation. В тех же EN/RU prefill/cache
+пробах mean relative logit L2 к reference **1.8336%** вместо 16.54% у dynamic
+INT8; top1 **16/16** вместо 14/16. Candidate own cache-vs-fresh relative L2
+8.33e−7, max abs1.812e−5, top1 **8/8**, против 27.50% L2 у динамического
+INT8. Это controlled evidence, что fixed weight quantization может сохранить
+cache correctness, но в данном контроле физические native weights остаются
+FP32, поэтому **нет** packed memory/throughput claim. Настоящий Q8 packed
+deployment/качественный тест — отдельный эксперимент. [Native weight-only diagnostic](../experiments/native_weight_only_int8_report.json).
+
+### Настоящий packed Q8 runtime, а не NumPy имитация
+
+Официальный llama.cpp b13747 (исходный signed commit и все source blobs
+проверены) напрямую сконвертировал нашу standalone Qwen3.5 text-only в
+Q8_0 GGUF за ~20.31s, без BF16 промежуточного файла. Размер **811,841,184
+bytes** против ~1.505GB Safetensors, SHA источника не изменён. Overthink
+Machine реально прочитал qwen35 / 24 layers / hidden1024 / 752,393,024
+elements и 284 serialized tensors (151 Q8_0, 133 F32); Q8 numerical preview
+finite. Это совместимый packed файл, не реальная VRAM и не уменьшение
+parameter count.
+
+Нативный C API проверен без HTTP/TCP listener: loaded 752,393,024
+params, 800,881,920 tensor bytes; 18/18 совпадений tokenizer IDs и
+2/2 full-vocab cache-vs-fresh checks (248,320 logits, max delta0.0, native
+state position проверен). Matched18 exact 5/18 против исходных 4/18,
+не-tool false7/12 против8/12, no parse failures. Обычно малая выборка
+не доказывает улучшение качества, но это настоящий packed-runtime
+кандидат с correct cache behavior. Сравнение полного 98-case набора
+проводится отдельно; target CUDA/Metal не проверены.
+
+## Learned slots: почему нужен отдельный семантический слой (blind v5)
+
+Последний независимый challenger учит не длинную JSON строку, а отдельные
+intent/scope/tool classifiers и token BIO span boundaries с нормализацией
+по девяти typed schemas. Новый train748 (432 TOOL), dev264 (108 TOOL),
+3 914 BIO-labelled train tokens; freeze rules and
+thresholds **до** нового независимого blind72, без совпадения нормализованных
+utterances. Dev calibrated78 точных предложений/0 wrong из108 gold TOOL,
+но этот dev не deployment evidence.
+
+На новом blind72 (36 TOOL,36 non-tool): raw21 proposals/15 exact/6 wrong.
+Calibrated **15 proposals,12 exact,3 wrong,57 fallback**. Exact precision
+80% (Wilson95 54.81–92.95), gold coverage 33.33% (20.21–49.67), false
+TOOL 1/36 non-tool (2.78%). При известном gold tool name все typed args exact
+16/36, не token F1 и не all-span boundary accuracy. CPU classifier+span
+p50/p95 4.62/6.80ms, не общий voice pipeline.
+
+Три конкретных ошибки раскрывают root cause: неправильное извлечение части
+инфлектированного города «Великих Луках»; "mute off" превращено в muted=true;
+«минус 12» интерпретировано как +12 для неверной TOOL proposal вместо
+CLARIFY. Значит, learned span лучше ручного grammar **описательно на разных
+наборах**, но потеря отрицательного знака или semantic polarity — достаточный
+блокер автоматического действия. Не исправляли правила по blind. Для продукта
+предлагаем retrieval grounded in schema, typed normalization и отдельную
+проверку sign/polarity/units, не считать confidence разрешением.
+[Blind v5 report](../benchmarks/reports/learned_slot_blind_v5.json) ·
+[Method and audit](learned-slot-challenger.md).
+
+**Полный packed Q8 native matched98 завершён:** 98/98 tokenizer IDs точно
+совпали, все 98 ответов parsed (schema 91.84%). На тех же зафиксированных
+prompt и cap48 суммарно **decision45/98=45.92%, exact33/98=33.67%,
+typed18/36**, ровно как original FP32 по этим агрегатам; false TOOL 32/62
+вместо33/62. Это не полное совпадение всех ответов и не deployment quality,
+но сильный результат для **сохранения наблюдаемого baseline качества при
+packed Q8**. Native cache прошёл 2/2 full-vocab checks delta0.0. Official
+llama-bench CPU 4 threads, 3 повторения: fixed prefill32 tokens median147.75
+tok/s, prefill128 median189.40 tok/s, decode16 median20.91 tok/s;
+нельзя сравнивать с предыдущей Torch latency напрямую. Текстовый Q8 runtime
+теперь наиболее обоснованный компактный кандидат для теста на
+RTX3070/Metal, с original FP32 reference для диагностики. **Весовые элементы
+не исчезли** (752.39M), уменьшается precision/storage, около0.812GB file.
+Инструментальные команды всё ещё требуют policy/clarify и безопасного
+исполнения. [Native packed Q8 full report](../experiments/native_q8_deployment_report.json).

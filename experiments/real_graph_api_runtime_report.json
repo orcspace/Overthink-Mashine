@@ -56,11 +56,14 @@
   "ignored_inference_only_mtp_tensors": 15,
   "device": "cpu",
   "dtype": "float32",
+  "actual_floating_parameter_dtypes": [
+    "float32"
+  ],
   "attention_backend": "eager",
   "graph_configuration": "derived_in_memory",
   "candidate_sha256": "00b25d81e2eb20b343e4a1f46af18e2007e767dd95c9cdc5e4d13363ce051ef5",
   "loaded": true,
-  "passed": false,
+  "passed": true,
   "check_count": 8,
   "checks": [
     {
@@ -87,8 +90,8 @@
         248320
       ],
       "finite": true,
-      "max_abs": 0.125,
-      "allclose": false,
+      "max_abs": 5.7220458984375e-06,
+      "allclose": true,
       "argmax_agreement": 1.0
     },
     {
@@ -101,8 +104,8 @@
         248320
       ],
       "finite": true,
-      "max_abs": 0.1015625,
-      "allclose": false,
+      "max_abs": 8.404254913330078e-06,
+      "allclose": true,
       "argmax_agreement": 1.0
     },
     {
@@ -115,8 +118,8 @@
         248320
       ],
       "finite": true,
-      "max_abs": 0.125,
-      "allclose": false,
+      "max_abs": 5.781650543212891e-06,
+      "allclose": true,
       "argmax_agreement": 1.0
     },
     {
@@ -143,8 +146,8 @@
         248320
       ],
       "finite": true,
-      "max_abs": 0.204833984375,
-      "allclose": false,
+      "max_abs": 9.179115295410156e-06,
+      "allclose": true,
       "argmax_agreement": 1.0
     },
     {
@@ -157,8 +160,8 @@
         248320
       ],
       "finite": true,
-      "max_abs": 0.1875,
-      "allclose": false,
+      "max_abs": 6.67572021484375e-06,
+      "allclose": true,
       "argmax_agreement": 1.0
     },
     {
@@ -171,20 +174,21 @@
         248320
       ],
       "finite": true,
-      "max_abs": 0.1484375,
-      "allclose": false,
+      "max_abs": 7.62939453125e-06,
+      "allclose": true,
       "argmax_agreement": 1.0
     }
   ],
   "steps": 3,
   "atol": 0.0005,
   "rtol": 0.0005,
-  "max_abs": 0.204833984375,
+  "max_abs": 9.179115295410156e-06,
   "validation_kind": "graph_execution_cache_consistency",
   "parity_with_original": "not_expected",
-  "runtime_validation": "cache_consistency_failed",
+  "runtime_validation": "cache_consistency_passed",
   "limitation": "Candidate-only numerical prefill/cache probe; not model quality, latency, or parity with original.",
   "source": "Qwen/Qwen3.5-0.8B official checkpoint derivative",
   "threads": 4,
-  "validation_elapsed_seconds": 59.739026650000596
+  "requested_dtype_verified": true,
+  "validation_elapsed_seconds": 53.664547293000396
 }

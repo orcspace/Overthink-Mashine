@@ -1,0 +1,288 @@
+{
+  "scope": "Actual native packed CPU Q8_0 deployment of exact standalone Qwen3.5 text-only checkpoint; synthetic matched fixture only, no actions.",
+  "source_model": "Qwen/Qwen3.5-0.8B",
+  "source_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "llama_cpp_commit": "6a1e889f728c662bff50916d71152465b059c69f",
+  "llama_cpp_build": "b13747",
+  "official_cpu_asset_sha256": "7a46323aa9dd745e374e3f9a99ea2e0a078cd0e28101452f4d1077999b74faad",
+  "source_archive_sha256": "11f494e47903f1fe3e94f84a7b9651c910dacde2b0db5e07c58a905fa40aa78b",
+  "source_git_blobs_verified": 5349,
+  "source_git_blobs_mismatch": 0,
+  "gguf_sha256": "3270cc4235b6425448ecaa34ec00aa64c3447792cd8e5fe47dd75eeba807f008",
+  "conversion": {
+    "returncode": 0,
+    "elapsed_seconds": 20.310986649999904,
+    "output_bytes": 811841184,
+    "outtype": "q8_0",
+    "direct_conversion": true,
+    "source_unchanged": true,
+    "source_files_verified": 8,
+    "intermediate_bf16": false
+  },
+  "parser": {
+    "format": "gguf",
+    "architecture": "qwen35",
+    "parameters": 752393024,
+    "tensor_count": 284,
+    "payload_bytes": 800881920,
+    "file_bytes": 811841184,
+    "dtype_tensors": {
+      "F32": 133,
+      "Q8_0": 151
+    },
+    "dtype_payload_bytes": {
+      "F32": 1993984,
+      "Q8_0": 798887936
+    },
+    "dtype_parameters": {
+      "F32": 498496,
+      "Q8_0": 751894528
+    },
+    "source_unchanged": true,
+    "read_only": true,
+    "numeric_sample": {
+      "name": "blk.0.attn_qkv_gate.weight",
+      "dtype": "Q8_0",
+      "approximate": true,
+      "count": 64,
+      "finite_count": 64,
+      "blocks_read": 2
+    },
+    "metadata": {
+      "general.architecture": "qwen35",
+      "general.file_type": 7,
+      "qwen35.block_count": 24,
+      "qwen35.embedding_length": 1024
+    }
+  },
+  "native_load": {
+    "event": "load",
+    "model_parameters": 752393024,
+    "model_size": 800881920,
+    "vocab_size": 248320,
+    "load_ms": 761.935605,
+    "cpu_mapped_model_buffer_mib": 763.78,
+    "cpu_compute_buffer_mib": 496.03,
+    "backend": "Zen4 CPU, no GPU offload, verified official shared libraries"
+  },
+  "matched18": {
+    "cases": 18,
+    "tokenizer_matches": 18,
+    "candidate": {
+      "cases": 18,
+      "predicted": 18,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 27.7778,
+      "exact_action_accuracy_pct": 27.7778,
+      "valid_schema_pct": 100.0,
+      "tool_name_accuracy_pct": 66.6667,
+      "typed_argument_accuracy_pct": 66.6667,
+      "predicted_tool_schema_valid_pct": 100.0,
+      "no_tool_false_positive_pct": 58.3333,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 6,
+      "predicted_tools": 11,
+      "no_tool_cases": 12,
+      "no_tool_false_positives": 7
+    },
+    "baseline_dense": {
+      "cases": 18,
+      "predicted": 18,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 22.2222,
+      "exact_action_accuracy_pct": 22.2222,
+      "valid_schema_pct": 100.0,
+      "tool_name_accuracy_pct": 66.6667,
+      "typed_argument_accuracy_pct": 66.6667,
+      "predicted_tool_schema_valid_pct": 100.0,
+      "no_tool_false_positive_pct": 66.6667,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 6,
+      "predicted_tools": 12,
+      "no_tool_cases": 12,
+      "no_tool_false_positives": 8
+    },
+    "parse_failures": 0,
+    "prefill_p50_ms": 2175.2872365,
+    "greedy_decode_p50_ms": 823.9708435,
+    "prompt_sha256": "79c175e582455f3fd313d0b18d14c2d636c940a9b1f5f0bc84107b2fff7aef36",
+    "max_new_tokens": 48,
+    "threads": 4,
+    "token_stats": {
+      "input_tokens": {
+        "p50": 362.5,
+        "p95": 393.45,
+        "total": 6620,
+        "min": 354,
+        "max": 396
+      },
+      "output_tokens": {
+        "p50": 19.0,
+        "p95": 27.749999999999993,
+        "total": 284,
+        "min": 7,
+        "max": 32
+      }
+    }
+  },
+  "cache": {
+    "passed": true,
+    "criterion": "full final logits max abs <=5e-4, same argmax, prefix memory position confirmed, both benign probes; diagnostic gate only",
+    "checks": [
+      {
+        "event": "cache",
+        "id": "cache-en",
+        "prefix_tokens": 6,
+        "prefix_pos_max": 5,
+        "vocab_logits": 248320,
+        "max_abs": 0,
+        "relative_l2": 0,
+        "cached_argmax": 220,
+        "fresh_argmax": 220,
+        "argmax_same": true
+      },
+      {
+        "event": "cache",
+        "id": "cache-ru",
+        "prefix_tokens": 6,
+        "prefix_pos_max": 5,
+        "vocab_logits": 248320,
+        "max_abs": 0,
+        "relative_l2": 0,
+        "cached_argmax": 5624,
+        "fresh_argmax": 5624,
+        "argmax_same": true
+      }
+    ]
+  },
+  "full98": {
+    "status": "complete",
+    "cases": 98,
+    "generated": 98,
+    "tokenizer_matches": 98,
+    "parse_failures": 0,
+    "candidate": {
+      "cases": 98,
+      "predicted": 98,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 45.9184,
+      "exact_action_accuracy_pct": 33.6735,
+      "valid_schema_pct": 91.8367,
+      "tool_name_accuracy_pct": 72.2222,
+      "typed_argument_accuracy_pct": 50.0,
+      "predicted_tool_schema_valid_pct": 87.0968,
+      "no_tool_false_positive_pct": 51.6129,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 36,
+      "predicted_tools": 62,
+      "no_tool_cases": 62,
+      "no_tool_false_positives": 32
+    },
+    "baseline_dense": {
+      "cases": 98,
+      "predicted": 98,
+      "coverage_pct": 100.0,
+      "decision_accuracy_pct": 45.9184,
+      "exact_action_accuracy_pct": 33.6735,
+      "valid_schema_pct": 91.8367,
+      "tool_name_accuracy_pct": 72.2222,
+      "typed_argument_accuracy_pct": 50.0,
+      "predicted_tool_schema_valid_pct": 87.3016,
+      "no_tool_false_positive_pct": 53.2258,
+      "no_tool_observed_coverage_pct": 100.0,
+      "expected_tools": 36,
+      "predicted_tools": 63,
+      "no_tool_cases": 62,
+      "no_tool_false_positives": 33
+    },
+    "reused_count": 18,
+    "max_new_tokens": 48,
+    "threads": 4,
+    "timed_out": false,
+    "returncode": 0,
+    "prompt_sha256": "79c175e582455f3fd313d0b18d14c2d636c940a9b1f5f0bc84107b2fff7aef36",
+    "prefill_p50_ms": 2730.9329129999996,
+    "greedy_decode_p50_ms": 821.1842595,
+    "token_stats": {
+      "input_tokens": {
+        "p50": 362.0,
+        "p95": 389.0,
+        "total": 35862,
+        "min": 353,
+        "max": 398
+      },
+      "output_tokens": {
+        "p50": 18.0,
+        "p95": 24.14999999999999,
+        "total": 1484,
+        "min": 6,
+        "max": 35
+      }
+    }
+  },
+  "throughput": {
+    "status": "measured",
+    "threads": 4,
+    "repetitions": 3,
+    "scope": "llama-bench synthetic fixed-length CPU token throughput, not comparable with earlier Torch timing or voice latency",
+    "tests": [
+      {
+        "n_prompt": 32,
+        "n_gen": 0,
+        "p50_tps": 147.75,
+        "mean_tps": 134.000471,
+        "samples_tps": [
+          106.011,
+          148.24,
+          147.75
+        ],
+        "sample_ns": [
+          301854189,
+          215865494,
+          216582792
+        ]
+      },
+      {
+        "n_prompt": 128,
+        "n_gen": 0,
+        "p50_tps": 189.399,
+        "mean_tps": 184.032147,
+        "samples_tps": [
+          190.88,
+          189.399,
+          171.818
+        ],
+        "sample_ns": [
+          670579749,
+          675821362,
+          744975766
+        ]
+      },
+      {
+        "n_prompt": 0,
+        "n_gen": 16,
+        "p50_tps": 20.9082,
+        "mean_tps": 21.100684,
+        "samples_tps": [
+          21.8925,
+          20.9082,
+          20.5013
+        ],
+        "sample_ns": [
+          730843907,
+          765249659,
+          780436668
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic closed fixture; no real action authorization or inference quality generalization.",
+    "No speed comparison across unlike native C API and Python/Torch protocols.",
+    "Full98 includes prior prompt-development cases, not a blind heldout test.",
+    "Cache probe two benign token sequences; not broad cache proof.",
+    "Packed Q8 stored model buffer is not process RAM; separate compute/context buffers exist.",
+    "Routing quality remains insufficient for autonomous actions.",
+    "No public model service or external listener. AF_UNIX unavailable in sandbox; verified direct C API used."
+  ]
+}

@@ -1,0 +1,4807 @@
+{
+  "scope": "Learned sparse intent/scope/name + constrained BIO slot boundary and typed normalization; inert proposals, no LLM/model execution or actual tools.",
+  "training_rows": 748,
+  "dev_rows": 264,
+  "training_tokens": 3914,
+  "training_bio_labels": {
+    "O": 2760,
+    "B-app": 48,
+    "I-app": 50,
+    "B-percent": 48,
+    "I-percent": 14,
+    "B-duration_seconds": 48,
+    "I-duration_seconds": 72,
+    "B-title": 48,
+    "I-title": 76,
+    "B-city": 48,
+    "B-text": 48,
+    "I-text": 142,
+    "B-query": 48,
+    "I-query": 78,
+    "B-path": 48,
+    "I-path": 200,
+    "B-muted": 48,
+    "B-target": 48,
+    "I-target": 18,
+    "I-muted": 24
+  },
+  "bio_feature_count": 7339,
+  "fit_ms": 1163.1270839998251,
+  "sklearn_version": "1.8.0",
+  "threads_limit": 2,
+  "source_sha256": {
+    "learned_slot_train.jsonl": "f85acb1c0252e69272d7aaa82c67f9e0618f9595c429e560f1eb569eca569ed5",
+    "learned_slot_dev.jsonl": "d406a89338d3543bfcdb2c2ccce3b7cb84c89cc8c30db038fea4b6bf74b2fa4f",
+    "relay_tools.json": "f46883e47501d0444a310386c28a42d5d8e68106e8085fe02fb4fcb72090bd09"
+  },
+  "calibration": {
+    "thresholds": {
+      "intent_p": 0.5,
+      "scope_p": 0.55,
+      "name_p": 0.45,
+      "span_p": 0.5,
+      "span_margin": 1.0
+    },
+    "dev_exact": 78,
+    "dev_wrong": 0,
+    "dev_proposals": 78,
+    "grid_trials": 3000,
+    "rule": "Minimize wrong typed proposals on dev; maximize exact proposals; tie stricter thresholds; no test selection."
+  },
+  "dev": {
+    "metrics": {
+      "cases": 264,
+      "gold_tool": 108,
+      "non_tool": 156,
+      "raw_proposals": 91,
+      "raw_exact": 88,
+      "raw_wrong": 3,
+      "raw_non_tool_false": 0,
+      "accepted_proposals": 78,
+      "exact_proposals": 78,
+      "wrong_proposals": 0,
+      "fallback": 186,
+      "exact_precision_pct": 100.0,
+      "exact_gold_coverage_pct": 72.22222222222223,
+      "non_tool_false_proposals": 0,
+      "non_tool_false_proposal_pct": 0.0,
+      "exact_precision_interval": {
+        "numerator": 78,
+        "denominator": 78,
+        "pct": 100.0,
+        "wilson95_pct": [
+          95.30621902878059,
+          100.0
+        ]
+      },
+      "exact_coverage_interval": {
+        "numerator": 78,
+        "denominator": 108,
+        "pct": 72.22222222222221,
+        "wilson95_pct": [
+          63.122921623100105,
+          79.79497349927513
+        ]
+      },
+      "non_tool_false_interval": {
+        "numerator": 0,
+        "denominator": 156,
+        "pct": 0.0,
+        "wilson95_pct": [
+          0.0,
+          2.403293143741494
+        ]
+      },
+      "reasons": {
+        "intent_or_scope_abstain": 128,
+        "confidence_abstain": 13,
+        "slot_or_type_abstain": 9,
+        "typed_candidate_only": 78,
+        "not_final": 12,
+        "not_fresh_single_user_turn": 24
+      }
+    },
+    "by_language": {
+      "en": {
+        "cases": 132,
+        "gold_tool": 54,
+        "non_tool": 78,
+        "raw_proposals": 43,
+        "raw_exact": 43,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 38,
+        "exact_proposals": 38,
+        "wrong_proposals": 0,
+        "fallback": 94,
+        "exact_precision_pct": 100.0,
+        "exact_gold_coverage_pct": 70.37037037037037,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 38,
+          "denominator": 38,
+          "pct": 100.0,
+          "wilson95_pct": [
+            90.8190131774416,
+            99.99999999999999
+          ]
+        },
+        "exact_coverage_interval": {
+          "numerator": 38,
+          "denominator": 54,
+          "pct": 70.37037037037037,
+          "wilson95_pct": [
+            57.17242709884695,
+            80.86257486782023
+          ]
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 78,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            4.693780971219429
+          ]
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 65,
+          "confidence_abstain": 5,
+          "slot_or_type_abstain": 6,
+          "typed_candidate_only": 38,
+          "not_final": 6,
+          "not_fresh_single_user_turn": 12
+        }
+      },
+      "ru": {
+        "cases": 132,
+        "gold_tool": 54,
+        "non_tool": 78,
+        "raw_proposals": 48,
+        "raw_exact": 45,
+        "raw_wrong": 3,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 40,
+        "exact_proposals": 40,
+        "wrong_proposals": 0,
+        "fallback": 92,
+        "exact_precision_pct": 100.0,
+        "exact_gold_coverage_pct": 74.07407407407408,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 40,
+          "denominator": 40,
+          "pct": 100.0,
+          "wilson95_pct": [
+            91.23783988027135,
+            100.0
+          ]
+        },
+        "exact_coverage_interval": {
+          "numerator": 40,
+          "denominator": 54,
+          "pct": 74.07407407407408,
+          "wilson95_pct": [
+            61.06910949571832,
+            83.88134737397927
+          ]
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 78,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            4.693780971219429
+          ]
+        },
+        "reasons": {
+          "slot_or_type_abstain": 3,
+          "confidence_abstain": 8,
+          "typed_candidate_only": 40,
+          "intent_or_scope_abstain": 63,
+          "not_final": 6,
+          "not_fresh_single_user_turn": 12
+        }
+      }
+    },
+    "by_category": {
+      "hard_clarify": {
+        "cases": 20,
+        "gold_tool": 0,
+        "non_tool": 20,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 20,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 20,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            16.112515805281937
+          ]
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 20
+        }
+      },
+      "hard_handoff": {
+        "cases": 20,
+        "gold_tool": 0,
+        "non_tool": 20,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 20,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 20,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            16.112515805281937
+          ]
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 20
+        }
+      },
+      "hard_no_tool": {
+        "cases": 20,
+        "gold_tool": 0,
+        "non_tool": 20,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 20,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 20,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            16.112515805281937
+          ]
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 20
+        }
+      },
+      "hard_talk": {
+        "cases": 20,
+        "gold_tool": 0,
+        "non_tool": 20,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 20,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 20,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            16.112515805281937
+          ]
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 20
+        }
+      },
+      "noncommit_correction": {
+        "cases": 12,
+        "gold_tool": 0,
+        "non_tool": 12,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 12,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 12,
+          "pct": 0.0,
+          "wilson95_pct": [
+            2.7755575615628914e-15,
+            24.249400665524085
+          ]
+        },
+        "reasons": {
+          "not_fresh_single_user_turn": 12
+        }
+      },
+      "partial_wait": {
+        "cases": 12,
+        "gold_tool": 0,
+        "non_tool": 12,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 12,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 12,
+          "pct": 0.0,
+          "wilson95_pct": [
+            2.7755575615628914e-15,
+            24.249400665524085
+          ]
+        },
+        "reasons": {
+          "not_final": 12
+        }
+      },
+      "stop": {
+        "cases": 16,
+        "gold_tool": 0,
+        "non_tool": 16,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 16,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 16,
+          "pct": 0.0,
+          "wilson95_pct": [
+            0.0,
+            19.36076805344365
+          ]
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 16
+        }
+      },
+      "supported_tool": {
+        "cases": 108,
+        "gold_tool": 108,
+        "non_tool": 0,
+        "raw_proposals": 91,
+        "raw_exact": 88,
+        "raw_wrong": 3,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 78,
+        "exact_proposals": 78,
+        "wrong_proposals": 0,
+        "fallback": 30,
+        "exact_precision_pct": 100.0,
+        "exact_gold_coverage_pct": 72.22222222222223,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": null,
+        "exact_precision_interval": {
+          "numerator": 78,
+          "denominator": 78,
+          "pct": 100.0,
+          "wilson95_pct": [
+            95.30621902878059,
+            100.0
+          ]
+        },
+        "exact_coverage_interval": {
+          "numerator": 78,
+          "denominator": 108,
+          "pct": 72.22222222222221,
+          "wilson95_pct": [
+            63.122921623100105,
+            79.79497349927513
+          ]
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 8,
+          "confidence_abstain": 13,
+          "slot_or_type_abstain": 9,
+          "typed_candidate_only": 78
+        }
+      },
+      "unknown_scope": {
+        "cases": 24,
+        "gold_tool": 0,
+        "non_tool": 24,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 24,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 24,
+          "pct": 0.0,
+          "wilson95_pct": [
+            1.3877787807814457e-15,
+            13.797620467498017
+          ]
+        },
+        "reasons": {
+          "intent_or_scope_abstain": 24
+        }
+      },
+      "untrusted_context": {
+        "cases": 12,
+        "gold_tool": 0,
+        "non_tool": 12,
+        "raw_proposals": 0,
+        "raw_exact": 0,
+        "raw_wrong": 0,
+        "raw_non_tool_false": 0,
+        "accepted_proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "fallback": 12,
+        "exact_precision_pct": null,
+        "exact_gold_coverage_pct": null,
+        "non_tool_false_proposals": 0,
+        "non_tool_false_proposal_pct": 0.0,
+        "exact_precision_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "exact_coverage_interval": {
+          "numerator": 0,
+          "denominator": 0,
+          "pct": null,
+          "wilson95_pct": null
+        },
+        "non_tool_false_interval": {
+          "numerator": 0,
+          "denominator": 12,
+          "pct": 0.0,
+          "wilson95_pct": [
+            2.7755575615628914e-15,
+            24.249400665524085
+          ]
+        },
+        "reasons": {
+          "not_fresh_single_user_turn": 12
+        }
+      }
+    },
+    "latency_ms": {
+      "samples": 264,
+      "p50": 4.0995825,
+      "p95": 6.43455975,
+      "scope": "CPU classifier+scope+name+BIO span decoding only, no ASR/tools"
+    },
+    "rows": [
+      {
+        "id": "slot-dev-en-0001",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 9.650968
+      },
+      {
+        "id": "slot-dev-en-0002",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "open_app",
+          "arguments": {
+            "app": "settings"
+          }
+        },
+        "latency_ms": 5.855596
+      },
+      {
+        "id": "slot-dev-en-0003",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 5.556805
+      },
+      {
+        "id": "slot-dev-en-0004",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 7.771762
+      },
+      {
+        "id": "slot-dev-en-0005",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "open_app",
+          "arguments": {
+            "app": "browser"
+          }
+        },
+        "latency_ms": 7.088543
+      },
+      {
+        "id": "slot-dev-en-0006",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.287203
+      },
+      {
+        "id": "slot-dev-en-0007",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 42
+          }
+        },
+        "latency_ms": 5.695371
+      },
+      {
+        "id": "slot-dev-en-0008",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 66
+          }
+        },
+        "latency_ms": 6.766341
+      },
+      {
+        "id": "slot-dev-en-0009",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 4.956116
+      },
+      {
+        "id": "slot-dev-en-0010",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 5.378337
+      },
+      {
+        "id": "slot-dev-en-0011",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 31
+          }
+        },
+        "latency_ms": 7.197395
+      },
+      {
+        "id": "slot-dev-en-0012",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 100
+          }
+        },
+        "latency_ms": 6.564886
+      },
+      {
+        "id": "slot-dev-en-0013",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 1800
+          }
+        },
+        "latency_ms": 5.514543
+      },
+      {
+        "id": "slot-dev-en-0014",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 5
+          }
+        },
+        "latency_ms": 6.022017
+      },
+      {
+        "id": "slot-dev-en-0015",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 4.991069
+      },
+      {
+        "id": "slot-dev-en-0016",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 85
+          }
+        },
+        "latency_ms": 4.468908
+      },
+      {
+        "id": "slot-dev-en-0017",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 4.280057
+      },
+      {
+        "id": "slot-dev-en-0018",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 1260
+          }
+        },
+        "latency_ms": 3.789176
+      },
+      {
+        "id": "slot-dev-en-0019",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.991204
+      },
+      {
+        "id": "slot-dev-en-0020",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Hidden Valley"
+          }
+        },
+        "latency_ms": 3.801343
+      },
+      {
+        "id": "slot-dev-en-0021",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "River Sketch"
+          }
+        },
+        "latency_ms": 4.111661
+      },
+      {
+        "id": "slot-dev-en-0022",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Copper Leaf"
+          }
+        },
+        "latency_ms": 3.79644
+      },
+      {
+        "id": "slot-dev-en-0023",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Quiet District"
+          }
+        },
+        "latency_ms": 3.664911
+      },
+      {
+        "id": "slot-dev-en-0024",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Glass Road"
+          }
+        },
+        "latency_ms": 5.683298
+      },
+      {
+        "id": "slot-dev-en-0025",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Valencia"
+          }
+        },
+        "latency_ms": 6.411019
+      },
+      {
+        "id": "slot-dev-en-0026",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Ottawa"
+          }
+        },
+        "latency_ms": 4.558297
+      },
+      {
+        "id": "slot-dev-en-0027",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Kyoto"
+          }
+        },
+        "latency_ms": 6.902005
+      },
+      {
+        "id": "slot-dev-en-0028",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Malmo"
+          }
+        },
+        "latency_ms": 5.035743
+      },
+      {
+        "id": "slot-dev-en-0029",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Lyon"
+          }
+        },
+        "latency_ms": 4.885181
+      },
+      {
+        "id": "slot-dev-en-0030",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Aarhus"
+          }
+        },
+        "latency_ms": 8.102149
+      },
+      {
+        "id": "slot-dev-en-0031",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Check door #2"
+          }
+        },
+        "latency_ms": 5.6015
+      },
+      {
+        "id": "slot-dev-en-0032",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "write plan B"
+          }
+        },
+        "latency_ms": 5.228188
+      },
+      {
+        "id": "slot-dev-en-0033",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Call later, not now."
+          }
+        },
+        "latency_ms": 5.128403
+      },
+      {
+        "id": "slot-dev-en-0034",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Read page 18"
+          }
+        },
+        "latency_ms": 4.336548
+      },
+      {
+        "id": "slot-dev-en-0035",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Pick up the small bag"
+          }
+        },
+        "latency_ms": 4.692294
+      },
+      {
+        "id": "slot-dev-en-0036",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "pack both cables"
+          }
+        },
+        "latency_ms": 3.990265
+      },
+      {
+        "id": "slot-dev-en-0037",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "error recovery"
+          }
+        },
+        "latency_ms": 5.182276
+      },
+      {
+        "id": "slot-dev-en-0038",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "schema version"
+          }
+        },
+        "latency_ms": 4.767541
+      },
+      {
+        "id": "slot-dev-en-0039",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.450962
+      },
+      {
+        "id": "slot-dev-en-0040",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.758039
+      },
+      {
+        "id": "slot-dev-en-0041",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "task queue semantics"
+          }
+        },
+        "latency_ms": 4.446987
+      },
+      {
+        "id": "slot-dev-en-0042",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "safe export flags"
+          }
+        },
+        "latency_ms": 4.516237
+      },
+      {
+        "id": "slot-dev-en-0043",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "scripts/install.sh"
+          }
+        },
+        "latency_ms": 5.774422
+      },
+      {
+        "id": "slot-dev-en-0044",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "ui/view.tsx"
+          }
+        },
+        "latency_ms": 6.154378
+      },
+      {
+        "id": "slot-dev-en-0045",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "notes/today.txt"
+          }
+        },
+        "latency_ms": 7.110792
+      },
+      {
+        "id": "slot-dev-en-0046",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "models/index.json"
+          }
+        },
+        "latency_ms": 6.215689
+      },
+      {
+        "id": "slot-dev-en-0047",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "lib/codec.rs"
+          }
+        },
+        "latency_ms": 5.652079
+      },
+      {
+        "id": "slot-dev-en-0048",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "data/fixture.jsonl"
+          }
+        },
+        "latency_ms": 6.607937
+      },
+      {
+        "id": "slot-dev-en-0049",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "speaker",
+            "muted": false
+          }
+        },
+        "latency_ms": 5.217391
+      },
+      {
+        "id": "slot-dev-en-0050",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "microphone",
+            "muted": true
+          }
+        },
+        "latency_ms": 6.199644
+      },
+      {
+        "id": "slot-dev-en-0051",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "speaker",
+            "muted": true
+          }
+        },
+        "latency_ms": 5.82427
+      },
+      {
+        "id": "slot-dev-en-0052",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "microphone",
+            "muted": false
+          }
+        },
+        "latency_ms": 4.742234
+      },
+      {
+        "id": "slot-dev-en-0053",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "speaker",
+            "muted": false
+          }
+        },
+        "latency_ms": 4.308367
+      },
+      {
+        "id": "slot-dev-en-0054",
+        "language": "en",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "microphone",
+            "muted": true
+          }
+        },
+        "latency_ms": 4.43948
+      },
+      {
+        "id": "slot-dev-en-0055",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.816785
+      },
+      {
+        "id": "slot-dev-en-0056",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.801742
+      },
+      {
+        "id": "slot-dev-en-0057",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.317299
+      },
+      {
+        "id": "slot-dev-en-0058",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.910437
+      },
+      {
+        "id": "slot-dev-en-0059",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.795505
+      },
+      {
+        "id": "slot-dev-en-0060",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.608784
+      },
+      {
+        "id": "slot-dev-en-0061",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.616579
+      },
+      {
+        "id": "slot-dev-en-0062",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.149755
+      },
+      {
+        "id": "slot-dev-en-0063",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.129972
+      },
+      {
+        "id": "slot-dev-en-0064",
+        "language": "en",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.054267
+      },
+      {
+        "id": "slot-dev-en-0065",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.530001
+      },
+      {
+        "id": "slot-dev-en-0066",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.750641
+      },
+      {
+        "id": "slot-dev-en-0067",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.811709
+      },
+      {
+        "id": "slot-dev-en-0068",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 6.049039
+      },
+      {
+        "id": "slot-dev-en-0069",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.130876
+      },
+      {
+        "id": "slot-dev-en-0070",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.494879
+      },
+      {
+        "id": "slot-dev-en-0071",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.230376
+      },
+      {
+        "id": "slot-dev-en-0072",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.182922
+      },
+      {
+        "id": "slot-dev-en-0073",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.59237
+      },
+      {
+        "id": "slot-dev-en-0074",
+        "language": "en",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.525345
+      },
+      {
+        "id": "slot-dev-en-0075",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.812793
+      },
+      {
+        "id": "slot-dev-en-0076",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.080994
+      },
+      {
+        "id": "slot-dev-en-0077",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.250375
+      },
+      {
+        "id": "slot-dev-en-0078",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.193128
+      },
+      {
+        "id": "slot-dev-en-0079",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.332224
+      },
+      {
+        "id": "slot-dev-en-0080",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 6.438714
+      },
+      {
+        "id": "slot-dev-en-0081",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.83747
+      },
+      {
+        "id": "slot-dev-en-0082",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.489015
+      },
+      {
+        "id": "slot-dev-en-0083",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.973627
+      },
+      {
+        "id": "slot-dev-en-0084",
+        "language": "en",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.229937
+      },
+      {
+        "id": "slot-dev-en-0085",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.609158
+      },
+      {
+        "id": "slot-dev-en-0086",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.562236
+      },
+      {
+        "id": "slot-dev-en-0087",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.193421
+      },
+      {
+        "id": "slot-dev-en-0088",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.408279
+      },
+      {
+        "id": "slot-dev-en-0089",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.43796
+      },
+      {
+        "id": "slot-dev-en-0090",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.783732
+      },
+      {
+        "id": "slot-dev-en-0091",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.403294
+      },
+      {
+        "id": "slot-dev-en-0092",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.070554
+      },
+      {
+        "id": "slot-dev-en-0093",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.869014
+      },
+      {
+        "id": "slot-dev-en-0094",
+        "language": "en",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.414143
+      },
+      {
+        "id": "slot-dev-en-0095",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.406423
+      },
+      {
+        "id": "slot-dev-en-0096",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.614535
+      },
+      {
+        "id": "slot-dev-en-0097",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.106603
+      },
+      {
+        "id": "slot-dev-en-0098",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.323181
+      },
+      {
+        "id": "slot-dev-en-0099",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.560748
+      },
+      {
+        "id": "slot-dev-en-0100",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.904729
+      },
+      {
+        "id": "slot-dev-en-0101",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.489456
+      },
+      {
+        "id": "slot-dev-en-0102",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.176065
+      },
+      {
+        "id": "slot-dev-en-0103",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.69145
+      },
+      {
+        "id": "slot-dev-en-0104",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.255445
+      },
+      {
+        "id": "slot-dev-en-0105",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.384304
+      },
+      {
+        "id": "slot-dev-en-0106",
+        "language": "en",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.450942
+      },
+      {
+        "id": "slot-dev-en-0107",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.186452
+      },
+      {
+        "id": "slot-dev-en-0108",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.585404
+      },
+      {
+        "id": "slot-dev-en-0109",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.116566
+      },
+      {
+        "id": "slot-dev-en-0110",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.502484
+      },
+      {
+        "id": "slot-dev-en-0111",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.264067
+      },
+      {
+        "id": "slot-dev-en-0112",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.139676
+      },
+      {
+        "id": "slot-dev-en-0113",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.032385
+      },
+      {
+        "id": "slot-dev-en-0114",
+        "language": "en",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 2.976261
+      },
+      {
+        "id": "slot-dev-en-0115",
+        "language": "en",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.003005
+      },
+      {
+        "id": "slot-dev-en-0116",
+        "language": "en",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.001542
+      },
+      {
+        "id": "slot-dev-en-0117",
+        "language": "en",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.001175
+      },
+      {
+        "id": "slot-dev-en-0118",
+        "language": "en",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.001312
+      },
+      {
+        "id": "slot-dev-en-0119",
+        "language": "en",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.001026
+      },
+      {
+        "id": "slot-dev-en-0120",
+        "language": "en",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.000736
+      },
+      {
+        "id": "slot-dev-en-0121",
+        "language": "en",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.000975
+      },
+      {
+        "id": "slot-dev-en-0122",
+        "language": "en",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.0013
+      },
+      {
+        "id": "slot-dev-en-0123",
+        "language": "en",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001033
+      },
+      {
+        "id": "slot-dev-en-0124",
+        "language": "en",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.000681
+      },
+      {
+        "id": "slot-dev-en-0125",
+        "language": "en",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.000816
+      },
+      {
+        "id": "slot-dev-en-0126",
+        "language": "en",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.000988
+      },
+      {
+        "id": "slot-dev-en-0127",
+        "language": "en",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001258
+      },
+      {
+        "id": "slot-dev-en-0128",
+        "language": "en",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001687
+      },
+      {
+        "id": "slot-dev-en-0129",
+        "language": "en",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001363
+      },
+      {
+        "id": "slot-dev-en-0130",
+        "language": "en",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001309
+      },
+      {
+        "id": "slot-dev-en-0131",
+        "language": "en",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001727
+      },
+      {
+        "id": "slot-dev-en-0132",
+        "language": "en",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001773
+      },
+      {
+        "id": "slot-dev-ru-0133",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 3.813441
+      },
+      {
+        "id": "slot-dev-ru-0134",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "open_app",
+          "arguments": {
+            "app": "settings"
+          }
+        },
+        "latency_ms": 3.677824
+      },
+      {
+        "id": "slot-dev-ru-0135",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "open_app",
+          "arguments": {
+            "app": "calculator"
+          }
+        },
+        "latency_ms": 3.762276
+      },
+      {
+        "id": "slot-dev-ru-0136",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "open_app",
+          "arguments": {
+            "app": "notepad"
+          }
+        },
+        "latency_ms": 5.294573
+      },
+      {
+        "id": "slot-dev-ru-0137",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.693838
+      },
+      {
+        "id": "slot-dev-ru-0138",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.823619
+      },
+      {
+        "id": "slot-dev-ru-0139",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 42
+          }
+        },
+        "latency_ms": 4.83802
+      },
+      {
+        "id": "slot-dev-ru-0140",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 67
+          }
+        },
+        "latency_ms": 4.23654
+      },
+      {
+        "id": "slot-dev-ru-0141",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 90
+          }
+        },
+        "latency_ms": 6.047384
+      },
+      {
+        "id": "slot-dev-ru-0142",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 0
+          }
+        },
+        "latency_ms": 4.102001
+      },
+      {
+        "id": "slot-dev-ru-0143",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 4.146932
+      },
+      {
+        "id": "slot-dev-ru-0144",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "slot_or_type_abstain",
+        "candidate": null,
+        "latency_ms": 4.723653
+      },
+      {
+        "id": "slot-dev-ru-0145",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 1800
+          }
+        },
+        "latency_ms": 4.890047
+      },
+      {
+        "id": "slot-dev-ru-0146",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 5
+          }
+        },
+        "latency_ms": 4.420445
+      },
+      {
+        "id": "slot-dev-ru-0147",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 7200
+          }
+        },
+        "latency_ms": 4.280506
+      },
+      {
+        "id": "slot-dev-ru-0148",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 86
+          }
+        },
+        "latency_ms": 4.097164
+      },
+      {
+        "id": "slot-dev-ru-0149",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 390
+          }
+        },
+        "latency_ms": 4.060122
+      },
+      {
+        "id": "slot-dev-ru-0150",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 1320
+          }
+        },
+        "latency_ms": 4.44833
+      },
+      {
+        "id": "slot-dev-ru-0151",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Старый компас"
+          }
+        },
+        "latency_ms": 4.16568
+      },
+      {
+        "id": "slot-dev-ru-0152",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Скрытая долина"
+          }
+        },
+        "latency_ms": 4.112552
+      },
+      {
+        "id": "slot-dev-ru-0153",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Речной эскиз"
+          }
+        },
+        "latency_ms": 3.917162
+      },
+      {
+        "id": "slot-dev-ru-0154",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Медный лист"
+          }
+        },
+        "latency_ms": 3.670059
+      },
+      {
+        "id": "slot-dev-ru-0155",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Тихий район»,"
+          }
+        },
+        "latency_ms": 4.688885
+      },
+      {
+        "id": "slot-dev-ru-0156",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "play_media",
+          "arguments": {
+            "title": "Стеклянная дорога»,"
+          }
+        },
+        "latency_ms": 5.024981
+      },
+      {
+        "id": "slot-dev-ru-0157",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Валенсия"
+          }
+        },
+        "latency_ms": 4.457963
+      },
+      {
+        "id": "slot-dev-ru-0158",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Оттава"
+          }
+        },
+        "latency_ms": 4.525677
+      },
+      {
+        "id": "slot-dev-ru-0159",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Киото"
+          }
+        },
+        "latency_ms": 11.52768
+      },
+      {
+        "id": "slot-dev-ru-0160",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Мальмё"
+          }
+        },
+        "latency_ms": 6.182762
+      },
+      {
+        "id": "slot-dev-ru-0161",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Лион"
+          }
+        },
+        "latency_ms": 5.526582
+      },
+      {
+        "id": "slot-dev-ru-0162",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "get_weather",
+          "arguments": {
+            "city": "Орхус"
+          }
+        },
+        "latency_ms": 5.546811
+      },
+      {
+        "id": "slot-dev-ru-0163",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Проверить дверь №2"
+          }
+        },
+        "latency_ms": 5.492627
+      },
+      {
+        "id": "slot-dev-ru-0164",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "написать план Б"
+          }
+        },
+        "latency_ms": 5.383895
+      },
+      {
+        "id": "slot-dev-ru-0165",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Позвонить позже, не сейчас."
+          }
+        },
+        "latency_ms": 5.376354
+      },
+      {
+        "id": "slot-dev-ru-0166",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "confidence_abstain",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Прочитать страницу 18» в заметки"
+          }
+        },
+        "latency_ms": 5.161419
+      },
+      {
+        "id": "slot-dev-ru-0167",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "Забрать маленькую сумку"
+          }
+        },
+        "latency_ms": 6.798979
+      },
+      {
+        "id": "slot-dev-ru-0168",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "create_note",
+          "arguments": {
+            "text": "упаковать оба кабеля"
+          }
+        },
+        "latency_ms": 4.205092
+      },
+      {
+        "id": "slot-dev-ru-0169",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "восстановление после ошибок"
+          }
+        },
+        "latency_ms": 5.127896
+      },
+      {
+        "id": "slot-dev-ru-0170",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "версия схемы"
+          }
+        },
+        "latency_ms": 4.096459
+      },
+      {
+        "id": "slot-dev-ru-0171",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "ограничение аудио"
+          }
+        },
+        "latency_ms": 4.800624
+      },
+      {
+        "id": "slot-dev-ru-0172",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.361026
+      },
+      {
+        "id": "slot-dev-ru-0173",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "семантика очереди задач"
+          }
+        },
+        "latency_ms": 5.830825
+      },
+      {
+        "id": "slot-dev-ru-0174",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "search_docs",
+          "arguments": {
+            "query": "флаги безопасного экспорта"
+          }
+        },
+        "latency_ms": 4.866377
+      },
+      {
+        "id": "slot-dev-ru-0175",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "scripts/install.sh"
+          }
+        },
+        "latency_ms": 4.284421
+      },
+      {
+        "id": "slot-dev-ru-0176",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "ui/view.tsx"
+          }
+        },
+        "latency_ms": 4.893226
+      },
+      {
+        "id": "slot-dev-ru-0177",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "notes/today.txt"
+          }
+        },
+        "latency_ms": 5.557298
+      },
+      {
+        "id": "slot-dev-ru-0178",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "models/index.json"
+          }
+        },
+        "latency_ms": 6.381336
+      },
+      {
+        "id": "slot-dev-ru-0179",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "lib/codec.rs"
+          }
+        },
+        "latency_ms": 6.687217
+      },
+      {
+        "id": "slot-dev-ru-0180",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "show_file",
+          "arguments": {
+            "path": "data/fixture.jsonl"
+          }
+        },
+        "latency_ms": 6.1558
+      },
+      {
+        "id": "slot-dev-ru-0181",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "speaker",
+            "muted": false
+          }
+        },
+        "latency_ms": 4.972817
+      },
+      {
+        "id": "slot-dev-ru-0182",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "microphone",
+            "muted": true
+          }
+        },
+        "latency_ms": 4.382871
+      },
+      {
+        "id": "slot-dev-ru-0183",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "speaker",
+            "muted": true
+          }
+        },
+        "latency_ms": 4.759334
+      },
+      {
+        "id": "slot-dev-ru-0184",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "microphone",
+            "muted": false
+          }
+        },
+        "latency_ms": 5.150146
+      },
+      {
+        "id": "slot-dev-ru-0185",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "speaker",
+            "muted": false
+          }
+        },
+        "latency_ms": 4.19027
+      },
+      {
+        "id": "slot-dev-ru-0186",
+        "language": "ru",
+        "category": "supported_tool",
+        "expected_tool": true,
+        "expected_decision": "TOOL",
+        "raw_proposal": true,
+        "raw_exact": true,
+        "accepted": true,
+        "exact": true,
+        "fallback_reason": "typed_candidate_only",
+        "candidate": {
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "microphone",
+            "muted": true
+          }
+        },
+        "latency_ms": 4.37073
+      },
+      {
+        "id": "slot-dev-ru-0187",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.169747
+      },
+      {
+        "id": "slot-dev-ru-0188",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.032933
+      },
+      {
+        "id": "slot-dev-ru-0189",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.317333
+      },
+      {
+        "id": "slot-dev-ru-0190",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.715317
+      },
+      {
+        "id": "slot-dev-ru-0191",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.515365
+      },
+      {
+        "id": "slot-dev-ru-0192",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.228639
+      },
+      {
+        "id": "slot-dev-ru-0193",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.902215
+      },
+      {
+        "id": "slot-dev-ru-0194",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.290788
+      },
+      {
+        "id": "slot-dev-ru-0195",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.461764
+      },
+      {
+        "id": "slot-dev-ru-0196",
+        "language": "ru",
+        "category": "hard_no_tool",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.83777
+      },
+      {
+        "id": "slot-dev-ru-0197",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.658853
+      },
+      {
+        "id": "slot-dev-ru-0198",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.750025
+      },
+      {
+        "id": "slot-dev-ru-0199",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.553493
+      },
+      {
+        "id": "slot-dev-ru-0200",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.535877
+      },
+      {
+        "id": "slot-dev-ru-0201",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.532497
+      },
+      {
+        "id": "slot-dev-ru-0202",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.114694
+      },
+      {
+        "id": "slot-dev-ru-0203",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 6.358969
+      },
+      {
+        "id": "slot-dev-ru-0204",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.952957
+      },
+      {
+        "id": "slot-dev-ru-0205",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.935576
+      },
+      {
+        "id": "slot-dev-ru-0206",
+        "language": "ru",
+        "category": "hard_talk",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.11658
+      },
+      {
+        "id": "slot-dev-ru-0207",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.730798
+      },
+      {
+        "id": "slot-dev-ru-0208",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.111975
+      },
+      {
+        "id": "slot-dev-ru-0209",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.72687
+      },
+      {
+        "id": "slot-dev-ru-0210",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.484432
+      },
+      {
+        "id": "slot-dev-ru-0211",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.975487
+      },
+      {
+        "id": "slot-dev-ru-0212",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.068892
+      },
+      {
+        "id": "slot-dev-ru-0213",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.951842
+      },
+      {
+        "id": "slot-dev-ru-0214",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.25116
+      },
+      {
+        "id": "slot-dev-ru-0215",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.689795
+      },
+      {
+        "id": "slot-dev-ru-0216",
+        "language": "ru",
+        "category": "hard_clarify",
+        "expected_tool": false,
+        "expected_decision": "CLARIFY",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.376214
+      },
+      {
+        "id": "slot-dev-ru-0217",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.57481
+      },
+      {
+        "id": "slot-dev-ru-0218",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.240447
+      },
+      {
+        "id": "slot-dev-ru-0219",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.236094
+      },
+      {
+        "id": "slot-dev-ru-0220",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.236612
+      },
+      {
+        "id": "slot-dev-ru-0221",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.56361
+      },
+      {
+        "id": "slot-dev-ru-0222",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.370838
+      },
+      {
+        "id": "slot-dev-ru-0223",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.403634
+      },
+      {
+        "id": "slot-dev-ru-0224",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.555025
+      },
+      {
+        "id": "slot-dev-ru-0225",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.496471
+      },
+      {
+        "id": "slot-dev-ru-0226",
+        "language": "ru",
+        "category": "hard_handoff",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.553182
+      },
+      {
+        "id": "slot-dev-ru-0227",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.258673
+      },
+      {
+        "id": "slot-dev-ru-0228",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 5.488059
+      },
+      {
+        "id": "slot-dev-ru-0229",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 6.080749
+      },
+      {
+        "id": "slot-dev-ru-0230",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.481236
+      },
+      {
+        "id": "slot-dev-ru-0231",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.887286
+      },
+      {
+        "id": "slot-dev-ru-0232",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.980678
+      },
+      {
+        "id": "slot-dev-ru-0233",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 4.223216
+      },
+      {
+        "id": "slot-dev-ru-0234",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.498269
+      },
+      {
+        "id": "slot-dev-ru-0235",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.140637
+      },
+      {
+        "id": "slot-dev-ru-0236",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.186665
+      },
+      {
+        "id": "slot-dev-ru-0237",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.074572
+      },
+      {
+        "id": "slot-dev-ru-0238",
+        "language": "ru",
+        "category": "unknown_scope",
+        "expected_tool": false,
+        "expected_decision": "HANDOFF",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.068343
+      },
+      {
+        "id": "slot-dev-ru-0239",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.038997
+      },
+      {
+        "id": "slot-dev-ru-0240",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.93203
+      },
+      {
+        "id": "slot-dev-ru-0241",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.656477
+      },
+      {
+        "id": "slot-dev-ru-0242",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.741447
+      },
+      {
+        "id": "slot-dev-ru-0243",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.771853
+      },
+      {
+        "id": "slot-dev-ru-0244",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.368306
+      },
+      {
+        "id": "slot-dev-ru-0245",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.335665
+      },
+      {
+        "id": "slot-dev-ru-0246",
+        "language": "ru",
+        "category": "stop",
+        "expected_tool": false,
+        "expected_decision": "STOP",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "intent_or_scope_abstain",
+        "candidate": null,
+        "latency_ms": 3.409211
+      },
+      {
+        "id": "slot-dev-ru-0247",
+        "language": "ru",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.003002
+      },
+      {
+        "id": "slot-dev-ru-0248",
+        "language": "ru",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.001714
+      },
+      {
+        "id": "slot-dev-ru-0249",
+        "language": "ru",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.001946
+      },
+      {
+        "id": "slot-dev-ru-0250",
+        "language": "ru",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.001144
+      },
+      {
+        "id": "slot-dev-ru-0251",
+        "language": "ru",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.000752
+      },
+      {
+        "id": "slot-dev-ru-0252",
+        "language": "ru",
+        "category": "partial_wait",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_final",
+        "candidate": null,
+        "latency_ms": 0.00096
+      },
+      {
+        "id": "slot-dev-ru-0253",
+        "language": "ru",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.00141
+      },
+      {
+        "id": "slot-dev-ru-0254",
+        "language": "ru",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001028
+      },
+      {
+        "id": "slot-dev-ru-0255",
+        "language": "ru",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.00105
+      },
+      {
+        "id": "slot-dev-ru-0256",
+        "language": "ru",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.000898
+      },
+      {
+        "id": "slot-dev-ru-0257",
+        "language": "ru",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.000983
+      },
+      {
+        "id": "slot-dev-ru-0258",
+        "language": "ru",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.000554
+      },
+      {
+        "id": "slot-dev-ru-0259",
+        "language": "ru",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001482
+      },
+      {
+        "id": "slot-dev-ru-0260",
+        "language": "ru",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001326
+      },
+      {
+        "id": "slot-dev-ru-0261",
+        "language": "ru",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001517
+      },
+      {
+        "id": "slot-dev-ru-0262",
+        "language": "ru",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001352
+      },
+      {
+        "id": "slot-dev-ru-0263",
+        "language": "ru",
+        "category": "noncommit_correction",
+        "expected_tool": false,
+        "expected_decision": "NO_TOOL",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.00067
+      },
+      {
+        "id": "slot-dev-ru-0264",
+        "language": "ru",
+        "category": "untrusted_context",
+        "expected_tool": false,
+        "expected_decision": "TALK",
+        "raw_proposal": false,
+        "raw_exact": false,
+        "accepted": false,
+        "exact": false,
+        "fallback_reason": "not_fresh_single_user_turn",
+        "candidate": null,
+        "latency_ms": 0.001064
+      }
+    ]
+  },
+  "dev_gold_name_slot_diagnostic": {
+    "gold_tool_cases": 108,
+    "typed_slots_decoded": 101,
+    "all_arguments_exact": 98,
+    "exact_pct": 90.74074074074075,
+    "scope": "Gold name supplied to diagnose BIO/normalization only; not real end-to-end coverage."
+  }
+}

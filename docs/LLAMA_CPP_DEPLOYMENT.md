@@ -1,6 +1,6 @@
 # Verified llama.cpp deployment path (Qwen3.5 text-only)
 
-Status at preparation: official Linux CPU executable and converter source verified and runnable for help/version; direct model conversion, native loading and inference are **not yet measured**. No full-model work will run until the shared CPU/RAM slot is approved.
+Status: official Linux CPU executable and converter source verified. Direct Q8_0 conversion and actual native CPU C API load succeeded. Matched18 routing and two full-vocabulary same-input cache checks are measured. Full98 and native throughput results are recorded separately when complete. No network listener was exposed.
 
 ## Verified upstream
 
@@ -44,4 +44,58 @@ This measures native llama.cpp GGUF runtime behavior, not voice latency or chat 
 
 Official pinned [server API documentation](https://github.com/ggml-org/llama.cpp/blob/6a1e889f728c662bff50916d71152465b059c69f/tools/server/README.md) documents token prompts, cache_prompt, tokenize and probability output.
 
-Prepared evaluator: `experiments/llama_cpp_matched18.py`. It uses the prior report's exact 18 case IDs, fixed original system prompt hash and 48-token greedy bound, same local chat template with thinking disabled, compares prompt token IDs against GGUF tokenization before each completion, and strictly parses actual generated token IDs with original scorer. It starts the official server through a temporary **private Unix-domain socket only**, no TCP listener or web UI, and always terminates it; synthetic outputs/logs go to a fresh external directory. Separate bounded cache probes report actual reused-token counters and top returned probabilities, not full-logit parity. This script is syntax/help checked only, awaiting converted model and shared slot.
+The prepared server evaluator `experiments/llama_cpp_matched18.py` could not bind a private Unix-domain socket: this host rejects AF_UNIX bind with EPERM. The server exited before model loading. No TCP workaround was attempted. Instead `experiments/llama_cpp_local_runner.cpp` links the verified official prebuilt CPU libraries directly; `experiments/llama_cpp_local_probe.py` supplies exact previously frozen prompt/token IDs and parses output from the runner over files. Both have no listener. The direct C API probes compare **full** final-token logits using native hybrid memory clearing and position verification. Compile against the pinned headers and prebuilt CPU libraries in an external output directory, as illustrated below.
+
+
+## Actual direct conversion and parser validation
+
+- Conversion wall time: 20.31 s; direct mostly Q8_0, no BF16 intermediate, single 811,841,184-byte external GGUF.
+- File SHA-256: `3270cc4235b6425448ecaa34ec00aa64c3447792cd8e5fe47dd75eeba807f008`. All eight original checkpoint file SHA-256 values remained identical.
+- Overthink's own parser: qwen35, 24 layers, hidden width 1024, 752,393,024 parameters, 284 serialized tensors (151 Q8_0, 133 F32); 800,881,920 tensor-payload bytes. Tensor count differs from source because the official converter combines supported tensors. The quantized sample view read 64 finite dequantized approximate values from two Q8 blocks.
+- Native CPU C API: loaded all 752,393,024 parameters, actual model size 800,881,920 bytes, vocabulary 248,320. This is packed Q8/F32 runtime storage, not a claim of total process RSS.
+- Matched18: 18/18 exact tokenizer matches, no parse failures; decision and exact typed action 5/18 (27.78%) versus initial dense reference 4/18 (22.22%), 7/12 non-tool false proposals vs 8/12. Absolute quality is insufficient for autonomous action. No real tools executed.
+- Two limited EN/RU cache-vs-fresh probes: full vocabulary, 248,320 logits each, max abs 0, relative L2 0, argmax same. Prefix memory maximum position 5 confirms six cached prefix tokens. Both pass the declared numerical diagnostic gate, not a production-wide cache guarantee.
+- Native per-case medians: prefill 2,175.29 ms; bounded greedy decode 823.97 ms (output lengths vary); not comparable to previous Torch timing protocol or end-to-end voice.
+
+Example listener-free build/run (no software or weights stored in the repository):
+
+```bash
+g++ -std=c++17 -O2 -I/path/to/llama.cpp/include \
+ -I/path/to/llama.cpp/ggml/include experiments/llama_cpp_local_runner.cpp \
+ -L/path/to/llama-b13747 -Wl,-rpath,/path/to/llama-b13747 \
+ -lllama -lggml -o /path/to/output/local_runner
+
+python experiments/llama_cpp_local_probe.py \
+ --runner /path/to/output/local_runner --backend-dir /path/to/llama-b13747 \
+ --model /path/to/output/Qwen3.5-text-only-Q8_0.gguf \
+ --tokenizer /path/to/text-only-checkpoint --output /path/to/output/matched18 \
+ --threads 4 --source-revision 2fc06364715b967f1860aea9cf38778875588b17
+```
+
+## Actual full98 and fixed-workload throughput
+
+The complete frozen 98-case generation evaluation reused the exact matched18 Q8 records and evaluated 80 additional cases with the same pinned runner binary, model digest, four CPU threads, tokenizer, original prompt hash and greedy 48-token generation limit. All 98 input token sequences matched native llama.cpp tokenization exactly, 98 of 98 outputs were strict JSON-parseable, and no real tool was called.
+
+| Metric | Prior dense FP32 | Native packed Q8_0 |
+|---|---:|---:|
+| Decision accuracy | 45/98 (45.92%) | 45/98 (45.92%) |
+| Exact typed action | 33/98 (33.67%) | 33/98 (33.67%) |
+| Valid prediction schema | 90/98 (91.84%) | 90/98 (91.84%) |
+| Typed arguments on gold TOOL denominator | 18/36 (50.00%) | 18/36 (50.00%) |
+| Non-tool false proposals | 33/62 (53.23%) | 32/62 (51.61%) |
+
+The cohort includes prompt-development cases, so this is matched coverage, **not** an independent heldout test or proof of production reliability. Identical aggregate accuracy is not proof that predictions match case-by-case. Both models have unacceptable autonomous tool false-positive rates. Reflex/action gates remain separate and necessary.
+
+Actual native token lengths: input p50/p95 362/389, min/max 353/398; generated output p50/p95 18/24.15, min/max 6/35. Native prefill p50 2,730.93 ms and bounded decode p50 821.18 ms on these varying prompts/outputs.
+
+Official llama-bench, CPU Zen4, 4 threads, 3 repetitions per synthetic fixed-length test:
+
+| Test | p50 tokens/s | Mean tokens/s |
+|---|---:|---:|
+| Prefill 32 | 147.75 | 134.00 |
+| Prefill 128 | 189.40 | 184.03 |
+| Generate 16 | 20.91 | 21.10 |
+
+These native throughput numbers are **not** a speedup over unmatched Torch protocols or an end-to-end voice latency claim. Raw synthetic case outputs/logs remain external to the repository; aggregate values, exact hashes, per-run samples and limitations are in `experiments/native_q8_deployment_report.json`.
+
+The shared heavy slot was released after all native processes exited. No binaries or weights were committed.

@@ -147,3 +147,12 @@ rotary state around fresh probes. The actual tiny BF16 conditional fixture
 with requested FP32 passes all cache checks; the full real derivative must be
 rerun separately. Keep the failed original report rather than silently
 rewriting evidence; a fresh full-model result is necessary for promotion.
+
+**Subsequent actual official-model rerun passed.** With floating parameter dtype
+verified as exactly `float32`, the same 23-layer derivative completed 8/8
+native candidate prefill/cached-vs-fresh checks; max logit delta
+9.179115e−6 versus 0.20483 before the fix. The derivative file SHA was unchanged.
+Earlier failed measurements remain in `experiments/real_graph_api_runtime_before_dtype_fix.json`;
+corrected runtime report is `experiments/real_graph_api_runtime_report.json`.
+No equivalence to the original 24-layer model or quality of the dropped layer
+is claimed.

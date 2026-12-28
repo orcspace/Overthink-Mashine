@@ -15,7 +15,7 @@ from pathlib import Path
 from overthink import runtime
 from experiments.native_int8_ffn_probe import (
     PROMPTS, quantize_linear, _checkpoint_digests, _forward, _one, discrepancy,
-    summarize_checks, _named_storage,
+    summarize_checks, _named_storage, cache_diagnostic_gate,
 )
 
 def reconstruct_linear(linear):
@@ -95,6 +95,8 @@ def main():
             "token_lengths":[i.shape[1] for i in ids],"same_prompt_protocol_as_native_dynamic_int8":True,
             "weight_reconstruction":weights,"baseline":baseline,"candidate":candidate,
             "numerical_comparison":summarize_checks(checks),"checks":checks,
+            "cache_consistency_gate":{"baseline":cache_diagnostic_gate(baseline["cache_vs_fresh"]),
+                                      "candidate":cache_diagnostic_gate(candidate["cache_vs_fresh"])},
             "native_parameter_storage_unchanged":True,
             "limitations":["No packed weight runtime; all reconstructed weights remain float32 in actual native linears.",
                            "No measured or claimed speed/RAM gain. Diagnostic isolates fixed weights from dynamic activation quantization.",

@@ -31,13 +31,16 @@ def main():
         x=response.json()
         if x["validation_kind"]!="graph_execution_cache_consistency" or x["parity_with_original"]!="not_expected":
             raise RuntimeError("Expected candidate-only graph validation")
+        if x.get("actual_floating_parameter_dtypes")!=["float32"]:
+            raise RuntimeError("Requested FP32 graph parameter dtype not verified")
         allowed=("model_type","model_class","layer_count","parameter_count","layer_types","layer_intermediate_sizes",
-                 "ignored_inference_only_mtp_tensors","device","dtype","attention_backend","graph_configuration",
+                 "ignored_inference_only_mtp_tensors","device","dtype","actual_floating_parameter_dtypes","attention_backend","graph_configuration",
                  "candidate_sha256","loaded","passed","check_count","checks","steps","atol","rtol","max_abs",
                  "validation_kind","parity_with_original","runtime_validation","limitation")
         report={k:x[k] for k in allowed if k in x}
         report["source"]="Qwen/Qwen3.5-0.8B official checkpoint derivative"
         report["threads"]=torch.get_num_threads()
+        report["requested_dtype_verified"]=True
         report["validation_elapsed_seconds"]=time.perf_counter()-started
         a.report.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
         print(json.dumps({k:v for k,v in report.items() if k not in ("checks","layer_types","layer_intermediate_sizes")},indent=2),flush=True)

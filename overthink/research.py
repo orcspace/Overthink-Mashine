@@ -19,6 +19,7 @@ class Report:
     provenance: str
     limitations: tuple[str,...]
     fields: tuple[tuple[str,str,str],...]
+    require_status: tuple[str,str] | None = None
 
 def m(label,path,unit=""):
     return label,path,unit
@@ -194,7 +195,9 @@ REPORTS=(
         m("Mean logit relative L2","numerical_comparison.mean_relative_l2","ratio"),
         m("Own cache vs fresh mean relative L2","candidate.cache_vs_fresh.mean_relative_l2","ratio"),
         m("Own cache vs fresh maximum absolute delta","candidate.cache_vs_fresh.max_max_abs"),
-        m("Own cache vs fresh top1 agreement","candidate.cache_vs_fresh.top1_agreement","ratio"))),
+        m("Own cache vs fresh top1 agreement","candidate.cache_vs_fresh.top1_agreement","ratio"),
+        m("Fixed weight-only cache gate passed","cache_consistency_gate.candidate.passed"),
+        m("Native FP32 storage unchanged","native_parameter_storage_unchanged"))),
  Report("native_graph_runtime","Actual layer-drop native runtime validation","experiments/real_graph_api_runtime_report.json","measured",
         "Actual Qwen graph derivative, native CPU prefill/cached vs fresh validation.",
         "Fixed benign synthetic token IDs, candidate-only consistency.",("No parity with original after structural edits; no quality claim.",),(
@@ -415,6 +418,78 @@ REPORTS=(
             m(label+" "+language+" WER","synthetic_commands.matched_clean_noise_summary."+condition+"."+lang+".raw.micro_wer","ratio"),
             m(label+" "+language+" critical groups","synthetic_commands.matched_clean_noise_summary."+condition+"."+lang+".raw.critical_group_accuracy","ratio"),
             m(label+" "+language+" all critical cases","synthetic_commands.matched_clean_noise_summary."+condition+"."+lang+".raw.all_critical_cases_correct")))),
+ Report("learned_slot_v5","Learned slot proposal challenger blind V5","benchmarks/reports/learned_slot_blind_v5.json","synthetic",
+        "Learned sparse intent/scope/name classifiers plus constrained BIO span decoding and typed normalization.",
+        "748 train and 264 dev rows; one-shot independent blind72, frozen dev calibration. Different fixture from V2/V3.",("No actual tools/authority. Sign/polarity and scope mistakes remain; valid typed arguments can still be wrong. Latency classifier-only, not ASR or model inference.",),(
+        m("Train rows","training_rows"),m("Dev rows","dev_rows"),m("Blind cases","blind.metrics.cases"),
+        m("Gold TOOL cases","blind.metrics.gold_tool"),m("Non-tool cases","blind.metrics.non_tool"),
+        m("Raw proposals","blind.metrics.raw_proposals"),m("Raw exact","blind.metrics.raw_exact"),m("Raw wrong","blind.metrics.raw_wrong"),
+        m("Accepted proposals","blind.metrics.accepted_proposals"),m("Exact proposals","blind.metrics.exact_proposals"),
+        m("Wrong proposals","blind.metrics.wrong_proposals"),m("Fallback","blind.metrics.fallback"),
+        m("Exact precision","blind.metrics.exact_precision_pct","%"),
+        m("Exact precision Wilson95 low","blind.metrics.exact_precision_interval.wilson95_pct.0","%"),
+        m("Exact precision Wilson95 high","blind.metrics.exact_precision_interval.wilson95_pct.1","%"),
+        m("Exact gold coverage","blind.metrics.exact_gold_coverage_pct","%"),
+        m("Non-tool false proposals","blind.metrics.non_tool_false_proposals"),
+        m("Gold-name oracle exact arguments","blind_gold_name_slot_diagnostic.all_arguments_exact"),
+        m("Gold-name oracle cases","blind_gold_name_slot_diagnostic.gold_tool_cases"),
+        m("Classifier p50","blind.latency_ms.p50","ms"),m("Classifier p95","blind.latency_ms.p95","ms"))),
+ Report("learned_slot_audit","Learned slot V5 provenance audit","benchmarks/reports/learned_slot_blind_v5_audit.json","measured",
+        "Independent arithmetic/hash recomputation on stored frozen results.",
+        "Post-freeze audit only; no model refit, inference or tuning.",("Verification of reported arithmetic/provenance, not production quality.",),(
+        m("Checks passed","passed"),m("Checks failed","failed"))),
+ Report("native_q8_load","Native packed CPU Q8_0 deployment","experiments/native_q8_deployment_report.json","measured",
+        "Actual local llama.cpp CPU packed Q8_0 conversion of exact text-only source, native load and two candidate-own cache probes.",
+        "Pinned official source files unchanged; verified local CPU binary, no GPU offload.",("Quantized derivative is not bit-identical to float source. Two benign cache/fresh probes do not establish generation quality or target GPU speed.",),(
+        m("GGUF file bytes","conversion.output_bytes","bytes"),m("Source files verified","conversion.source_files_verified"),
+        m("Source unchanged","conversion.source_unchanged"),m("Conversion elapsed","conversion.elapsed_seconds","s"),
+        m("Loaded elements","native_load.model_parameters"),m("Native cache gate","cache.passed"),
+        m("English cache max absolute delta","cache.checks.0.max_abs"),m("Russian cache max absolute delta","cache.checks.1.max_abs"),
+        m("Mapped CPU model buffer","native_load.cpu_mapped_model_buffer_mib","MiB"),
+        m("CPU compute buffer","native_load.cpu_compute_buffer_mib","MiB"))),
+ Report("native_q8_matched18","Native packed Q8 matched18 routing","experiments/native_q8_deployment_report.json","measured",
+        "Actual CPU llama.cpp packed Q8_0 prompt-only generation on matched synthetic 18-case subset.",
+        "Same prompt semantics and tokenizer IDs verified; fixed bounded greedy decode.",("Small matched subset, no real tool execution. Native prefill/decode timings are CPU-only; unlike output lengths and runtime paths limit comparisons.",),(
+        m("Cases","matched18.cases"),m("Tokenizer exact matches","matched18.tokenizer_matches"),
+        m("Gold TOOL cases","matched18.candidate.expected_tools"),m("Non-tool cases","matched18.candidate.no_tool_cases"),
+        m("Dense exact action","matched18.baseline_dense.exact_action_accuracy_pct","%"),
+        m("Q8 exact action","matched18.candidate.exact_action_accuracy_pct","%"),
+        m("Q8 valid schema","matched18.candidate.valid_schema_pct","%"),
+        m("Q8 typed argument accuracy","matched18.candidate.typed_argument_accuracy_pct","%"),
+        m("Dense non-tool false proposals","matched18.baseline_dense.no_tool_false_positives"),
+        m("Q8 non-tool false proposals","matched18.candidate.no_tool_false_positives"),
+        m("Native prefill p50","matched18.prefill_p50_ms","ms"),m("Native greedy decode p50","matched18.greedy_decode_p50_ms","ms"),
+        m("Input tokens p50","matched18.token_stats.input_tokens.p50","tokens"),
+        m("Output tokens p50","matched18.token_stats.output_tokens.p50","tokens"),
+        m("Max new tokens","matched18.max_new_tokens","tokens"),m("CPU threads","matched18.threads"))),
+ Report("native_q8_full98","Native packed Q8 full98 synthetic routing","experiments/native_q8_deployment_report.json","measured",
+        "Actual CPU llama.cpp packed Q8_0 prompt-only greedy generation on entire synthetic 98-case fixture.",
+        "Completed full98 only, same prompt/tokenizer agreement, reused matched observations explicitly counted.",("Not blind production quality; no actual tool execution. Bounded greedy generation and CPU-only timing; token lengths/output quality confound wall-clock comparisons.",),(
+        m("Fixture cases","full98.cases"),m("Generated cases","full98.generated"),m("Tokenizer matches","full98.tokenizer_matches"),
+        m("Reused matched observations","full98.reused_count"),m("Parse failures","full98.parse_failures"),
+        m("Gold TOOL cases","full98.candidate.expected_tools"),m("Non-tool cases","full98.candidate.no_tool_cases"),
+        m("Dense exact action","full98.baseline_dense.exact_action_accuracy_pct","%"),
+        m("Q8 exact action","full98.candidate.exact_action_accuracy_pct","%"),
+        m("Q8 decision accuracy","full98.candidate.decision_accuracy_pct","%"),
+        m("Q8 valid schema","full98.candidate.valid_schema_pct","%"),
+        m("Q8 tool name accuracy","full98.candidate.tool_name_accuracy_pct","%"),
+        m("Q8 typed argument accuracy","full98.candidate.typed_argument_accuracy_pct","%"),
+        m("Dense non-tool false proposals","full98.baseline_dense.no_tool_false_positives"),
+        m("Q8 non-tool false proposals","full98.candidate.no_tool_false_positives"),
+        m("Native prefill p50","full98.prefill_p50_ms","ms"),m("Native greedy decode p50","full98.greedy_decode_p50_ms","ms"),
+        m("Input tokens p50","full98.token_stats.input_tokens.p50","tokens"),
+        m("Output tokens p50","full98.token_stats.output_tokens.p50","tokens"),
+        m("Max new tokens","full98.max_new_tokens","tokens"),m("CPU threads","full98.threads")),
+        require_status=("full98.status","complete")),
+ Report("native_q8_throughput","Native packed Q8 CPU throughput components","experiments/native_q8_deployment_report.json","measured",
+        "Actual llama-bench synthetic fixed-length prefill and generation components on CPU.",
+        "Pinned local native runtime; completed bench status only.",("Component throughput on synthetic fixed lengths, not real task quality, GPU speed or voice latency.",),(
+        m("CPU threads","throughput.threads"),m("Repetitions","throughput.repetitions"),
+        m("Test 1 prompt tokens","throughput.tests.0.n_prompt"),m("Test 1 generation tokens","throughput.tests.0.n_gen"),
+        m("Test 1 p50 throughput","throughput.tests.0.p50_tps","tokens/s"),
+        m("Test 2 prompt tokens","throughput.tests.1.n_prompt"),m("Test 2 generation tokens","throughput.tests.1.n_gen"),
+        m("Test 2 p50 throughput","throughput.tests.1.p50_tps","tokens/s")),
+        require_status=("throughput.status","measured")),
  Report("target_voice","Target-device end-to-end voice","docs/FINAL_ARCHITECTURE_RU.md","target_unmeasured",
         "RTX 3070 / Apple Silicon end-to-end microphone-to-meaningful-audio.",
         "Target only; no measured hardware benchmark yet.",("No results; requires microphone, ASR, model, TTS and playback on target hardware.",),()),
@@ -464,6 +539,15 @@ def list_research():
             try:
                 raw=_fixed_report_bytes(report.source)
                 obj=json.loads(raw)
+                if report.require_status:
+                    path,expected=report.require_status
+                    actual=obj
+                    for key in path.split("."):
+                        if not isinstance(actual,dict) or key not in actual:
+                            raise ValueError("Report completion status missing")
+                        actual=actual[key]
+                    if actual!=expected:
+                        raise ValueError("Report not completed")
                 item["sha256"]=hashlib.sha256(raw).hexdigest()
                 for label,path,unit in report.fields:
                     try:

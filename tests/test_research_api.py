@@ -51,4 +51,17 @@ class ResearchTests(unittest.TestCase):
                 missing=research.list_research()["reports"][0]
                 self.assertEqual(missing["metrics"],[])
 
+    def test_partial_report_status_guard(self):
+        report=research.Report("test","Test","report.json","measured","scope","fixed",(),
+            (research.m("count","full.count"),),require_status=("full.status","complete"))
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);p=root/"report.json"
+            with patch.object(research,"_REPO",root),patch.object(research,"REPORTS",(report,)):
+                p.write_text(json.dumps({"full":{"status":"in_progress","count":2}}))
+                item=research.list_research()["reports"][0]
+                self.assertEqual(item["status"],"target_unmeasured");self.assertEqual(item["metrics"],[])
+                p.write_text(json.dumps({"full":{"status":"complete","count":3}}))
+                item=research.list_research()["reports"][0]
+                self.assertEqual(item["status"],"measured");self.assertEqual(item["metrics"],[{"label":"count","value":3}])
+
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,47 @@
+{
+  "fixture": "relay_span_blind_v5.jsonl",
+  "fixture_sha256": "7f34760196d7aa8eb6b92978de93dec23026ccc652c2639f85e29acdf6a2661f",
+  "authoring": "Manually authored from public nine-tool schemas only, without reading learned BIO/span extractor or its training. Prior-corpus overlap tested via normalized hash sets; no texts emitted. Pending exact QA training hash-only audit after freeze.",
+  "counts": {
+    "all": 72,
+    "en": 36,
+    "ru": 36,
+    "tool": 36,
+    "tool_per_schema": 4,
+    "non_tool": 36
+  },
+  "normalization": "Unicode NFKC, casefold, collapse whitespace; SHA256 UTF-8; latest user utterance",
+  "span_definition": "Offsets are zero-based Unicode Python character offsets; end exclusive; turn_index indexes conversation. Include semantically relevant source span for each typed argument; normalization explains aliases, values/units, grammatical inflection and bool. Quote marks excluded when not part of exact value. Non-tool rows have empty span mapping.",
+  "prior_corpus_hash_only_audit": {
+    "relay_live_cases.jsonl": {
+      "parsed_unique_utterance_hashes": 98,
+      "overlaps": 0
+    },
+    "reflex_training.jsonl": {
+      "parsed_unique_utterance_hashes": 230,
+      "overlaps": 0
+    },
+    "reflex_expanded_training.jsonl": {
+      "parsed_unique_utterance_hashes": 860,
+      "overlaps": 0
+    },
+    "reflex_dev.jsonl": {
+      "parsed_unique_utterance_hashes": 60,
+      "overlaps": 0
+    },
+    "schema_gate_dev.jsonl": {
+      "parsed_unique_utterance_hashes": 84,
+      "overlaps": 0
+    },
+    "output_adapter_training.jsonl": {
+      "parsed_unique_utterance_hashes": 116,
+      "overlaps": 0
+    },
+    "output_adapter_blind_v4.jsonl": {
+      "parsed_unique_utterance_hashes": 48,
+      "overlaps": 0
+    }
+  },
+  "protocol": "One-shot after QA freeze. Paired exact decision, exact action/typed arguments, all-spans exact or overlap separately, false tool proposals, coverage. No training/reselection/prompt tuning on this fixture; no execution. Partial ASR never authorizes an action.",
+  "limitations": "Synthetic authored fixture, not real ASR, desktop or production validation; spans can have alternate valid semantic boundaries, so report exact offset and overlap separately."
+}

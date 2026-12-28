@@ -1,0 +1,51 @@
+{
+  "predeclared": true,
+  "purpose": "Lightweight independently generated learned BIO slot-boundary + separate intent/supported-scope/tool-name challenger, no native model or tool execution.",
+  "source_sha256": {
+    "generate_learned_slot_corpus.py": "e87b068e19c109b936d51a42108beb0900bd2cdd6049de0a3ae1bb3be9db6f06",
+    "learned_slot_train.jsonl": "f85acb1c0252e69272d7aaa82c67f9e0618f9595c429e560f1eb569eca569ed5",
+    "learned_slot_dev.jsonl": "d406a89338d3543bfcdb2c2ccce3b7cb84c89cc8c30db038fea4b6bf74b2fa4f",
+    "learned_slot_gate.py": "3d17ed7d965af23115a484d95556560d1cf9724f458c930df493910e0e2b97ca",
+    "reports/learned_slot_development.json": "e9a25ecfe29f26328f62591a0fdedeac5591012b593f6f208662fe038355af55",
+    "relay_tools.json": "f46883e47501d0444a310386c28a42d5d8e68106e8085fe02fb4fcb72090bd09",
+    "schema_proposal_gate.py": "fcc8b7dc79f7f80707ac8c03b6a19cfdd15c0c77b59cf66601cc8fc5ec2eb918",
+    "schema_gate_evaluate.py": "aea8a130c89f4898335ad2a93ffa5c286969701db51f7faea61ad542c658cc91",
+    "reflex_argument_binder.py": "be671e1cda3cddb5e49caa54c5280e9bf0fd253ee529d64a3866aa16e694b7f6",
+    "reflex_benchmark.py": "30601f425d271f12bead61f5627a3aff8abcbe1c895050ed96bdd4572a3bbd1d",
+    "evaluate_relay.py": "c8a1f3f62f9f90c7eff26b0f19e7c21a7b3547553f51e1e9a1d65574096418e0"
+  },
+  "train": {
+    "rows": 748,
+    "gold_tool": 432,
+    "non_tool": 316,
+    "training_bio_tokens": 3914,
+    "normalized_unique": 748
+  },
+  "dev": {
+    "rows": 264,
+    "gold_tool": 108,
+    "non_tool": 156,
+    "normalized_unique": 264,
+    "train_dev_exact_normalized_overlap": 0
+  },
+  "model": "TF-IDF word/char logistic C8 separate 6-way intent, binary supported scope vs other, 9-way name; independently trained token BIO logistic C2 using exact annotated char spans from train gold TOOL; predicted catalogue schema only, nonoverlapping boundaries, explicit typed normalization, no repair or grammar fallback to other tools.",
+  "structural_guard": "Final fresh single-user turn only, no prior conversation/tool output, bounded text/token counts, leading nonpositive/correction guard from frozen existing grammar; supported-scope/intent learned on train OOD/negation/partial/correction examples. No category or expected label used by gate.",
+  "calibration": {
+    "thresholds": {
+      "intent_p": 0.5,
+      "scope_p": 0.55,
+      "name_p": 0.45,
+      "span_p": 0.5,
+      "span_margin": 1.0
+    },
+    "dev_exact": 78,
+    "dev_wrong": 0,
+    "dev_proposals": 78,
+    "grid_trials": 3000,
+    "rule": "Minimize wrong typed proposals on dev; maximize exact proposals; tie stricter thresholds; no test selection."
+  },
+  "limits": "\u22642 CPU thread pools; max tokens64, characters512, slot span28 tokens. Fixed intent/name margin0.10. No heavy native model.",
+  "evaluation": "Blind fixture SHA provided after code/data/gates freeze by independent author. Refit deterministic classifiers on train and dev only; require exact same dev gates and metrics before opening blind. Evaluate one-shot exact proposed tool + all typed args, precision/coverage/fallback and non-tool FP, raw vs calibrated gate/by language/category, Wilson intervals descriptive; separate gold-name oracle slot diagnostic not execution. No model/threshold/normalization changes after blind; no old98/V2/V3/V4 used for training or dev.",
+  "overlap": "Normalized exact text hash compare train/dev vs new blind, report counts without changing/retuning model. Exact overlap zero does not prove semantic/template independence.",
+  "limitations": "Synthetic templates and one author for training/dev, independent blind author but not random deployment speech. Typed spans may misidentify semantics/unknown scope; candidate only, separate trusted broker/authorization required. No real ASR/TTS/tool actions or general free-form model."
+}

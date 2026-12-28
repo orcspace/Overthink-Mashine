@@ -99,3 +99,32 @@ only 5.96e−8. This supports the mechanism that batch/sequence activation
 scaling can make cached one-token execution disagree with full prefix
 prefill. It does not establish the only cause for the full Qwen measurement,
 nor packed runtime performance. [Tiny mechanism report](../experiments/dynamic_activation_range_report.json).
+
+## Fixed weight-only control: actual result
+
+The same x86 PyTorch per-output-channel qint8 weight quantizer used above
+was applied to every native FFN projection, but each quantized matrix was
+dequantized **once into its original Float32 Linear**. This is an intentionally
+uncompressed execution control, not a deployable quantized model. All native
+module/parameter identities and actual Float32 parameter storage remain
+unchanged. The same eight fixed EN/RU prompts and baseline-chosen continuation
+were used, with fresh-prefix vs cached probes separately.
+
+| Diagnostic | Dynamic weight+activation INT8 | Fixed reconstructed INT8 weights, FP32 activations |
+|---|---:|---:|
+| Vs original final-token mean relative logit L2 | 16.54% | 1.83% |
+| Top1 agreement vs original (16 checks) | 14/16 | 16/16 |
+| Own cached vs fresh mean relative logit L2 | 27.50% | 8.33e-7 |
+| Own cache maximum absolute logit delta | 3.8915 | 1.812e-5 |
+| Own cache top1 agreement | 7/8 | 8/8 |
+| Strict cache diagnostic gate | Fail | Pass |
+
+Fixed reconstruction altered weight values with aggregate relative L2
+0.9014%. Their cache gate passes the same strict descriptive criterion
+(max absolute delta ≤5e-4 and all top1 equal). This controlled sample supports
+dynamic activation quantization as the source of the major cache/fresh mismatch,
+rather than the fixed per-channel weight quantization alone. It does **not**
+establish task accuracy or the behavior of a genuine packed weight-only
+kernel. No speed, GPU, memory/RAM reduction or exported quantized artifact is
+claimed for this Float32 execution. The aggregate actual report is
+`experiments/native_weight_only_int8_report.json`.

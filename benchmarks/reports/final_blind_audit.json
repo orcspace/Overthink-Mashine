@@ -1,0 +1,58 @@
+{
+  "scope": "Post-freeze report arithmetic/source SHA audit only; no model inference, training/refit, threshold tuning or real actions",
+  "variants": {
+    "sft_blind48": {
+      "checks": {
+        "blind_fixture_sha": true,
+        "blind_protocol_sha": true,
+        "train_sha_same_preblind_audit": true,
+        "training_protocol_sha": true,
+        "development_sha": true,
+        "frozen_before_blind": true,
+        "complete_ids": true,
+        "raw_expected_match": true,
+        "dense_aggregate": true,
+        "adapter_aggregate": true,
+        "paired_exact_counts": true,
+        "paired_non_tool_counts": true,
+        "backbone_frozen_report": true,
+        "no_base_weights_in_adapter_report": true
+      },
+      "raw_prediction_sha256": "0875a3cd85c6412abc24062a7337c0c4317efdbe7b89740c8b83e03c00be1e44",
+      "paired_exact": {
+        "both_exact": 9,
+        "dense_only_exact": 7,
+        "adapter_only_exact": 8,
+        "neither_exact": 24,
+        "paired_cases": 48
+      },
+      "paired_non_tool": {
+        "both_proposed_tool": 3,
+        "dense_only_proposed_tool": 13,
+        "adapter_only_proposed_tool": 0,
+        "neither_proposed_tool": 8,
+        "paired_non_tool_cases": 24
+      },
+      "passed": 14,
+      "failed": 0
+    },
+    "learned_slot_v5": {
+      "checks": {
+        "frozen_source_hashes": true,
+        "protocol_sha": true,
+        "independent_fixture_sha": true,
+        "independent_protocol_sha": true,
+        "dev_gate_reproduced": true,
+        "dev_metrics_reproduced": true,
+        "complete_blind_ids": true,
+        "overlap_zero": true,
+        "candidate_exact_flags": true,
+        "aggregate_counts": true
+      },
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "passed": 24,
+  "failed": 0
+}

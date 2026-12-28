@@ -15,7 +15,9 @@ within an approximately 1B language-core or explicitly counted whole-stack budge
 | Expanded Reflex | New 108: decision 76.85%, TOOL recall 90%, but 12/68 non-tool FP and out-of-scope collapse | Improve scope and abstention; no automatic action |
 | Nine-tool closed grammar | Blind 120: 3 proposals, 2 exact, 1 wrong, 117 abstained | Only narrow explicit command patterns; not free natural-language action |
 | Qwen3-0.6B dedup | Original runtime did not tie identical aliases; derivative ties 596.05M and 4/4 exact logits, but full98 exact20/98 and 44/62 false TOOL | Valid strict-size export, lower raw tool quality than Qwen3.5; not default |
-| Full INT8 layer | Numerical reference residual 1.58%, much smaller bytes, not native speed | Native dynamic INT8: 1.64x prefill median, 1.38x cached decode median but own cache-vs-fresh 27.5% L2. Reject current variant, test fixed weight-only separately |
+| Full INT8 layer | Numerical reference residual 1.58%, much smaller bytes, not native speed | Native dynamic INT8: 1.64x prefill median, 1.38x cached decode median but own cache-vs-fresh 27.5% L2. Reject dynamic variant; fixed-weight dequantized numerical control restores cache consistency and 16/16 top1, no packed speed claim |
+| Native packed Q8 (llama.cpp) | Direct811.84MB export, 98/98 tokenizer IDs, cache2/2 exact, full98 exact33/98 same as reference; CPU fixed decode20.91 tok/s | Preferred packed backend candidate on tested CPU, independently qualify hardware and application policy |
+| Learned BIO slots | Frozen blind72: 12/15 exact proposals, 3 errors, 57 fallback; 1/36 non-tool FP; sign loss and mute polarity | More promising than narrow grammar but not direct execution; validate grounded spans and abstain |
 | Voice | Real Whisper tiny offline WER EN26.09%/RU36.36% on six examples; GigaAM and Piper actual selection/budget | Benchmark causal/stateful GigaAM on real commands; no direct action from ASR |
 | Control plane | Native cache correctness tests; 19 in-memory turn controller tests; durable SQLite journal prototype | Apply independently of language model; no external exactly-once claim |
 
