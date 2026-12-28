@@ -1,6 +1,6 @@
 # Training and release plan — Lumi Relay Switchback / Compact
 
-This is a concrete training plan, not a claim of trained weights. Use the experiments in this repository as falsifiable pretraining-independent evidence. No paid GPU job or commercial data ingestion was launched. The official Qwen weights are a derived-model base under its own license, not proprietary weights made from scratch.
+This is a future concrete training plan; the short actual 30-step narrowed-FFN pilot failed greedy structured output despite improved teacher KL, and the 131k output adapter showed an inconclusive fresh blind. Neither is release-ready. The reference Full path and standard packed Q8 candidate remain preferred. This is not a claim of a newly pretrained or production-qualified model. Use the experiments in this repository as falsifiable pretraining-independent evidence. No paid GPU job or commercial data ingestion was launched. The official Qwen weights are a derived-model base under its own license, not proprietary weights made from scratch.
 
 ## Baselines and immutable artifacts
 

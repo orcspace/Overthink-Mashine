@@ -2,7 +2,7 @@
 
 ## Recommendation
 
-For a serious local bilingual assistant, benchmark the newer **GigaAM-v4 RNN-T (238M)** as the principal streaming recognizer, rather than assuming a 39M Whisper variant is accurate enough. Pair it with compact native text-model architecture and two separately licensed Piper voices. Preserve a transaction boundary between uncertain partial ASR and committed action intents. The tested Whisper tiny is a useful low-cost fallback or prototype, not a safe standalone intent source. Keep speculative ASR/tool proposals inert until stable endpoint, final words, canonical slots, confidence/risk checks and any owner approval.
+For a serious local bilingual assistant, benchmark the newer **GigaAM-v4 RNN-T (238M)** as the principal streaming recognizer, rather than assuming a 39M Whisper variant is accurate enough. Pair it with the validated native Full text-only Qwen3.5 reference and two separately licensed Piper voices for the approximately-1B product; for a hard 1B whole-stack ceiling, compact or smaller text alternatives need their own independent quality gates. Preserve a transaction boundary between uncertain partial ASR and committed action intents. The tested Whisper tiny is a useful low-cost fallback or prototype, not a safe standalone intent source. Keep speculative ASR/tool proposals inert until stable endpoint, final words, canonical slots, confidence/risk checks and any owner approval.
 
 ### Primary-source comparison (verified current official docs/cards)
 

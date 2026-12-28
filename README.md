@@ -112,7 +112,7 @@ Optional runtime dependencies: `python -m pip install -r requirements-runtime.tx
 ## Research and agent workflow
 
 - [Agent workflow](AGENTS.md) — inspect, dry-run, version, validate, compare.
-- [Final Relay architecture, Russian summary](docs/FINAL_ARCHITECTURE_RU.md).
+- [One-page result (RU)](docs/SUMMARY_RU.md) · [Full final architecture (RU)](docs/FINAL_ARCHITECTURE_RU.md).
 - [Relay architecture design and real model evidence](docs/relay-design.md).
 - [Independent architecture review](docs/architecture_review.md).
 - [Observed test environment](docs/TESTED_ENVIRONMENT.md).

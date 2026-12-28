@@ -323,3 +323,30 @@ RTX3070/Metal, с original FP32 reference для диагностики. **Ве�
 не исчезли** (752.39M), уменьшается precision/storage, около0.812GB file.
 Инструментальные команды всё ещё требуют policy/clarify и безопасного
 исполнения. [Native packed Q8 full report](../experiments/native_q8_deployment_report.json).
+
+## Последняя проверка строгого бюджета: C3072 end-to-end sensitivity
+
+Чтобы убрать всего ~34.6M текстовых параметров, а не агрессивно 60.6M,
+проверили средний width3072 и распределение ширины по слоям. Выполнены
+**110/110 действительных single-layer candidates** на пяти ширинах с
+вычислением whole-model final-token KL на dev. После каждой проверки исходная
+FFN SHA и контрольный native логит восстановлены точно. При равных 67 584
+суммарных каналах dev-only allocation выбрала 7×3584, 5×3072, 2×3328,
+8×2560. Additive dev KL 0.541265→0.337905, совместный joint-dev KL
+0.38751→0.25092. Но heldout general reference NLL: Full2.72605,
+uniform2.80973, heterogeneous2.92531 — неоднородная модель хуже uniform
+на новых текстах. Matched18 exact action: Full4/18, uniform0/18,
+heterogeneous1/18; valid schema uniform5/18 vs heterogeneous1/18, ложные
+TOOL 10/12 и7/12 соответственно. Physical text 717,790,016 действительно
+подтверждён; packed-to-physical parity 4/4 max0.0, но это не восстановление
+качества. Ни один C3072 не проходит проверку на нужные задачи, blind24 не
+открывался и дальнейшая подстройка не проводилась.
+
+**Окончательный выбор:** не жертвовать pretrained Full ради номинальных
+2.5% бюджета. Qwen3.5 native Full text-only + standard Q8 packed deployment
+candidate, Reflex6 advisory + независимая policy/typed proposal layer,
+stateful GigaAM-v4 и отдельный Piper TTS, transactional turn и durable
+idempotency journal. Строгое 1B — отдельный следующий этап обучения/выбора
+моделей; текущий референс ≈1.02448B serialized с полноценными audio assets,
+без отдельных head reserve. Все модели не являются единой обученной
+speech-to-speech нейросетью. [C3072 actual report](../experiments/real_sensitivity_C3072_report.json).

@@ -1,6 +1,8 @@
 # Lumi Relay: PhaseWeave / Switchboard research architecture
 
-**Decision in progress:** the architecture is a design hypothesis informed by actual checkpoint surgery and independent experiments. A successful numerical parity test does not prove the trained derivative is faster, smarter, or production-ready. The target is a reliable offline-capable Russian/English voice assistant performing interactive conversation and structured computer tools on consumer hardware, with a language-core budget close to 1 billion parameters.
+**Research chronology, not the current release default.** Start with the [final decision (RU)](FINAL_ARCHITECTURE_RU.md): verified native Full text-only, Reflex6 advisory, GigaAM candidate and durable control. The older PhaseWeave/Switchback proposals below are retained for reproducibility and negative evidence.
+
+**Research decision process:** the architecture is a design hypothesis informed by actual checkpoint surgery and independent experiments. A successful numerical parity test does not prove the trained derivative is faster, smarter, or production-ready. The target is a reliable offline-capable Russian/English voice assistant performing interactive conversation and structured computer tools on consumer hardware, with a language-core budget close to 1 billion parameters.
 
 ## 1. Non-negotiable design constraints
 

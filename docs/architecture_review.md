@@ -298,3 +298,64 @@ Qwen3.5 conditional generation оставляет `model.model.rope_deltas`
 сохраняя предыдущее значение после окончания. Проверка native tiny
 conditional generation → fresh prefill/cache прошла. Не трактовать
 это как разрешение менять состояние действующей multimodal session.
+
+## 9. Последний challenger C3072: dev-only end-to-end sensitivity
+
+Чтобы проверить более мягкую компрессию под строгий speech+language
+budget, сравнили uniform 3072 и heterogeneous widths
+{2560,2816,3072,3328,3584} при одинаковой сумме 67,584 по слоям 1..22
+(0/23 dense). Код `experiments/sensitivity_width_probe.py`, actual
+report `experiments/real_sensitivity_C3072_report.json`.
+Тот же pinned Qwen3.5-0.8B FP32 CPU. Train salience, separate
+ridge-dev и третья отдельная allocation-dev выборка из 12 RU/EN
+чат-промптов. Для каждого одного изменённого FFN измерялся
+полный model final-token categorical KL, затем проверялись SHA
+восстановленных исходных gate/up/down и exact control logits.
+Все 110/110 slots прошли восстановление битов и контрольного
+выхода, итоговая baseline parity 4/4 max_delta=0.0.
+Ширины зафиксированы исключительно по allocation-dev до heldout.
+
+DP при том же количестве активных параметров распределил:
+- 3584: слои 1,2,4,5,7,10,15 (7 слоёв);
+- 3072: 3,6,8,13,18 (5);
+- 3328: 9,11 (2);
+- 2560: 12,14,16,17,19,20,21,22 (8).
+
+Single-layer additive dev KL .541265 (uniform) → .337905 (−37.6%);
+собранный joint model на той же allocation-dev .387511 → .250924
+(−35.25%), top1 58.33% → 83.33%. Это подтверждает полезность
+end-to-end sensitivity как dev proxy, **не** победу по качеству.
+
+| Независимый diagnostic | Full dense | Uniform C3072 | Heterogeneous C3072 |
+|---|---:|---:|---:|
+| Reference continuation NLL (12 fresh prompts, 105 tokens) | 2.72605 | 2.80973 | 2.92531 |
+| Scaled sparse teacher KL | ≈0 | 0.24527 | 0.23158 |
+| Teacher top1 agreement | 100% | 69.52% | 68.57% |
+| Matched 18 exact actions | 4/18 | 0/18 | 1/18 |
+| Matched 18 valid schemas | 18/18 | 5/18 | 1/18 |
+| False TOOL among 12 no-tool | 8/12 | 10/12 | 7/12 |
+
+Dense matched18 — ранее измеренный same-source, same-protocol
+baseline; все direct generation tool результаты неудовлетворительны
+и не означают способность безопасно исполнять реальные действия.
+Reference NLL — teacher-forced diagnostic, а не полноценная оценка
+разговорного качества. Нельзя выбрать heterogeneous по лучшему dev
+при худшем независимом NLL; uniform тоже не сохраняет tool accuracy.
+
+Реальная физическая финальная Compact модель: 717,790,016 text
+params (818,382,912 с загруженным, но неиспользованным vision),
+проверено точное уменьшение и 4/4 packed-versus-physical logits
+parity max_delta=0.0. Экспериментальная shared/full Switchback
+структура хранила больше: heterogeneous 795,908,928 / uniform
+821,599,040 text params, хотя nominal Fast 717,790,016 у обоих.
+Нельзя путать этот stored объём с физически компактным вариантом.
+Full vision checkpoint не экспортировали и не публиковали.
+
+**Итог:** даже более мягкий C3072 и real end-to-end dev sensitivity
+не дали убедительного сохранения качества. Дополнительные blind24
+и full98 не запускались, чтобы не тратить compute на явно слабый
+direct-generation challenger. Production default не должен
+жертвовать проверяемой языковой способностью ради условного
+арифметического 1B budget. Сохраняем packed/compact/Switchback
+как воспроизводимые исследовательские инструменты и отделяем
+typed reflex / policy / fallback от генеративной модели.

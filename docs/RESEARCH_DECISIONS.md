@@ -11,6 +11,7 @@ within an approximately 1B language-core or explicitly counted whole-stack budge
 | PhaseWeave 16/8 | All 8 groups preserve logits; 6/4 groups worsen syntax/task quality, CPU full slower | Reversible research control; do not ship as latency feature |
 | Uniform C2688 / Switchback | Full exact on sampled inputs; Fast approximate, 1.096x vs its own Full only, not faster than baseline | Research, disabled until independent quality and target device gates |
 | Heterogeneous FFN | Dev layer-local proxy −47.5%, unchanged active width; heldout max logit drift worsens, text generation poor before training | Reject current challenger: real 30-step distillation produced 18/18 invalid; Full digest/parity preserved |
+| C3072 end-to-end sensitivity | 110 actual per-layer candidates, exact restore, dev joint KL −35%, physical717.79M; heldout NLL worse and matched18 exact1/18 hetero vs4/18 Full | Strict-size challenger rejected for release; near-1B Full retains quality |
 | Frozen early Reflex6 | 84/98 decision vs 45/98 zero-shot generation; lower non-tool false proposal count | Advisory routing only; no direct args or cache |
 | Expanded Reflex | New 108: decision 76.85%, TOOL recall 90%, but 12/68 non-tool FP and out-of-scope collapse | Improve scope and abstention; no automatic action |
 | Nine-tool closed grammar | Blind 120: 3 proposals, 2 exact, 1 wrong, 117 abstained | Only narrow explicit command patterns; not free natural-language action |

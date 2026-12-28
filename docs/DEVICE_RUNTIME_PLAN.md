@@ -17,7 +17,7 @@ tensors as if the backend supported those graphs.
    implements the hybrid mixers and recurrent state. This verifies upstream
    architecture support in source, not our derivative's converter compatibility.
    Use the exact official converter, verify output tensor map / tokenizer,
-   then actual cache and quality tests. Official CPU release and source bundle have been independently downloaded and verified against the signed commit; actual GGUF export/inference still pending. Do not reuse PyTorch dynamic INT8
+   then actual cache and quality tests. Official CPU release and source bundle have been verified against the signed commit. Actual standalone Qwen3.5 Q8_0 conversion and packed native CPU inference now passed the sampled cache/tokenizer checks and matched baseline aggregate exact-action accuracy on 98 synthetic cases; see [native Q8 report](../experiments/native_q8_deployment_report.json). Do not reuse PyTorch dynamic INT8
    FFN results as evidence of llama.cpp packed weight-kernel behavior.
 2. Benchmark CUDA offloading vs CPU at the same batch, context, sampler,
    prompt/output token count and actual build. Compare BF16/F16 with Q8 before
@@ -41,7 +41,7 @@ tensors as if the backend supported those graphs.
 
 ## Apple Silicon (16 GB unified memory target)
 
-Start with local llama.cpp Metal or [MLX LM](https://github.com/ml-explore/mlx-lm),
+The packed format is now a verified CPU candidate; start target testing with local llama.cpp Metal or [MLX LM](https://github.com/ml-explore/mlx-lm),
 which provides Apple Silicon inference, quantization and adaptation workflows.
 Confirm *current exact release* supports the Qwen3.5 text-only config and cache
 behavior; don't assume CUDA-specific GDN/FlashAttention kernels run on Metal.

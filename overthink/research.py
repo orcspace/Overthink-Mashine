@@ -490,6 +490,34 @@ REPORTS=(
         m("Test 2 prompt tokens","throughput.tests.1.n_prompt"),m("Test 2 generation tokens","throughput.tests.1.n_gen"),
         m("Test 2 p50 throughput","throughput.tests.1.p50_tps","tokens/s")),
         require_status=("throughput.status","measured")),
+ Report("c3072_sensitivity","Native C3072 sensitivity allocation challenge","experiments/real_sensitivity_C3072_report.json","measured",
+        "Actual Qwen3.5 CPU matched-width allocation: 22 middle FFNs × five candidate widths, train-only salience and separate allocation-dev KL, followed by heldout reference NLL and exploratory matched18.",
+        "110 restored single-layer candidates; both variants use exact equal nominal active text budget. Dense matched18 baseline 4/18 exact, from separate PhaseWeave routing card.",("Additive/joint development KL improved under heterogeneous allocation, but heldout reference NLL worsened; both C3072 candidates weak on matched18 and rejected as quality winners. Packed-vs-physical consistency only verifies implementation, not equivalence to Full. No GPU, voice or deployment quality claim.",),(
+        m("Single-layer candidates restored","candidate_sensitivity.@restored_count"),
+        m("All candidates final restoration gate","all_candidates_restored_original.passed"),
+        m("Min candidate width","width_choices.0"),m("Max candidate width","width_choices.4"),
+        m("Uniform width","uniform_width"),m("Matched total width budget","sum_width_target"),
+        m("Uniform nominal active text","uniform_C3072.nominal_active_text"),
+        m("Heterogeneous nominal active text","heterogeneous_C3072.nominal_active_text"),
+        m("Uniform additive dev KL","uniform_additive_dev_kl"),m("Heterogeneous additive dev KL","heterogeneous_additive_dev_kl"),
+        m("Uniform joint allocation-dev KL","uniform_C3072.joint_allocation_dev_kl.mean_kl"),
+        m("Heterogeneous joint allocation-dev KL","heterogeneous_C3072.joint_allocation_dev_kl.mean_kl"),
+        m("Heldout reference examples","general_holdout_examples"),
+        m("Full heldout reference NLL","baseline.general_reference.reference_completion_nll"),
+        m("Uniform heldout reference NLL","uniform_C3072.general_reference.reference_completion_nll"),
+        m("Heterogeneous heldout reference NLL","heterogeneous_C3072.general_reference.reference_completion_nll"),
+        m("Matched routing cases","uniform_C3072.matched_tool_subset.metrics.cases"),
+        m("Matched non-tool cases","uniform_C3072.matched_tool_subset.metrics.no_tool_cases"),
+        m("Uniform exact actions","uniform_C3072.matched_tool_subset.outputs.@true_count:exact"),
+        m("Heterogeneous exact actions","heterogeneous_C3072.matched_tool_subset.outputs.@true_count:exact"),
+        m("Uniform valid schema rate","uniform_C3072.matched_tool_subset.metrics.valid_schema_pct","%"),
+        m("Heterogeneous valid schema rate","heterogeneous_C3072.matched_tool_subset.metrics.valid_schema_pct","%"),
+        m("Uniform non-tool false proposals","uniform_C3072.matched_tool_subset.metrics.no_tool_false_positives"),
+        m("Heterogeneous non-tool false proposals","heterogeneous_C3072.matched_tool_subset.metrics.no_tool_false_positives"),
+        m("Heterogeneous physical text parameters","heterogeneous_C3072.physical_counts.text_unique"),
+        m("Physical count verified","heterogeneous_C3072.physical_count_verified"),
+        m("Packed vs physical gate","heterogeneous_C3072.packed_vs_physical.passed"),
+        m("Packed vs physical max absolute delta","heterogeneous_C3072.packed_vs_physical.max_abs"))),
  Report("target_voice","Target-device end-to-end voice","docs/FINAL_ARCHITECTURE_RU.md","target_unmeasured",
         "RTX 3070 / Apple Silicon end-to-end microphone-to-meaningful-audio.",
         "Target only; no measured hardware benchmark yet.",("No results; requires microphone, ASR, model, TTS and playback on target hardware.",),()),
@@ -513,7 +541,12 @@ def _fixed_report_bytes(path):
 def _metric(data,path):
     obj=data
     for part in path.split("."):
-        if isinstance(obj,dict):obj=obj[part]
+        if isinstance(obj,dict) and part=="@restored_count":
+            if not all(isinstance(layer,dict) and all(isinstance(row,dict) for row in layer.values()) for layer in obj.values()):
+                raise ValueError("Invalid restored count declaration")
+            obj=sum(row.get("original_ffn_bytes_restored") is True and row.get("restored_control_logits_exact") is True
+                    for layer in obj.values() for row in layer.values())
+        elif isinstance(obj,dict):obj=obj[part]
         elif isinstance(obj,list) and part.isdecimal():obj=obj[int(part)]
         elif isinstance(obj,list) and part.startswith("@true_count:"):
             # Explicit code-owned aggregate over a named boolean field. Raw

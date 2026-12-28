@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "scope": "Local CPU verification of Overthink Machine; not a Windows or CUDA certification.",
+  "python_full_optional_suite": {
+    "command": "python -m unittest discover -s tests -v",
+    "total": 291,
+    "passed": 291,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 21.998,
+    "optional_dependencies_exercised": [
+      "PyTorch CPU",
+      "Transformers",
+      "safetensors",
+      "ONNX",
+      "scikit-learn",
+      "MCP"
+    ],
+    "offline_model_loading": true
+  },
+  "frontend": {
+    "typescript_typecheck": "passed",
+    "vite_production_build": "passed",
+    "vite_version": "7.3.8",
+    "javascript_bundle_kb": 361.22,
+    "javascript_gzip_kb": 107.92,
+    "css_bundle_kb": 48.61,
+    "css_gzip_kb": 11.19,
+    "production_react_dom_live_fastapi_smoke": "passed",
+    "smoke_scope_count": 8,
+    "smoke_scope": [
+      "Bounded 8x8 diagnostics, matrix/RMS/spectrum sample scope",
+      "Native ONNX serialized Add graph and exact input/output edges; read-only surgery",
+      "GGUF Q4_0/Q8_0 numeric preview and approximate labeling",
+      "Unsupported GGUF K encoding metadata-only; controls disabled",
+      "Whitelisted research reports, source provenance and evidence filters",
+      "Native conditional Qwen text-only byte-exact tensor derivative, dry plan and history",
+      "Native tiny Llama module, sampled forward activation, temporary ablation and measured logits",
+      "Demo, imports, architecture, clone/cast, sample, scale, apply, history, compare, tensor delta, graph validation affordance; exactly two model files; sampled derivative weights exactly doubled"
+    ],
+    "actual_chromium_visual_check": "not_run_browser_binary_unavailable",
+    "browser_screenshot": false
+  },
+  "source_and_report_provenance": {
+    "total": 88,
+    "passed": 88,
+    "failed": 0,
+    "qwen35_relay_audit": {
+      "passed": 44,
+      "failed": 0
+    },
+    "qwen3_native_tied_alias_and_parameter_ledger_audit": {
+      "passed": 20,
+      "failed": 0
+    },
+    "independent_blind_sft_and_slot_audit": {
+      "passed": 24,
+      "failed": 0
+    },
+    "git_diff_check": "passed",
+    "tracked_weight_extensions_found": [],
+    "tracked_weight_extensions_scanned": [
+      "safetensors",
+      "gguf",
+      "bin",
+      "pt",
+      "pth",
+      "ckpt",
+      "onnx",
+      "npz",
+      "npy"
+    ]
+  },
+  "limitations": [
+    "No actual Chromium screenshot or visual-browser certification; DOM smoke used the production bundle with a live FastAPI instance.",
+    "No physical computer/tool actions executed by research predictors.",
+    "No Windows desktop or GPU performance certification.",
+    "No GitHub Actions dispatched; verification ran locally and the committed workflow is manual-only."
+  ],
+  "final_snapshot_python_recheck": {
+    "scope": "After the final C3072 Research API card; same full optional suite with offline flags.",
+    "total": 291,
+    "passed": 291,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 18.967
+  }
+}
