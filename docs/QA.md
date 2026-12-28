@@ -32,6 +32,7 @@ in benchmarks/README.md.
 |---|---|
 | File formats | Manually encoded valid Safetensors fixture; exact FP32, BF16, and I64 raw bytes. Official Safetensors library interoperability independently checked in both directions. Real format header parsing, not a mock. |
 | Structural safety | Malformed header, negative/noninteger shape, shape-byte mismatch, truncated data, overlapping offsets and duplicate tensor keys all rejected. GGUF mixed unquantized/quantized metadata, unquantized sample and truncated/overlong descriptor rejection verified. |
+| ONNX | Official protobuf package tests passed for top-level serialized edges and initializer values, exact I64 above 2^53, bounded malformed input and external references that never load their targets. This is read-only metadata/serialization inspection, not runtime execution. |
 | HF sharding | Reconstruct indexed two-shard model, architecture metadata, bounded sample; path-traversal index rejected. |
 | Surgery | Source SHA unchanged; scale and flattened slice exact; untouched BF16 (including NaN payload and signed zero) and I64 bits unchanged. Clone/split/merge round-trip; grouped MoE partition copies verified independently. Invalid edits leave no partial derivative; no overwrite. |
 | Integer reliability | I64 maximum and >2^53 integer edits preserve exact values. Comparison detects a difference of one between neighboring >2^53 integers. Exact integer display values are decimal strings to avoid JavaScript Number precision loss. |
@@ -86,3 +87,26 @@ acceptance check. No screenshot or visual behavior is fabricated.
   any tool.
 - Browser/desktop, CUDA and audio first-token/first-audio, barge-in and native
   hardware throughput need independent deployment testing.
+
+## Deterministic property probes and optional CI
+
+`python -m unittest discover -s tests -p test_property_checkpoint.py -v`
+exercises 48 independently encoded tiny random valid checkpoints with varied
+floating/integer/boolean dtypes, scalar and zero-sized dimensions; 132 bounded
+malformed header/payload variants; 36 random arithmetic and structural surgery
+round trips with exact data and SHA-256 source invariants. The optional official
+Safetensors interoperability check adds 48 cases in both read/write directions.
+Every case uses the fixed seed 20261229 and small allocations. These tests are
+not an exhaustive fuzzing proof; they are repeatable regression probes.
+
+GitHub Actions workflow **Manual verification** (`.github/workflows/verify.yml`)
+has only the `workflow_dispatch` trigger. No jobs start automatically on push.
+After publishing it, the owner can open repository Actions → Manual verification
+→ Run workflow and choose the branch. The initial core job installs the package,
+runs unit tests, builds the UI and exercises the production React DOM against
+live local FastAPI. Select the optional `native` toggle for CPU-only Torch,
+Transformers, ONNX and scikit-learn tests with tiny local fixtures. The native
+job sets offline-model flags and downloads software dependencies, not model
+checkpoints. It does not benchmark the official Qwen weights, require a GPU or
+assert a visual browser result. This workflow was authored but not dispatched;
+local results above remain the verification evidence.

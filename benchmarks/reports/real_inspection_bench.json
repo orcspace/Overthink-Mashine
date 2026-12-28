@@ -1,0 +1,23 @@
+{
+  "source_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "params": 873438784,
+  "tensor_count": 488,
+  "first_inspect_ms": 6.093043999953807,
+  "warm_inspect_ms": {
+    "n": 30,
+    "p50": 5.863025500048025,
+    "p95": 13.04851700024301,
+    "min": 4.910270999971544,
+    "max": 13.360290000036912
+  },
+  "bounded_256_tensor_view_ms": {
+    "n": 30,
+    "p50": 6.3838764999673,
+    "p95": 12.509024000337376,
+    "min": 5.200755999794637,
+    "max": 13.172934000067471
+  },
+  "process_peak_rss_delta_platform_units": 2176,
+  "peak_rss_platform_units": 23780,
+  "limitations": "Local metadata/section reads only; not model inference. RSS units platform dependent."
+}

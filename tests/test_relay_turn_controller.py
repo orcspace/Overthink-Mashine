@@ -234,6 +234,43 @@ class TurnControllerTests(unittest.TestCase):
             self.assertEqual(c.disposition,disposition)
             self.assertIsNone(self.c.claim_tool(g))
 
+    def test_semantic_stop_respects_negation_and_uncertainty(self):
+        cases=[
+            ("Не останавливай.", {"negated":True}, Disposition.NO_ACTION),
+            ("Do not stop.", {"negated":True,"ambiguous":True}, Disposition.NO_ACTION),
+            ("Может, остановись?", {"ambiguous":True}, Disposition.CLARIFY),
+            ("Stop?", {"confidence":.4}, Disposition.CLARIFY),
+            ("", {}, Disposition.CLARIFY),
+            ("Остановись.", {}, Disposition.STOP),
+        ]
+        for text,flags,expected in cases:
+            with self.subTest(text=text,expected=expected):
+                g,t=self.final(text)
+                before=self.c.snapshot()
+                receipt=self.c.commit(t,Decision(DecisionKind.STOP,**flags))
+                self.assertEqual(receipt.commit.disposition,expected)
+                self.assertEqual(self.c.snapshot().generation,before.generation)
+                self.assertTrue(self.c.is_current(g))
+                self.assertIsNone(self.c.claim_tool(g))
+                self.assertEqual(self.c.snapshot().speech_pending,0)
+                if expected==Disposition.STOP:
+                    # Accepted semantic intent is the trusted application's
+                    # trigger to invoke its cancellation primitive.
+                    self.assertTrue(self.c.cancel(g,"confirmed_semantic_stop"))
+                    self.assertFalse(self.c.is_current(g))
+                else:
+                    self.assertEqual(self.c.commit(t,Decision(DecisionKind.STOP,**flags)).status,Delivery.DUPLICATE)
+
+    def test_trusted_barge_in_is_not_partial_semantic_stop(self):
+        g=self.c.begin_turn()
+        partial=self.c.update_transcript(g,0,"do ","not stop")
+        with self.assertRaises(TransitionError):
+            self.c.commit(partial,Decision(DecisionKind.STOP))
+        self.assertTrue(self.c.is_current(g))
+        self.assertTrue(self.c.cancel(g,"trusted_audio_interrupt"))
+        self.assertFalse(self.c.is_current(g))
+        self.assertFalse(self.c.cancel(g,"late_event"))
+
     def test_canonical_arguments_detached_from_mutable_input(self):
         args={"city":"Bishkek","nested":{"a":1}}
         i=ToolIntent.create("weather",args)

@@ -769,16 +769,28 @@ def apply_operations(path: str | Path, operations: list[dict[str, Any]], output_
         raise FileExistsError("Derivative or manifest already exists")
     if not output.parent.is_dir():
         raise SurgeryError("Output parent directory must exist")
-    nodes, plan = _operations(source, operations)
     source_info = modelio.inspect_model(source)
     config_bytes = json.dumps(source_info.get("config",{}), sort_keys=True, separators=(",",":"),
                               ensure_ascii=False, allow_nan=False).encode("utf-8")
     source_config_sha256 = hashlib.sha256(config_bytes).hexdigest()
     sources = [Path(p) for p in source_info.get("files", [])]
     def identity(p: Path):
-        st = p.stat()
-        return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns)
-    originals = {p: identity(p) for p in sources}
+        try:
+            st = p.stat()
+        except FileNotFoundError:
+            return None
+        return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+    source_dir = source if source.is_dir() else source.parent
+    # Track absence as well, because a concurrently added config or index can
+    # alter interpretation. Fingerprints themselves remain weight-shard only.
+    sidecars = [source_dir / "config.json", source_dir / "model.safetensors.index.json"]
+    originals = {p: identity(p) for p in sources + sidecars}
+    if any(originals[p] is None for p in sources):
+        raise SurgeryError("Source weights disappeared while planning")
+    nodes, plan = _operations(source, operations)
+    if (modelio.inspect_model(source) != source_info
+            or any(identity(p) != before for p,before in originals.items())):
+        raise SurgeryError("Source model changed while being planned; retry with an immutable snapshot")
     # Fingerprint each model shard so the sidecar can reproduce the exact input,
     # not just a filename. Never expose upload/download credentials.
     fingerprints = [{"name": p.name, "bytes": originals[p][2], "sha256": _file_hash(p)} for p in sources]

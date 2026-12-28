@@ -120,3 +120,9 @@ flowchart LR
     VALID --> COMPARE
     EXPORT --> STORE
 ```
+
+### Real checkpoint inspection evidence
+
+The benchmark `python -m benchmarks.inspect_checkpoint SOURCE TENSOR --revision REVISION --repeats 30` on the pinned 873.4M-parameter Qwen checkpoint inspected 488 tensors. On the CPU cloud host (concurrent research load), warm metadata p50 ≈5.86 ms and bounded 256-value tensor view p50 ≈6.38 ms; recorded peak process RSS ≈23 MiB without loading all weights. These are metadata and bounded-read numbers, not inference benchmarks. See `benchmarks/reports/real_inspection_bench.json`.
+
+![Lumi Relay Switchback research architecture](docs/switchback.svg)

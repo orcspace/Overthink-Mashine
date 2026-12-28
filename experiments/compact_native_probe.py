@@ -220,6 +220,7 @@ def count_loaded(model):
 
 def timing(model,ids,repeats=3):
     """Same operation as experiments.phaseweave_native_probe."""
+    runtime.probe_logits(model,[ids]) # one untimed warmup
     samples=[]
     for _ in range(repeats):
         start=time.perf_counter()
@@ -227,7 +228,29 @@ def timing(model,ids,repeats=3):
         samples.append((time.perf_counter()-start)*1000.)
     return {"operation":"one short prefill plus one cached decode (including CPU logits copy)",
             "samples_ms":samples,"p50_ms":statistics.median(samples),
+            "p95_ms":float(np.percentile(samples,95)), "warmup":1,
             "samples":repeats}
+
+
+def timing_switchback(model,layers,ids,repeats):
+    """Alternating paired warmed fresh-cache probes; no mode transition in a cache."""
+    samples={"full":[],"fast":[]}
+    def run(mode,measure):
+        for layer in layers.values():
+            layer.mlp.mode=mode
+        start=time.perf_counter()
+        runtime.probe_logits(model,[ids])
+        if measure:
+            samples[mode].append((time.perf_counter()-start)*1000.)
+    run("full",False);run("fast",False)
+    for i in range(repeats):
+        for mode in (("full","fast") if i%2==0 else ("fast","full")):
+            run(mode,True)
+    for layer in layers.values():
+        layer.mlp.mode="fast"
+    return {mode:{"samples_ms":v,"p50_ms":statistics.median(v),
+            "p95_ms":float(np.percentile(v,95)),"samples":len(v),"warmup":1}
+            for mode,v in samples.items()}
 
 
 def eval_fixed(model,ids,before,repeats):
@@ -351,6 +374,7 @@ def main():
                 "nominal_full_active_text":base_counts["text_unique"],
                 "nominal_fast_active_text":base_counts["text_unique"]-22*3*1024*(3584-args.width),
                 "full_vs_baseline":full_check,"fast_no_refit_vs_baseline":fast_check,
+                "interleaved_warm_timing":timing_switchback(model,layers,ids[0],args.repeats),
                 "cache_policy":"Fresh prefill per mode; switching prior Fast-conditioned cache would not recover pristine Full state."}
             save()
             print("SWITCHBACK",json.dumps(result["switchback"]),flush=True)

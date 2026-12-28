@@ -13,7 +13,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from evaluate_relay import load_jsonl,validate_cases,_percentile
-from reflex_benchmark import normalized,fit,metrics,NON_TOOL_MIN_PROB,NON_TOOL_MIN_MARGIN
+from reflex_benchmark import normalized,fit,metrics,NON_TOOL_MIN_PROB,NON_TOOL_MIN_MARGIN,DECISIONS
 
 HERE=Path(__file__).resolve().parent
 TOOL_PROBS=(.35,.40,.45,.50,.55,.60,.65,.70,.75,.80,.85,.90,.95,1.0)
@@ -49,9 +49,20 @@ def risk_policy(decision:str,stage:str,risk_tier:str|None=None,arguments_valid=F
 
 
 def validate_split(train,dev,test):
+    if not train or not dev or not test:
+        raise ValueError("Empty training/development/heldout split")
+    for row in train:
+        if (not isinstance(row.get("id"),str) or not row["id"] or
+                not isinstance(row.get("text"),str) or not normalized(row["text"]) or
+                row.get("decision") not in DECISIONS or row.get("language") not in {"en","ru"}):
+            raise ValueError("Invalid training row")
+    ids=[row["id"] for split in (train,dev,test) for row in split]
+    if len(set(ids))!=len(ids):raise ValueError("Duplicate case ID across or within splits")
     a={normalized(r["text"]) for r in train}
     b={normalized(r["conversation"][-1]["content"]) for r in dev}
     c={normalized(r["conversation"][-1]["content"]) for r in test}
+    if len(a)!=len(train) or len(b)!=len(dev) or len(c)!=len(test):
+        raise ValueError("Duplicate normalized utterance in split")
     intersections={"train_dev":len(a&b),"train_test":len(a&c),"dev_test":len(b&c)}
     if any(intersections.values()):raise ValueError(f"Split overlap: {intersections}")
     return intersections
@@ -100,6 +111,16 @@ def choose_tool_threshold(dev_scores):
             "non_tool_prob":NON_TOOL_MIN_PROB,"non_tool_margin":NON_TOOL_MIN_MARGIN}
 
 
+def matched_fixture_ids(cases):
+    """Second case per category/language, matching generation experiment.
+
+    Reporting subset only; cannot participate in development threshold selection.
+    """
+    buckets=defaultdict(list)
+    for case in cases:buckets[(case["category"],case["language"])].append(case["id"])
+    return {ids[1] for ids in buckets.values() if len(ids)>=2}
+
+
 def summarize(rows):
     lang=defaultdict(list);cat=defaultdict(list)
     for r in rows:lang[r["language"]].append(r);cat[r["category"]].append(r)
@@ -138,7 +159,10 @@ def lexical_experiment(train,dev,test):
     # Freeze thresholds on development BEFORE computing test probabilities.
     threshold=choose_tool_threshold(ds)
     ts=timed_lexical(model,test)
-    report,_=policy_report(ds,ts)
+    report,rows=policy_report(ds,ts)
+    matched=matched_fixture_ids(test)
+    report["matched_generation_subset_ids"]=sorted(matched)
+    report["matched_generation_subset_decision_only"]=summarize([r for r in rows if r["id"] in matched])
     assert report["calibration"]==threshold
     return {"model":"word/char TF-IDF + logistic regression",
             "scope":"decision-only, classifier input is latest user utterance; no argument extraction",

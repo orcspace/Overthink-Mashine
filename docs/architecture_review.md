@@ -119,3 +119,51 @@ FP32 NumPy CPU, один BLAS thread, 25 интерливированных за
 **Обновлённая рекомендация:** Switchback — наиболее полезный компромисс для последующего эксперимента, поскольку сохраняет Full path и позволяет проверять узкий dense Fast без отдельного полного набора FFN. Compact остаётся контролем стоимости, MoE — исследовательским контролем качества. До полноценной проверки Switchback/Compact на всей модели и целевом оборудовании base Qwen остаётся безопасным default.
 
 Related prior art: [MatFormer: Nested Transformer for Elastic Inference](https://arxiv.org/abs/2310.07707) trains nested FFN blocks jointly and reports a 850M decoder with submodels 582M–850M; [DynaBERT](https://arxiv.org/abs/2004.04037) uses importance-based rewiring and distillation to support multiple widths; [MatMamba](https://arxiv.org/abs/2410.06718) applies nested dimensions to SSMs. Поэтому не заявляем изобретение общей идеи dynamic/elastic FFN. Конкретная гипотеза Switchback — ретрофит предобученной гибридной Qwen3.5 с отдельной calibrated down_fast и сохранённым исходным Full path, а успешность проверяем описанным опытом.
+
+## 8. Native проверка Switchback / Compact, все 22 средних слоя
+
+`experiments/compact_native_probe.py` реально загрузил один официальный
+Qwen3.5-0.8B (revision `2fc06364715b967f1860aea9cf38778875588b17`) FP32 CPU
+и зафиксировал результаты в `experiments/real_compact_native_report.json`.
+16 отдельных RU/EN calibration prompts (198 token rows), 8 development
+prompts (104 rows) для выбора регуляризации; две другие короткие контрольные
+фразы для сравнения logits. Все 22 слоя 1..22 изменены физически, 0/23
+остались dense. Никаких модельных весов или токеновых активаций в отчёте.
+
+- Base: 752,393,024 уникальных text params; с загруженным, но не используемым
+  здесь vision 852,985,920. MTP в этом runtime не загружался.
+- Switchback: 812,948,288 text params хранятся, ровно 60,555,264 дополнительных
+  down_fast; nominal active Full 752,393,024 / Fast 691,837,760.
+  **Full vs original: 4/4 prefill/cache checks прошли, argmax 100%, max
+  logit delta 2.67e-5**, в пределах заявленного numerical tolerance.
+- Native Fast vs physically shrunk Compact: **4/4, max delta 0.0**.
+  Compact действительно содержит 691,837,760 text params (792,430,656
+  с vision). Уменьшение ровно 60,555,264, без маскирования исходной ширины.
+- Fast без коррекции: 4/4 allclose FAIL (ожидаемо); prefill argmax EN 87.5%,
+  RU 66.7%, cached next token 100% на обеих фразах.
+  После ridge refit (22 независимых коррекции, выбор lambda на dev):
+  prefill EN 100%, RU 88.9%, cache 100%/100%; 4/4 allclose всё ещё FAIL.
+  RMS logit drift четырёх probes 0.605/0.645/0.798/0.967 →
+  0.559/0.562/0.666/0.739. Средний per-layer dev residual 0.293 → 0.248;
+  это не downstream task accuracy. No-refit max drift 4.665,
+  refit max drift 4.813, поэтому даже улучшение средней ошибки не гарантирует
+  исправления всех выбросов.
+- Контролируемое чередование Full/Fast на одном экземпляре, 10 прогретых
+  измерений каждого режима, короткий prefill + 1 cached step, 4 threads:
+  Full p50/p95 785.57/1019.52 ms, Fast 717.03/977.49 ms.
+  Отношение p50 = 1.096×; только локальный диагностический benchmark.
+  Отдельно measured native base p50 656.14 ms (p95 906.09);
+  физический Compact без коррекции 736.63 ms и после refit 562.85 ms,
+  хотя их размеры совпадают. Это указывает на шум измерений: нельзя
+  объявлять Fast стабильно быстрее оригинала или публиковать 1.3× ускорение.
+  CPU fallback без fused linear-attention kernels; GPU, quantization, ASR/TTS
+  не проверены.
+
+**Выбор:** Full Switchback сохраняет плотную исходную модель в том же
+дереве весов и теперь проверен на уровне целой модели; Fast остаётся
+экспериментальным режимом, без достаточного evidence качества. Full
+включается с fresh state/replay, а не как магическое восстановление
+прошлого сжатого cache. Перед релизом нужны независимая большая
+held-out tool-generation suite, обучение/дистилляция и целевой
+GPU/quantized runtime benchmark. Ускорение без качества не является
+победой.

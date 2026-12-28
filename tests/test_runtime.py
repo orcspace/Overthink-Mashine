@@ -86,6 +86,11 @@ class DownloadPolicyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unsafe"):
             runtime._checkpoint_info(self.cached)
 
+    def test_reject_adapter_config_indirection(self):
+        (self.cached/"adapter_config.json").write_text('{"base_model_name_or_path":"other/model"}')
+        with self.assertRaisesRegex(ValueError,"Adapter configs"):
+            runtime._checkpoint_info(self.cached)
+
     def test_runtime_capabilities_do_not_eagerly_load_models(self):
         caps=runtime.available_capabilities()
         self.assertTrue(caps["local_only_default"])

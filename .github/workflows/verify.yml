@@ -1,0 +1,75 @@
+name: Manual verification
+
+# Deliberately manual only: no runner starts on push or pull-request events.
+on:
+  workflow_dispatch:
+    inputs:
+      native:
+        description: Also install CPU native runtime, ONNX, and research dependencies
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Core API, byte properties and frontend integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install core package
+        run: python -m pip install -e .
+      - name: Core unittest suite
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build production UI and verify types
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+      - name: React DOM smoke against actual local FastAPI
+        working-directory: frontend
+        run: npm run test:dom
+
+  native-optional:
+    name: Optional CPU native, ONNX and research tests
+    if: ${{ inputs.native }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU-only Torch and optional runtime packages
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch>=2.6'
+          python -m pip install -e '.[runtime,onnx,research]'
+      - name: Require optional dependency imports
+        run: python -c "import torch, transformers, safetensors, onnx, sklearn; assert not torch.cuda.is_available()"
+      - name: Full local unittest suite with native tiny fixtures
+        run: python -m unittest discover -s tests -v
+      - name: Validate offline fixture and run small classifier calibration
+        run: |
+          python benchmarks/evaluate_relay.py
+          python benchmarks/reflex_calibration.py --output "${RUNNER_TEMP}/reflex-calibration.json"

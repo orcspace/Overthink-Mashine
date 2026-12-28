@@ -1,7 +1,12 @@
 {
   "status": "intermediate engineering checkpoint; not a production model",
   "date": "2026-12-29",
-  "python_full_optional_unittest": { "total": 130, "passed": 130, "skipped": 0, "failed": 0 },
+  "python_full_optional_unittest": {
+    "total": 130,
+    "passed": 130,
+    "skipped": 0,
+    "failed": 0
+  },
   "frontend": {
     "typescript": "passed",
     "vite_build": "passed",
@@ -15,7 +20,21 @@
     "parameter_count": 873438784,
     "tensor_count": 488
   },
-  "actual_api_grouped_moe_export": { "parameters": 884465217, "tensors": 535, "source_unchanged": true, "sampled_untouched_bytes_identical": true, "all_expert_slices_reconstruct_original": true },
+  "actual_api_grouped_moe_export": {
+    "parameters": 884465217,
+    "tensors": 535,
+    "source_unchanged": true,
+    "sampled_untouched_bytes_identical": true,
+    "all_expert_slices_reconstruct_original": true,
+    "runtime_parity": {
+      "checks_passed": 4,
+      "checks_total": 4,
+      "argmax_agreement": 1.0,
+      "max_abs_logit_delta": 1.2993813e-05,
+      "max_cached_abs_delta": 6.1988831e-06,
+      "dtype": "CPU FP32 eager"
+    }
+  },
   "limitations": [
     "Host is CPU only; no target RTX 3070/Metal GPU or actual full-duplex audio measured.",
     "Compact and elastic routes need distillation and full task evaluation.",

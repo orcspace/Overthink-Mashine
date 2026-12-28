@@ -90,6 +90,8 @@ def _checkpoint_info(directory: str | Path) -> dict[str, Any]:
     root=Path(directory).resolve(strict=True)
     if not root.is_dir():
         raise ValueError("Expected a model directory")
+    if (root/"adapter_config.json").exists() or (root/"adapter_config.json").is_symlink():
+        raise ValueError("Adapter configs are unsupported; supply a complete safetensors base checkpoint")
     config=_safe_json(root/"config.json")
     weights=sorted(p.name for p in root.glob("*.safetensors")
                    if p.is_file() and not p.is_symlink())
@@ -143,8 +145,11 @@ def download_hf(repo_id: str, revision: str, destination: str | Path,
                         local_files_only=True, token=False,
                         allow_patterns=sorted(SAFE_NAMES)+["*.safetensors","*.safetensors.index.json"]))
             selected=[p for p in cached.iterdir() if p.is_file() and _safe_checkpoint_filename(p.name)]
-            if sum(p.stat().st_size for p in selected) > max_bytes:
+            total=sum(p.stat().st_size for p in selected)
+            if total > max_bytes:
                 raise ValueError("Cached model exceeds configured size limit")
+            if shutil.disk_usage(staging.parent).free < total + 1024**2:
+                raise ValueError("Insufficient free space for staged model copy")
             for src in selected:
                 shutil.copyfile(src,staging/src.name)
         else:
@@ -162,6 +167,8 @@ def download_hf(repo_id: str, revision: str, destination: str | Path,
                 selected.append((f.rfilename,f.size))
             if total > max_bytes:
                 raise ValueError(f"Model is {total} bytes, exceeds limit {max_bytes}")
+            if shutil.disk_usage(staging.parent).free < total + 1024**2:
+                raise ValueError("Insufficient free space for staged model copy")
             if not any(n=="config.json" for n,_ in selected) or not any(n.endswith(".safetensors") for n,_ in selected):
                 raise ValueError("Pinned snapshot has no config or safe weights")
             for filename,expected_size in selected:

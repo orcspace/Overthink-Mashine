@@ -319,7 +319,12 @@ class TurnController:
             return self._generation
 
     def cancel(self,generation:int,reason:str="interrupt") -> bool:
-        """Invalidate exactly the observed generation; stale cancellation is harmless."""
+        """Trusted application interrupt, not a semantic intent classification.
+
+        Invalidate exactly the observed generation; stale cancellation is
+        harmless. Calling this method is an application-level cancellation,
+        never a response to an uncommitted, negated or ambiguous transcript.
+        """
         if not isinstance(reason,str) or len(reason)>128:
             raise TransitionError("Invalid cancellation reason")
         with self._lock:
@@ -382,12 +387,18 @@ class TurnController:
             return self.update_transcript(self._generation,0,stable_prefix,provisional_suffix,final=final)
 
     def _resolve(self,decision:Decision) -> tuple[Disposition,ToolPolicy|None,str]:
-        if decision.kind==DecisionKind.STOP:
-            return Disposition.STOP,None,"explicit_stop"
+        # A semantic STOP is an intent, not the trusted transport-level
+        # interrupt signal. Negation and uncertainty take precedence even
+        # for STOP; the application must never turn a guessed STOP into a
+        # cancellation. Ambiguity is side-effect-free clarification.
         if decision.negated:
             return Disposition.NO_ACTION,None,"negated_intent"
         if decision.ambiguous or decision.confidence < self._confidence:
             return Disposition.CLARIFY,None,"ambiguous_or_low_confidence"
+        if decision.kind==DecisionKind.STOP:
+            if not self._stable.strip():
+                return Disposition.CLARIFY,None,"empty_final_transcript"
+            return Disposition.STOP,None,"explicit_stop"
         if decision.kind==DecisionKind.TOOL:
             if not self._stable.strip():
                 return Disposition.CLARIFY,None,"empty_final_transcript"

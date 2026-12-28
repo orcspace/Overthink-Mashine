@@ -1,0 +1,1078 @@
+{
+  "architecture": "Learned attention residual cell over explicit edge memory; synthetic directed permutation graphs",
+  "split_graph_counts": {
+    "train": 6000,
+    "dev": 800,
+    "test": 1200
+  },
+  "graph_seed": 42,
+  "train_seeds": [
+    11,
+    17,
+    23
+  ],
+  "optimizer_updates_per_run": 1645,
+  "epochs": 35,
+  "uniform_chance_accuracy": 0.08333333333333333,
+  "runs": [
+    {
+      "architecture": "Learned attention residual cell over explicit edge memory; synthetic directed permutation graphs",
+      "nodes": 12,
+      "width": 32,
+      "epochs": 35,
+      "seed": 42,
+      "train_seed": 11,
+      "split_graph_counts": {
+        "train": 6000,
+        "dev": 800,
+        "test": 1200
+      },
+      "disjointness": "Entire directed graph permutations are unique globally; split by graph, not question.",
+      "metric": "Rows = compute steps 0/1/2/3; columns = target transition depths 1/2/3; matched_horizons is diagonal excluding row 0.",
+      "chance_accuracy": 0.08333333333333333,
+      "controls": [
+        {
+          "name": "shared_recurrent",
+          "trainable_parameters": 4941,
+          "best_dev_epoch": 34,
+          "optimizer_updates": 1645,
+          "train_seconds": 12.500049402000059,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                0.39125001430511475,
+                0.12125000357627869,
+                0.16124999523162842
+              ],
+              [
+                0.08250000327825546,
+                0.9887499809265137,
+                0.07625000178813934
+              ],
+              [
+                0.10750000178813934,
+                0.5587499737739563,
+                0.48625001311302185
+              ]
+            ],
+            "matched_horizons": [
+              0.39125001430511475,
+              0.9887499809265137,
+              0.48625001311302185
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                0.36000001430511475,
+                0.1341666728258133,
+                0.1483333259820938
+              ],
+              [
+                0.08416666835546494,
+                0.9858333468437195,
+                0.07500000298023224
+              ],
+              [
+                0.10833333432674408,
+                0.5866666436195374,
+                0.4650000035762787
+              ]
+            ],
+            "matched_horizons": [
+              0.36000001430511475,
+              0.9858333468437195,
+              0.4650000035762787
+            ]
+          },
+          "gates": [
+            3.5882205963134766
+          ],
+          "compute_note": "3 equal-width attention cell evaluations; shared weights"
+        },
+        {
+          "name": "untied_feedforward_cells",
+          "trainable_parameters": 13263,
+          "best_dev_epoch": 11,
+          "optimizer_updates": 1645,
+          "train_seconds": 9.909877668999798,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                1.0,
+                0.07625000178813934,
+                0.15000000596046448
+              ],
+              [
+                0.07625000178813934,
+                1.0,
+                0.07625000178813934
+              ],
+              [
+                0.15000000596046448,
+                0.07625000178813934,
+                1.0
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                1.0,
+                0.07500000298023224,
+                0.16083332896232605
+              ],
+              [
+                0.07500000298023224,
+                1.0,
+                0.07500000298023224
+              ],
+              [
+                0.16083332896232605,
+                0.07500000298023224,
+                0.9991666674613953
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              0.9991666674613953
+            ]
+          },
+          "gates": [
+            -0.3684532046318054,
+            -0.6131163239479065,
+            -1.4678062200546265
+          ],
+          "compute_note": "3 equal-width attention cell evaluations; separate weights"
+        },
+        {
+          "name": "parameter_matched_direct_mlp",
+          "trainable_parameters": 5037,
+          "best_dev_epoch": 35,
+          "optimizer_updates": 1645,
+          "train_seconds": 4.316673296999852,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                0.26875001192092896,
+                0.14875000715255737,
+                0.16500000655651093
+              ],
+              [
+                0.23749999701976776,
+                0.1550000011920929,
+                0.16875000298023224
+              ],
+              [
+                0.23749999701976776,
+                0.15625,
+                0.1587499976158142
+              ]
+            ],
+            "matched_horizons": [
+              0.26875001192092896,
+              0.1550000011920929,
+              0.1587499976158142
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                0.2683333456516266,
+                0.12999999523162842,
+                0.1574999988079071
+              ],
+              [
+                0.22499999403953552,
+                0.14000000059604645,
+                0.16249999403953552
+              ],
+              [
+                0.22166666388511658,
+                0.14083333313465118,
+                0.1616666615009308
+              ]
+            ],
+            "matched_horizons": [
+              0.2683333456516266,
+              0.14000000059604645,
+              0.1616666615009308
+            ]
+          },
+          "gates": [
+            0.9904226660728455
+          ],
+          "compute_note": "3 independent depth-conditioned one-shot MLP evaluations; one per requested horizon, graph adjacency construction included"
+        },
+        {
+          "name": "parameter_matched_narrow_untied",
+          "trainable_parameters": 4917,
+          "best_dev_epoch": 35,
+          "optimizer_updates": 1645,
+          "train_seconds": 10.977042062999772,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                1.0,
+                0.07625000178813934,
+                0.15000000596046448
+              ],
+              [
+                0.07750000059604645,
+                0.8637499809265137,
+                0.09375
+              ],
+              [
+                0.17499999701976776,
+                0.0949999988079071,
+                0.9087499976158142
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              0.8637499809265137,
+              0.9087499976158142
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                1.0,
+                0.07500000298023224,
+                0.16083332896232605
+              ],
+              [
+                0.07750000059604645,
+                0.9024999737739563,
+                0.08500000089406967
+              ],
+              [
+                0.1691666692495346,
+                0.09833333641290665,
+                0.92166668176651
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              0.9024999737739563,
+              0.92166668176651
+            ]
+          },
+          "gates": [
+            -0.6228795647621155,
+            -2.1904311180114746,
+            -0.8981966376304626
+          ],
+          "compute_note": "3 narrower attention cell evaluations; separate weights, approximate shared parameter count"
+        }
+      ],
+      "parameter_matched_direct_hidden": 22,
+      "limits": [
+        "Graph composition explicitly exposes edges and node identities; learned recurrent attention has a task-aligned inductive bias.",
+        "Training randomly initialized tiny adapters, not a pretrained Qwen model or natural-language reasoning test.",
+        "Three horizons supervised during training; no evidence about longer unseen composition.",
+        "Untied uses equal per-step operations and larger parameter budget; direct control approximately matches parameter count but not compute.",
+        "CPU elapsed training times contextual only, not model inference latency."
+      ]
+    },
+    {
+      "architecture": "Learned attention residual cell over explicit edge memory; synthetic directed permutation graphs",
+      "nodes": 12,
+      "width": 32,
+      "epochs": 35,
+      "seed": 42,
+      "train_seed": 17,
+      "split_graph_counts": {
+        "train": 6000,
+        "dev": 800,
+        "test": 1200
+      },
+      "disjointness": "Entire directed graph permutations are unique globally; split by graph, not question.",
+      "metric": "Rows = compute steps 0/1/2/3; columns = target transition depths 1/2/3; matched_horizons is diagonal excluding row 0.",
+      "chance_accuracy": 0.08333333333333333,
+      "controls": [
+        {
+          "name": "shared_recurrent",
+          "trainable_parameters": 4941,
+          "best_dev_epoch": 15,
+          "optimizer_updates": 1645,
+          "train_seconds": 14.567748664000192,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                1.0,
+                0.07625000178813934,
+                0.15000000596046448
+              ],
+              [
+                0.10875000059604645,
+                0.9674999713897705,
+                0.07625000178813934
+              ],
+              [
+                0.1525000035762787,
+                0.5099999904632568,
+                0.5637500286102295
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              0.9674999713897705,
+              0.5637500286102295
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                1.0,
+                0.07500000298023224,
+                0.16083332896232605
+              ],
+              [
+                0.10999999940395355,
+                0.9649999737739563,
+                0.07500000298023224
+              ],
+              [
+                0.1641666740179062,
+                0.5450000166893005,
+                0.5266666412353516
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              0.9649999737739563,
+              0.5266666412353516
+            ]
+          },
+          "gates": [
+            0.6621428728103638
+          ],
+          "compute_note": "3 equal-width attention cell evaluations; shared weights"
+        },
+        {
+          "name": "untied_feedforward_cells",
+          "trainable_parameters": 13263,
+          "best_dev_epoch": 19,
+          "optimizer_updates": 1645,
+          "train_seconds": 13.372218835999774,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                1.0,
+                0.07625000178813934,
+                0.15000000596046448
+              ],
+              [
+                0.07625000178813934,
+                1.0,
+                0.07625000178813934
+              ],
+              [
+                0.15000000596046448,
+                0.07625000178813934,
+                1.0
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                1.0,
+                0.07500000298023224,
+                0.16083332896232605
+              ],
+              [
+                0.07500000298023224,
+                1.0,
+                0.07500000298023224
+              ],
+              [
+                0.16083332896232605,
+                0.07500000298023224,
+                1.0
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "gates": [
+            -1.173935890197754,
+            -1.5077043771743774,
+            -1.406437873840332
+          ],
+          "compute_note": "3 equal-width attention cell evaluations; separate weights"
+        },
+        {
+          "name": "parameter_matched_direct_mlp",
+          "trainable_parameters": 5037,
+          "best_dev_epoch": 34,
+          "optimizer_updates": 1645,
+          "train_seconds": 4.462134519000301,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                0.26750001311302185,
+                0.1237500011920929,
+                0.15625
+              ],
+              [
+                0.24375000596046448,
+                0.125,
+                0.17874999344348907
+              ],
+              [
+                0.23749999701976776,
+                0.1237500011920929,
+                0.18000000715255737
+              ]
+            ],
+            "matched_horizons": [
+              0.26750001311302185,
+              0.125,
+              0.18000000715255737
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                0.24833333492279053,
+                0.13583333790302277,
+                0.14666666090488434
+              ],
+              [
+                0.24583333730697632,
+                0.14083333313465118,
+                0.1574999988079071
+              ],
+              [
+                0.23916666209697723,
+                0.1458333283662796,
+                0.1525000035762787
+              ]
+            ],
+            "matched_horizons": [
+              0.24833333492279053,
+              0.14083333313465118,
+              0.1525000035762787
+            ]
+          },
+          "gates": [
+            -0.9733579754829407
+          ],
+          "compute_note": "3 independent depth-conditioned one-shot MLP evaluations; one per requested horizon, graph adjacency construction included"
+        },
+        {
+          "name": "parameter_matched_narrow_untied",
+          "trainable_parameters": 4917,
+          "best_dev_epoch": 15,
+          "optimizer_updates": 1645,
+          "train_seconds": 11.14806547299986,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                1.0,
+                0.07625000178813934,
+                0.15000000596046448
+              ],
+              [
+                0.07625000178813934,
+                1.0,
+                0.07625000178813934
+              ],
+              [
+                0.15000000596046448,
+                0.07625000178813934,
+                1.0
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                1.0,
+                0.07500000298023224,
+                0.16083332896232605
+              ],
+              [
+                0.07500000298023224,
+                1.0,
+                0.07500000298023224
+              ],
+              [
+                0.16083332896232605,
+                0.07500000298023224,
+                1.0
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "gates": [
+            -1.9807106256484985,
+            -0.9536223411560059,
+            0.9849658012390137
+          ],
+          "compute_note": "3 narrower attention cell evaluations; separate weights, approximate shared parameter count"
+        }
+      ],
+      "parameter_matched_direct_hidden": 22,
+      "limits": [
+        "Graph composition explicitly exposes edges and node identities; learned recurrent attention has a task-aligned inductive bias.",
+        "Training randomly initialized tiny adapters, not a pretrained Qwen model or natural-language reasoning test.",
+        "Three horizons supervised during training; no evidence about longer unseen composition.",
+        "Untied uses equal per-step operations and larger parameter budget; direct control approximately matches parameter count but not compute.",
+        "CPU elapsed training times contextual only, not model inference latency."
+      ]
+    },
+    {
+      "architecture": "Learned attention residual cell over explicit edge memory; synthetic directed permutation graphs",
+      "nodes": 12,
+      "width": 32,
+      "epochs": 35,
+      "seed": 42,
+      "train_seed": 23,
+      "split_graph_counts": {
+        "train": 6000,
+        "dev": 800,
+        "test": 1200
+      },
+      "disjointness": "Entire directed graph permutations are unique globally; split by graph, not question.",
+      "metric": "Rows = compute steps 0/1/2/3; columns = target transition depths 1/2/3; matched_horizons is diagonal excluding row 0.",
+      "chance_accuracy": 0.08333333333333333,
+      "controls": [
+        {
+          "name": "shared_recurrent",
+          "trainable_parameters": 4941,
+          "best_dev_epoch": 35,
+          "optimizer_updates": 1645,
+          "train_seconds": 9.731636893999621,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                0.2787500023841858,
+                0.13500000536441803,
+                0.16249999403953552
+              ],
+              [
+                0.07750000059604645,
+                0.9912499785423279,
+                0.07625000178813934
+              ],
+              [
+                0.1262499988079071,
+                0.4937500059604645,
+                0.5262500047683716
+              ]
+            ],
+            "matched_horizons": [
+              0.2787500023841858,
+              0.9912499785423279,
+              0.5262500047683716
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                0.2616666555404663,
+                0.1458333283662796,
+                0.15416666865348816
+              ],
+              [
+                0.07750000059604645,
+                0.9900000095367432,
+                0.07500000298023224
+              ],
+              [
+                0.10916666686534882,
+                0.54666668176651,
+                0.46666666865348816
+              ]
+            ],
+            "matched_horizons": [
+              0.2616666555404663,
+              0.9900000095367432,
+              0.46666666865348816
+            ]
+          },
+          "gates": [
+            -3.5156688690185547
+          ],
+          "compute_note": "3 equal-width attention cell evaluations; shared weights"
+        },
+        {
+          "name": "untied_feedforward_cells",
+          "trainable_parameters": 13263,
+          "best_dev_epoch": 19,
+          "optimizer_updates": 1645,
+          "train_seconds": 17.579165230999934,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                1.0,
+                0.07625000178813934,
+                0.15000000596046448
+              ],
+              [
+                0.07625000178813934,
+                1.0,
+                0.07625000178813934
+              ],
+              [
+                0.15000000596046448,
+                0.07625000178813934,
+                1.0
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                1.0,
+                0.07500000298023224,
+                0.16083332896232605
+              ],
+              [
+                0.07500000298023224,
+                1.0,
+                0.07500000298023224
+              ],
+              [
+                0.16083332896232605,
+                0.07500000298023224,
+                1.0
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "gates": [
+            -1.4973888397216797,
+            0.6337763071060181,
+            -0.6490943431854248
+          ],
+          "compute_note": "3 equal-width attention cell evaluations; separate weights"
+        },
+        {
+          "name": "parameter_matched_direct_mlp",
+          "trainable_parameters": 5037,
+          "best_dev_epoch": 32,
+          "optimizer_updates": 1645,
+          "train_seconds": 6.7115288790000704,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                0.23749999701976776,
+                0.13625000417232513,
+                0.14624999463558197
+              ],
+              [
+                0.2150000035762787,
+                0.15000000596046448,
+                0.1587499976158142
+              ],
+              [
+                0.2224999964237213,
+                0.14875000715255737,
+                0.1574999988079071
+              ]
+            ],
+            "matched_horizons": [
+              0.23749999701976776,
+              0.15000000596046448,
+              0.1574999988079071
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                0.23999999463558197,
+                0.1525000035762787,
+                0.1433333307504654
+              ],
+              [
+                0.2175000011920929,
+                0.1525000035762787,
+                0.15166667103767395
+              ],
+              [
+                0.2199999988079071,
+                0.1508333384990692,
+                0.15000000596046448
+              ]
+            ],
+            "matched_horizons": [
+              0.23999999463558197,
+              0.1525000035762787,
+              0.15000000596046448
+            ]
+          },
+          "gates": [
+            -0.9506427049636841
+          ],
+          "compute_note": "3 independent depth-conditioned one-shot MLP evaluations; one per requested horizon, graph adjacency construction included"
+        },
+        {
+          "name": "parameter_matched_narrow_untied",
+          "trainable_parameters": 4917,
+          "best_dev_epoch": 27,
+          "optimizer_updates": 1645,
+          "train_seconds": 15.066565806999733,
+          "dev": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07625000178813934,
+                0.15000000596046448,
+                0.16625000536441803
+              ],
+              [
+                1.0,
+                0.07625000178813934,
+                0.15000000596046448
+              ],
+              [
+                0.07625000178813934,
+                1.0,
+                0.07625000178813934
+              ],
+              [
+                0.1525000035762787,
+                0.07625000178813934,
+                0.9937499761581421
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              0.9937499761581421
+            ]
+          },
+          "test": {
+            "step_vs_target_horizon_accuracy": [
+              [
+                0.07500000298023224,
+                0.16083332896232605,
+                0.15583333373069763
+              ],
+              [
+                1.0,
+                0.07500000298023224,
+                0.16083332896232605
+              ],
+              [
+                0.07500000298023224,
+                1.0,
+                0.07500000298023224
+              ],
+              [
+                0.1616666615009308,
+                0.07500000298023224,
+                0.996666669845581
+              ]
+            ],
+            "matched_horizons": [
+              1.0,
+              1.0,
+              0.996666669845581
+            ]
+          },
+          "gates": [
+            -0.5614334344863892,
+            1.1300297975540161,
+            3.1143786907196045
+          ],
+          "compute_note": "3 narrower attention cell evaluations; separate weights, approximate shared parameter count"
+        }
+      ],
+      "parameter_matched_direct_hidden": 22,
+      "parameter_matched_narrow_untied_width": 19,
+      "limits": [
+        "Graph composition explicitly exposes edges and node identities; learned recurrent attention has a task-aligned inductive bias.",
+        "Training randomly initialized tiny adapters, not a pretrained Qwen model or natural-language reasoning test.",
+        "Three horizons supervised during training; no evidence about longer unseen composition.",
+        "Untied uses equal per-step operations and larger parameter budget; direct control approximately matches parameter count but not compute.",
+        "Narrower untied control approximately matches parameters but uses fewer per-step activation channels and compute.",
+        "CPU elapsed training times contextual only, not model inference latency."
+      ]
+    }
+  ],
+  "aggregate": [
+    {
+      "name": "shared_recurrent",
+      "trainable_parameters": 4941,
+      "test_matched_accuracy_by_seed": [
+        [
+          0.36000001430511475,
+          0.9858333468437195,
+          0.4650000035762787
+        ],
+        [
+          1.0,
+          0.9649999737739563,
+          0.5266666412353516
+        ],
+        [
+          0.2616666555404663,
+          0.9900000095367432,
+          0.46666666865348816
+        ]
+      ],
+      "test_horizon_mean_accuracy": [
+        0.5405555566151937,
+        0.9802777767181396,
+        0.4861111044883728
+      ],
+      "test_horizon_std_accuracy": [
+        0.3273471753142883,
+        0.01093613937366479,
+        0.028685165896290436
+      ],
+      "test_all_horizons_and_seeds_mean": 0.6689814792739021
+    },
+    {
+      "name": "untied_feedforward_cells",
+      "trainable_parameters": 13263,
+      "test_matched_accuracy_by_seed": [
+        [
+          1.0,
+          1.0,
+          0.9991666674613953
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "test_horizon_mean_accuracy": [
+        1.0,
+        1.0,
+        0.9997222224871317
+      ],
+      "test_horizon_std_accuracy": [
+        0.0,
+        0.0,
+        0.00039283672602053967
+      ],
+      "test_all_horizons_and_seeds_mean": 0.9999074074957106
+    },
+    {
+      "name": "parameter_matched_direct_mlp",
+      "trainable_parameters": 5037,
+      "test_matched_accuracy_by_seed": [
+        [
+          0.2683333456516266,
+          0.14000000059604645,
+          0.1616666615009308
+        ],
+        [
+          0.24833333492279053,
+          0.14083333313465118,
+          0.1525000035762787
+        ],
+        [
+          0.23999999463558197,
+          0.1525000035762787,
+          0.15000000596046448
+        ]
+      ],
+      "test_horizon_mean_accuracy": [
+        0.2522222250699997,
+        0.1444444457689921,
+        0.15472222367922464
+      ],
+      "test_horizon_std_accuracy": [
+        0.01188941531734269,
+        0.0057062900656425445,
+        0.005015403573952693
+      ],
+      "test_all_horizons_and_seeds_mean": 0.18379629817273882
+    },
+    {
+      "name": "parameter_matched_narrow_untied",
+      "trainable_parameters": 4917,
+      "test_matched_accuracy_by_seed": [
+        [
+          1.0,
+          0.9024999737739563,
+          0.92166668176651
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.996666669845581
+        ]
+      ],
+      "test_horizon_mean_accuracy": [
+        1.0,
+        0.9674999912579855,
+        0.972777783870697
+      ],
+      "test_horizon_std_accuracy": [
+        0.0,
+        0.045961953140201156,
+        0.03616661758406558
+      ],
+      "test_all_horizons_and_seeds_mean": 0.9800925917095609
+    }
+  ],
+  "limitations": [
+    "Graph composition explicitly exposes edges and node identities; learned recurrent attention has a task-aligned inductive bias.",
+    "Training randomly initialized tiny adapters, not a pretrained Qwen model or natural-language reasoning test.",
+    "Three horizons supervised during training; no evidence about longer unseen composition.",
+    "Untied uses equal per-step operations and larger parameter budget; direct control approximately matches parameter count but not compute.",
+    "Narrower untied control approximately matches parameters but uses fewer per-step activation channels and compute.",
+    "CPU elapsed training times contextual only, not model inference latency."
+  ],
+  "interpretation": "Shared recurrence has variable horizon-specific performance and loses to same-parameter narrower untied cells on mean accuracy in this task; not evidence for general reasoning or real model quality."
+}

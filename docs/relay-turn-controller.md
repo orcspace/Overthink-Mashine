@@ -33,8 +33,13 @@ cancellation, late side effects, and ordered/lost/duplicate audio callbacks.
    exact current final ticket. Repeated identical commit is idempotent;
    conflicting repeats are rejected.
 5. **Policy:**
-   - `STOP`, explicit negation, no-action decisions, and empty intents cannot
-     enqueue a tool. Ambiguous or low-confidence decisions become clarification.
+   - Explicit negation is resolved **before** semantic STOP: “не
+     останавливай” / “don't stop” is NO_ACTION, not cancellation. Ambiguous
+     or low-confidence intents, including STOP, are clarification only. An
+     empty transcript cannot become semantic STOP. A final, unambiguous,
+     high-confidence STOP emits a STOP disposition immediately; the trusted
+     application uses that disposition to cancel its current work. No tool
+     execution is queued for any of these cases.
    - Tools are identified by an allowlisted name and canonical, bounded JSON
      arguments. The **application** owns each tool's effect policy; the model
      cannot downgrade a mutating operation to read-only.
@@ -64,10 +69,15 @@ cancellation, late side effects, and ordered/lost/duplicate audio callbacks.
    one at a time in order, and enter the per-turn heard-speech record only after
    an explicit `finish_speech(..., played=True)`. Stale playback callbacks
    cannot populate new-turn history.
-9. **Interrupt:** call `cancel(observed_generation)` (not an unqualified global
-   cancellation), fence both queues, invalidate approval, and cancel local
-   decoder/audio work through the application's own cancellation mechanism.
-   A stale cancellation cannot stop a newer turn.
+9. **Interrupt:** a trusted application event (e.g. explicit Stop button or
+   confirmed semantic STOP) calls `cancel(observed_generation)` (not an
+   unqualified global cancellation), fences both queues, invalidates approval,
+   and cancels local decoder/audio work through the application's own cancellation
+   mechanism. A stale cancellation cannot stop a newer turn. Speech-onset
+   barge-in is not proof of semantic STOP: the audio layer may reversibly pause
+   playback while listening, but must not treat partial or uncertain speech as
+   definitive cancellation. This prototype has no automatic speech-onset pause;
+   ambiguous STOP is side-effect-free clarification.
 
 ```text
 ASR revision -> current ticket -> speculative model work (no effects)
@@ -113,7 +123,7 @@ python -m unittest discover -s tests -p 'test_relay_turn_controller.py' -v
 python -m experiments.relay_turn_bench
 ```
 
-17 tests passed. 5,000 warmed repetitions measured the Python state-machine
+19 tests passed. 5,000 warmed repetitions measured the Python state-machine
 transitions of a full **synthetic** turn (ASR revision objects, commit/claim,
 synthetic result, speech queue bookkeeping, retirement), not model latency,
 GPU throughput, speech recognition, PCM playback, network latency, or voice

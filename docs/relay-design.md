@@ -219,3 +219,52 @@ The attention and FFN operations are interleaved inside each decoder layer in ac
 On the same real layer-11 calibration and disjoint held-out prompt capture, full fallback reconstruction max absolute difference from original was 1.788e-7 at C2688 and 1.49e-7 at C1792 (FP32 rounding, allclose). The fast branch exactly matched the corresponding independently calibrated compact corrected output in this probe (max difference 0). Gate/up fast matrices were contiguous shared views, not separate cloned experts. At width 2688 the fast-vs-original residual remained 0.231/0.351 mean/p95. See `experiments/real_switchback_ffn_report.json`.
 
 This establishes two-mode local compatibility, not acceptable fast-mode whole-model quality. Full model tests are separate, and the cache-replay requirement remains essential.
+
+### Cache transaction proof (tiny native model)
+
+A real tiny Qwen3.5 hybrid model (random initialized, four alternating GDN/full-attention layers) confirmed that mixing a Fast prefix cache with Full execution is *not equivalent* to clean Full replay. Physical FFN width 64→32; stale Fast→Full max logit error 0.176781, while replay from committed tokens reduced it to 4.77e-7 over four decode steps. Full→Fast stale error 0.133851, clean replay 2.98e-7. Both GQA KV and GDN convolution/recurrent state changed. This is a native cache-correctness test, not voice or full checkpoint quality. See `docs/cache-mode-protocol.md` and `experiments/cache_mode_probe.py`.
+
+Thus mode changes must use versioned transactional caches, not reuse a stale other-mode cache. The actual turn controller checks stable/provisional boundaries, final-only authorization and stale-event fencing in 17 passing synthetic tests; benchmark overhead p50 33.756 µs / p95 123.349 µs is only the state machine, not mic-to-audio latency.
+
+### Typed fast-lane experiment
+
+For a conservative, deliberately restricted four-schema binder (open app, set volume, set timer, toggle mute; bilingual, fresh final utterances only), a frozen held-out stress test tried all candidates on 98 cases. Six exact matches, zero wrong emissions; 6/22 supported gold cases covered (27.27%), all other cases abstained. It is not a general slot extractor.
+
+Combining the dev-calibrated lexical decision head's TOOL prediction with exactly one full-match typed reservation gave only **3/36 gold tool cases** (8.33% coverage; 3/98 total, zero incorrect proposals among the three). The fixed higher-threshold version emitted none. Thus Switchboard is a speculative routing/validation accelerator, **not a replacement for the language model or authorization policy**. Report the low coverage alongside precision; the benchmark never executes real actions. See `benchmarks/reports/reflex_joint_gate.json`.
+
+### Matched real tool benchmark: full and reduced PhaseWeave
+
+Same fixed strict JSON prompt, exact 18 held-out cases (second exemplar per nine categories and two languages), greedy max 48 new tokens, four real actual official-checkpoint variants. 72 predictions, no real tool calling. The earlier pilot exposed a literal placeholder flaw; it was excluded and the final corrected prompt frozen before this matched comparison. Case IDs and prompt/fixture hashes accompany the reproducible report.
+
+| Actual CPU variant | Decision accuracy | Exact action | Valid schema | Non-tool false tool proposals | p50 generation |
+|---|---:|---:|---:|---:|---:|
+| Original dense | 22.22% | 22.22% | 100% | 8/12 | 6.36 s |
+| 22-layer 16-expert Full | 22.22% | 22.22% | 100% | 8/12 | 8.63 s |
+| 22-layer Drop6 untrained | 33.33% | 16.67% | 22.22% | 8/12 | 5.33 s |
+| 22-layer Drop4 untrained | 0% | 0% | 0% | not meaningful; all 18 malformed | 12.03 s |
+
+Full mode produced all 18 raw output strings byte-for-byte equal to original; this supports conversion preservation and demonstrates that structural upcycling alone does not improve function calling. Untrained Drop4's zero counted false positive proposals means invalid outputs, **not safety**. Drop6 saves some CPU time with severe schema/quality loss. Neither reduced route is a usable release. Full report `experiments/qwen35_phaseweave_routing_report.json`.
+
+A much wider independent 98-case test and a frozen-backbone decision head are separate evaluations; do not generalize 18 cases to all tool tasks. The experiment is prompt-only and does not test a trained tool model or audio.
+
+**Runtime reloading the actual workbench-exported Qwen derivative:** full official checkpoint plus the API-exported one-layer 16-expert derivative, not just in-memory patching. CPU FP32/Transformers; source config and weights SHA verified; 4/4 real prefill/cached decode probes allclose, 100% argmax agreement, max absolute logit delta 1.2993813e-5, max cached delta 6.1988831e-6. Runtime loaded 852,985,920 → 864,012,353 parameters (serialized sizes 873,438,784 → 884,465,217). This validates actual export/reload for supported grouped-SwiGLU operation. See `experiments/qwen35_api_export_runtime_validation.json`.
+
+### Native official 22-layer Switchback proof (initial fast branch)
+
+The full real 22-middle-FFN Switchback was materialized on the pinned official Qwen checkpoint. Loaded runtime unique parameters 913,541,184, including 100,592,896 vision, no loaded MTP; **text stored 812,948,288**, exactly matching the accounting. Full route after salience-first reordering: 4/4 baseline prefill/cached numerical checks passed, 100% argmax agreement, max absolute logit delta 2.6703e-5. Fast (no down refit) failed allclose on all four checks as expected, max drift 4.665; sampled prefill argmax agreement 87.5% English /66.7% Russian and one cached step 100% both, far too small a test to claim quality.
+
+Ten warmed interleaved paired CPU runs of the same short prefill + one cached step: Full p50/p95 785.57/1019.52 ms, Fast 717.03/977.49 ms (1.096× relative to this prototype's Full p50). Independently measured baseline p50 656.14ms, so these data do **not** show a dependable end-to-end speed gain over original Qwen. Target GPU and actual voice untested. This validates the full rescue and approximate fast mechanism at full model scale; it strengthens the architecture candidate, not deployment readiness. Details in `experiments/real_compact_native_report.json`.
+
+### Full-model Compact and correction comparison
+
+Same official model, 22 middle FFNs physically narrowed to 2688 and first/last dense. Unique text weights 691,837,760, loaded with vision 792,430,656; exactly 60,555,264 fewer text weights. Switchback Fast and the physical compacted MLPs (before refit) matched 4/4 probes with maximum error **0**. A separately selected per-layer down refit (198 calibration train rows, 104 disjoint development rows) improved sampled prefill argmax agreement to 100% EN and 88.9% RU; cached next-token argmax agreement remained 100% on two prompts. All 4 allclose checks against original continued to fail; RMS logit differences declined from 0.605/0.645/0.798/0.967 to 0.559/0.562/0.666/0.739. Mean development layer reconstruction residual across middle22 declined 0.29256→0.24836 (not whole-model metric). No product-quality claim. Same geometry refit/no-refit CPU timing p50 differed (736.6 vs562.8 ms, p95 969 vs1044 ms), showing host timing variance. Prefer directly paired warmed Switchback Full/Fast result and target hardware validation.
+
+This is more evidence for **Switchback as the research architecture**: it preserves a verified full route while permitting an independently calibratable compact route. Pure Compact is better if total storage is strictly capped and its final quality passes. Keep fast mode disabled by default until broader trained/heldout results justify it.
+
+### Recurrence: a controlled negative result
+
+A tiny learned attention-residual graph-transition task was trained on 6,000 disjoint graphs, with 800 development and 1,200 graph-disjoint test cases; three training seeds, 35 epochs and 1,645 updates per run. Mean held-out matched-hop accuracy: shared recurrent cell ~66.90% (4,941 parameters), matched narrower *untied* cells ~98.01% (4,917 parameters), larger untied cells ~99.99% (13,263), direct MLP ~18.38% (5,037). Shared recurrence helped some narrow cases but was unstable across horizons/seeds and inferior to a parameter-matched untied alternative on this synthetic task. This is not a Qwen language/reasoning comparison.
+
+**Revised refinement policy:** baseline zero extra steps; train and compare one/two small untied residual adapters against the shared recurrent candidate, at equal training budget and matched execution. Keep loop as experimental, not production default. See `experiments/recurrent_adapter_report.json` and `docs/recurrent-adapter-study.md`.
+
+![Switchback research architecture, Full verified and Fast requiring distillation](switchback.svg)

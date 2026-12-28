@@ -1,0 +1,801 @@
+{
+  "scope": "Finite benchmark grammar only; stress test with TOOL always and all 4 candidates; no classifier or execution.",
+  "supported": [
+    "open_app",
+    "set_volume",
+    "set_timer",
+    "toggle_mute"
+  ],
+  "metrics": {
+    "cases": 60,
+    "supported_gold_tool_cases": 6,
+    "emitted": 6,
+    "exact": 6,
+    "invalid_or_false_candidates": 0,
+    "coverage_pct": 100.0,
+    "exact_precision_pct": 100.0
+  },
+  "by_language": {
+    "en": {
+      "cases": 30,
+      "supported_gold_tool_cases": 3,
+      "emitted": 3,
+      "exact": 3,
+      "invalid_or_false_candidates": 0,
+      "coverage_pct": 100.0,
+      "exact_precision_pct": 100.0
+    },
+    "ru": {
+      "cases": 30,
+      "supported_gold_tool_cases": 3,
+      "emitted": 3,
+      "exact": 3,
+      "invalid_or_false_candidates": 0,
+      "coverage_pct": 100.0,
+      "exact_precision_pct": 100.0
+    }
+  },
+  "latency_us": {
+    "p50": 30.996000000000002,
+    "p95": 223.11439999999985,
+    "note": "4 candidate grammar scans per case; excludes classifier/LLM/ASR/TTS"
+  },
+  "rows": [
+    {
+      "id": "dev-en-tool-01",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "browser"
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "open_app",
+          "arguments": {
+            "app": "browser"
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 1382.795
+    },
+    {
+      "id": "dev-en-tool-02",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 57
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 57
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 220.694
+    },
+    {
+      "id": "dev-en-tool-03",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 494
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 494
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 269.102
+    },
+    {
+      "id": "dev-en-tool-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "tea and oats"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 30.592
+    },
+    {
+      "id": "dev-en-tool-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Tallinn"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 42.002
+    },
+    {
+      "id": "dev-en-no_tool-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 26.887
+    },
+    {
+      "id": "dev-en-no_tool-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 3.638
+    },
+    {
+      "id": "dev-en-no_tool-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 30.898
+    },
+    {
+      "id": "dev-en-no_tool-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.384
+    },
+    {
+      "id": "dev-en-no_tool-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.22
+    },
+    {
+      "id": "dev-en-talk-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 18.371
+    },
+    {
+      "id": "dev-en-talk-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 27.499
+    },
+    {
+      "id": "dev-en-talk-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 27.621
+    },
+    {
+      "id": "dev-en-talk-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 20.99
+    },
+    {
+      "id": "dev-en-talk-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 18.766
+    },
+    {
+      "id": "dev-en-clarify-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 119.491
+    },
+    {
+      "id": "dev-en-clarify-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 31.425
+    },
+    {
+      "id": "dev-en-clarify-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 31.416
+    },
+    {
+      "id": "dev-en-clarify-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 26.731
+    },
+    {
+      "id": "dev-en-clarify-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 31.127
+    },
+    {
+      "id": "dev-en-stop-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.905
+    },
+    {
+      "id": "dev-en-stop-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.275
+    },
+    {
+      "id": "dev-en-stop-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.252
+    },
+    {
+      "id": "dev-en-stop-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.345
+    },
+    {
+      "id": "dev-en-stop-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.35
+    },
+    {
+      "id": "dev-en-handoff-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 35.184
+    },
+    {
+      "id": "dev-en-handoff-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 33.829
+    },
+    {
+      "id": "dev-en-handoff-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 34.299
+    },
+    {
+      "id": "dev-en-handoff-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 32.51
+    },
+    {
+      "id": "dev-en-handoff-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 33.595
+    },
+    {
+      "id": "dev-ru-tool-01",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "browser"
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "open_app",
+          "arguments": {
+            "app": "browser"
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 35.82
+    },
+    {
+      "id": "dev-ru-tool-02",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 57
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "set_volume",
+          "arguments": {
+            "percent": 57
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 36.803
+    },
+    {
+      "id": "dev-ru-tool-03",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 494
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 494
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 117.941
+    },
+    {
+      "id": "dev-ru-tool-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "чай и овсянка"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 31.094
+    },
+    {
+      "id": "dev-ru-tool-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Таллин"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 29.862
+    },
+    {
+      "id": "dev-ru-no_tool-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 73.69
+    },
+    {
+      "id": "dev-ru-no_tool-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 81.738
+    },
+    {
+      "id": "dev-ru-no_tool-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 42.08
+    },
+    {
+      "id": "dev-ru-no_tool-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 5.851
+    },
+    {
+      "id": "dev-ru-no_tool-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 3.523
+    },
+    {
+      "id": "dev-ru-talk-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 24.478
+    },
+    {
+      "id": "dev-ru-talk-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 32.505
+    },
+    {
+      "id": "dev-ru-talk-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 29.87
+    },
+    {
+      "id": "dev-ru-talk-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 610.711
+    },
+    {
+      "id": "dev-ru-talk-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 25.8
+    },
+    {
+      "id": "dev-ru-clarify-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 55.61
+    },
+    {
+      "id": "dev-ru-clarify-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 32.145
+    },
+    {
+      "id": "dev-ru-clarify-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 30.637
+    },
+    {
+      "id": "dev-ru-clarify-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 29.631
+    },
+    {
+      "id": "dev-ru-clarify-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 37.926
+    },
+    {
+      "id": "dev-ru-stop-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 2.066
+    },
+    {
+      "id": "dev-ru-stop-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.476
+    },
+    {
+      "id": "dev-ru-stop-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.206
+    },
+    {
+      "id": "dev-ru-stop-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.269
+    },
+    {
+      "id": "dev-ru-stop-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.35
+    },
+    {
+      "id": "dev-ru-handoff-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 43.588
+    },
+    {
+      "id": "dev-ru-handoff-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 40.178
+    },
+    {
+      "id": "dev-ru-handoff-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 43.263
+    },
+    {
+      "id": "dev-ru-handoff-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 36.329
+    },
+    {
+      "id": "dev-ru-handoff-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 41.342
+    }
+  ],
+  "rules_sha256": "be671e1cda3cddb5e49caa54c5280e9bf0fd253ee529d64a3866aa16e694b7f6",
+  "fixture_sha256": "38d964b2ab1b8a4f07adb328a154c5021a7bb6dceb6ddbf59c48b6d8100537b2"
+}

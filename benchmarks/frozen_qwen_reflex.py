@@ -23,7 +23,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
 from evaluate_relay import load_jsonl,validate_cases,_percentile
-from reflex_calibration import validate_split,top_record,choose_tool_threshold,apply_policy,summarize,digest
+from reflex_calibration import validate_split,top_record,choose_tool_threshold,apply_policy,summarize,digest,matched_fixture_ids
 from reflex_benchmark import metrics
 
 LATENCY_PROMPTS=[
@@ -229,11 +229,13 @@ def main(argv=None):
     print(f"Dev-selected depth {selected} (no heldout tuning)",flush=True)
     test_feat,test_ms=extractor.split([r["conversation"][-1]["content"] for r in test],batch,"heldout")
     heads={}
+    matched_ids=matched_fixture_ids(test)
     for depth in fit:
         f=fit[depth];thr=f["threshold"]
         preds=score(f["head"],test_feat[depth],test)
         test_rows=[apply_policy(r,thr["tool_prob"],thr["tool_margin"]) for r in preds]
         heads[str(depth)]={"calibration":thr,"dev":f["dev_report"],"heldout":summarize(test_rows),
+                           "matched_generation_subset_decision_only":summarize([r for r in test_rows if r["id"] in matched_ids]),
                            "trainable_classifier_params":int(f["head"].named_steps["classifier"].coef_.size+f["head"].named_steps["classifier"].intercept_.size)}
     times=latency_probes(extractor,fit)
     report={"scope":"decision-only hidden-state classifier, frozen official Qwen native text backbone; no generated arguments or tool actions",
@@ -246,6 +248,7 @@ def main(argv=None):
                      "train_feature_elapsed_ms":train_ms,"dev_feature_elapsed_ms":dev_ms,"heldout_feature_elapsed_ms":test_ms,
                      "scope":"Full-depth batched extraction captures all selected layer representations; not per-query latency."},
             "selected_depth_on_dev_only":selected,
+            "matched_generation_subset_ids":sorted(matched_ids),
             "selection_rule":"Minimum dev TOOL false positives; maximum correct dev TOOL detections; tie chooses smaller depth.",
             "heads":heads,"standalone_latency_probes":times,
             "limitations":["Synthetic in-author splits: no guarantee on external voices, devices or task distributions.",

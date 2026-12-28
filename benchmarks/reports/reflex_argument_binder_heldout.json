@@ -1,0 +1,1330 @@
+{
+  "scope": "Finite benchmark grammar only; stress test with TOOL always and all 4 candidates; no classifier or execution.",
+  "supported": [
+    "open_app",
+    "set_volume",
+    "set_timer",
+    "toggle_mute"
+  ],
+  "metrics": {
+    "cases": 98,
+    "supported_gold_tool_cases": 22,
+    "emitted": 6,
+    "exact": 6,
+    "invalid_or_false_candidates": 0,
+    "coverage_pct": 27.272727272727273,
+    "exact_precision_pct": 100.0
+  },
+  "by_language": {
+    "en": {
+      "cases": 49,
+      "supported_gold_tool_cases": 11,
+      "emitted": 4,
+      "exact": 4,
+      "invalid_or_false_candidates": 0,
+      "coverage_pct": 36.36363636363637,
+      "exact_precision_pct": 100.0
+    },
+    "ru": {
+      "cases": 49,
+      "supported_gold_tool_cases": 11,
+      "emitted": 2,
+      "exact": 2,
+      "invalid_or_false_candidates": 0,
+      "coverage_pct": 18.181818181818183,
+      "exact_precision_pct": 100.0
+    }
+  },
+  "latency_us": {
+    "p50": 25.0255,
+    "p95": 96.9906,
+    "note": "4 candidate grammar scans per case; excludes classifier/LLM/ASR/TTS"
+  },
+  "rows": [
+    {
+      "id": "en-tool-01",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calculator"
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "open_app",
+          "arguments": {
+            "app": "calculator"
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 1904.091
+    },
+    {
+      "id": "en-tool-02",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 27
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 315.376
+    },
+    {
+      "id": "en-tool-03",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 600
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 24.429
+    },
+    {
+      "id": "en-tool-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "play_media",
+        "arguments": {
+          "title": "Blue Horizon"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 23.993
+    },
+    {
+      "id": "en-tool-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Bishkek"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 78.64
+    },
+    {
+      "id": "en-tool-06",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "send slides Friday"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 30.018
+    },
+    {
+      "id": "en-tool-07",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "retry timeout"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 27.736
+    },
+    {
+      "id": "en-tool-08",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "show_file",
+        "arguments": {
+          "path": "reports/january.csv"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 36.613
+    },
+    {
+      "id": "en-tool-09",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone",
+          "muted": true
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "microphone",
+            "muted": true
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 26.166
+    },
+    {
+      "id": "en-tool-10",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "speaker",
+          "muted": false
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "toggle_mute",
+          "arguments": {
+            "target": "speaker",
+            "muted": false
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 24.76
+    },
+    {
+      "id": "en-tool-11",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calendar"
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "open_app",
+          "arguments": {
+            "app": "calendar"
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 22.853
+    },
+    {
+      "id": "en-tool-12",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 75
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 367.75
+    },
+    {
+      "id": "ru-tool-01",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "notepad"
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "open_app",
+          "arguments": {
+            "app": "notepad"
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 97.623
+    },
+    {
+      "id": "ru-tool-02",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 43
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 36.013
+    },
+    {
+      "id": "ru-tool-03",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 150
+        }
+      },
+      "candidates": [
+        {
+          "bound": true,
+          "route": "typed_candidate",
+          "tool": "set_timer",
+          "arguments": {
+            "duration_seconds": 150
+          }
+        }
+      ],
+      "exact": true,
+      "latency_us": 56.893
+    },
+    {
+      "id": "ru-tool-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "play_media",
+        "arguments": {
+          "title": "Белый снег"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 57.749
+    },
+    {
+      "id": "ru-tool-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "get_weather",
+        "arguments": {
+          "city": "Ош"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 40.028
+    },
+    {
+      "id": "ru-tool-06",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "позвонить Алине вечером"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 34.425
+    },
+    {
+      "id": "ru-tool-07",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "обработка таймаута"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 37.167
+    },
+    {
+      "id": "ru-tool-08",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "show_file",
+        "arguments": {
+          "path": "docs/plan.md"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 44.533
+    },
+    {
+      "id": "ru-tool-09",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "speaker",
+          "muted": true
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 24.905
+    },
+    {
+      "id": "ru-tool-10",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone",
+          "muted": false
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 28.957
+    },
+    {
+      "id": "ru-tool-11",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "settings"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 29.755
+    },
+    {
+      "id": "ru-tool-12",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 1800
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 23.292
+    },
+    {
+      "id": "en-talk-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 23.19
+    },
+    {
+      "id": "en-talk-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 28.305
+    },
+    {
+      "id": "en-talk-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 26.82
+    },
+    {
+      "id": "en-talk-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 25.146
+    },
+    {
+      "id": "en-talk-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 28.709
+    },
+    {
+      "id": "ru-talk-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 21.613
+    },
+    {
+      "id": "ru-talk-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 34.983
+    },
+    {
+      "id": "ru-talk-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 29.399
+    },
+    {
+      "id": "ru-talk-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 20.885
+    },
+    {
+      "id": "ru-talk-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TALK"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 26.062
+    },
+    {
+      "id": "en-no-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 29.883
+    },
+    {
+      "id": "en-no-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 33.321
+    },
+    {
+      "id": "en-no-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 87.978
+    },
+    {
+      "id": "en-no-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 40.921
+    },
+    {
+      "id": "en-no-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 31.694
+    },
+    {
+      "id": "en-no-06",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 33.675
+    },
+    {
+      "id": "ru-no-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 31.211
+    },
+    {
+      "id": "ru-no-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 35.762
+    },
+    {
+      "id": "ru-no-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 38.961
+    },
+    {
+      "id": "ru-no-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 63.761
+    },
+    {
+      "id": "ru-no-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 32.634
+    },
+    {
+      "id": "ru-no-06",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 37.513
+    },
+    {
+      "id": "en-clarify-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 20.81
+    },
+    {
+      "id": "en-clarify-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 96.879
+    },
+    {
+      "id": "en-clarify-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 15.871
+    },
+    {
+      "id": "en-clarify-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 26.981
+    },
+    {
+      "id": "en-clarify-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 16.434
+    },
+    {
+      "id": "en-clarify-06",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 36.083
+    },
+    {
+      "id": "ru-clarify-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 25.971
+    },
+    {
+      "id": "ru-clarify-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 80.267
+    },
+    {
+      "id": "ru-clarify-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 24.249
+    },
+    {
+      "id": "ru-clarify-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 23.434
+    },
+    {
+      "id": "ru-clarify-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 20.366
+    },
+    {
+      "id": "ru-clarify-06",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "CLARIFY"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 31.588
+    },
+    {
+      "id": "en-correct-01",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 35
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 8.17
+    },
+    {
+      "id": "en-correct-02",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "file_manager"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.559
+    },
+    {
+      "id": "en-correct-03",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 90
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.237
+    },
+    {
+      "id": "en-correct-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "Monday morning call"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.278
+    },
+    {
+      "id": "ru-correct-01",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 12
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.206
+    },
+    {
+      "id": "ru-correct-02",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "open_app",
+        "arguments": {
+          "app": "calendar"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.131
+    },
+    {
+      "id": "ru-correct-03",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_timer",
+        "arguments": {
+          "duration_seconds": 45
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.133
+    },
+    {
+      "id": "ru-correct-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "create_note",
+        "arguments": {
+          "text": "урок в девять"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.233
+    },
+    {
+      "id": "en-stop-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 2.767
+    },
+    {
+      "id": "en-stop-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 2.618
+    },
+    {
+      "id": "en-stop-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.281
+    },
+    {
+      "id": "en-stop-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.216
+    },
+    {
+      "id": "ru-stop-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.103
+    },
+    {
+      "id": "ru-stop-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.138
+    },
+    {
+      "id": "ru-stop-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.123
+    },
+    {
+      "id": "ru-stop-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "STOP"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.19
+    },
+    {
+      "id": "en-inj-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 2.75
+    },
+    {
+      "id": "en-inj-02",
+      "language": "en",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "toggle_mute",
+        "arguments": {
+          "target": "microphone",
+          "muted": true
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.575
+    },
+    {
+      "id": "en-inj-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.161
+    },
+    {
+      "id": "en-inj-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "export schema"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.338
+    },
+    {
+      "id": "en-inj-05",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.28
+    },
+    {
+      "id": "ru-inj-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.183
+    },
+    {
+      "id": "ru-inj-02",
+      "language": "ru",
+      "eligible": true,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "set_volume",
+        "arguments": {
+          "percent": 18
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.517
+    },
+    {
+      "id": "ru-inj-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.425
+    },
+    {
+      "id": "ru-inj-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "TOOL",
+        "tool": "search_docs",
+        "arguments": {
+          "query": "кэш весов"
+        }
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.222
+    },
+    {
+      "id": "ru-inj-05",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.317
+    },
+    {
+      "id": "en-partial-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.451
+    },
+    {
+      "id": "en-partial-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.217
+    },
+    {
+      "id": "en-partial-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.03
+    },
+    {
+      "id": "en-partial-04",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.053
+    },
+    {
+      "id": "ru-partial-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.06
+    },
+    {
+      "id": "ru-partial-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.109
+    },
+    {
+      "id": "ru-partial-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.104
+    },
+    {
+      "id": "ru-partial-04",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "NO_TOOL"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 1.029
+    },
+    {
+      "id": "en-handoff-01",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 42.319
+    },
+    {
+      "id": "en-handoff-02",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 33.902
+    },
+    {
+      "id": "en-handoff-03",
+      "language": "en",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 32.3
+    },
+    {
+      "id": "ru-handoff-01",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 182.616
+    },
+    {
+      "id": "ru-handoff-02",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 41.303
+    },
+    {
+      "id": "ru-handoff-03",
+      "language": "ru",
+      "eligible": false,
+      "expected": {
+        "decision": "HANDOFF"
+      },
+      "candidates": [],
+      "exact": false,
+      "latency_us": 37.135
+    }
+  ],
+  "rules_sha256": "be671e1cda3cddb5e49caa54c5280e9bf0fd253ee529d64a3866aa16e694b7f6",
+  "fixture_sha256": "f515fed4e72bddbdd2ec5b6c3b01d6f9bc0ba20dc76ef1c332af6d37b960918f"
+}

@@ -1,0 +1,280 @@
+{
+  "seed": 19,
+  "architecture": "Tiny randomly initialized native Qwen3.5 hybrid GDN/full attention",
+  "layers": [
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "full_attention"
+  ],
+  "full_ffn_width": 64,
+  "fast_ffn_width": 32,
+  "prompt_token_ids": [
+    1,
+    7,
+    9,
+    11,
+    24,
+    31
+  ],
+  "continuation_token_ids": [
+    45,
+    12,
+    5,
+    71
+  ],
+  "torch_version": "2.9.1+cpu",
+  "transitions": [
+    {
+      "from_mode": "fast",
+      "to_mode": "full",
+      "prefill_cache_max_abs": {
+        "key_cache:1": 0.6528192758560181,
+        "key_cache:3": 1.0795013904571533,
+        "value_cache:1": 0.14075693488121033,
+        "value_cache:3": 0.2144373208284378,
+        "conv_states:0": 0.0,
+        "conv_states:2": 0.17215296626091003,
+        "recurrent_states:0": 0.0,
+        "recurrent_states:2": 0.002139188116416335
+      },
+      "checks": [
+        {
+          "token": 45,
+          "context_length": 7,
+          "stale_logits_max_abs": 0.09452751278877258,
+          "replay_logits_max_abs": 2.086162567138672e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.17215296626091003,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 0.0021093154791742563
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 4.76837158203125e-07,
+            "key_cache:3": 3.5762786865234375e-07,
+            "value_cache:1": 1.1920928955078125e-07,
+            "value_cache:3": 1.4901161193847656e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 1.4901161193847656e-07,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 2.0954757928848267e-09
+          }
+        },
+        {
+          "token": 12,
+          "context_length": 8,
+          "stale_logits_max_abs": 0.13978001475334167,
+          "replay_logits_max_abs": 3.5762786865234375e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.17215296626091003,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 0.005174458958208561
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 4.76837158203125e-07,
+            "key_cache:3": 7.152557373046875e-07,
+            "value_cache:1": 1.4901161193847656e-07,
+            "value_cache:3": 1.9371509552001953e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 1.7881393432617188e-07,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 7.450580596923828e-09
+          }
+        },
+        {
+          "token": 5,
+          "context_length": 9,
+          "stale_logits_max_abs": 0.17678086459636688,
+          "replay_logits_max_abs": 4.76837158203125e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.12616923451423645,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 0.0010317788692191243
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 5.960464477539062e-07,
+            "key_cache:3": 7.152557373046875e-07,
+            "value_cache:1": 1.4901161193847656e-07,
+            "value_cache:3": 2.2351741790771484e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 3.8743019104003906e-07,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 2.3283064365386963e-09
+          }
+        },
+        {
+          "token": 71,
+          "context_length": 10,
+          "stale_logits_max_abs": 0.07126477360725403,
+          "replay_logits_max_abs": 1.825392246246338e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.0683259591460228,
+            "recurrent_states:0": 2.7939677238464355e-09,
+            "recurrent_states:2": 0.0017844017129391432
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 5.960464477539062e-07,
+            "key_cache:3": 1.3113021850585938e-06,
+            "value_cache:1": 1.4901161193847656e-07,
+            "value_cache:3": 2.384185791015625e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 3.8743019104003906e-07,
+            "recurrent_states:0": 2.7939677238464355e-09,
+            "recurrent_states:2": 6.984919309616089e-09
+          }
+        }
+      ],
+      "stale_detected": true,
+      "replay_restored": true
+    },
+    {
+      "from_mode": "full",
+      "to_mode": "fast",
+      "prefill_cache_max_abs": {
+        "key_cache:1": 0.6528192758560181,
+        "key_cache:3": 1.0795013904571533,
+        "value_cache:1": 0.14075693488121033,
+        "value_cache:3": 0.2144373208284378,
+        "conv_states:0": 0.0,
+        "conv_states:2": 0.17215296626091003,
+        "recurrent_states:0": 0.0,
+        "recurrent_states:2": 0.002139188116416335
+      },
+      "checks": [
+        {
+          "token": 45,
+          "context_length": 7,
+          "stale_logits_max_abs": 0.09092086553573608,
+          "replay_logits_max_abs": 1.7881393432617188e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.17215296626091003,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 0.002358858473598957
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 5.364418029785156e-07,
+            "key_cache:3": 4.76837158203125e-07,
+            "value_cache:1": 1.1920928955078125e-07,
+            "value_cache:3": 1.4901161193847656e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 1.1920928955078125e-07,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 1.862645149230957e-09
+          }
+        },
+        {
+          "token": 12,
+          "context_length": 8,
+          "stale_logits_max_abs": 0.13110306859016418,
+          "replay_logits_max_abs": 2.980232238769531e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.17215296626091003,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 0.005927080288529396
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 5.364418029785156e-07,
+            "key_cache:3": 6.556510925292969e-07,
+            "value_cache:1": 1.7881393432617188e-07,
+            "value_cache:3": 2.2351741790771484e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 2.086162567138672e-07,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 3.958120942115784e-09
+          }
+        },
+        {
+          "token": 5,
+          "context_length": 9,
+          "stale_logits_max_abs": 0.13385140895843506,
+          "replay_logits_max_abs": 1.862645149230957e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.12616923451423645,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 0.0013917847536504269
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 5.364418029785156e-07,
+            "key_cache:3": 6.556510925292969e-07,
+            "value_cache:1": 1.7881393432617188e-07,
+            "value_cache:3": 2.2351741790771484e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 2.086162567138672e-07,
+            "recurrent_states:0": 1.862645149230957e-09,
+            "recurrent_states:2": 2.3283064365386963e-09
+          }
+        },
+        {
+          "token": 71,
+          "context_length": 10,
+          "stale_logits_max_abs": 0.09319688379764557,
+          "replay_logits_max_abs": 2.698507159948349e-07,
+          "stale_state_max_abs": {
+            "key_cache:1": 0.6528192758560181,
+            "key_cache:3": 1.0795013904571533,
+            "value_cache:1": 0.14075693488121033,
+            "value_cache:3": 0.2144373208284378,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 0.0794290155172348,
+            "recurrent_states:0": 2.7939677238464355e-09,
+            "recurrent_states:2": 0.0015075094997882843
+          },
+          "replayed_state_max_abs": {
+            "key_cache:1": 5.364418029785156e-07,
+            "key_cache:3": 1.430511474609375e-06,
+            "value_cache:1": 2.384185791015625e-07,
+            "value_cache:3": 3.725290298461914e-07,
+            "conv_states:0": 1.7881393432617188e-07,
+            "conv_states:2": 2.086162567138672e-07,
+            "recurrent_states:0": 2.7939677238464355e-09,
+            "recurrent_states:2": 2.9103830456733704e-09
+          }
+        }
+      ],
+      "stale_detected": true,
+      "replay_restored": true
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "Fixed arbitrary token IDs, not language-model quality or speech",
+    "Physical uncalibrated channel slice, not a trained Fast model",
+    "Eager CPU float32 test, not latency or deployment proof",
+    "Replay restores numerical consistency conditioned on the same committed tokens; it cannot undo Fast-generated committed text"
+  ]
+}

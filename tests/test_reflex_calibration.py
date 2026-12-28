@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"benchmarks"))
-from reflex_calibration import risk_policy,apply_policy,choose_tool_threshold,validate_split
+from reflex_calibration import risk_policy,apply_policy,choose_tool_threshold,validate_split,matched_fixture_ids
 from evaluate_relay import load_jsonl
 
 
@@ -16,9 +16,17 @@ class ReflexCalibrationTest(unittest.TestCase):
         self.assertEqual(len(training),230)
         self.assertEqual(len(dev),60)
         self.assertEqual(len(test),98)
+        matched=matched_fixture_ids(test)
+        self.assertEqual(len(matched),18)
+        self.assertTrue(all(x.endswith("-02") for x in matched))
         self.assertEqual(validate_split(training,dev,test),{"train_dev":0,"train_test":0,"dev_test":0})
-        with self.assertRaises(ValueError):
-            validate_split(training+[{"text":dev[0]["conversation"][-1]["content"]}],dev,test)
+        with self.assertRaisesRegex(ValueError,"Split overlap"):
+            validate_split(training+[{"id":"overlap-fixture","text":dev[0]["conversation"][-1]["content"],
+                                      "language":"en","decision":"NO_TOOL"}],dev,test)
+        with self.assertRaisesRegex(ValueError,"Duplicate case ID"):
+            validate_split(training+[training[0]],dev,test)
+        with self.assertRaisesRegex(ValueError,"Invalid training row"):
+            validate_split(training+[{"id":"malformed","text":"x","language":"en","decision":"INVALID"}],dev,test)
 
     def test_classifier_never_directly_authorizes_execution(self):
         self.assertEqual(risk_policy("TOOL","partial","read_only",True,True),"WAIT_FOR_FINAL")

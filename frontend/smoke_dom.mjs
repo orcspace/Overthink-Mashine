@@ -1,7 +1,7 @@
 /** React DOM integration against the actual FastAPI server.
  * Requires build + npm install. No mock API or private model weights.
  */
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { mkdtemp, readFile, rm, readdir } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -80,6 +80,13 @@ try {
   const heading = (name) => getByRole(b, "heading", { name, exact: true });
   const text = (s) => getByText(b, s, { exact: true });
   await wait(() => text("Local API"));
+  const caps=await (await fetch(BASE+"/api/capabilities")).json();
+  click("Import");
+  await wait(()=>getByRole(b,"dialog"));
+  click("Files");
+  await wait(()=>{const input=b.querySelector('input[type=file]');assert.ok(input);assert.equal(input.accept.includes(".onnx"),caps.formats.find(f=>f.format==="ONNX").inspection);});
+  click("Close import");
+  await wait(()=>button("Create demo"));
   click("Create demo");
   await wait(() => heading("Lumi • Tiny model fixture"));
   let select = getByRole(b, "combobox", { name: "Active model" });
@@ -102,6 +109,20 @@ try {
   await wait(()=>text("SERVER-VALIDATED GRAPH PLAN"));
   await wait(()=>text("Runtime adapter required"));
   click("Clear all");
+  await wait(()=>heading("No operations queued"));
+  if(caps.operations.includes("cast_dtype")){
+    const op=getByRole(b,"combobox",{name:/^Operation/});
+    await wait(()=>assert.ok(Array.from(op.options).some(o=>o.value==="cast_dtype")));
+    change(op,"cast_dtype");
+    await wait(()=>getByRole(b,"combobox",{name:/^Target precision/}));
+    click("Add to transaction");
+    await wait(()=>button("Dry run"));
+    click("Dry run");
+    await wait(()=>text("Plan received"));
+    await wait(()=>text("Storage delta"));
+    click("Clear all");
+    await wait(()=>heading("No operations queued"));
+  }
   click("Tensor explorer");
   await wait(() => heading("Tensor inspector"));
   await wait(() => heading("Weight distribution"));
@@ -145,6 +166,11 @@ try {
   await wait(()=>getByRole(b,"columnheader",{name:"Candidate − baseline"}));
   click("Validation");
   await wait(() => heading("Checkpoint comparison completed"));
+  await wait(()=>heading("Native runtime validation"));
+  click("Derivative graph execution");
+  await wait(()=>text("Graph execution and cache consistency"));
+  assert.ok(getByText(b,/Original-logit parity is not expected/));
+  if(!caps.graph_runtime.runtime_available) assert.ok(getByText(b,/Runtime validation requires an explicit model adapter/));
   click("Agent API");
   await wait(() => heading("Live API capabilities"));
   // Confirm backend mutation really occurred and changed the requested tensor.
@@ -181,13 +207,47 @@ try {
     })
   ).json();
   assert.ok(diff.changed.length || diff.numeric.some((x) => x.max_abs > 0));
+  if(caps.formats.find(f=>f.format==="ONNX").inspection){
+    const fixture=path.join(temp,"graph-fixture.onnx");
+    const create=spawnSync("python",["-c",`
+from onnx import helper, TensorProto, save
+import sys
+x=helper.make_tensor_value_info("x", TensorProto.FLOAT, [1,2])
+y=helper.make_tensor_value_info("y", TensorProto.FLOAT, [1,2])
+w=helper.make_tensor("weight", TensorProto.FLOAT, [1,2], [2,3])
+node=helper.make_node("Add", ["x","weight"], ["y"], name="fixture_add")
+save(helper.make_model(helper.make_graph([node],"fixture",[x],[y],[w])),sys.argv[1])
+`,fixture],{cwd:root,encoding:"utf8"});
+    assert.equal(create.status,0,create.stderr);
+    click("Import");
+    await wait(()=>getByRole(b,"dialog"));
+    const pathField=getByRole(b,"textbox",{name:/Model file or checkpoint folder/});
+    fireEvent.input(pathField,{target:{value:fixture}});
+    const importDialog=getByRole(b,"dialog");
+    const submit=importDialog.querySelector('button[type="submit"]');
+    assert.ok(submit);
+    await wait(()=>assert.ok(!submit.disabled));
+    await wait(()=>{assert.ok(!submit.disabled);assert.ok(importDialog.textContent.includes("Originals remain unchanged"));});
+    await sleep(250); // allow capability metadata to settle
+    fireEvent.submit(importDialog.querySelector("form"));
+    await wait(()=>heading("graph-fixture.onnx"));
+    fireEvent.click(getAllByRole(b,"button",{name:"Architecture",exact:true})[0]);
+    await wait(()=>heading("ONNX architecture"));
+    change(getByRole(b,"textbox",{name:"Search graph nodes"}),"fixture_add");
+    await wait(()=>getByText(b,"INPUT EDGES · 2",{exact:true}));
+    await wait(()=>getByText(b,"OUTPUT EDGES · 1",{exact:true}));
+    assert.ok(getByText(b,"Read-only · not runtime verified",{exact:true}));
+    click("Surgery");
+    await wait(()=>heading("Editing unavailable"));
+    console.log("PASS: actual ONNX fixture serialized Add graph and exact input/output value edges, read-only surgery.");
+  }
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: production React DOM + real FastAPI: demo → architecture → visual clone plan → tensor sample → scale plan → apply → history → compare + tensor delta → validation → API, exactly two model files and every sampled weight scaled by 2.",
+    "PASS: production React DOM + real FastAPI: demo → import capabilities → architecture → visual clone + cast plans → tensor sample → scale plan → apply → history → compare + tensor delta → graph validation affordance → API, exactly two model files and every sampled weight scaled by 2.",
   );
 } catch (e) {
   console.error(e);
-  if (dom) console.error(dom.window.document.body.textContent.slice(0, 3000));
+  if (dom) { console.error(dom.window.document.body.textContent.slice(0, 3000)); console.error(dom.window.document.querySelector('[role="dialog"]')?.textContent); }
   console.error(serverLog);
   process.exitCode = 1;
 } finally {

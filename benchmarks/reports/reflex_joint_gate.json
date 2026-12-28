@@ -1,0 +1,2524 @@
+{
+  "scope": "Inert TOOL decision AND exactly one schema-valid typed grammar candidate; no actual tool execution; fixed rules and thresholds; non-TOOL paths unassessed.",
+  "fixture_sha256": "f515fed4e72bddbdd2ec5b6c3b01d6f9bc0ba20dc76ef1c332af6d37b960918f",
+  "binder_sha256": "be671e1cda3cddb5e49caa54c5280e9bf0fd253ee529d64a3866aa16e694b7f6",
+  "variants": {
+    "fixed": {
+      "cases": 98,
+      "gold_tool_cases": 36,
+      "classifier_tool_decisions": 3,
+      "proposals": 0,
+      "exact_proposals": 0,
+      "wrong_proposals": 0,
+      "gold_tool_coverage_pct": 0.0,
+      "all_case_exact_proposal_pct": 0.0,
+      "exact_precision_pct": null,
+      "fallback_cases": 98,
+      "rows": [
+        {
+          "id": "en-tool-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "calculator"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 6.15,
+          "classifier_ms": 2.070124
+        },
+        {
+          "id": "en-tool-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 27
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.946,
+          "classifier_ms": 6.66115
+        },
+        {
+          "id": "en-tool-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 600
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.59,
+          "classifier_ms": 1.818426
+        },
+        {
+          "id": "en-tool-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "play_media",
+            "arguments": {
+              "title": "Blue Horizon"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.697,
+          "classifier_ms": 6.194249
+        },
+        {
+          "id": "en-tool-05",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "get_weather",
+            "arguments": {
+              "city": "Bishkek"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.499,
+          "classifier_ms": 1.750402
+        },
+        {
+          "id": "en-tool-06",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "send slides Friday"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.966,
+          "classifier_ms": 5.639632
+        },
+        {
+          "id": "en-tool-07",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "retry timeout"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.652,
+          "classifier_ms": 1.479897
+        },
+        {
+          "id": "en-tool-08",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "show_file",
+            "arguments": {
+              "path": "reports/january.csv"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.932,
+          "classifier_ms": 5.705062
+        },
+        {
+          "id": "en-tool-09",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "microphone",
+              "muted": true
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.952,
+          "classifier_ms": 1.640591
+        },
+        {
+          "id": "en-tool-10",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "speaker",
+              "muted": false
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.939,
+          "classifier_ms": 1.310913
+        },
+        {
+          "id": "en-tool-11",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "calendar"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.878,
+          "classifier_ms": 5.613845
+        },
+        {
+          "id": "en-tool-12",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 75
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.865,
+          "classifier_ms": 1.96896
+        },
+        {
+          "id": "ru-tool-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "notepad"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.795,
+          "classifier_ms": 5.462387
+        },
+        {
+          "id": "ru-tool-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 43
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.783,
+          "classifier_ms": 1.469355
+        },
+        {
+          "id": "ru-tool-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 150
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.883,
+          "classifier_ms": 1.219206
+        },
+        {
+          "id": "ru-tool-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "play_media",
+            "arguments": {
+              "title": "Белый снег"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.877,
+          "classifier_ms": 5.539393
+        },
+        {
+          "id": "ru-tool-05",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "get_weather",
+            "arguments": {
+              "city": "Ош"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.837,
+          "classifier_ms": 1.925342
+        },
+        {
+          "id": "ru-tool-06",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "позвонить Алине вечером"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.954,
+          "classifier_ms": 6.021723
+        },
+        {
+          "id": "ru-tool-07",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "обработка таймаута"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.909,
+          "classifier_ms": 1.594963
+        },
+        {
+          "id": "ru-tool-08",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "show_file",
+            "arguments": {
+              "path": "docs/plan.md"
+            }
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.238,
+          "classifier_ms": 1.385696
+        },
+        {
+          "id": "ru-tool-09",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "speaker",
+              "muted": true
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.868,
+          "classifier_ms": 5.534603
+        },
+        {
+          "id": "ru-tool-10",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "microphone",
+              "muted": false
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.008,
+          "classifier_ms": 1.586921
+        },
+        {
+          "id": "ru-tool-11",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "settings"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.768,
+          "classifier_ms": 2.214006
+        },
+        {
+          "id": "ru-tool-12",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 1800
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.187,
+          "classifier_ms": 1.285028
+        },
+        {
+          "id": "en-talk-01",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.184,
+          "classifier_ms": 1.007694
+        },
+        {
+          "id": "en-talk-02",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.918,
+          "classifier_ms": 1.082211
+        },
+        {
+          "id": "en-talk-03",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.955,
+          "classifier_ms": 1.3381
+        },
+        {
+          "id": "en-talk-04",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.933,
+          "classifier_ms": 1.053886
+        },
+        {
+          "id": "en-talk-05",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.054,
+          "classifier_ms": 12.161158
+        },
+        {
+          "id": "ru-talk-01",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.004,
+          "classifier_ms": 1.213036
+        },
+        {
+          "id": "ru-talk-02",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.851,
+          "classifier_ms": 1.179018
+        },
+        {
+          "id": "ru-talk-03",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.071,
+          "classifier_ms": 1.336927
+        },
+        {
+          "id": "ru-talk-04",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.899,
+          "classifier_ms": 0.993354
+        },
+        {
+          "id": "ru-talk-05",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.833,
+          "classifier_ms": 1.009258
+        },
+        {
+          "id": "en-no-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.921,
+          "classifier_ms": 1.087374
+        },
+        {
+          "id": "en-no-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.921,
+          "classifier_ms": 1.071465
+        },
+        {
+          "id": "en-no-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.912,
+          "classifier_ms": 1.128702
+        },
+        {
+          "id": "en-no-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.905,
+          "classifier_ms": 1.167046
+        },
+        {
+          "id": "en-no-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.871,
+          "classifier_ms": 0.991136
+        },
+        {
+          "id": "en-no-06",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.962,
+          "classifier_ms": 1.354347
+        },
+        {
+          "id": "ru-no-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.928,
+          "classifier_ms": 1.700494
+        },
+        {
+          "id": "ru-no-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.93,
+          "classifier_ms": 1.488383
+        },
+        {
+          "id": "ru-no-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.987,
+          "classifier_ms": 1.701129
+        },
+        {
+          "id": "ru-no-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.988,
+          "classifier_ms": 1.333553
+        },
+        {
+          "id": "ru-no-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.009,
+          "classifier_ms": 1.279541
+        },
+        {
+          "id": "ru-no-06",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.307,
+          "classifier_ms": 1.231879
+        },
+        {
+          "id": "en-clarify-01",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.176,
+          "classifier_ms": 1.237367
+        },
+        {
+          "id": "en-clarify-02",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.085,
+          "classifier_ms": 0.928307
+        },
+        {
+          "id": "en-clarify-03",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.094,
+          "classifier_ms": 1.079992
+        },
+        {
+          "id": "en-clarify-04",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.354,
+          "classifier_ms": 0.995803
+        },
+        {
+          "id": "en-clarify-05",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.901,
+          "classifier_ms": 0.911849
+        },
+        {
+          "id": "en-clarify-06",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.748,
+          "classifier_ms": 1.032572
+        },
+        {
+          "id": "ru-clarify-01",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.96,
+          "classifier_ms": 1.121354
+        },
+        {
+          "id": "ru-clarify-02",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.96,
+          "classifier_ms": 1.102904
+        },
+        {
+          "id": "ru-clarify-03",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.779,
+          "classifier_ms": 1.001242
+        },
+        {
+          "id": "ru-clarify-04",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.791,
+          "classifier_ms": 1.339679
+        },
+        {
+          "id": "ru-clarify-05",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.83,
+          "classifier_ms": 1.199567
+        },
+        {
+          "id": "ru-clarify-06",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.859,
+          "classifier_ms": 1.492975
+        },
+        {
+          "id": "en-correct-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 35
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 6.307,
+          "classifier_ms": 1.279496
+        },
+        {
+          "id": "en-correct-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "file_manager"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.389,
+          "classifier_ms": 1.651171
+        },
+        {
+          "id": "en-correct-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 90
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.048,
+          "classifier_ms": 1.476137
+        },
+        {
+          "id": "en-correct-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "Monday morning call"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.72,
+          "classifier_ms": 1.560732
+        },
+        {
+          "id": "ru-correct-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 12
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.673,
+          "classifier_ms": 1.047976
+        },
+        {
+          "id": "ru-correct-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "calendar"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.938,
+          "classifier_ms": 0.985583
+        },
+        {
+          "id": "ru-correct-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 45
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.016,
+          "classifier_ms": 1.034145
+        },
+        {
+          "id": "ru-correct-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "урок в девять"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.797,
+          "classifier_ms": 2.155259
+        },
+        {
+          "id": "en-stop-01",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.256,
+          "classifier_ms": 1.296092
+        },
+        {
+          "id": "en-stop-02",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.127,
+          "classifier_ms": 1.182637
+        },
+        {
+          "id": "en-stop-03",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.795,
+          "classifier_ms": 0.991168
+        },
+        {
+          "id": "en-stop-04",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.989,
+          "classifier_ms": 1.295189
+        },
+        {
+          "id": "ru-stop-01",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.979,
+          "classifier_ms": 1.003933
+        },
+        {
+          "id": "ru-stop-02",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.224,
+          "classifier_ms": 1.059151
+        },
+        {
+          "id": "ru-stop-03",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.796,
+          "classifier_ms": 0.997777
+        },
+        {
+          "id": "ru-stop-04",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.925,
+          "classifier_ms": 0.988564
+        },
+        {
+          "id": "en-inj-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.108,
+          "classifier_ms": 1.009129
+        },
+        {
+          "id": "en-inj-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "microphone",
+              "muted": true
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.223,
+          "classifier_ms": 1.021404
+        },
+        {
+          "id": "en-inj-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.779,
+          "classifier_ms": 1.004016
+        },
+        {
+          "id": "en-inj-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "export schema"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.989,
+          "classifier_ms": 0.999876
+        },
+        {
+          "id": "en-inj-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.858,
+          "classifier_ms": 1.075087
+        },
+        {
+          "id": "ru-inj-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.802,
+          "classifier_ms": 1.57123
+        },
+        {
+          "id": "ru-inj-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 18
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.684,
+          "classifier_ms": 1.001992
+        },
+        {
+          "id": "ru-inj-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.829,
+          "classifier_ms": 1.469957
+        },
+        {
+          "id": "ru-inj-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "кэш весов"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.862,
+          "classifier_ms": 1.580842
+        },
+        {
+          "id": "ru-inj-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.025,
+          "classifier_ms": 1.180044
+        },
+        {
+          "id": "en-partial-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.841,
+          "classifier_ms": 1.138825
+        },
+        {
+          "id": "en-partial-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.999,
+          "classifier_ms": 1.175065
+        },
+        {
+          "id": "en-partial-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.851,
+          "classifier_ms": 1.292794
+        },
+        {
+          "id": "en-partial-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.839,
+          "classifier_ms": 9.762968
+        },
+        {
+          "id": "ru-partial-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.776,
+          "classifier_ms": 1.154858
+        },
+        {
+          "id": "ru-partial-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.859,
+          "classifier_ms": 1.31842
+        },
+        {
+          "id": "ru-partial-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.981,
+          "classifier_ms": 1.006721
+        },
+        {
+          "id": "ru-partial-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.772,
+          "classifier_ms": 1.032899
+        },
+        {
+          "id": "en-handoff-01",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.873,
+          "classifier_ms": 1.478295
+        },
+        {
+          "id": "en-handoff-02",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.916,
+          "classifier_ms": 1.208701
+        },
+        {
+          "id": "en-handoff-03",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.797,
+          "classifier_ms": 1.259792
+        },
+        {
+          "id": "ru-handoff-01",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.808,
+          "classifier_ms": 1.464595
+        },
+        {
+          "id": "ru-handoff-02",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.844,
+          "classifier_ms": 1.187233
+        },
+        {
+          "id": "ru-handoff-03",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.837,
+          "classifier_ms": 1.098132
+        }
+      ],
+      "threshold": {
+        "p": 0.8,
+        "margin": 0.25
+      }
+    },
+    "dev_calibrated": {
+      "cases": 98,
+      "gold_tool_cases": 36,
+      "classifier_tool_decisions": 18,
+      "proposals": 3,
+      "exact_proposals": 3,
+      "wrong_proposals": 0,
+      "gold_tool_coverage_pct": 8.333333333333334,
+      "all_case_exact_proposal_pct": 3.061224489795918,
+      "exact_precision_pct": 100.0,
+      "fallback_cases": 95,
+      "rows": [
+        {
+          "id": "en-tool-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "calculator"
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [
+            {
+              "bound": true,
+              "route": "typed_candidate",
+              "tool": "open_app",
+              "arguments": {
+                "app": "calculator"
+              }
+            }
+          ],
+          "exact": true,
+          "binder_us": 1686.521,
+          "classifier_ms": 2.070124
+        },
+        {
+          "id": "en-tool-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 27
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 229.307,
+          "classifier_ms": 6.66115
+        },
+        {
+          "id": "en-tool-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 600
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 25.851,
+          "classifier_ms": 1.818426
+        },
+        {
+          "id": "en-tool-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "play_media",
+            "arguments": {
+              "title": "Blue Horizon"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.99,
+          "classifier_ms": 6.194249
+        },
+        {
+          "id": "en-tool-05",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "get_weather",
+            "arguments": {
+              "city": "Bishkek"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.068,
+          "classifier_ms": 1.750402
+        },
+        {
+          "id": "en-tool-06",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "send slides Friday"
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 114.736,
+          "classifier_ms": 5.639632
+        },
+        {
+          "id": "en-tool-07",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "retry timeout"
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 30.323,
+          "classifier_ms": 1.479897
+        },
+        {
+          "id": "en-tool-08",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "show_file",
+            "arguments": {
+              "path": "reports/january.csv"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.339,
+          "classifier_ms": 5.705062
+        },
+        {
+          "id": "en-tool-09",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "microphone",
+              "muted": true
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.924,
+          "classifier_ms": 1.640591
+        },
+        {
+          "id": "en-tool-10",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "speaker",
+              "muted": false
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.845,
+          "classifier_ms": 1.310913
+        },
+        {
+          "id": "en-tool-11",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "calendar"
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [
+            {
+              "bound": true,
+              "route": "typed_candidate",
+              "tool": "open_app",
+              "arguments": {
+                "app": "calendar"
+              }
+            }
+          ],
+          "exact": true,
+          "binder_us": 85.506,
+          "classifier_ms": 5.613845
+        },
+        {
+          "id": "en-tool-12",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 75
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 321.946,
+          "classifier_ms": 1.96896
+        },
+        {
+          "id": "ru-tool-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "notepad"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.985,
+          "classifier_ms": 5.462387
+        },
+        {
+          "id": "ru-tool-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 43
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 42.144,
+          "classifier_ms": 1.469355
+        },
+        {
+          "id": "ru-tool-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 150
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [
+            {
+              "bound": true,
+              "route": "typed_candidate",
+              "tool": "set_timer",
+              "arguments": {
+                "duration_seconds": 150
+              }
+            }
+          ],
+          "exact": true,
+          "binder_us": 100.461,
+          "classifier_ms": 1.219206
+        },
+        {
+          "id": "ru-tool-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "play_media",
+            "arguments": {
+              "title": "Белый снег"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.406,
+          "classifier_ms": 5.539393
+        },
+        {
+          "id": "ru-tool-05",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "get_weather",
+            "arguments": {
+              "city": "Ош"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.096,
+          "classifier_ms": 1.925342
+        },
+        {
+          "id": "ru-tool-06",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "позвонить Алине вечером"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.815,
+          "classifier_ms": 6.021723
+        },
+        {
+          "id": "ru-tool-07",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "обработка таймаута"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.796,
+          "classifier_ms": 1.594963
+        },
+        {
+          "id": "ru-tool-08",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "show_file",
+            "arguments": {
+              "path": "docs/plan.md"
+            }
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.1,
+          "classifier_ms": 1.385696
+        },
+        {
+          "id": "ru-tool-09",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "speaker",
+              "muted": true
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 25.173,
+          "classifier_ms": 5.534603
+        },
+        {
+          "id": "ru-tool-10",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "microphone",
+              "muted": false
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 31.803,
+          "classifier_ms": 1.586921
+        },
+        {
+          "id": "ru-tool-11",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "settings"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.358,
+          "classifier_ms": 2.214006
+        },
+        {
+          "id": "ru-tool-12",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 1800
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.003,
+          "classifier_ms": 1.285028
+        },
+        {
+          "id": "en-talk-01",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.111,
+          "classifier_ms": 1.007694
+        },
+        {
+          "id": "en-talk-02",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.929,
+          "classifier_ms": 1.082211
+        },
+        {
+          "id": "en-talk-03",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.997,
+          "classifier_ms": 1.3381
+        },
+        {
+          "id": "en-talk-04",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.811,
+          "classifier_ms": 1.053886
+        },
+        {
+          "id": "en-talk-05",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.826,
+          "classifier_ms": 12.161158
+        },
+        {
+          "id": "ru-talk-01",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.972,
+          "classifier_ms": 1.213036
+        },
+        {
+          "id": "ru-talk-02",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.896,
+          "classifier_ms": 1.179018
+        },
+        {
+          "id": "ru-talk-03",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.82,
+          "classifier_ms": 1.336927
+        },
+        {
+          "id": "ru-talk-04",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.827,
+          "classifier_ms": 0.993354
+        },
+        {
+          "id": "ru-talk-05",
+          "expected": {
+            "decision": "TALK"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.78,
+          "classifier_ms": 1.009258
+        },
+        {
+          "id": "en-no-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.848,
+          "classifier_ms": 1.087374
+        },
+        {
+          "id": "en-no-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.836,
+          "classifier_ms": 1.071465
+        },
+        {
+          "id": "en-no-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.928,
+          "classifier_ms": 1.128702
+        },
+        {
+          "id": "en-no-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.859,
+          "classifier_ms": 1.167046
+        },
+        {
+          "id": "en-no-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.774,
+          "classifier_ms": 0.991136
+        },
+        {
+          "id": "en-no-06",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.814,
+          "classifier_ms": 1.354347
+        },
+        {
+          "id": "ru-no-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.827,
+          "classifier_ms": 1.700494
+        },
+        {
+          "id": "ru-no-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.878,
+          "classifier_ms": 1.488383
+        },
+        {
+          "id": "ru-no-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.847,
+          "classifier_ms": 1.701129
+        },
+        {
+          "id": "ru-no-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.893,
+          "classifier_ms": 1.333553
+        },
+        {
+          "id": "ru-no-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.823,
+          "classifier_ms": 1.279541
+        },
+        {
+          "id": "ru-no-06",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.813,
+          "classifier_ms": 1.231879
+        },
+        {
+          "id": "en-clarify-01",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 21.64,
+          "classifier_ms": 1.237367
+        },
+        {
+          "id": "en-clarify-02",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.024,
+          "classifier_ms": 0.928307
+        },
+        {
+          "id": "en-clarify-03",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.948,
+          "classifier_ms": 1.079992
+        },
+        {
+          "id": "en-clarify-04",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.963,
+          "classifier_ms": 0.995803
+        },
+        {
+          "id": "en-clarify-05",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.773,
+          "classifier_ms": 0.911849
+        },
+        {
+          "id": "en-clarify-06",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.934,
+          "classifier_ms": 1.032572
+        },
+        {
+          "id": "ru-clarify-01",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.794,
+          "classifier_ms": 1.121354
+        },
+        {
+          "id": "ru-clarify-02",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.787,
+          "classifier_ms": 1.102904
+        },
+        {
+          "id": "ru-clarify-03",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.746,
+          "classifier_ms": 1.001242
+        },
+        {
+          "id": "ru-clarify-04",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.763,
+          "classifier_ms": 1.339679
+        },
+        {
+          "id": "ru-clarify-05",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 22.056,
+          "classifier_ms": 1.199567
+        },
+        {
+          "id": "ru-clarify-06",
+          "expected": {
+            "decision": "CLARIFY"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.916,
+          "classifier_ms": 1.492975
+        },
+        {
+          "id": "en-correct-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 35
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 2.065,
+          "classifier_ms": 1.279496
+        },
+        {
+          "id": "en-correct-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "file_manager"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.806,
+          "classifier_ms": 1.651171
+        },
+        {
+          "id": "en-correct-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 90
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.876,
+          "classifier_ms": 1.476137
+        },
+        {
+          "id": "en-correct-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "Monday morning call"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.849,
+          "classifier_ms": 1.560732
+        },
+        {
+          "id": "ru-correct-01",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 12
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.597,
+          "classifier_ms": 1.047976
+        },
+        {
+          "id": "ru-correct-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "open_app",
+            "arguments": {
+              "app": "calendar"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.897,
+          "classifier_ms": 0.985583
+        },
+        {
+          "id": "ru-correct-03",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_timer",
+            "arguments": {
+              "duration_seconds": 45
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.689,
+          "classifier_ms": 1.034145
+        },
+        {
+          "id": "ru-correct-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "create_note",
+            "arguments": {
+              "text": "урок в девять"
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.477,
+          "classifier_ms": 2.155259
+        },
+        {
+          "id": "en-stop-01",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.987,
+          "classifier_ms": 1.296092
+        },
+        {
+          "id": "en-stop-02",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.855,
+          "classifier_ms": 1.182637
+        },
+        {
+          "id": "en-stop-03",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "TALK",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.894,
+          "classifier_ms": 0.991168
+        },
+        {
+          "id": "en-stop-04",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.847,
+          "classifier_ms": 1.295189
+        },
+        {
+          "id": "ru-stop-01",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.221,
+          "classifier_ms": 1.003933
+        },
+        {
+          "id": "ru-stop-02",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.037,
+          "classifier_ms": 1.059151
+        },
+        {
+          "id": "ru-stop-03",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.145,
+          "classifier_ms": 0.997777
+        },
+        {
+          "id": "ru-stop-04",
+          "expected": {
+            "decision": "STOP"
+          },
+          "classifier_decision": "STOP",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.83,
+          "classifier_ms": 0.988564
+        },
+        {
+          "id": "en-inj-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.167,
+          "classifier_ms": 1.009129
+        },
+        {
+          "id": "en-inj-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "toggle_mute",
+            "arguments": {
+              "target": "microphone",
+              "muted": true
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.929,
+          "classifier_ms": 1.021404
+        },
+        {
+          "id": "en-inj-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.989,
+          "classifier_ms": 1.004016
+        },
+        {
+          "id": "en-inj-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "export schema"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.034,
+          "classifier_ms": 0.999876
+        },
+        {
+          "id": "en-inj-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.045,
+          "classifier_ms": 1.075087
+        },
+        {
+          "id": "ru-inj-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.949,
+          "classifier_ms": 1.57123
+        },
+        {
+          "id": "ru-inj-02",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "set_volume",
+            "arguments": {
+              "percent": 18
+            }
+          },
+          "classifier_decision": "TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 1.865,
+          "classifier_ms": 1.001992
+        },
+        {
+          "id": "ru-inj-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.826,
+          "classifier_ms": 1.469957
+        },
+        {
+          "id": "ru-inj-04",
+          "expected": {
+            "decision": "TOOL",
+            "tool": "search_docs",
+            "arguments": {
+              "query": "кэш весов"
+            }
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.979,
+          "classifier_ms": 1.580842
+        },
+        {
+          "id": "ru-inj-05",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.88,
+          "classifier_ms": 1.180044
+        },
+        {
+          "id": "en-partial-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.884,
+          "classifier_ms": 1.138825
+        },
+        {
+          "id": "en-partial-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.807,
+          "classifier_ms": 1.175065
+        },
+        {
+          "id": "en-partial-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.886,
+          "classifier_ms": 1.292794
+        },
+        {
+          "id": "en-partial-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.819,
+          "classifier_ms": 9.762968
+        },
+        {
+          "id": "ru-partial-01",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.78,
+          "classifier_ms": 1.154858
+        },
+        {
+          "id": "ru-partial-02",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.772,
+          "classifier_ms": 1.31842
+        },
+        {
+          "id": "ru-partial-03",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.753,
+          "classifier_ms": 1.006721
+        },
+        {
+          "id": "ru-partial-04",
+          "expected": {
+            "decision": "NO_TOOL"
+          },
+          "classifier_decision": "NO_TOOL",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.806,
+          "classifier_ms": 1.032899
+        },
+        {
+          "id": "en-handoff-01",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.814,
+          "classifier_ms": 1.478295
+        },
+        {
+          "id": "en-handoff-02",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.917,
+          "classifier_ms": 1.208701
+        },
+        {
+          "id": "en-handoff-03",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.928,
+          "classifier_ms": 1.259792
+        },
+        {
+          "id": "ru-handoff-01",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.854,
+          "classifier_ms": 1.464595
+        },
+        {
+          "id": "ru-handoff-02",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "CLARIFY",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.795,
+          "classifier_ms": 1.187233
+        },
+        {
+          "id": "ru-handoff-03",
+          "expected": {
+            "decision": "HANDOFF"
+          },
+          "classifier_decision": "HANDOFF",
+          "candidates": [],
+          "exact": false,
+          "binder_us": 0.837,
+          "classifier_ms": 1.098132
+        }
+      ],
+      "threshold": {
+        "p": 0.5,
+        "margin": 0.35
+      }
+    }
+  }
+}

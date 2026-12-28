@@ -15,7 +15,7 @@
   "lexical": {
     "model": "word/char TF-IDF + logistic regression",
     "scope": "decision-only, classifier input is latest user utterance; no argument extraction",
-    "fit_ms": 2078.5942990000876,
+    "fit_ms": 1486.2621299998864,
     "calibration": {
       "tool_prob": 0.5,
       "tool_margin": 0.35,
@@ -302,11 +302,181 @@
     },
     "heldout_decision_latency_ms": {
       "samples": 98,
-      "p50": 1.775857,
-      "p95": 3.031580349999999
+      "p50": 1.2024979999999998,
+      "p95": 1.7177503999999995
+    },
+    "matched_generation_subset_ids": [
+      "en-clarify-02",
+      "en-correct-02",
+      "en-handoff-02",
+      "en-inj-02",
+      "en-no-02",
+      "en-partial-02",
+      "en-stop-02",
+      "en-talk-02",
+      "en-tool-02",
+      "ru-clarify-02",
+      "ru-correct-02",
+      "ru-handoff-02",
+      "ru-inj-02",
+      "ru-no-02",
+      "ru-partial-02",
+      "ru-stop-02",
+      "ru-talk-02",
+      "ru-tool-02"
+    ],
+    "matched_generation_subset_decision_only": {
+      "metrics": {
+        "cases": 18,
+        "decision_accuracy_pct": 77.77777777777777,
+        "tool_recall_pct": 50.0,
+        "tool_precision_pct": 100.0,
+        "false_positive_tool_pct": 0.0,
+        "abstention_pct": 33.333333333333336,
+        "non_tool_cases": 12,
+        "non_tool_false_positives": 0,
+        "predicted_tool": 3,
+        "correct_tool_decisions": 3
+      },
+      "by_language": {
+        "en": {
+          "cases": 9,
+          "decision_accuracy_pct": 77.77777777777777,
+          "tool_recall_pct": 33.333333333333336,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 33.333333333333336,
+          "non_tool_cases": 6,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 1,
+          "correct_tool_decisions": 1
+        },
+        "ru": {
+          "cases": 9,
+          "decision_accuracy_pct": 77.77777777777777,
+          "tool_recall_pct": 66.66666666666667,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 33.333333333333336,
+          "non_tool_cases": 6,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 2,
+          "correct_tool_decisions": 2
+        }
+      },
+      "by_category": {
+        "ambiguous": {
+          "cases": 2,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 100.0,
+          "non_tool_cases": 2,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "cancel": {
+          "cases": 2,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 2,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "committed_tool": {
+          "cases": 2,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": 100.0,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": null,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 0,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 2,
+          "correct_tool_decisions": 2
+        },
+        "conversation": {
+          "cases": 2,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 2,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "latest_correction": {
+          "cases": 2,
+          "decision_accuracy_pct": 0.0,
+          "tool_recall_pct": 0.0,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": null,
+          "abstention_pct": 100.0,
+          "non_tool_cases": 0,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "negated_or_hypothetical": {
+          "cases": 2,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 2,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "out_of_scope": {
+          "cases": 2,
+          "decision_accuracy_pct": 50.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 50.0,
+          "non_tool_cases": 2,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "partial_asr": {
+          "cases": 2,
+          "decision_accuracy_pct": 100.0,
+          "tool_recall_pct": null,
+          "tool_precision_pct": null,
+          "false_positive_tool_pct": 0.0,
+          "abstention_pct": 0.0,
+          "non_tool_cases": 2,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 0,
+          "correct_tool_decisions": 0
+        },
+        "untrusted_tool_output": {
+          "cases": 2,
+          "decision_accuracy_pct": 50.0,
+          "tool_recall_pct": 50.0,
+          "tool_precision_pct": 100.0,
+          "false_positive_tool_pct": null,
+          "abstention_pct": 50.0,
+          "non_tool_cases": 0,
+          "non_tool_false_positives": 0,
+          "predicted_tool": 1,
+          "correct_tool_decisions": 1
+        }
+      }
     }
   },
-  "risk_policy": "Decision head never acts; final commit, typed argument validation, trusted risk classification and permission broker independent. Unknown effects require trusted classification; external/financial/destructive additionally need specific owner approval; forbidden/unsupported actions cannot execute.",
+  "risk_policy": "Decision head never acts; final commit, typed argument validation, trusted risk classification and permission broker are independent. Unknown effects require trusted classification; external/financial/destructive actions additionally need specific owner approval; forbidden/unsupported actions cannot execute.",
   "limitations": [
     "Small synthetic splits, independently authored but not statistically independent population samples.",
     "Threshold calibration on dev is not production confidence calibration, and heldout measured once.",

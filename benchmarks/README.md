@@ -105,3 +105,31 @@ All scripts preserve stage and labels, never execute tool calls, and distinguish
 measurements from proposed architecture objectives. Actual tool success requires
 separate integration tests with trusted schemas, explicit authority, idempotency,
 barge-in/cancellation and measured first audio on target hardware.
+
+For a reporting-only comparison to generated routing, the calibrated and frozen
+head reports also include the exact same 18 cases (second case in each of nine
+category × two language buckets; no threshold or depth tuning on the subset).
+On that subset calibrated lexical decisions were correct on 14/18 (77.78%),
+with 3/6 TOOL recall, 3/3 precision, 0/12 non-tool false-positive intents and
+6/18 abstentions. This is a **decision-only** metric, not tool-name/argument
+accuracy. The full 98-case evaluation is still the primary lexical result.
+Even zero observed false positives in a small synthetic set do not establish
+an operational safety guarantee; hardware, distribution and human authorization
+remain separate evaluation gates.
+
+### Supplementary paired text-noise diagnostic
+
+    python benchmarks/reflex_noise_diagnostic.py --output reflex_noise.json
+
+Uses the **same 98 source utterances** with the same independently calibrated
+lexical thresholds. Does not tune on any altered utterance. With leading
+language-specific disfluency fillers, opposite-language discourse prefixes, or
+one synthetically omitted character in a letter-only word of at least five
+letters (93/98 changed), the measured decision accuracy / TOOL recall / false
+positive counts respectively were 66.33% / 33.33% / 1 of 62; 68.37% / 38.89% /
+1 of 62; and 69.39% / 44.44% / 1 of 62. No new false-positive IDs were observed
+in these perturbations compared with clean, but lower recall under fillers is
+important. These measurements retain intended labels; corrupted utterances may
+be genuinely ambiguous and abstention can be preferable. Results are paired,
+not 392 independent test cases, and are not a measured microphone, ASR error
+rate, word error rate or voice latency benchmark.

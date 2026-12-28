@@ -1,0 +1,37 @@
+digraph Switchback {
+graph [rankdir=TB,bgcolor="#0D1523",pad="0.3",nodesep=".32",ranksep=".47",splines=polyline,fontname="DejaVu Sans",label=<<FONT COLOR="#E7F0FF" POINT-SIZE="26"><B>LUMI RELAY · SWITCHBACK</B></FONT><BR/><FONT COLOR="#A7BBCF" POINT-SIZE="13">Text core 812.95M · Verified Full path · Research Fast path</FONT>>,labelloc=t];
+node [shape=box,style="filled,rounded",fontname="DejaVu Sans",fontsize=12,fontcolor="#E7F0FF",color="#395270",fillcolor="#17273C",margin=".18,.11",penwidth=1.4];
+edge [color="#7894B4",arrowsize=.65,penwidth=1.4,fontname="DejaVu Sans",fontcolor="#B3C4D8",fontsize=10];
+mic [label="MIC / PCM\nAEC · VAD · streaming ASR",fillcolor="#153149",color="#49A3C9"];
+tx [label="TURN JOURNAL\nStable prefix + provisional suffix\nGeneration ID · explicit commit",fillcolor="#153149",color="#49A3C9"];
+token [label="Qwen3.5 tokenizer + tied embeddings\n1024 hidden"];
+mode [label="MODE DECISION\nFull default · Fast after qualification\nCache version + replay on switch",fillcolor="#233650",color="#8A9DFF"];
+subgraph cluster_trunk {
+ graph [label="NATIVE HYBRID TRUNK · 24 DECODER LAYERS",fontsize=12,fontcolor="#B7C7DE",style="rounded,filled",color="#354A69",fillcolor="#111D2E"];
+ stem [label="First / last FFN dense\n18 Gated DeltaNet + 6 gated GQA"];
+ block [label="Middle 22 FFNs · one ordered channel layout\nOriginal gate/up/down kept immutable"];
+ full [label="FULL · 3584 channels\n752.39M nominal text weights\n4/4 native parity checks",fillcolor="#153D37",color="#49BA9A"];
+ fast [label="FAST · 2688 channels\n691.84M nominal text weights\nSeparate corrected down_fast\nDistillation required",fillcolor="#41321F",color="#DCAB65"];
+ stem -> block;
+ block -> full [label="full"];
+ block -> fast [label="fast"];
+ {rank=same; full; fast}
+ hidden [label="Final hidden representation\nNo extra KV / GDN writes"];
+ full -> hidden; fast -> hidden;
+}
+reflex [label="Switchboard\nIntent + retrieved tool + typed slots\nAbstain on uncertainty",fillcolor="#31284A",color="#9F90F5"];
+verify [label="Optional residual refinement\n0 direct · optional 1–2 steps\nUntied vs shared ablation",fillcolor="#31284A",color="#9F90F5"];
+head [label="Tied LM head + constrained generation"];
+broker [label="TYPED ACTION BROKER\nSchema + policy + authorization\nCommit only final intent",fillcolor="#263C32",color="#79BF8B"];
+voice [label="Streaming TTS / verified result\nFirst audible PCM + interruption",fillcolor="#153149",color="#49A3C9"];
+mic -> tx -> token -> stem;
+tx -> mode [style=dashed];
+mode -> block [style=dashed];
+hidden -> reflex; hidden -> verify; verify -> head;
+reflex -> broker;
+head -> broker;
+head -> voice;
+broker -> voice;
+tx -> broker [style=dashed,color="#E38B92",label="stop / stale guard",constraint=false];
+tx -> voice [style=dashed,color="#E38B92",constraint=false];
+}
