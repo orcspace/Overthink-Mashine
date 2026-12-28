@@ -1,0 +1,642 @@
+{
+  "component": "Flite CMU US English SLT, offline whole-waveform synthesis",
+  "language": "en-US",
+  "pcm": "mono 16-bit PCM (16kHz on tested system)",
+  "platform": "x86_64",
+  "python": "3.12.16",
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "repeats": 3,
+  "utterances": [
+    "Your workspace is ready.",
+    "The report has been saved.",
+    "Please confirm the folder name.",
+    "I found three matching files.",
+    "The current task has been paused.",
+    "I can help you review the settings.",
+    "Your notes are open in the editor.",
+    "The previous action is still pending confirmation.",
+    "The test finished successfully and the results are ready to review.",
+    "Please check the summary before we continue with the next task."
+  ],
+  "cold_subprocess": {
+    "definition": "Fresh FFmpeg process per utterance; OS page cache not flushed; first PCM byte pair over pipe is not audible device playback",
+    "samples": [
+      {
+        "utterance_id": 0,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 150.504712,
+        "whole_waveform_pipe_ms": 153.254455,
+        "audio_duration_ms": 1742.0625,
+        "waveform_rtf": 0.08797299465432498,
+        "acoustic_onset_in_waveform_ms": 100.0
+      },
+      {
+        "utterance_id": 1,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 111.823113,
+        "whole_waveform_pipe_ms": 115.142019,
+        "audio_duration_ms": 1822.0625,
+        "waveform_rtf": 0.06319323239460777,
+        "acoustic_onset_in_waveform_ms": 100.0
+      },
+      {
+        "utterance_id": 2,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 196.618413,
+        "whole_waveform_pipe_ms": 206.176647,
+        "audio_duration_ms": 2388.0625,
+        "waveform_rtf": 0.0863363697558167,
+        "acoustic_onset_in_waveform_ms": 240.0
+      },
+      {
+        "utterance_id": 3,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 144.678255,
+        "whole_waveform_pipe_ms": 152.311556,
+        "audio_duration_ms": 2204.0625,
+        "waveform_rtf": 0.06910491694314476,
+        "acoustic_onset_in_waveform_ms": 120.0
+      },
+      {
+        "utterance_id": 4,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 140.366572,
+        "whole_waveform_pipe_ms": 148.194471,
+        "audio_duration_ms": 1883.0625,
+        "waveform_rtf": 0.07869864701782335,
+        "acoustic_onset_in_waveform_ms": 190.0
+      },
+      {
+        "utterance_id": 5,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 213.727987,
+        "whole_waveform_pipe_ms": 223.855259,
+        "audio_duration_ms": 2132.0625,
+        "waveform_rtf": 0.10499469832615131,
+        "acoustic_onset_in_waveform_ms": 80.0
+      },
+      {
+        "utterance_id": 6,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 138.796037,
+        "whole_waveform_pipe_ms": 146.455172,
+        "audio_duration_ms": 2103.0625,
+        "waveform_rtf": 0.06963900121846117,
+        "acoustic_onset_in_waveform_ms": 190.0
+      },
+      {
+        "utterance_id": 7,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 215.078127,
+        "whole_waveform_pipe_ms": 236.37921,
+        "audio_duration_ms": 3021.0625,
+        "waveform_rtf": 0.07824373378571281,
+        "acoustic_onset_in_waveform_ms": 140.0
+      },
+      {
+        "utterance_id": 8,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 137.886849,
+        "whole_waveform_pipe_ms": 147.579815,
+        "audio_duration_ms": 3752.0625,
+        "waveform_rtf": 0.039332984192027715,
+        "acoustic_onset_in_waveform_ms": 80.0
+      },
+      {
+        "utterance_id": 9,
+        "repeat": 0,
+        "first_pcm_pipe_ms": 128.719565,
+        "whole_waveform_pipe_ms": 137.206821,
+        "audio_duration_ms": 3642.0625,
+        "waveform_rtf": 0.03767283537830556,
+        "acoustic_onset_in_waveform_ms": 150.0
+      },
+      {
+        "utterance_id": 0,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 89.042509,
+        "whole_waveform_pipe_ms": 92.525969,
+        "audio_duration_ms": 1742.0625,
+        "waveform_rtf": 0.05311288716679224,
+        "acoustic_onset_in_waveform_ms": 100.0
+      },
+      {
+        "utterance_id": 1,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 138.921641,
+        "whole_waveform_pipe_ms": 142.883969,
+        "audio_duration_ms": 1918.0625,
+        "waveform_rtf": 0.07449390674182932,
+        "acoustic_onset_in_waveform_ms": 200.0
+      },
+      {
+        "utterance_id": 2,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 217.6181,
+        "whole_waveform_pipe_ms": 226.024354,
+        "audio_duration_ms": 2292.0625,
+        "waveform_rtf": 0.09861177607504158,
+        "acoustic_onset_in_waveform_ms": 140.0
+      },
+      {
+        "utterance_id": 3,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 177.400243,
+        "whole_waveform_pipe_ms": 184.475314,
+        "audio_duration_ms": 2172.0625,
+        "waveform_rtf": 0.08493094190429604,
+        "acoustic_onset_in_waveform_ms": 80.0
+      },
+      {
+        "utterance_id": 4,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 92.426479,
+        "whole_waveform_pipe_ms": 96.226891,
+        "audio_duration_ms": 1787.0625,
+        "waveform_rtf": 0.053846404924282165,
+        "acoustic_onset_in_waveform_ms": 90.0
+      },
+      {
+        "utterance_id": 5,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 105.208612,
+        "whole_waveform_pipe_ms": 109.15911,
+        "audio_duration_ms": 2132.0625,
+        "waveform_rtf": 0.05119883211678832,
+        "acoustic_onset_in_waveform_ms": 80.0
+      },
+      {
+        "utterance_id": 6,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 96.25216,
+        "whole_waveform_pipe_ms": 100.006486,
+        "audio_duration_ms": 2103.0625,
+        "waveform_rtf": 0.04755278837409729,
+        "acoustic_onset_in_waveform_ms": 190.0
+      },
+      {
+        "utterance_id": 7,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 103.44694,
+        "whole_waveform_pipe_ms": 109.753817,
+        "audio_duration_ms": 2957.0625,
+        "waveform_rtf": 0.0371158259252214,
+        "acoustic_onset_in_waveform_ms": 80.0
+      },
+      {
+        "utterance_id": 8,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 143.397105,
+        "whole_waveform_pipe_ms": 155.247989,
+        "audio_duration_ms": 3752.0625,
+        "waveform_rtf": 0.04137670654473373,
+        "acoustic_onset_in_waveform_ms": 80.0
+      },
+      {
+        "utterance_id": 9,
+        "repeat": 1,
+        "first_pcm_pipe_ms": 117.882572,
+        "whole_waveform_pipe_ms": 123.933697,
+        "audio_duration_ms": 3738.0625,
+        "waveform_rtf": 0.03315452778009998,
+        "acoustic_onset_in_waveform_ms": 250.0
+      },
+      {
+        "utterance_id": 0,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 151.035314,
+        "whole_waveform_pipe_ms": 155.175791,
+        "audio_duration_ms": 1742.0625,
+        "waveform_rtf": 0.0890759034190794,
+        "acoustic_onset_in_waveform_ms": 100.0
+      },
+      {
+        "utterance_id": 1,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 97.358265,
+        "whole_waveform_pipe_ms": 101.442167,
+        "audio_duration_ms": 1918.0625,
+        "waveform_rtf": 0.05288783186157907,
+        "acoustic_onset_in_waveform_ms": 200.0
+      },
+      {
+        "utterance_id": 2,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 121.691977,
+        "whole_waveform_pipe_ms": 129.382006,
+        "audio_duration_ms": 2324.0625,
+        "waveform_rtf": 0.055670622455291106,
+        "acoustic_onset_in_waveform_ms": 170.0
+      },
+      {
+        "utterance_id": 3,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 144.433999,
+        "whole_waveform_pipe_ms": 153.121758,
+        "audio_duration_ms": 2172.0625,
+        "waveform_rtf": 0.07049601841567635,
+        "acoustic_onset_in_waveform_ms": 80.0
+      },
+      {
+        "utterance_id": 4,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 94.237715,
+        "whole_waveform_pipe_ms": 97.326899,
+        "audio_duration_ms": 1787.0625,
+        "waveform_rtf": 0.05446194467177281,
+        "acoustic_onset_in_waveform_ms": 90.0
+      },
+      {
+        "utterance_id": 5,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 98.509368,
+        "whole_waveform_pipe_ms": 102.160739,
+        "audio_duration_ms": 2228.0625,
+        "waveform_rtf": 0.04585182821397515,
+        "acoustic_onset_in_waveform_ms": 180.0
+      },
+      {
+        "utterance_id": 6,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 172.998198,
+        "whole_waveform_pipe_ms": 180.948781,
+        "audio_duration_ms": 2007.0625,
+        "waveform_rtf": 0.09015602702955189,
+        "acoustic_onset_in_waveform_ms": 100.0
+      },
+      {
+        "utterance_id": 7,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 110.506569,
+        "whole_waveform_pipe_ms": 118.351588,
+        "audio_duration_ms": 3053.0625,
+        "waveform_rtf": 0.0387648755962251,
+        "acoustic_onset_in_waveform_ms": 180.0
+      },
+      {
+        "utterance_id": 8,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 173.196627,
+        "whole_waveform_pipe_ms": 183.591989,
+        "audio_duration_ms": 3848.0625,
+        "waveform_rtf": 0.047710240932937034,
+        "acoustic_onset_in_waveform_ms": 180.0
+      },
+      {
+        "utterance_id": 9,
+        "repeat": 2,
+        "first_pcm_pipe_ms": 117.474487,
+        "whole_waveform_pipe_ms": 124.133793,
+        "audio_duration_ms": 3738.0625,
+        "waveform_rtf": 0.033208057115149896,
+        "acoustic_onset_in_waveform_ms": 250.0
+      }
+    ],
+    "summary": {
+      "first_pcm_pipe_ms": {
+        "n": 30,
+        "p50": 138.34144300000003,
+        "p95": 214.470564
+      },
+      "whole_waveform_pipe_ms": {
+        "n": 30,
+        "p50": 144.66957050000002,
+        "p95": 225.04826125
+      },
+      "audio_duration_ms": {
+        "n": 30,
+        "p50": 2172.0625,
+        "p95": 3752.0625
+      },
+      "waveform_rtf": {
+        "n": 30,
+        "p50": 0.05506628356353196,
+        "p95": 0.09480668900457119
+      },
+      "acoustic_onset_in_waveform_ms": {
+        "n": 30,
+        "p50": 130.0,
+        "p95": 245.49999999999997
+      }
+    }
+  },
+  "resident": {
+    "definition": "One initialized in-process voice, full waveform generated before readout; one first call excluded from warm samples",
+    "init_ms": 2.18531,
+    "first_call": {
+      "whole_waveform_ready_ms": 21.78462,
+      "whole_waveform_materialized_ms": 22.276969,
+      "audio_duration_ms": 1870.0,
+      "waveform_rtf": 0.011912817647058824,
+      "acoustic_onset_in_waveform_ms": 220.0
+    },
+    "warm_samples": [
+      {
+        "utterance_id": 0,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 23.077761,
+        "whole_waveform_materialized_ms": 23.321004,
+        "audio_duration_ms": 1870.0,
+        "waveform_rtf": 0.012471125133689838,
+        "acoustic_onset_in_waveform_ms": 220.0
+      },
+      {
+        "utterance_id": 1,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 23.402216,
+        "whole_waveform_materialized_ms": 23.629515,
+        "audio_duration_ms": 1950.0,
+        "waveform_rtf": 0.0121177,
+        "acoustic_onset_in_waveform_ms": 230.0
+      },
+      {
+        "utterance_id": 2,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 31.243121,
+        "whole_waveform_materialized_ms": 31.84458,
+        "audio_duration_ms": 2420.0,
+        "waveform_rtf": 0.013158917355371901,
+        "acoustic_onset_in_waveform_ms": 270.0
+      },
+      {
+        "utterance_id": 3,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 29.087781,
+        "whole_waveform_materialized_ms": 29.314892,
+        "audio_duration_ms": 2300.0,
+        "waveform_rtf": 0.012745605217391305,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 4,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 25.893782,
+        "whole_waveform_materialized_ms": 26.10679,
+        "audio_duration_ms": 1915.0,
+        "waveform_rtf": 0.013632788511749348,
+        "acoustic_onset_in_waveform_ms": 220.0
+      },
+      {
+        "utterance_id": 5,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 33.044618,
+        "whole_waveform_materialized_ms": 33.501236,
+        "audio_duration_ms": 2260.0,
+        "waveform_rtf": 0.014823555752212388,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 6,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 28.910485,
+        "whole_waveform_materialized_ms": 29.126291,
+        "audio_duration_ms": 2135.0,
+        "waveform_rtf": 0.013642290866510538,
+        "acoustic_onset_in_waveform_ms": 220.0
+      },
+      {
+        "utterance_id": 7,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 38.555087,
+        "whole_waveform_materialized_ms": 38.819944,
+        "audio_duration_ms": 3085.0,
+        "waveform_rtf": 0.01258345024311183,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 8,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 48.813959,
+        "whole_waveform_materialized_ms": 49.128044,
+        "audio_duration_ms": 3880.0,
+        "waveform_rtf": 0.01266186701030928,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 9,
+        "repeat": 0,
+        "whole_waveform_ready_ms": 49.851572,
+        "whole_waveform_materialized_ms": 50.171231,
+        "audio_duration_ms": 3770.0,
+        "waveform_rtf": 0.013308018832891247,
+        "acoustic_onset_in_waveform_ms": 280.0
+      },
+      {
+        "utterance_id": 0,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 23.046323,
+        "whole_waveform_materialized_ms": 23.320472,
+        "audio_duration_ms": 1870.0,
+        "waveform_rtf": 0.01247084064171123,
+        "acoustic_onset_in_waveform_ms": 230.0
+      },
+      {
+        "utterance_id": 1,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 22.964659,
+        "whole_waveform_materialized_ms": 23.230919,
+        "audio_duration_ms": 1950.0,
+        "waveform_rtf": 0.011913291794871795,
+        "acoustic_onset_in_waveform_ms": 230.0
+      },
+      {
+        "utterance_id": 2,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 32.394856,
+        "whole_waveform_materialized_ms": 32.723508,
+        "audio_duration_ms": 2420.0,
+        "waveform_rtf": 0.013522110743801654,
+        "acoustic_onset_in_waveform_ms": 270.0
+      },
+      {
+        "utterance_id": 3,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 33.514571,
+        "whole_waveform_materialized_ms": 33.735492,
+        "audio_duration_ms": 2300.0,
+        "waveform_rtf": 0.014667605217391305,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 4,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 22.550453,
+        "whole_waveform_materialized_ms": 22.757704,
+        "audio_duration_ms": 1915.0,
+        "waveform_rtf": 0.011883918537859008,
+        "acoustic_onset_in_waveform_ms": 220.0
+      },
+      {
+        "utterance_id": 5,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 27.32428,
+        "whole_waveform_materialized_ms": 27.547418,
+        "audio_duration_ms": 2260.0,
+        "waveform_rtf": 0.012189123008849558,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 6,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 25.055808,
+        "whole_waveform_materialized_ms": 25.290573,
+        "audio_duration_ms": 2135.0,
+        "waveform_rtf": 0.011845701639344262,
+        "acoustic_onset_in_waveform_ms": 220.0
+      },
+      {
+        "utterance_id": 7,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 42.422677,
+        "whole_waveform_materialized_ms": 42.721412,
+        "audio_duration_ms": 3085.0,
+        "waveform_rtf": 0.013848107617504051,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 8,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 48.81212,
+        "whole_waveform_materialized_ms": 49.214301,
+        "audio_duration_ms": 3880.0,
+        "waveform_rtf": 0.012684098195876289,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 9,
+        "repeat": 1,
+        "whole_waveform_ready_ms": 47.280031,
+        "whole_waveform_materialized_ms": 47.578387,
+        "audio_duration_ms": 3770.0,
+        "waveform_rtf": 0.012620261803713527,
+        "acoustic_onset_in_waveform_ms": 280.0
+      },
+      {
+        "utterance_id": 0,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 22.268056,
+        "whole_waveform_materialized_ms": 22.598599,
+        "audio_duration_ms": 1870.0,
+        "waveform_rtf": 0.012084812299465241,
+        "acoustic_onset_in_waveform_ms": 230.0
+      },
+      {
+        "utterance_id": 1,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 25.105663,
+        "whole_waveform_materialized_ms": 25.312839,
+        "audio_duration_ms": 1950.0,
+        "waveform_rtf": 0.012980943076923077,
+        "acoustic_onset_in_waveform_ms": 230.0
+      },
+      {
+        "utterance_id": 2,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 31.138881,
+        "whole_waveform_materialized_ms": 31.415337,
+        "audio_duration_ms": 2420.0,
+        "waveform_rtf": 0.012981544214876033,
+        "acoustic_onset_in_waveform_ms": 250.0
+      },
+      {
+        "utterance_id": 3,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 26.378175,
+        "whole_waveform_materialized_ms": 26.660878,
+        "audio_duration_ms": 2300.0,
+        "waveform_rtf": 0.011591686086956522,
+        "acoustic_onset_in_waveform_ms": 220.0
+      },
+      {
+        "utterance_id": 4,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 23.582644,
+        "whole_waveform_materialized_ms": 23.784453,
+        "audio_duration_ms": 1915.0,
+        "waveform_rtf": 0.012420079895561357,
+        "acoustic_onset_in_waveform_ms": 220.0
+      },
+      {
+        "utterance_id": 5,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 27.69753,
+        "whole_waveform_materialized_ms": 27.909501,
+        "audio_duration_ms": 2260.0,
+        "waveform_rtf": 0.012349336725663716,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 6,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 26.274986,
+        "whole_waveform_materialized_ms": 26.537233,
+        "audio_duration_ms": 2135.0,
+        "waveform_rtf": 0.012429617330210772,
+        "acoustic_onset_in_waveform_ms": 230.0
+      },
+      {
+        "utterance_id": 7,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 36.498296,
+        "whole_waveform_materialized_ms": 36.769924,
+        "audio_duration_ms": 3085.0,
+        "waveform_rtf": 0.01191893808752026,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 8,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 49.797558,
+        "whole_waveform_materialized_ms": 50.258881,
+        "audio_duration_ms": 3880.0,
+        "waveform_rtf": 0.012953319845360826,
+        "acoustic_onset_in_waveform_ms": 210.0
+      },
+      {
+        "utterance_id": 9,
+        "repeat": 2,
+        "whole_waveform_ready_ms": 47.15567,
+        "whole_waveform_materialized_ms": 47.760372,
+        "audio_duration_ms": 3770.0,
+        "waveform_rtf": 0.012668533687002652,
+        "acoustic_onset_in_waveform_ms": 280.0
+      }
+    ],
+    "summary": {
+      "whole_waveform_ready_ms": {
+        "n": 30,
+        "p50": 28.999133,
+        "p95": 49.35493845
+      },
+      "whole_waveform_materialized_ms": {
+        "n": 30,
+        "p50": 29.220591499999998,
+        "p95": 49.7406125
+      },
+      "audio_duration_ms": {
+        "n": 30,
+        "p50": 2280.0,
+        "p95": 3880.0
+      },
+      "waveform_rtf": {
+        "n": 30,
+        "p50": 0.012641064407011404,
+        "p95": 0.014298831297442038
+      },
+      "acoustic_onset_in_waveform_ms": {
+        "n": 30,
+        "p50": 220.0,
+        "p95": 280.0
+      }
+    }
+  },
+  "limits": [
+    "No live microphone, ASR, LLM, endpoint detection, device playback or cancellation measured.",
+    "Offline utterance generation and pipe chunks are not true streaming synthesis.",
+    "FFmpeg and direct library frontends produced different waveform lengths/onsets for the same texts; comparison is indicative, not strictly identical waveform work.",
+    "English only; installed local voice is not suitable for Russian evaluation.",
+    "Acoustic onset is waveform RMS threshold, not a semantic or audible latency measurement.",
+    "No ASR acoustic/language assets found under system /usr/share/pocketsphinx; WER not measured.",
+    "Local cloud CPU only; no claim about target hardware performance or naturalness."
+  ]
+}

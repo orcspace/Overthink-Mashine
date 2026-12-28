@@ -476,7 +476,7 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
         return {"formats":[
             {"format":"Safetensors","inspection":True,"surgery":True,"runtime_graph":False},
             {"format":"HF sharded Safetensors","inspection":True,"surgery":"export to separate model","runtime_graph":False},
-            {"format":"GGUF","inspection":True,"tensor_values":"unquantized only; quantized metadata only","surgery":False,"runtime_graph":False},
+            {"format":"GGUF","inspection":True,"tensor_values":"unquantized; approximate dequantized Q4_0/Q4_1/Q8_0 samples; other quantized types metadata only","surgery":False,"runtime_graph":False},
             {"format":"ONNX","inspection":importlib.util.find_spec("onnx") is not None,
              "surgery":False,"runtime_graph":False,"serialized_graph":True,
              "limitations":"Optional ONNX dependency; read-only graph, no execution or external weights."},
@@ -679,7 +679,7 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             return action()
 
     @app.get("/api/models/{model_id}/tensor")
-    def get_tensor(model_id: str,name: str = Query(min_length=1,max_length=2048),
+    def get_tensor(model_id: str,name: str = Query(min_length=1,max_length=4096),
                    offset: int=Query(0,ge=0), limit: int=Query(256,ge=1,le=8192)):
         record=registry.lookup(model_id)
         registry.ensure_unchanged(record)

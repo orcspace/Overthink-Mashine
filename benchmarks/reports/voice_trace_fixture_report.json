@@ -1,0 +1,110 @@
+{
+  "groups": [
+    {
+      "condition": "deterministic-fixture",
+      "phase": "warm",
+      "mode": "simulated_replay",
+      "turn_count": 3,
+      "completed": 2,
+      "interrupted": 1,
+      "terminated": 3,
+      "stale_pcm_events": 1,
+      "stale_playback_events": 0,
+      "metrics": {
+        "speech_start_to_first_partial_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 90.0,
+          "p95_ms": 90.0
+        },
+        "endpoint_lag_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 60.0,
+          "p95_ms": 69.0
+        },
+        "speech_end_to_asr_final_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 90.0,
+          "p95_ms": 99.0
+        },
+        "endpoint_to_asr_final_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 30.0,
+          "p95_ms": 30.0
+        },
+        "asr_final_to_commit_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 10.0,
+          "p95_ms": 10.0
+        },
+        "lm_start_to_first_token_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 50.0,
+          "p95_ms": 50.0
+        },
+        "lm_start_to_meaningful_text_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 70.0,
+          "p95_ms": 70.0
+        },
+        "tts_request_to_first_meaningful_pcm_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 40.0,
+          "p95_ms": 40.0
+        },
+        "speech_end_to_first_meaningful_pcm_ready_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 230.0,
+          "p95_ms": 239.0
+        },
+        "speech_end_to_first_meaningful_playback_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 250.0,
+          "p95_ms": 259.0
+        },
+        "speech_end_to_backchannel_playback_ms": {
+          "n": 0,
+          "missing": 3,
+          "p50_ms": null,
+          "p95_ms": null
+        },
+        "meaningful_pcm_ready_to_device_playback_ms": {
+          "n": 3,
+          "missing": 0,
+          "p50_ms": 20.0,
+          "p95_ms": 20.0
+        },
+        "speech_end_to_turn_end_ms": {
+          "n": 2,
+          "missing": 1,
+          "p50_ms": 700.0,
+          "p95_ms": 700.0
+        }
+      },
+      "interruptions": {
+        "detect_to_cancel_ms": {
+          "n": 1,
+          "missing": 0,
+          "p50_ms": 5.0,
+          "p95_ms": 5.0
+        },
+        "detect_to_playback_stopped_ms": {
+          "n": 1,
+          "missing": 0,
+          "p50_ms": 30.0,
+          "p95_ms": 30.0
+        }
+      }
+    }
+  ],
+  "percentile_method": "linear interpolation, sample count shown; p95 unstable with few samples"
+}

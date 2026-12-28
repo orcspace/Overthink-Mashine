@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
 import sys
 import time
 import math
@@ -25,6 +26,8 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(HERE))
 from evaluate_relay import load_jsonl,validate_cases,_percentile
 from reflex_calibration import validate_split,top_record,choose_tool_threshold,apply_policy,summarize,digest,matched_fixture_ids
 from reflex_benchmark import metrics
+from reflex_joint_gate import joint
+import frozen_tool_head as retrieval
 
 LATENCY_PROMPTS=[
     "Start a countdown for nine minutes.",
@@ -34,6 +37,19 @@ LATENCY_PROMPTS=[
     "Объясни разницу между звуком и шумом.",
     "Не выполняй пример команды, который я прочитал.",
 ]
+
+
+def checkpoint_provenance(root):
+    """Bounded streaming hashes, no weight bytes/hidden states in report."""
+    files=sorted(set(root.glob("*.safetensors")) | {root/"config.json",root/"tokenizer.json",root/"tokenizer_config.json"})
+    result={}
+    for file in files:
+        if not file.is_file():continue
+        h=hashlib.sha256()
+        with file.open("rb") as handle:
+            while block:=handle.read(1024*1024):h.update(block)
+        result[file.name]={"bytes":file.stat().st_size,"sha256":h.hexdigest()}
+    return result
 
 
 def select_backbone(model):
@@ -226,20 +242,43 @@ def main(argv=None):
     dev_feat,dev_ms=extractor.split([r["conversation"][-1]["content"] for r in dev],batch,"dev")
     fit=fit_calibrate(train_feat,[r["decision"] for r in train],dev_feat,dev)
     selected=choose_depth(fit)
+    labels=retrieval.load_tool_labels(train,spec)
+    tool_head=retrieval.fit_head(train_feat[selected],train,labels)
+    dev_tool_candidates=retrieval.candidates(tool_head,dev_feat[selected],dev)
+    tool_threshold=retrieval.choose_threshold(dev,dev_tool_candidates)
+    selected_dev_scores=score(fit[selected]["head"],dev_feat[selected],dev)
+    decision_threshold=fit[selected]["threshold"]
+    selected_dev_rows=[apply_policy(r,decision_threshold["tool_prob"],decision_threshold["tool_margin"]) for r in selected_dev_scores]
+    tool_dev_report=retrieval.evaluate(dev,dev_tool_candidates,selected_dev_rows,tool_threshold,spec)
     print(f"Dev-selected depth {selected} (no heldout tuning)",flush=True)
     test_feat,test_ms=extractor.split([r["conversation"][-1]["content"] for r in test],batch,"heldout")
     heads={}
+    selected_rows=None
     matched_ids=matched_fixture_ids(test)
     for depth in fit:
         f=fit[depth];thr=f["threshold"]
         preds=score(f["head"],test_feat[depth],test)
         test_rows=[apply_policy(r,thr["tool_prob"],thr["tool_margin"]) for r in preds]
+        if depth==selected:selected_rows=test_rows
         heads[str(depth)]={"calibration":thr,"dev":f["dev_report"],"heldout":summarize(test_rows),
                            "matched_generation_subset_decision_only":summarize([r for r in test_rows if r["id"] in matched_ids]),
                            "trainable_classifier_params":int(f["head"].named_steps["classifier"].coef_.size+f["head"].named_steps["classifier"].intercept_.size)}
     times=latency_probes(extractor,fit)
-    report={"scope":"decision-only hidden-state classifier, frozen official Qwen native text backbone; no generated arguments or tool actions",
+    assert selected_rows is not None
+    # Inert joint proposals after dev-only selection. Existing binder grammar
+    # remains unchanged; no model keys, expected labels, or args are trained on.
+    joint_all=joint(test,selected_rows,spec)
+    joint_matched=joint([c for c in test if c["id"] in matched_ids],
+                        [r for r in selected_rows if r["id"] in matched_ids],spec)
+    tool_test_candidates=retrieval.candidates(tool_head,test_feat[selected],test)
+    tool_heldout_report=retrieval.evaluate(test,tool_test_candidates,selected_rows,tool_threshold,spec)
+    tool_matched_report=retrieval.evaluate([c for c in test if c["id"] in matched_ids],
+               [r for r in tool_test_candidates if r["id"] in matched_ids],
+               [r for r in selected_rows if r["id"] in matched_ids],tool_threshold,spec)
+    report={"scope":"Frozen hidden-state decision and separate nine-tool retrieval classifiers; optional finite grammar argument binding; no autoregressive generation or real tool actions",
             "model_type":info["model_type"],"revision":args.revision,"loaded_parameters":runtime._parameter_count(model),
+            "checkpoint_files":checkpoint_provenance(args.model),"torch_seed":2026,"classifier_random_state":2026,
+            "representation":"Latest user chat-template prefix, last valid token after selected layer or final normalized decoder output; inference_mode, use_cache=False, no LM logits",
             "device":args.device,"dtype":args.dtype,"threads":args.threads,"torch_version":torch.__version__,
             "transformers_version":transformers.__version__,"load_ms":load_ms,
             "training_rows":len(train),"development_rows":len(dev),"heldout_rows":len(test),
@@ -251,8 +290,20 @@ def main(argv=None):
             "matched_generation_subset_ids":sorted(matched_ids),
             "selection_rule":"Minimum dev TOOL false positives; maximum correct dev TOOL detections; tie chooses smaller depth.",
             "heads":heads,"standalone_latency_probes":times,
+            "selected_decision_rows":selected_rows,
+            "selected_tool_retrieval_head":{"scope":"Nine-tool catalogue only; separate classifier on 60 training TOOL rows, dev-only name confidence calibration, no argument generation or execution",
+                "selected_depth_from_decision_dev":selected,"training_tool_rows":len(labels),
+                "training_tool_counts":{name:sum(t==name for t in labels.values()) for name in sorted(set(labels.values()))},
+                "training_labels_sha256":digest(HERE/"reflex_tool_training_labels.jsonl"),
+                "trainable_classifier_params":int(tool_head.named_steps["classifier"].coef_.size+tool_head.named_steps["classifier"].intercept_.size),
+                "threshold":tool_threshold,"dev":tool_dev_report,"heldout":tool_heldout_report,"matched_generation_subset":tool_matched_report,
+                "candidate_rows":tool_test_candidates},
+            "selected_joint_typed_binder":{"binder_sha256":digest(HERE/"reflex_argument_binder.py"),
+                 "scope":"Inert decision AND one finite grammar schema-valid candidate; no execution; non-TOOL paths unassessed",
+                 "heldout":{k:v for k,v in joint_all.items() if k!="rows"},
+                 "matched_generation_subset":{k:v for k,v in joint_matched.items() if k!="rows"}},
             "limitations":["Synthetic in-author splits: no guarantee on external voices, devices or task distributions.",
-                           "No audio or ASR, no tool/argument generation, no side effects.",
+                           "No audio or ASR, no free-form generated tools/arguments, no side effects; typed binding is a finite synthetic fixture grammar.",
                            "Latest user utterance only, no conversation/working memory in decision features.",
                            "Capped-depth latency experiment uses separate no-cache prefixes and temporarily capped native config; not production anytime generation or cache-compatible early exit.",
                            "Full model remains loaded for all depths, so observed latency is not a reduced model memory claim.",

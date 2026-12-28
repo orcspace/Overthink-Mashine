@@ -262,7 +262,7 @@ def eval_fixed(model,ids,before,repeats):
     return value
 
 
-def tool_subset(model,tokenizer,ids,max_tokens):
+def tool_subset(model,tokenizer,ids,max_tokens,on_progress=None):
     if not ids:
         return None
     # Reuse existing harness. No actions executed; report aggregate scores only.
@@ -275,12 +275,20 @@ def tool_subset(model,tokenizer,ids,max_tokens):
         raise ValueError("Unknown tool fixture ids")
     chosen=[by_id[x] for x in ids]
     spec=json.loads((here/"relay_tools.json").read_text())
-    rows=run_cases(model,tokenizer,chosen,spec,max_new_tokens=max_tokens,device="cpu")
-    report=evaluate(chosen,rows,spec)
-    return {"case_ids":ids,"max_new_tokens":max_tokens,"metrics":report["metrics"],
-            "latency":report["latency"],"outputs":[{"id":r["id"],"decision":r.get("decision"),
+    def cleaned(r):
+        # The fixture is synthetic; no user-provided text or arbitrary raw
+        # generation is persisted, only typed predictions and timings.
+        return {"id":r["id"],"decision":r.get("decision"),
+                "tool":r.get("tool"),"arguments":r.get("arguments"),
                 "input_tokens":r["input_tokens"],"output_tokens":r["output_tokens"],
-                "latency_ms":r["latency_ms"]} for r in rows]}
+                "latency_ms":r["latency_ms"]}
+    rows=run_cases(model,tokenizer,chosen,spec,max_new_tokens=max_tokens,device="cpu",
+                   callback=(lambda r:on_progress(cleaned(r))) if on_progress else None)
+    report=evaluate(chosen,rows,spec)
+    case_metrics={r["id"]:{"schema_valid":r["schema_valid"],"decision_correct":r["decision_correct"],
+        "exact":r["exact"],"args_correct":r["args_correct"]} for r in report["per_case"]}
+    return {"case_ids":ids,"max_new_tokens":max_tokens,"metrics":report["metrics"],
+            "latency":report["latency"],"outputs":[cleaned(r)|case_metrics[r["id"]] for r in rows]}
 
 
 def main():

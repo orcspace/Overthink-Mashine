@@ -1,0 +1,646 @@
+{
+  "scope": "Actual captured layer FFN, BF16-expanded source, NumPy dequantized float32 math only. No kernels or runtime speed claim.",
+  "hidden": 1024,
+  "full_width": 3584,
+  "compact_width": 2688,
+  "rows": {
+    "train": 126,
+    "test": 47
+  },
+  "bf16_exact": {
+    "gate": true,
+    "up": true,
+    "down": true
+  },
+  "compaction": "Fixed 75% width, train-only relative squared isolated output salience; no refit.",
+  "representation": "Signed INT8 [-127,127] row scales FP32; INT4 [-7,7] encoded q+8, two nibbles/byte, group padding stored, FP32 scales. Counts exclude shape/format metadata.",
+  "variants": [
+    {
+      "variant": "full_bf16",
+      "parameters": 11010048,
+      "representation_bytes": 22020096,
+      "payload_bytes": 22020096,
+      "scale_bytes": 0,
+      "bits_per_stored_parameter": 16.0,
+      "relative_to_full_bf16_bytes": 1.0,
+      "vs_full_bf16_reference": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.0,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.0,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.0,
+          "rmse": 0.0,
+          "max_abs": 0.0,
+          "bf16_source_payload_bytes": 7340032
+        },
+        "up": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.0,
+          "rmse": 0.0,
+          "max_abs": 0.0,
+          "bf16_source_payload_bytes": 7340032
+        },
+        "down": {
+          "shape": [
+            1024,
+            3584
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.0,
+          "rmse": 0.0,
+          "max_abs": 0.0,
+          "bf16_source_payload_bytes": 7340032
+        }
+      }
+    },
+    {
+      "variant": "full_int8_row",
+      "parameters": 11010048,
+      "representation_bytes": 11042816,
+      "payload_bytes": 11010048,
+      "scale_bytes": 32768,
+      "bits_per_stored_parameter": 8.023809523809524,
+      "relative_to_full_bf16_bytes": 0.5014880952380952,
+      "vs_full_bf16_reference": {
+        "mean": 0.01578810116716434,
+        "median": 0.0163253048455405,
+        "p95": 0.017925331637056546,
+        "max": 0.018525808872271923,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.014444860035182649,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.01578810116716434,
+        "median": 0.0163253048455405,
+        "p95": 0.017925331637056546,
+        "max": 0.018525808872271923,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.014444860035182649,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.008569431549948292,
+          "rmse": 9.397312980941993e-05,
+          "max_abs": 0.0006689801812171936,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 3670016,
+          "scale_bytes": 14336,
+          "representation_bytes": 3684352,
+          "group_size": 1024,
+          "scale_dtype": "float32",
+          "bits": 8
+        },
+        "up": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.00863650985510847,
+          "rmse": 7.279450772501535e-05,
+          "max_abs": 0.0004253237275406718,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 3670016,
+          "scale_bytes": 14336,
+          "representation_bytes": 3684352,
+          "group_size": 1024,
+          "scale_dtype": "float32",
+          "bits": 8
+        },
+        "down": {
+          "shape": [
+            1024,
+            3584
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.010726807959327905,
+          "rmse": 8.680436636705694e-05,
+          "max_abs": 0.00063323974609375,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 3670016,
+          "scale_bytes": 4096,
+          "representation_bytes": 3674112,
+          "group_size": 3584,
+          "scale_dtype": "float32",
+          "bits": 8
+        }
+      }
+    },
+    {
+      "variant": "full_int4_g32",
+      "parameters": 11010048,
+      "representation_bytes": 6881280,
+      "payload_bytes": 5505024,
+      "scale_bytes": 1376256,
+      "bits_per_stored_parameter": 5.0,
+      "relative_to_full_bf16_bytes": 0.3125,
+      "vs_full_bf16_reference": {
+        "mean": 0.16577465114568757,
+        "median": 0.1708413613726144,
+        "p95": 0.18466520311980242,
+        "max": 0.1956260287921749,
+        "under_0_1": 0.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.15289639632581603,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.16577465114568757,
+        "median": 0.1708413613726144,
+        "p95": 0.18466520311980242,
+        "max": 0.1956260287921749,
+        "under_0_1": 0.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.15289639632581603,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.09964359761316996,
+          "rmse": 0.0010927003359092024,
+          "max_abs": 0.0119280144572258,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 1835008,
+          "scale_bytes": 458752,
+          "representation_bytes": 2293760,
+          "group_size": 32,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "up": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.10008501588552594,
+          "rmse": 0.0008435860763508836,
+          "max_abs": 0.00762939453125,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 1835008,
+          "scale_bytes": 458752,
+          "representation_bytes": 2293760,
+          "group_size": 32,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "down": {
+          "shape": [
+            1024,
+            3584
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.10124883315389978,
+          "rmse": 0.0008193342176583295,
+          "max_abs": 0.011090956628322601,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 1835008,
+          "scale_bytes": 458752,
+          "representation_bytes": 2293760,
+          "group_size": 32,
+          "scale_dtype": "float32",
+          "bits": 4
+        }
+      }
+    },
+    {
+      "variant": "full_int4_g64",
+      "parameters": 11010048,
+      "representation_bytes": 6193152,
+      "payload_bytes": 5505024,
+      "scale_bytes": 688128,
+      "bits_per_stored_parameter": 4.5,
+      "relative_to_full_bf16_bytes": 0.28125,
+      "vs_full_bf16_reference": {
+        "mean": 0.18752058388993448,
+        "median": 0.19501803772591758,
+        "p95": 0.20831950676196964,
+        "max": 0.21851379784658154,
+        "under_0_1": 0.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.172740214238325,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.18752058388993448,
+        "median": 0.19501803772591758,
+        "p95": 0.20831950676196964,
+        "max": 0.21851379784658154,
+        "under_0_1": 0.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.172740214238325,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.11118137838157245,
+          "rmse": 0.0012192246407640803,
+          "max_abs": 0.0120064876973629,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 1835008,
+          "scale_bytes": 229376,
+          "representation_bytes": 2064384,
+          "group_size": 64,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "up": {
+          "shape": [
+            3584,
+            1024
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.11187604684158745,
+          "rmse": 0.0009429690804136043,
+          "max_abs": 0.00762939453125,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 1835008,
+          "scale_bytes": 229376,
+          "representation_bytes": 2064384,
+          "group_size": 64,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "down": {
+          "shape": [
+            1024,
+            3584
+          ],
+          "parameters": 3670016,
+          "relative_frobenius": 0.11381780033850437,
+          "rmse": 0.0009210458579231351,
+          "max_abs": 0.0114397332072258,
+          "bf16_source_payload_bytes": 7340032,
+          "payload_bytes": 1835008,
+          "scale_bytes": 229376,
+          "representation_bytes": 2064384,
+          "group_size": 64,
+          "scale_dtype": "float32",
+          "bits": 4
+        }
+      }
+    },
+    {
+      "variant": "compact75_bf16",
+      "parameters": 8257536,
+      "representation_bytes": 16515072,
+      "payload_bytes": 16515072,
+      "scale_bytes": 0,
+      "bits_per_stored_parameter": 16.0,
+      "relative_to_full_bf16_bytes": 0.75,
+      "vs_full_bf16_reference": {
+        "mean": 0.268418113823574,
+        "median": 0.2672058905738347,
+        "p95": 0.3605844254981484,
+        "max": 0.42623989237798054,
+        "under_0_1": 0.0,
+        "under_0_25": 0.3829787234042553,
+        "relative_frobenius": 0.25214003323507594,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.0,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.0,
+          "rmse": 0.0,
+          "max_abs": 0.0,
+          "bf16_source_payload_bytes": 5505024
+        },
+        "up": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.0,
+          "rmse": 0.0,
+          "max_abs": 0.0,
+          "bf16_source_payload_bytes": 5505024
+        },
+        "down": {
+          "shape": [
+            1024,
+            2688
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.0,
+          "rmse": 0.0,
+          "max_abs": 0.0,
+          "bf16_source_payload_bytes": 5505024
+        }
+      }
+    },
+    {
+      "variant": "compact75_int8_row",
+      "parameters": 8257536,
+      "representation_bytes": 8283136,
+      "payload_bytes": 8257536,
+      "scale_bytes": 25600,
+      "bits_per_stored_parameter": 8.024801587301587,
+      "relative_to_full_bf16_bytes": 0.3761625744047619,
+      "vs_full_bf16_reference": {
+        "mean": 0.26885923322336897,
+        "median": 0.2675795995375604,
+        "p95": 0.3607496879023596,
+        "max": 0.42773391364245855,
+        "under_0_1": 0.0,
+        "under_0_25": 0.3617021276595745,
+        "relative_frobenius": 0.25249110318596824,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.015360578177520514,
+        "median": 0.015968301710384915,
+        "p95": 0.01752737833659571,
+        "max": 0.018017436631720146,
+        "under_0_1": 1.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.014025237556384457,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.00859592505277396,
+          "rmse": 9.621225995137384e-05,
+          "max_abs": 0.0006689801812171936,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 2752512,
+          "scale_bytes": 10752,
+          "representation_bytes": 2763264,
+          "group_size": 1024,
+          "scale_dtype": "float32",
+          "bits": 8
+        },
+        "up": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.008665210547697182,
+          "rmse": 7.375202922245517e-05,
+          "max_abs": 0.0004253237275406718,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 2752512,
+          "scale_bytes": 10752,
+          "representation_bytes": 2763264,
+          "group_size": 1024,
+          "scale_dtype": "float32",
+          "bits": 8
+        },
+        "down": {
+          "shape": [
+            1024,
+            2688
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.010526852744324577,
+          "rmse": 8.620680228746562e-05,
+          "max_abs": 0.00063323974609375,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 2752512,
+          "scale_bytes": 4096,
+          "representation_bytes": 2756608,
+          "group_size": 2688,
+          "scale_dtype": "float32",
+          "bits": 8
+        }
+      }
+    },
+    {
+      "variant": "compact75_int4_g32",
+      "parameters": 8257536,
+      "representation_bytes": 5160960,
+      "payload_bytes": 4128768,
+      "scale_bytes": 1032192,
+      "bits_per_stored_parameter": 5.0,
+      "relative_to_full_bf16_bytes": 0.234375,
+      "vs_full_bf16_reference": {
+        "mean": 0.3114377527187818,
+        "median": 0.3095874314075197,
+        "p95": 0.39330478169989885,
+        "max": 0.4617695093397033,
+        "under_0_1": 0.0,
+        "under_0_25": 0.10638297872340426,
+        "relative_frobenius": 0.2903591317773032,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.162806142701335,
+        "median": 0.16668302789291708,
+        "p95": 0.18963809060344008,
+        "max": 0.19684271394254588,
+        "under_0_1": 0.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.14940155708514033,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.09952731333684367,
+          "rmse": 0.0011139868814860053,
+          "max_abs": 0.0119280144572258,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 1376256,
+          "scale_bytes": 344064,
+          "representation_bytes": 1720320,
+          "group_size": 32,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "up": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.10009784548371349,
+          "rmse": 0.0008519607440098289,
+          "max_abs": 0.00762939453125,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 1376256,
+          "scale_bytes": 344064,
+          "representation_bytes": 1720320,
+          "group_size": 32,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "down": {
+          "shape": [
+            1024,
+            2688
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.10156524603256958,
+          "rmse": 0.0008317410052806587,
+          "max_abs": 0.01117815263569355,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 1376256,
+          "scale_bytes": 344064,
+          "representation_bytes": 1720320,
+          "group_size": 32,
+          "scale_dtype": "float32",
+          "bits": 4
+        }
+      }
+    },
+    {
+      "variant": "compact75_int4_g64",
+      "parameters": 8257536,
+      "representation_bytes": 4644864,
+      "payload_bytes": 4128768,
+      "scale_bytes": 516096,
+      "bits_per_stored_parameter": 4.5,
+      "relative_to_full_bf16_bytes": 0.2109375,
+      "vs_full_bf16_reference": {
+        "mean": 0.32119187767280766,
+        "median": 0.3227985637289995,
+        "p95": 0.40125731350589044,
+        "max": 0.46946850907863796,
+        "under_0_1": 0.0,
+        "under_0_25": 0.0851063829787234,
+        "relative_frobenius": 0.29867459109806266,
+        "samples": 47
+      },
+      "vs_same_structure_bf16_reference": {
+        "mean": 0.18461939507170924,
+        "median": 0.19141284671079745,
+        "p95": 0.20705557654985152,
+        "max": 0.21249613505161824,
+        "under_0_1": 0.0,
+        "under_0_25": 1.0,
+        "relative_frobenius": 0.16865075724101464,
+        "samples": 47
+      },
+      "tensors": {
+        "gate": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.1111015893564039,
+          "rmse": 0.001243535155383828,
+          "max_abs": 0.0120064876973629,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 1376256,
+          "scale_bytes": 172032,
+          "representation_bytes": 1548288,
+          "group_size": 64,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "up": {
+          "shape": [
+            2688,
+            1024
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.1119345806294297,
+          "rmse": 0.0009527065056461509,
+          "max_abs": 0.00762939453125,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 1376256,
+          "scale_bytes": 172032,
+          "representation_bytes": 1548288,
+          "group_size": 64,
+          "scale_dtype": "float32",
+          "bits": 4
+        },
+        "down": {
+          "shape": [
+            1024,
+            2688
+          ],
+          "parameters": 2752512,
+          "relative_frobenius": 0.11428276587251358,
+          "rmse": 0.0009358876809355304,
+          "max_abs": 0.0114397332072258,
+          "bf16_source_payload_bytes": 5505024,
+          "payload_bytes": 1376256,
+          "scale_bytes": 172032,
+          "representation_bytes": 1548288,
+          "group_size": 64,
+          "scale_dtype": "float32",
+          "bits": 4
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "One captured FFN not full model; no task accuracy or generation speed measured.",
+    "No activation quantization, KV-cache quantization, mixed precision kernels or GGUF export.",
+    "Weights dequantized for computation; representation bytes not peak RAM or runtime footprint.",
+    "No raw weights, activations, selected indices, or per-prompt data reported."
+  ],
+  "capture_sha256": "2fd97a7b7380eab9c4a9fbc78ea59d157e42e0c4027e00f4709bb9b7f3c3c143"
+}

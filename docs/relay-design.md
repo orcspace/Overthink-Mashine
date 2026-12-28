@@ -268,3 +268,36 @@ A tiny learned attention-residual graph-transition task was trained on 6,000 dis
 **Revised refinement policy:** baseline zero extra steps; train and compare one/two small untied residual adapters against the shared recurrent candidate, at equal training budget and matched execution. Keep loop as experimental, not production default. See `experiments/recurrent_adapter_report.json` and `docs/recurrent-adapter-study.md`.
 
 ![Switchback research architecture, Full verified and Fast requiring distillation](switchback.svg)
+
+### Real frozen-backbone Reflex6 head — the strongest decision-path evidence
+
+On the pinned native Qwen, compare learned decision heads after layers 6/12/24 (fresh prefix, no cache reuse). Fit only 230 independently authored examples; calibration of thresholds and selection of depth on 60 separate dev samples; evaluate once on 98 held-out bilingual cases. Depth 6 selected on dev (probability .95, margin .80). The head has just **6,150 trainable logistic weights**, while the original Qwen backbone remains frozen.
+
+| Decision-only method | Heldout accuracy | TOOL precision | TOOL recall | Non-tool false positives |
+|---|---:|---:|---:|---:|
+| Lexical dev-calibrated | 70.41% | 88.89% | 44.44% | 2/62 |
+| Real Qwen Reflex6 | **85.71%** | **96.43%** | **75.00%** | 1/62 |
+
+Reflex6 abstained on 11.22%, RU decision 89.80% and zero false positives among 31 non-tool RU cases; EN 81.63%, one false positive among 31 (negated/hypothetical). On the fixed representative matched18 subset, decision-only accuracy 83.33% (15/18), precision 4/4, recall 4/6, false positives 0/12. This must not be conflated with the baseline full generation exact-action benchmark because the head does not generate tool arguments.
+
+Actual standalone capped-depth fresh prefix (CPU FP32) median/p95: depth6 **117.36/135.60 ms**, depth12 228.87/296.02 ms, depth24 540.64/640.74 ms. Capped features matched the full-pass hooked features exactly on the tested rows (relative L2=0), batch parity passed. Full model weights remain resident; these are classifier feature path timings, not speech latency or proven cache-compatible token-level early exit. Depth12/24 calibrated gates selected no tools on test; zero recall is not safety. The 1 false positive in the full heldout means **the Reflex6 decision head must never autonomously authorize an external action**. See `benchmarks/reports/frozen_qwen_reflex.json`.
+
+**Architecture revision:** Switchboard is now specifically a six-layer isolated stable-prefix Reflex6 head, not merely a conceptual head after the full backbone. Use advisory intent only; when uncertain, run full language path and typed broker. For a full route, re-prefill/replay a coherent committed cache. Do not pretend the six-layer early exit produces a complete native 24-layer cache. Train tool/slot binding separately and verify policy outside the model.
+
+### Quantization diagnostic: preserve width before removing channels
+
+On the same actual Qwen layer-11 capture (126 train/47 disjoint held-out rows), tested independent numerical reference reconstructions of original BF16-expanded weights. Packed representation bytes include FP32 scales. They do not implement hardware inference kernels or claim a deployable quantized checkpoint.
+
+| One FFN representation | Bytes vs full BF16 | Held-out output residual mean / p95 |
+|---|---:|---:|
+| Full BF16 | 22,020,096 / 100% | reference |
+| Full per-row INT8 | 11,042,816 / 50.15% | **1.58% / 1.79%** |
+| Full grouped INT4 g32 | 6,881,280 / 31.25% | 16.58% / 18.47% |
+| Full grouped INT4 g64 | 6,193,152 / 28.13% | 18.75% / 20.83% |
+| Compact 2688 BF16 | 16,515,072 / 75% | 26.84% / 36.06% |
+| Compact INT8 | 8,283,136 / 37.62% | 26.89% / 36.07% |
+
+The critical result is that retaining full FFN width and using INT8 numerically preserved this one layer far better while using fewer representation bytes than untrained structural pruning. Thus **optimized unpruned low-precision Qwen + Reflex6 is a compulsory shipping baseline**, not merely a control. Actual quantized execution, full-model task fidelity and target GPU speed must still be measured independently. Sources motivating hardware-specific quantization: [SmoothQuant](https://arxiv.org/abs/2211.10438), [AWQ](https://arxiv.org/abs/2306.00978), [GPTQ](https://arxiv.org/abs/2210.17323). The reference code here is simple symmetric quantization, **not** a reimplementation of their complete calibrated methods. See `experiments/real_quantization_report.json`.
+
+### Voice component timing (not end-to-end voice)
+On the cloud CPU, a fresh offline FFmpeg/Flite English process produced first PCM at p50 138.34ms/p95 214.47ms; a resident local Flite whole-waveform path measured p50 29.00ms/p95 49.35ms. Outputs differ in duration; the comparison is indicative and not real streaming/device presentation, Russian speech, GigaAM ASR or an end-to-end interaction. This motivates keeping TTS resident and making audible first meaningful PCM an explicit metric. See `docs/voice-benchmark.md` and `benchmarks/reports/voice_flite_component.json`.

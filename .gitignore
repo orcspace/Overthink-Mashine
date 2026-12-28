@@ -27,3 +27,10 @@ frontend/dist/
 build/
 dist/
 .DS_Store
+models/
+checkpoints/
+exports/
+weights/
+hf_cache/
+.cache/
+*.safetensors.manifest.json

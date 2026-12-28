@@ -46,6 +46,9 @@ NP_DTYPES = {
 
 # GGML block sizes and bytes from the public GGUF layout for common types.
 # Unknown block encodings are preserved as names only, never numerically read.
+# Supported bounded numeric previews use official GGML block layout and math.
+# https://github.com/ggml-org/ggml/blob/master/src/ggml-common.h
+# https://github.com/ggml-org/ggml/blob/master/src/ggml-quants.c
 GGUF_TYPES = {
     0: ("F32", 1, 4), 1: ("F16", 1, 2),
     2: ("Q4_0", 32, 18), 3: ("Q4_1", 32, 20),
@@ -57,6 +60,9 @@ GGUF_TYPES = {
     25: ("I16", 1, 2), 26: ("I32", 1, 4), 27: ("I64", 1, 8),
     28: ("F64", 1, 8), 30: ("BF16", 1, 2),
 }
+
+
+GGUF_DEQUANT_SAMPLE = {"Q4_0": 18, "Q4_1": 20, "Q8_0": 34}
 
 
 class ModelFormatError(ValueError):
@@ -282,6 +288,8 @@ def _gguf(path: Path):
         if type_info is None:
             dtype, nbytes, exact = f"GGML_{ggtype}", next_offset - start, False
             readable = False
+            quantized = True
+            block = block_bytes = None
         else:
             dtype, block, block_bytes = type_info
             if params % block or (block > 1 and (not shape or shape[-1] % block)):
@@ -289,10 +297,16 @@ def _gguf(path: Path):
             nbytes, exact = (params // block) * block_bytes, True
             if nbytes > next_offset - start:
                 raise ModelFormatError(f"GGUF tensor overlaps or is truncated: {name}")
-            readable = block == 1 and (dtype in NP_DTYPES or dtype == "BF16")
+            quantized = block > 1
+            readable = ((block == 1 and (dtype in NP_DTYPES or dtype == "BF16"))
+                        or dtype in GGUF_DEQUANT_SAMPLE)
+        dequantized = dtype in GGUF_DEQUANT_SAMPLE
         records.append(_record(name, dtype, shape, params, nbytes, path, start,
                                readable=readable, exact_bytes=exact,
-                               quantized=not readable, ggml_type=ggtype))
+                               quantized=quantized, ggml_type=ggtype,
+                               block_elements=block, block_bytes=block_bytes,
+                               approximate=dequantized,
+                               numeric_view="dequantized_sample" if dequantized else ("stored_values" if readable else "metadata_only")))
     return records, metadata
 
 
@@ -489,8 +503,51 @@ def _decode(raw, dtype):
     return np.frombuffer(raw, dtype=np.dtype(NP_DTYPES[dtype])).copy()
 
 
+def _gguf_dequant_sample(t, offset: int, count: int):
+    """Decode only the quantization blocks intersecting one bounded flat sample.
+
+    GGML Q4 layouts: lower nibbles encode positions 0..15, upper nibbles
+    positions 16..31. Q8_0 stores signed int8 in order. The two-byte scale
+    (plus Q4_1 minimum) is little-endian IEEE FP16. Float32 reconstructed
+    values approximate the original tensor, not its pre-quantization bits.
+    """
+    dtype = t["dtype"]
+    blockbytes = GGUF_DEQUANT_SAMPLE.get(dtype)
+    if (blockbytes is None or count < 0 or count > MAX_VIEW or offset < 0
+            or offset + count > t["params"] or t.get("block_elements") != 32
+            or t.get("block_bytes") != blockbytes or not t["shape"]
+            or t["shape"][-1] % 32):
+        raise ModelFormatError("Invalid or unsupported quantized numerical sample")
+    if not count:
+        return np.empty(0,dtype=np.float32),0,0
+    first = offset // 32
+    last = (offset + count + 31) // 32
+    nblocks = last - first
+    nbytes = nblocks * blockbytes
+    if last * blockbytes > t["nbytes"]:
+        raise ModelFormatError("Quantized sample exceeds tensor storage range")
+    raw = _read_exact(t,t["data_offset"] + first * blockbytes,nbytes)
+    blocks = np.frombuffer(raw,dtype=np.uint8).reshape(nblocks,blockbytes)
+    d = blocks[:,:2].copy().view("<f2").astype(np.float32)
+    with np.errstate(invalid="ignore", over="ignore"):
+        if dtype == "Q8_0":
+            values = blocks[:,2:].view(np.int8).astype(np.float32) * d
+        else:
+            packed = blocks[:,4:] if dtype == "Q4_1" else blocks[:,2:]
+            values = np.concatenate((packed & 15,packed >> 4),axis=1).astype(np.float32)
+            if dtype == "Q4_0":
+                values = (values - 8) * d
+            else:
+                minimum = blocks[:,2:4].copy().view("<f2").astype(np.float32)
+                values = values * d + minimum
+    begin = offset - first * 32
+    return values.reshape(-1)[begin:begin+count].copy(),nblocks,nbytes
+
+
 def read_tensor(path: str | Path, name: str) -> np.ndarray:
     model, t = _tensor(path, name)
+    if model["format"] == "gguf" and t["quantized"]:
+        raise ModelFormatError("GGUF quantized tensors support bounded tensor_view only, not full materialization")
     if not t["readable"]:
         raise ModelFormatError(f"Quantized or unsupported tensor dtype: {t['dtype']}")
     # BF16 expands to float32 in memory.
@@ -540,7 +597,11 @@ def tensor_view(path: str | Path, name: str, offset: int = 0, limit: int = 256) 
     if offset > t["params"]:
         raise ModelFormatError("Tensor view offset beyond tensor")
     count = min(limit, t["params"] - offset)
-    if model["format"] == "onnx":
+    dequantized = model["format"] == "gguf" and t["dtype"] in GGUF_DEQUANT_SAMPLE
+    blocks_read = compressed_bytes_read = None
+    if dequantized:
+        a,blocks_read,compressed_bytes_read = _gguf_dequant_sample(t,offset,count)
+    elif model["format"] == "onnx":
         from .onnx_adapter import sample
         a = sample(Path(t["source"]),name,offset,count)
     else:
@@ -592,6 +653,11 @@ def tensor_view(path: str | Path, name: str, offset: int = 0, limit: int = 256) 
               "limit": limit, "count": count, "values": values, "stats": stats,
               "histogram": histogram, "heatmap": {"rows": rows, "cols": cols, "values": matrix},
               "sampled": count != t["params"], "total": t["params"]}
+    if dequantized:
+        result.update(approximate=True,numeric_view="dequantized_sample",storage_dtype=t["dtype"],value_dtype="F32",
+                      blocks_read=blocks_read,compressed_bytes_read=compressed_bytes_read,
+                      value_semantics="Float32 reconstruction of stored quantized blocks; original unquantized weights are not recoverable.")
+        stats["precision"] = "Decoded quantized values are approximations of pre-quantization weights; physical storage bytes are separate metadata."
     if t["dtype"] in ("I64", "U64"):
         result["exact_values"] = [str(v) for v in a.tolist()]
         stats["precision"] = "Float64 summaries may round 64-bit integer values; exact_values are decimal strings."

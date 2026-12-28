@@ -2756,3 +2756,24 @@ button.layer-tile {cursor:pointer;}
 .onnx-edges>div small{color:#a6b4af}
 .onnx-edges .text-button{white-space:normal;text-align:left;overflow-wrap:anywhere}
 .runtime-mode{margin-bottom:13px;max-width:max-content;flex-wrap:wrap}
+
+/* Keep controls and tensor identifiers within narrow workbench columns. */
+.tensor-heading,.tensor-inspector .panel-body,.sampling,.sample-status,.layer-controls,.onnx-edges>div,.title-actions {min-width:0;max-width:100%}
+.tensor-heading h2,.tensor-heading p,.tensor-inspector .stats-grid strong,.graph-plan-card strong,.delta-table .panel-body strong {overflow-wrap:anywhere;word-break:break-word}
+.sampling{flex-wrap:wrap}
+.sampling .field{min-width:0}
+.delta-table .panel-body{overflow-wrap:anywhere}
+@media(max-width:390px){
+  .main-content{padding-inline:8px}
+  .panel-head,.panel-body{padding-inline:10px}
+  .sampling{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto auto;gap:5px}
+  .sampling .field{width:100%;min-width:0}
+  .sampling .field input,.sampling .field select{width:100%;min-width:0;padding-inline:5px}
+  .sampling .button{padding-inline:8px}
+  .sampling .sample-step{width:28px}
+  .sample-status{flex-wrap:wrap;gap:4px}
+  .runtime-mode{width:100%;max-width:100%}
+  .layer-tile{grid-template-columns:24px minmax(0,1fr) auto}
+  .section-title h1{overflow-wrap:anywhere}
+  .modal .segmented{flex-wrap:wrap}
+}

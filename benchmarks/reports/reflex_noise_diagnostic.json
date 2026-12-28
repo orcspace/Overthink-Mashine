@@ -9,7 +9,7 @@
     "relay_live_cases.jsonl": "f515fed4e72bddbdd2ec5b6c3b01d6f9bc0ba20dc76ef1c332af6d37b960918f"
   },
   "limitations": [
-    "No real microphone, audio, ASR, generated arguments or actions.",
+    "No real microphone, audio, ASR, generated arguments or actions; existing binder is finite grammar, not a generative model.",
     "Perturbations inherit intended meaning; char omission can create ambiguities. Accuracy measures intended-label retention, and abstention is desirable when uncertain.",
     "Paired results cannot be counted as 392 independently authored cases; not used for training, calibration or architecture threshold selection."
   ],
@@ -183,6 +183,18 @@
           "correct_tool_decisions": 1
         }
       },
+      "joint_unchanged_four_grammar_gate": {
+        "cases": 98,
+        "gold_tool_cases": 36,
+        "classifier_tool_decisions": 18,
+        "proposals": 3,
+        "exact_proposals": 3,
+        "wrong_proposals": 0,
+        "gold_tool_coverage_pct": 8.333333333333334,
+        "all_case_exact_proposal_pct": 3.061224489795918,
+        "exact_precision_pct": 100.0,
+        "fallback_cases": 95
+      },
       "changed_input_count": 0,
       "changed_decisions_from_clean": 0,
       "new_false_positive_ids": [],
@@ -340,6 +352,18 @@
           "correct_tool_decisions": 1
         }
       },
+      "joint_unchanged_four_grammar_gate": {
+        "cases": 98,
+        "gold_tool_cases": 36,
+        "classifier_tool_decisions": 13,
+        "proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "gold_tool_coverage_pct": 0.0,
+        "all_case_exact_proposal_pct": 0.0,
+        "exact_precision_pct": null,
+        "fallback_cases": 98
+      },
       "changed_input_count": 98,
       "changed_decisions_from_clean": 8,
       "new_false_positive_ids": [],
@@ -496,6 +520,18 @@
           "correct_tool_decisions": 1
         }
       },
+      "joint_unchanged_four_grammar_gate": {
+        "cases": 98,
+        "gold_tool_cases": 36,
+        "classifier_tool_decisions": 15,
+        "proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "gold_tool_coverage_pct": 0.0,
+        "all_case_exact_proposal_pct": 0.0,
+        "exact_precision_pct": null,
+        "fallback_cases": 98
+      },
       "changed_input_count": 98,
       "changed_decisions_from_clean": 4,
       "new_false_positive_ids": [],
@@ -651,6 +687,18 @@
           "predicted_tool": 2,
           "correct_tool_decisions": 2
         }
+      },
+      "joint_unchanged_four_grammar_gate": {
+        "cases": 98,
+        "gold_tool_cases": 36,
+        "classifier_tool_decisions": 17,
+        "proposals": 0,
+        "exact_proposals": 0,
+        "wrong_proposals": 0,
+        "gold_tool_coverage_pct": 0.0,
+        "all_case_exact_proposal_pct": 0.0,
+        "exact_precision_pct": null,
+        "fallback_cases": 98
       },
       "changed_input_count": 93,
       "changed_decisions_from_clean": 7,

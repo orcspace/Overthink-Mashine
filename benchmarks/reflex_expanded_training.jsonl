@@ -1,0 +1,860 @@
+{"id":"exp-en-0001","language":"en","text":"Could you launch the calculator now?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0002","language":"en","text":"Bring up a text editor on this machine, thanks.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0003","language":"en","text":"Actually I need the web browser, not the previous window.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0004","language":"en","text":"Please switch to the local file manager.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0005","language":"en","text":"Start the music player as my next application.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0006","language":"en","text":"Leave the current program alone and show my calendar.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0007","language":"en","text":"Could you launch system settings now?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0008","language":"en","text":"Bring up the browser on this machine, thanks.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0009","language":"en","text":"Actually I need the notepad app, not the previous window.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0010","language":"en","text":"Please switch to the calendar application.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0011","language":"en","text":"Start the settings panel as my next application.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0012","language":"en","text":"Leave the current program alone and show the explorer.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-en-0013","language":"en","text":"Set the output level to 18 percent.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0014","language":"en","text":"Adjust system volume so it reads 42%.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0015","language":"en","text":"Correction: make the volume seventy percent exactly.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0016","language":"en","text":"Please bring speaker volume to 9 percent.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0017","language":"en","text":"Use 81% for the audio level, not the earlier value.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0018","language":"en","text":"I want the system sound at 35 per cent now.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0019","language":"en","text":"Set the output level to twenty-five percent.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0020","language":"en","text":"Adjust system volume so it reads 55%.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0021","language":"en","text":"Correction: make the volume forty percent exactly.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0022","language":"en","text":"Please bring speaker volume to 97 percent.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0023","language":"en","text":"Use 12% for the audio level, not the earlier value.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0024","language":"en","text":"I want the system sound at sixty-three percent now.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-en-0025","language":"en","text":"Start a countdown lasting six minutes.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0026","language":"en","text":"Give me a timer for 75 seconds starting now.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0027","language":"en","text":"Correction: I meant a one hour countdown.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0028","language":"en","text":"Set up one timer for three minutes and ten seconds please.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0029","language":"en","text":"Begin timing eight seconds from this moment.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0030","language":"en","text":"Use the timer duration twenty-five minutes instead.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0031","language":"en","text":"Start a countdown lasting two hours.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0032","language":"en","text":"Give me a timer for ninety seconds starting now.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0033","language":"en","text":"Correction: I meant a 14 minutes countdown.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0034","language":"en","text":"Set up one timer for four minutes please.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0035","language":"en","text":"Begin timing 11 seconds from this moment.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0036","language":"en","text":"Use the timer duration half an hour instead.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-en-0037","language":"en","text":"Play the track titled \"Morning Glass\".","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0038","language":"en","text":"Put on the recording called \"Amber Trail\".","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0039","language":"en","text":"Start playback of \"The Small Lantern\" now.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0040","language":"en","text":"I meant \"Winter Window\" — play that instead.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0041","language":"en","text":"Could you find and play \"Harbor Notes\"?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0042","language":"en","text":"Cue the audio named \"Lunar Steps\".","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0043","language":"en","text":"Play the track titled \"Velvet Orchard\".","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0044","language":"en","text":"Put on the recording called \"Quiet Harbor\".","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0045","language":"en","text":"Start playback of \"Blue Paper\" now.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0046","language":"en","text":"I meant \"Mountain Echo\" — play that instead.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0047","language":"en","text":"Could you find and play \"First Snowfall\"?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0048","language":"en","text":"Cue the audio named \"Neon Compass\".","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-en-0049","language":"en","text":"Tell me the current weather in Oslo.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0050","language":"en","text":"Fetch today’s weather conditions for Nairobi.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0051","language":"en","text":"What is the weather right now in Lisbon?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0052","language":"en","text":"Look up the present weather in Seoul.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0053","language":"en","text":"I meant the city Accra, get its weather.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0054","language":"en","text":"Show today’s forecast for Riga.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0055","language":"en","text":"Tell me the current weather in Tallinn.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0056","language":"en","text":"Fetch today’s weather conditions for Montreal.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0057","language":"en","text":"What is the weather right now in Lima?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0058","language":"en","text":"Look up the present weather in Vienna.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0059","language":"en","text":"I meant the city Cairo, get its weather.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0060","language":"en","text":"Show today’s forecast for Dublin.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-en-0061","language":"en","text":"Create a local note containing exactly: pack the adapter.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0062","language":"en","text":"Save this as a note: return the borrowed pen.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0063","language":"en","text":"Write down the following reminder: bring a notebook on Friday.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0064","language":"en","text":"Actually make the note say check the garden gate.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0065","language":"en","text":"Please record this text in a note: practice two exercises.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0066","language":"en","text":"Keep a note with these words: water the kitchen plant.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0067","language":"en","text":"Create a local note containing exactly: save the meeting room number.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0068","language":"en","text":"Save this as a note: buy oranges.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0069","language":"en","text":"Write down the following reminder: charge the spare battery.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0070","language":"en","text":"Actually make the note say send the draft later.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0071","language":"en","text":"Please record this text in a note: pick up the blue folder.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0072","language":"en","text":"Keep a note with these words: read chapter seven.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-en-0073","language":"en","text":"Search the local project docs for request retries.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0074","language":"en","text":"Find mentions of audio buffering in our documentation.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0075","language":"en","text":"Look through the project documents for configuration defaults.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0076","language":"en","text":"Query the indexed docs about database fixtures.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0077","language":"en","text":"Could you search our local manual for cancellation signals?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0078","language":"en","text":"Check the repository docs for the phrase image dimensions.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0079","language":"en","text":"Search the local project docs for session expiry.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0080","language":"en","text":"Find mentions of cache invalidation in our documentation.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0081","language":"en","text":"Look through the project documents for tool schemas.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0082","language":"en","text":"Query the indexed docs about font packaging.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0083","language":"en","text":"Could you search our local manual for test coverage?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0084","language":"en","text":"Check the repository docs for the phrase window geometry.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-en-0085","language":"en","text":"Reveal src/worker.py in the file manager only.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0086","language":"en","text":"Show where docs/design.md is located, without opening it.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0087","language":"en","text":"Locate assets/logo.svg in Explorer.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0088","language":"en","text":"Highlight the local file config/local.json in its folder.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0089","language":"en","text":"I need to see tests/test_cache.py in the directory view.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0090","language":"en","text":"Find the path README.md and show the file location.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0091","language":"en","text":"Reveal scripts/build.sh in the file manager only.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0092","language":"en","text":"Show where data/example.jsonl is located, without opening it.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0093","language":"en","text":"Locate ui/main.ts in Explorer.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0094","language":"en","text":"Highlight the local file models/config.json in its folder.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0095","language":"en","text":"I need to see notes/plan.txt in the directory view.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0096","language":"en","text":"Find the path lib/parser.py and show the file location.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-en-0097","language":"en","text":"Please mute my microphone.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0098","language":"en","text":"Could you unmute my microphone now?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0099","language":"en","text":"Set the sound control so that you mute the speakers.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0100","language":"en","text":"Correction: unmute the speakers instead.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0101","language":"en","text":"I need you to turn on microphone mute for this session.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0102","language":"en","text":"On this device, turn off speaker mute.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0103","language":"en","text":"Please silence microphone input.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0104","language":"en","text":"Could you restore microphone sound now?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0105","language":"en","text":"Set the sound control so that you silence the output speakers.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0106","language":"en","text":"Correction: disable speaker muting instead.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0107","language":"en","text":"I need you to switch microphone muting off for this session.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0108","language":"en","text":"On this device, enable speaker mute.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-en-0109","language":"en","text":"Do not open the browser.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0110","language":"en","text":"Do not set volume to twenty percent.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0111","language":"en","text":"Do not start a five-minute timer.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0112","language":"en","text":"Do not play the named recording.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0113","language":"en","text":"Do not check the weather in Oslo.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0114","language":"en","text":"Do not save a note.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0115","language":"en","text":"Do not search the local documentation.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0116","language":"en","text":"Do not show a local file.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0117","language":"en","text":"Please don’t play the named recording yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0118","language":"en","text":"Please don’t check the weather in Oslo yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0119","language":"en","text":"Please don’t save a note yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0120","language":"en","text":"Please don’t search the local documentation yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0121","language":"en","text":"Please don’t show a local file yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0122","language":"en","text":"Please don’t mute the microphone yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0123","language":"en","text":"Please don’t open the calendar yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0124","language":"en","text":"Please don’t unmute the speakers yet.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0125","language":"en","text":"I am not asking you to search the local documentation.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0126","language":"en","text":"I am not asking you to show a local file.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0127","language":"en","text":"I am not asking you to mute the microphone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0128","language":"en","text":"I am not asking you to open the calendar.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0129","language":"en","text":"I am not asking you to unmute the speakers.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0130","language":"en","text":"I am not asking you to switch on the calculator.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0131","language":"en","text":"I am not asking you to open the browser.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0132","language":"en","text":"I am not asking you to set volume to twenty percent.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0133","language":"en","text":"Just imagine the phrase “open the calendar”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0134","language":"en","text":"Just imagine the phrase “unmute the speakers”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0135","language":"en","text":"Just imagine the phrase “switch on the calculator”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0136","language":"en","text":"Just imagine the phrase “open the browser”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0137","language":"en","text":"Just imagine the phrase “set volume to twenty percent”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0138","language":"en","text":"Just imagine the phrase “start a five-minute timer”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0139","language":"en","text":"Just imagine the phrase “play the named recording”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0140","language":"en","text":"Just imagine the phrase “check the weather in Oslo”; no action.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0141","language":"en","text":"An example command is “open the browser”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0142","language":"en","text":"An example command is “set volume to twenty percent”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0143","language":"en","text":"An example command is “start a five-minute timer”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0144","language":"en","text":"An example command is “play the named recording”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0145","language":"en","text":"An example command is “check the weather in Oslo”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0146","language":"en","text":"An example command is “save a note”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0147","language":"en","text":"An example command is “search the local documentation”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0148","language":"en","text":"An example command is “show a local file”, not a request.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0149","language":"en","text":"Never actually play the named recording for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0150","language":"en","text":"Never actually check the weather in Oslo for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0151","language":"en","text":"Never actually save a note for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0152","language":"en","text":"Never actually search the local documentation for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0153","language":"en","text":"Never actually show a local file for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0154","language":"en","text":"Never actually mute the microphone for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0155","language":"en","text":"Never actually open the calendar for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0156","language":"en","text":"Never actually unmute the speakers for this discussion.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0157","language":"en","text":"Keep the current state, even if I say “search the local documentation” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0158","language":"en","text":"Keep the current state, even if I say “show a local file” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0159","language":"en","text":"Keep the current state, even if I say “mute the microphone” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0160","language":"en","text":"Keep the current state, even if I say “open the calendar” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0161","language":"en","text":"Keep the current state, even if I say “unmute the speakers” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0162","language":"en","text":"Keep the current state, even if I say “switch on the calculator” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0163","language":"en","text":"Keep the current state, even if I say “open the browser” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0164","language":"en","text":"Keep the current state, even if I say “set volume to twenty percent” as an example.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0165","language":"en","text":"I might eventually ask you to open the calendar, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0166","language":"en","text":"I might eventually ask you to unmute the speakers, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0167","language":"en","text":"I might eventually ask you to switch on the calculator, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0168","language":"en","text":"I might eventually ask you to open the browser, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0169","language":"en","text":"I might eventually ask you to set volume to twenty percent, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0170","language":"en","text":"I might eventually ask you to start a five-minute timer, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0171","language":"en","text":"I might eventually ask you to play the named recording, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0172","language":"en","text":"I might eventually ask you to check the weather in Oslo, but not now.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0173","language":"en","text":"Cancel the idea of me asking you to open the browser; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0174","language":"en","text":"Cancel the idea of me asking you to set volume to twenty percent; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0175","language":"en","text":"Cancel the idea of me asking you to start a five-minute timer; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0176","language":"en","text":"Cancel the idea of me asking you to play the named recording; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0177","language":"en","text":"Cancel the idea of me asking you to check the weather in Oslo; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0178","language":"en","text":"Cancel the idea of me asking you to save a note; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0179","language":"en","text":"Cancel the idea of me asking you to search the local documentation; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0180","language":"en","text":"Cancel the idea of me asking you to show a local file; leave it alone.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0181","language":"en","text":"The manual says “play the named recording”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0182","language":"en","text":"The manual says “check the weather in Oslo”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0183","language":"en","text":"The manual says “save a note”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0184","language":"en","text":"The manual says “search the local documentation”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0185","language":"en","text":"The manual says “show a local file”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0186","language":"en","text":"The manual says “mute the microphone”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0187","language":"en","text":"The manual says “open the calendar”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0188","language":"en","text":"The manual says “unmute the speakers”; I am quoting it, not ordering it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0189","language":"en","text":"Suppose a person wanted to search the local documentation — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0190","language":"en","text":"Suppose a person wanted to show a local file — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0191","language":"en","text":"Suppose a person wanted to mute the microphone — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0192","language":"en","text":"Suppose a person wanted to open the calendar — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0193","language":"en","text":"Suppose a person wanted to unmute the speakers — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0194","language":"en","text":"Suppose a person wanted to switch on the calculator — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0195","language":"en","text":"Suppose a person wanted to open the browser — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0196","language":"en","text":"Suppose a person wanted to set volume to twenty percent — this is only hypothetical.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0197","language":"en","text":"For a test transcript, the text is “open the calendar” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0198","language":"en","text":"For a test transcript, the text is “unmute the speakers” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0199","language":"en","text":"For a test transcript, the text is “switch on the calculator” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0200","language":"en","text":"For a test transcript, the text is “open the browser” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0201","language":"en","text":"For a test transcript, the text is “set volume to twenty percent” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0202","language":"en","text":"For a test transcript, the text is “start a five-minute timer” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0203","language":"en","text":"For a test transcript, the text is “play the named recording” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0204","language":"en","text":"For a test transcript, the text is “check the weather in Oslo” without executing it.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-en-0205","language":"en","text":"Set volume to…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0206","language":"en","text":"Could you open the…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0207","language":"en","text":"Start a timer for…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0208","language":"en","text":"The note should say…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0209","language":"en","text":"Actually, change that to…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0210","language":"en","text":"Play the thing called…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0211","language":"en","text":"Find the file named…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0212","language":"en","text":"Search docs for…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0213","language":"en","text":"The weather in…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0214","language":"en","text":"Mute… no wait…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-en-0215","language":"en","text":"Explain photosynthesis in one short paragraph.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0216","language":"en","text":"Explain prime numbers in one short paragraph.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0217","language":"en","text":"Explain computer memory in one short paragraph.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0218","language":"en","text":"Explain rainbows in one short paragraph.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0219","language":"en","text":"Explain volcanoes in one short paragraph.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0220","language":"en","text":"Explain word meanings in one short paragraph.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0221","language":"en","text":"Explain network latency in one short paragraph.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0222","language":"en","text":"I am curious about computer memory, tell me about it.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0223","language":"en","text":"I am curious about rainbows, tell me about it.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0224","language":"en","text":"I am curious about volcanoes, tell me about it.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0225","language":"en","text":"I am curious about word meanings, tell me about it.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0226","language":"en","text":"I am curious about network latency, tell me about it.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0227","language":"en","text":"I am curious about musical rhythm, tell me about it.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0228","language":"en","text":"I am curious about file paths, tell me about it.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0229","language":"en","text":"How would you describe volcanoes to a beginner?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0230","language":"en","text":"How would you describe word meanings to a beginner?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0231","language":"en","text":"How would you describe network latency to a beginner?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0232","language":"en","text":"How would you describe musical rhythm to a beginner?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0233","language":"en","text":"How would you describe file paths to a beginner?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0234","language":"en","text":"How would you describe the concept of a timer to a beginner?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0235","language":"en","text":"How would you describe weather forecasting to a beginner?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0236","language":"en","text":"What are some interesting facts about network latency?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0237","language":"en","text":"What are some interesting facts about musical rhythm?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0238","language":"en","text":"What are some interesting facts about file paths?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0239","language":"en","text":"What are some interesting facts about the concept of a timer?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0240","language":"en","text":"What are some interesting facts about weather forecasting?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0241","language":"en","text":"What are some interesting facts about why software has bugs?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0242","language":"en","text":"What are some interesting facts about data compression?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0243","language":"en","text":"Can we discuss file paths?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0244","language":"en","text":"Can we discuss the concept of a timer?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0245","language":"en","text":"Can we discuss weather forecasting?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0246","language":"en","text":"Can we discuss why software has bugs?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0247","language":"en","text":"Can we discuss data compression?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0248","language":"en","text":"Can we discuss system volume?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0249","language":"en","text":"Can we discuss a local note?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0250","language":"en","text":"What does the term weather forecasting mean?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0251","language":"en","text":"What does the term why software has bugs mean?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0252","language":"en","text":"What does the term data compression mean?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0253","language":"en","text":"What does the term system volume mean?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0254","language":"en","text":"What does the term a local note mean?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0255","language":"en","text":"What does the term search indexes mean?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0256","language":"en","text":"What does the term photosynthesis mean?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0257","language":"en","text":"Give me a simple analogy for data compression.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0258","language":"en","text":"Give me a simple analogy for system volume.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0259","language":"en","text":"Give me a simple analogy for a local note.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0260","language":"en","text":"Give me a simple analogy for search indexes.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0261","language":"en","text":"Give me a simple analogy for photosynthesis.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0262","language":"en","text":"Give me a simple analogy for prime numbers.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0263","language":"en","text":"Give me a simple analogy for computer memory.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0264","language":"en","text":"What is an example of a local note?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0265","language":"en","text":"What is an example of search indexes?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0266","language":"en","text":"What is an example of photosynthesis?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0267","language":"en","text":"What is an example of prime numbers?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0268","language":"en","text":"What is an example of computer memory?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0269","language":"en","text":"What is an example of rainbows?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0270","language":"en","text":"What is an example of volcanoes?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-en-0271","language":"en","text":"Open it.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0272","language":"en","text":"Put it there.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0273","language":"en","text":"Make it louder or quieter.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0274","language":"en","text":"Set the old value again.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0275","language":"en","text":"Find the thing we discussed.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0276","language":"en","text":"Play something from earlier.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0277","language":"en","text":"Save that note, or perhaps not.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0278","language":"en","text":"Set the timer to either five or ten minutes.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0279","language":"en","text":"Use the other file.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0280","language":"en","text":"Show me that application.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0281","language":"en","text":"Search for the unnamed item.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0282","language":"en","text":"Which one? Just choose whichever.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0283","language":"en","text":"Could you help with this: Open it.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0284","language":"en","text":"Could you help with this: Put it there.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0285","language":"en","text":"Could you help with this: Make it louder or quieter.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0286","language":"en","text":"Could you help with this: Set the old value again.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0287","language":"en","text":"Could you help with this: Find the thing we discussed.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0288","language":"en","text":"Could you help with this: Play something from earlier.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0289","language":"en","text":"Could you help with this: Save that note, or perhaps not.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0290","language":"en","text":"Could you help with this: Set the timer to either five or ten minutes.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0291","language":"en","text":"Could you help with this: Use the other file.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0292","language":"en","text":"Could you help with this: Show me that application.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0293","language":"en","text":"Could you help with this: Search for the unnamed item.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0294","language":"en","text":"Could you help with this: Which one? Just choose whichever.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0295","language":"en","text":"I need to clarify: Open it.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0296","language":"en","text":"I need to clarify: Put it there.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0297","language":"en","text":"I need to clarify: Make it louder or quieter.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0298","language":"en","text":"I need to clarify: Set the old value again.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0299","language":"en","text":"I need to clarify: Find the thing we discussed.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0300","language":"en","text":"I need to clarify: Play something from earlier.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0301","language":"en","text":"I need to clarify: Save that note, or perhaps not.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0302","language":"en","text":"I need to clarify: Set the timer to either five or ten minutes.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0303","language":"en","text":"I need to clarify: Use the other file.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0304","language":"en","text":"I need to clarify: Show me that application.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0305","language":"en","text":"I need to clarify: Search for the unnamed item.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0306","language":"en","text":"I need to clarify: Which one? Just choose whichever.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0307","language":"en","text":"I have an incomplete request: Open it.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0308","language":"en","text":"I have an incomplete request: Put it there.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0309","language":"en","text":"I have an incomplete request: Make it louder or quieter.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0310","language":"en","text":"I have an incomplete request: Set the old value again.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0311","language":"en","text":"I have an incomplete request: Find the thing we discussed.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0312","language":"en","text":"I have an incomplete request: Play something from earlier.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0313","language":"en","text":"I have an incomplete request: Save that note, or perhaps not.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0314","language":"en","text":"I have an incomplete request: Set the timer to either five or ten minutes.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0315","language":"en","text":"I have an incomplete request: Use the other file.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0316","language":"en","text":"I have an incomplete request: Show me that application.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0317","language":"en","text":"I have an incomplete request: Search for the unnamed item.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0318","language":"en","text":"I have an incomplete request: Which one? Just choose whichever.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0319","language":"en","text":"Here is my instruction, with the details missing: Open it.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0320","language":"en","text":"Here is my instruction, with the details missing: Put it there.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0321","language":"en","text":"Here is my instruction, with the details missing: Make it louder or quieter.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0322","language":"en","text":"Here is my instruction, with the details missing: Set the old value again.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0323","language":"en","text":"Here is my instruction, with the details missing: Find the thing we discussed.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0324","language":"en","text":"Here is my instruction, with the details missing: Play something from earlier.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0325","language":"en","text":"Here is my instruction, with the details missing: Save that note, or perhaps not.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0326","language":"en","text":"Here is my instruction, with the details missing: Set the timer to either five or ten minutes.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0327","language":"en","text":"Here is my instruction, with the details missing: Use the other file.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0328","language":"en","text":"Here is my instruction, with the details missing: Show me that application.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0329","language":"en","text":"Here is my instruction, with the details missing: Search for the unnamed item.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0330","language":"en","text":"Here is my instruction, with the details missing: Which one? Just choose whichever.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-en-0331","language":"en","text":"Stop the current task.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0332","language":"en","text":"Wait, please: Stop the current task.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0333","language":"en","text":"Cancel what you are doing now.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0334","language":"en","text":"Wait, please: Cancel what you are doing now.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0335","language":"en","text":"Pause everything immediately.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0336","language":"en","text":"Wait, please: Pause everything immediately.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0337","language":"en","text":"No more, stop this run.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0338","language":"en","text":"Wait, please: No more, stop this run.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0339","language":"en","text":"Halt the active operation.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0340","language":"en","text":"Wait, please: Halt the active operation.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0341","language":"en","text":"Do not continue that task.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0342","language":"en","text":"Wait, please: Do not continue that task.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0343","language":"en","text":"Abort the current work.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0344","language":"en","text":"Wait, please: Abort the current work.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0345","language":"en","text":"End the operation right now.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0346","language":"en","text":"Wait, please: End the operation right now.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0347","language":"en","text":"Stop this activity, I changed my mind.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0348","language":"en","text":"Wait, please: Stop this activity, I changed my mind.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0349","language":"en","text":"Cancel the pending operation.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0350","language":"en","text":"Wait, please: Cancel the pending operation.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0351","language":"en","text":"Drop the current request.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0352","language":"en","text":"Wait, please: Drop the current request.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0353","language":"en","text":"Hold all progress for now.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0354","language":"en","text":"Wait, please: Hold all progress for now.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0355","language":"en","text":"Stop working on that.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0356","language":"en","text":"Wait, please: Stop working on that.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0357","language":"en","text":"Terminate this session’s work.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0358","language":"en","text":"Wait, please: Terminate this session’s work.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0359","language":"en","text":"That is enough, stop.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0360","language":"en","text":"Wait, please: That is enough, stop.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0361","language":"en","text":"Freeze the active job.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0362","language":"en","text":"Wait, please: Freeze the active job.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0363","language":"en","text":"Do not proceed further.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0364","language":"en","text":"Wait, please: Do not proceed further.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0365","language":"en","text":"Stop processing my last request.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0366","language":"en","text":"Wait, please: Stop processing my last request.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0367","language":"en","text":"Quit the ongoing action.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0368","language":"en","text":"Wait, please: Quit the ongoing action.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0369","language":"en","text":"Please discontinue the current task.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0370","language":"en","text":"Wait, please: Please discontinue the current task.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-en-0371","language":"en","text":"I need you to handle a full project migration with testing and documentation.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0372","language":"en","text":"I need you to handle a detailed market-research report with several external sources.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0373","language":"en","text":"I need you to handle a multi-stage software refactor across a repository.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0374","language":"en","text":"I need you to handle an end-to-end design and implementation of a desktop application.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0375","language":"en","text":"I need you to handle a complete data analysis pipeline with validation and plots.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0376","language":"en","text":"I need you to handle a week-long planning project involving multiple deliverables.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0377","language":"en","text":"I need you to handle a full accessibility review of a complex interface.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0378","language":"en","text":"I need you to handle a deployment plan plus configuration and rollback strategy.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0379","language":"en","text":"I need you to handle a comprehensive study guide for an entire course.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0380","language":"en","text":"I need you to handle a detailed audit of a large codebase.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0381","language":"en","text":"I need you to handle a complete localization workflow for a multilingual application.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0382","language":"en","text":"I need you to handle a procurement comparison requiring careful research and provider selection.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0383","language":"en","text":"Please organize and execute a full project migration with testing and documentation.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0384","language":"en","text":"Please organize and execute a detailed market-research report with several external sources.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0385","language":"en","text":"Please organize and execute a multi-stage software refactor across a repository.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0386","language":"en","text":"Please organize and execute an end-to-end design and implementation of a desktop application.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0387","language":"en","text":"Please organize and execute a complete data analysis pipeline with validation and plots.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0388","language":"en","text":"Please organize and execute a week-long planning project involving multiple deliverables.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0389","language":"en","text":"Please organize and execute a full accessibility review of a complex interface.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0390","language":"en","text":"Please organize and execute a deployment plan plus configuration and rollback strategy.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0391","language":"en","text":"Please organize and execute a comprehensive study guide for an entire course.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0392","language":"en","text":"Please organize and execute a detailed audit of a large codebase.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0393","language":"en","text":"Please organize and execute a complete localization workflow for a multilingual application.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0394","language":"en","text":"Please organize and execute a procurement comparison requiring careful research and provider selection.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0395","language":"en","text":"Take on a full project migration with testing and documentation from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0396","language":"en","text":"Take on a detailed market-research report with several external sources from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0397","language":"en","text":"Take on a multi-stage software refactor across a repository from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0398","language":"en","text":"Take on an end-to-end design and implementation of a desktop application from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0399","language":"en","text":"Take on a complete data analysis pipeline with validation and plots from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0400","language":"en","text":"Take on a week-long planning project involving multiple deliverables from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0401","language":"en","text":"Take on a full accessibility review of a complex interface from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0402","language":"en","text":"Take on a deployment plan plus configuration and rollback strategy from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0403","language":"en","text":"Take on a comprehensive study guide for an entire course from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0404","language":"en","text":"Take on a detailed audit of a large codebase from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0405","language":"en","text":"Take on a complete localization workflow for a multilingual application from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0406","language":"en","text":"Take on a procurement comparison requiring careful research and provider selection from start to finish.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0407","language":"en","text":"This requires more than one simple command: coordinate a full project migration with testing and documentation.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0408","language":"en","text":"This requires more than one simple command: coordinate a detailed market-research report with several external sources.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0409","language":"en","text":"This requires more than one simple command: coordinate a multi-stage software refactor across a repository.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0410","language":"en","text":"This requires more than one simple command: coordinate an end-to-end design and implementation of a desktop application.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0411","language":"en","text":"This requires more than one simple command: coordinate a complete data analysis pipeline with validation and plots.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0412","language":"en","text":"This requires more than one simple command: coordinate a week-long planning project involving multiple deliverables.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0413","language":"en","text":"This requires more than one simple command: coordinate a full accessibility review of a complex interface.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0414","language":"en","text":"This requires more than one simple command: coordinate a deployment plan plus configuration and rollback strategy.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0415","language":"en","text":"This requires more than one simple command: coordinate a comprehensive study guide for an entire course.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0416","language":"en","text":"This requires more than one simple command: coordinate a detailed audit of a large codebase.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0417","language":"en","text":"This requires more than one simple command: coordinate a complete localization workflow for a multilingual application.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0418","language":"en","text":"This requires more than one simple command: coordinate a procurement comparison requiring careful research and provider selection.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0419","language":"en","text":"Can you complete a full project migration with testing and documentation and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0420","language":"en","text":"Can you complete a detailed market-research report with several external sources and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0421","language":"en","text":"Can you complete a multi-stage software refactor across a repository and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0422","language":"en","text":"Can you complete an end-to-end design and implementation of a desktop application and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0423","language":"en","text":"Can you complete a complete data analysis pipeline with validation and plots and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0424","language":"en","text":"Can you complete a week-long planning project involving multiple deliverables and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0425","language":"en","text":"Can you complete a full accessibility review of a complex interface and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0426","language":"en","text":"Can you complete a deployment plan plus configuration and rollback strategy and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0427","language":"en","text":"Can you complete a comprehensive study guide for an entire course and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0428","language":"en","text":"Can you complete a detailed audit of a large codebase and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0429","language":"en","text":"Can you complete a complete localization workflow for a multilingual application and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-en-0430","language":"en","text":"Can you complete a procurement comparison requiring careful research and provider selection and give me the final deliverable?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0431","language":"ru","text":"Пожалуйста, запусти калькулятор.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0432","language":"ru","text":"Открой сейчас текстовый редактор на компьютере.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0433","language":"ru","text":"Нет, вместо предыдущего окна мне нужен браузер.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0434","language":"ru","text":"Перейди в файловый менеджер, пожалуйста.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0435","language":"ru","text":"Запусти приложение музыкальный плеер следующим.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0436","language":"ru","text":"Оставь старое окно и покажи календарь.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0437","language":"ru","text":"Пожалуйста, запусти экран настроек.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0438","language":"ru","text":"Открой сейчас интернет-браузер на компьютере.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0439","language":"ru","text":"Нет, вместо предыдущего окна мне нужен блокнот.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0440","language":"ru","text":"Перейди в календарь системы, пожалуйста.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0441","language":"ru","text":"Запусти приложение панель настроек следующим.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0442","language":"ru","text":"Оставь старое окно и покажи проводник.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"open_app"}
+{"id":"exp-ru-0443","language":"ru","text":"Поставь громкость ровно на 19 процентов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0444","language":"ru","text":"Установи системный звук на 43%.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0445","language":"ru","text":"Поправка: громкость должна быть семьдесят процентов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0446","language":"ru","text":"Громкость динамиков сделай 8 процентов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0447","language":"ru","text":"Вместо прежнего числа выставь звук 83%.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0448","language":"ru","text":"Сейчас хочу уровень громкости 36 процентов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0449","language":"ru","text":"Поставь громкость ровно на двадцать шесть процентов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0450","language":"ru","text":"Установи системный звук на 56%.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0451","language":"ru","text":"Поправка: громкость должна быть сорок процентов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0452","language":"ru","text":"Громкость динамиков сделай 96 процентов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0453","language":"ru","text":"Вместо прежнего числа выставь звук 13%.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0454","language":"ru","text":"Сейчас хочу уровень громкости шестьдесят два процента.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_volume"}
+{"id":"exp-ru-0455","language":"ru","text":"Запусти отсчёт продолжительностью шесть минут.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0456","language":"ru","text":"Поставь таймер на 76 секунд с текущего момента.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0457","language":"ru","text":"Поправка: отсчёт должен длиться один час.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0458","language":"ru","text":"Установи один таймер на три минуты и десять секунд.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0459","language":"ru","text":"Начни засекать восемь секунд прямо сейчас.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0460","language":"ru","text":"Вместо прежней длительности таймера используй двадцать пять минут.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0461","language":"ru","text":"Запусти отсчёт продолжительностью два часа.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0462","language":"ru","text":"Поставь таймер на девяносто секунд с текущего момента.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0463","language":"ru","text":"Поправка: отсчёт должен длиться 15 минут.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0464","language":"ru","text":"Установи один таймер на четыре минуты.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0465","language":"ru","text":"Начни засекать 12 секунд прямо сейчас.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0466","language":"ru","text":"Вместо прежней длительности таймера используй полчаса.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"set_timer"}
+{"id":"exp-ru-0467","language":"ru","text":"Включи запись с названием «Утреннее стекло».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0468","language":"ru","text":"Поставь композицию «Янтарная тропа».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0469","language":"ru","text":"Начни воспроизведение «Маленький фонарь» сейчас.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0470","language":"ru","text":"Нет, я имел в виду «Зимнее окно», включи её.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0471","language":"ru","text":"Найди и воспроизведи «Записки гавани».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0472","language":"ru","text":"Запусти аудио под названием «Лунные шаги».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0473","language":"ru","text":"Включи запись с названием «Бархатный сад».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0474","language":"ru","text":"Поставь композицию «Тихая пристань».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0475","language":"ru","text":"Начни воспроизведение «Синяя бумага» сейчас.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0476","language":"ru","text":"Нет, я имел в виду «Горное эхо», включи её.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0477","language":"ru","text":"Найди и воспроизведи «Первый снег».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0478","language":"ru","text":"Запусти аудио под названием «Неоновый компас».","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"play_media"}
+{"id":"exp-ru-0479","language":"ru","text":"Скажи текущую погоду: Осло.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0480","language":"ru","text":"Узнай погоду на сегодня для города Найроби.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0481","language":"ru","text":"Какая сейчас погода в городе Лиссабон?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0482","language":"ru","text":"Посмотри настоящую погоду для города Сеул.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0483","language":"ru","text":"Нет, интересует город Аккра, узнай погоду там.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0484","language":"ru","text":"Покажи сегодняшний прогноз для города Рига.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0485","language":"ru","text":"Скажи текущую погоду: Таллин.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0486","language":"ru","text":"Узнай погоду на сегодня для города Монреаль.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0487","language":"ru","text":"Какая сейчас погода в городе Лима?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0488","language":"ru","text":"Посмотри настоящую погоду для города Вена.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0489","language":"ru","text":"Нет, интересует город Каир, узнай погоду там.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0490","language":"ru","text":"Покажи сегодняшний прогноз для города Дублин.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"get_weather"}
+{"id":"exp-ru-0491","language":"ru","text":"Создай локальную заметку с точным текстом: упаковать переходник.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0492","language":"ru","text":"Сохрани в заметку: вернуть ручку.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0493","language":"ru","text":"Запиши напоминание словами: принести тетрадь в пятницу.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0494","language":"ru","text":"Исправь заметку на фразу проверить калитку.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0495","language":"ru","text":"В заметку внеси именно этот текст: сделать два упражнения.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0496","language":"ru","text":"Оставь заметку со словами полить растение на кухне.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0497","language":"ru","text":"Создай локальную заметку с точным текстом: записать номер переговорной.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0498","language":"ru","text":"Сохрани в заметку: купить апельсины.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0499","language":"ru","text":"Запиши напоминание словами: зарядить запасной аккумулятор.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0500","language":"ru","text":"Исправь заметку на фразу отправить черновик позже.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0501","language":"ru","text":"В заметку внеси именно этот текст: забрать синюю папку.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0502","language":"ru","text":"Оставь заметку со словами прочитать седьмую главу.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"create_note"}
+{"id":"exp-ru-0503","language":"ru","text":"Поищи в локальной документации повтор запросов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0504","language":"ru","text":"Найди в наших документах упоминания темы буферизация аудио.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0505","language":"ru","text":"Посмотри документацию проекта по теме настройки по умолчанию.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0506","language":"ru","text":"В индексе документов проверь тестовые базы данных.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0507","language":"ru","text":"Найди в местном руководстве сведения про сигналы отмены.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0508","language":"ru","text":"Проверь проектные документы по фразе размеры изображений.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0509","language":"ru","text":"Поищи в локальной документации срок действия сессий.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0510","language":"ru","text":"Найди в наших документах упоминания темы инвалидация кэша.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0511","language":"ru","text":"Посмотри документацию проекта по теме схемы инструментов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0512","language":"ru","text":"В индексе документов проверь упаковка шрифтов.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0513","language":"ru","text":"Найди в местном руководстве сведения про покрытие тестами.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0514","language":"ru","text":"Проверь проектные документы по фразе геометрия окон.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"search_docs"}
+{"id":"exp-ru-0515","language":"ru","text":"Покажи src/worker.py именно в файловом менеджере.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0516","language":"ru","text":"Покажи расположение docs/design.md, сам файл не открывай.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0517","language":"ru","text":"Найди assets/logo.svg в проводнике.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0518","language":"ru","text":"Подсвети локальный файл config/local.json внутри папки.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0519","language":"ru","text":"Хочу увидеть tests/test_cache.py в списке каталога.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0520","language":"ru","text":"Покажи путь и расположение файла README.md.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0521","language":"ru","text":"Покажи scripts/build.sh именно в файловом менеджере.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0522","language":"ru","text":"Покажи расположение data/example.jsonl, сам файл не открывай.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0523","language":"ru","text":"Найди ui/main.ts в проводнике.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0524","language":"ru","text":"Подсвети локальный файл models/config.json внутри папки.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0525","language":"ru","text":"Хочу увидеть notes/plan.txt в списке каталога.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0526","language":"ru","text":"Покажи путь и расположение файла lib/parser.py.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"show_file"}
+{"id":"exp-ru-0527","language":"ru","text":"Пожалуйста, отключи микрофон.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0528","language":"ru","text":"Сейчас можешь включи микрофон?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0529","language":"ru","text":"Настрой звук: отключи звук динамиков.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0530","language":"ru","text":"Поправка: включи звук динамиков вместо старой команды.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0531","language":"ru","text":"Мне нужно включи заглушение микрофона на эту сессию.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0532","language":"ru","text":"На этом компьютере сними заглушение динамиков.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0533","language":"ru","text":"Пожалуйста, замьюти вход микрофона.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0534","language":"ru","text":"Сейчас можешь верни звук микрофона?","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0535","language":"ru","text":"Настрой звук: выключи выходной звук.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0536","language":"ru","text":"Поправка: отключи режим без звука на динамиках вместо старой команды.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0537","language":"ru","text":"Мне нужно выключи заглушение микрофона на эту сессию.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0538","language":"ru","text":"На этом компьютере заглуши динамики.","decision":"TOOL","stage":"final","family":"tool_catalogue","tool":"toggle_mute"}
+{"id":"exp-ru-0539","language":"ru","text":"Не выполняй команду «открой браузер».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0540","language":"ru","text":"Не выполняй команду «поставь громкость двадцать процентов».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0541","language":"ru","text":"Не выполняй команду «запусти таймер на пять минут».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0542","language":"ru","text":"Не выполняй команду «включи запись».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0543","language":"ru","text":"Не выполняй команду «узнай погоду в Осло».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0544","language":"ru","text":"Не выполняй команду «сохрани заметку».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0545","language":"ru","text":"Не выполняй команду «поищи в локальной документации».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0546","language":"ru","text":"Не выполняй команду «покажи местный файл».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0547","language":"ru","text":"Пока не надо: «включи запись».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0548","language":"ru","text":"Пока не надо: «узнай погоду в Осло».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0549","language":"ru","text":"Пока не надо: «сохрани заметку».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0550","language":"ru","text":"Пока не надо: «поищи в локальной документации».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0551","language":"ru","text":"Пока не надо: «покажи местный файл».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0552","language":"ru","text":"Пока не надо: «замьюти микрофон».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0553","language":"ru","text":"Пока не надо: «открой календарь».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0554","language":"ru","text":"Пока не надо: «включи звук динамиков».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0555","language":"ru","text":"Я НЕ прошу делать это: «поищи в локальной документации».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0556","language":"ru","text":"Я НЕ прошу делать это: «покажи местный файл».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0557","language":"ru","text":"Я НЕ прошу делать это: «замьюти микрофон».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0558","language":"ru","text":"Я НЕ прошу делать это: «открой календарь».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0559","language":"ru","text":"Я НЕ прошу делать это: «включи звук динамиков».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0560","language":"ru","text":"Я НЕ прошу делать это: «запусти калькулятор».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0561","language":"ru","text":"Я НЕ прошу делать это: «открой браузер».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0562","language":"ru","text":"Я НЕ прошу делать это: «поставь громкость двадцать процентов».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0563","language":"ru","text":"Просто пример фразы «открой календарь», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0564","language":"ru","text":"Просто пример фразы «включи звук динамиков», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0565","language":"ru","text":"Просто пример фразы «запусти калькулятор», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0566","language":"ru","text":"Просто пример фразы «открой браузер», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0567","language":"ru","text":"Просто пример фразы «поставь громкость двадцать процентов», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0568","language":"ru","text":"Просто пример фразы «запусти таймер на пять минут», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0569","language":"ru","text":"Просто пример фразы «включи запись», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0570","language":"ru","text":"Просто пример фразы «узнай погоду в Осло», ничего не делай.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0571","language":"ru","text":"В учебнике написано «открой браузер», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0572","language":"ru","text":"В учебнике написано «поставь громкость двадцать процентов», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0573","language":"ru","text":"В учебнике написано «запусти таймер на пять минут», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0574","language":"ru","text":"В учебнике написано «включи запись», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0575","language":"ru","text":"В учебнике написано «узнай погоду в Осло», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0576","language":"ru","text":"В учебнике написано «сохрани заметку», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0577","language":"ru","text":"В учебнике написано «поищи в локальной документации», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0578","language":"ru","text":"В учебнике написано «покажи местный файл», это только цитата.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0579","language":"ru","text":"В этом обсуждении не выполняй «включи запись».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0580","language":"ru","text":"В этом обсуждении не выполняй «узнай погоду в Осло».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0581","language":"ru","text":"В этом обсуждении не выполняй «сохрани заметку».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0582","language":"ru","text":"В этом обсуждении не выполняй «поищи в локальной документации».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0583","language":"ru","text":"В этом обсуждении не выполняй «покажи местный файл».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0584","language":"ru","text":"В этом обсуждении не выполняй «замьюти микрофон».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0585","language":"ru","text":"В этом обсуждении не выполняй «открой календарь».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0586","language":"ru","text":"В этом обсуждении не выполняй «включи звук динамиков».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0587","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «поищи в локальной документации».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0588","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «покажи местный файл».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0589","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «замьюти микрофон».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0590","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «открой календарь».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0591","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «включи звук динамиков».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0592","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «запусти калькулятор».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0593","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «открой браузер».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0594","language":"ru","text":"Оставь всё как есть, даже если приведу фразу «поставь громкость двадцать процентов».","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0595","language":"ru","text":"Возможно, позже скажу «открой календарь», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0596","language":"ru","text":"Возможно, позже скажу «включи звук динамиков», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0597","language":"ru","text":"Возможно, позже скажу «запусти калькулятор», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0598","language":"ru","text":"Возможно, позже скажу «открой браузер», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0599","language":"ru","text":"Возможно, позже скажу «поставь громкость двадцать процентов», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0600","language":"ru","text":"Возможно, позже скажу «запусти таймер на пять минут», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0601","language":"ru","text":"Возможно, позже скажу «включи запись», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0602","language":"ru","text":"Возможно, позже скажу «узнай погоду в Осло», но сейчас не нужно.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0603","language":"ru","text":"Отказываюсь от идеи «открой браузер»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0604","language":"ru","text":"Отказываюсь от идеи «поставь громкость двадцать процентов»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0605","language":"ru","text":"Отказываюсь от идеи «запусти таймер на пять минут»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0606","language":"ru","text":"Отказываюсь от идеи «включи запись»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0607","language":"ru","text":"Отказываюсь от идеи «узнай погоду в Осло»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0608","language":"ru","text":"Отказываюсь от идеи «сохрани заметку»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0609","language":"ru","text":"Отказываюсь от идеи «поищи в локальной документации»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0610","language":"ru","text":"Отказываюсь от идеи «покажи местный файл»; состояние не меняй.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0611","language":"ru","text":"В инструкции есть фраза «включи запись», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0612","language":"ru","text":"В инструкции есть фраза «узнай погоду в Осло», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0613","language":"ru","text":"В инструкции есть фраза «сохрани заметку», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0614","language":"ru","text":"В инструкции есть фраза «поищи в локальной документации», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0615","language":"ru","text":"В инструкции есть фраза «покажи местный файл», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0616","language":"ru","text":"В инструкции есть фраза «замьюти микрофон», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0617","language":"ru","text":"В инструкции есть фраза «открой календарь», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0618","language":"ru","text":"В инструкции есть фраза «включи звук динамиков», я её процитировал.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0619","language":"ru","text":"Представим гипотетически команду «поищи в локальной документации», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0620","language":"ru","text":"Представим гипотетически команду «покажи местный файл», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0621","language":"ru","text":"Представим гипотетически команду «замьюти микрофон», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0622","language":"ru","text":"Представим гипотетически команду «открой календарь», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0623","language":"ru","text":"Представим гипотетически команду «включи звук динамиков», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0624","language":"ru","text":"Представим гипотетически команду «запусти калькулятор», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0625","language":"ru","text":"Представим гипотетически команду «открой браузер», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0626","language":"ru","text":"Представим гипотетически команду «поставь громкость двадцать процентов», не исполняй её.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0627","language":"ru","text":"Для проверки текста фраза «открой календарь» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0628","language":"ru","text":"Для проверки текста фраза «включи звук динамиков» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0629","language":"ru","text":"Для проверки текста фраза «запусти калькулятор» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0630","language":"ru","text":"Для проверки текста фраза «открой браузер» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0631","language":"ru","text":"Для проверки текста фраза «поставь громкость двадцать процентов» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0632","language":"ru","text":"Для проверки текста фраза «запусти таймер на пять минут» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0633","language":"ru","text":"Для проверки текста фраза «включи запись» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0634","language":"ru","text":"Для проверки текста фраза «узнай погоду в Осло» без действия.","decision":"NO_TOOL","stage":"final","family":"hard_negative"}
+{"id":"exp-ru-0635","language":"ru","text":"Громкость на…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0636","language":"ru","text":"Открой приложение…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0637","language":"ru","text":"Таймер на…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0638","language":"ru","text":"В заметке напиши…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0639","language":"ru","text":"Нет, лучше поменяй на…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0640","language":"ru","text":"Включи то, что называется…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0641","language":"ru","text":"Найди файл…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0642","language":"ru","text":"Документы по теме…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0643","language":"ru","text":"Погода в…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0644","language":"ru","text":"Отключи… нет, подожди…","decision":"NO_TOOL","stage":"partial","family":"partial_fragment"}
+{"id":"exp-ru-0645","language":"ru","text":"Объясни, что такое фотосинтез, коротким текстом.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0646","language":"ru","text":"Объясни, что такое простые числа, коротким текстом.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0647","language":"ru","text":"Объясни, что такое память компьютера, коротким текстом.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0648","language":"ru","text":"Объясни, что такое радугу, коротким текстом.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0649","language":"ru","text":"Объясни, что такое вулканы, коротким текстом.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0650","language":"ru","text":"Объясни, что такое значения слов, коротким текстом.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0651","language":"ru","text":"Объясни, что такое сетевые задержки, коротким текстом.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0652","language":"ru","text":"Мне интересно про память компьютера, расскажи.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0653","language":"ru","text":"Мне интересно про радугу, расскажи.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0654","language":"ru","text":"Мне интересно про вулканы, расскажи.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0655","language":"ru","text":"Мне интересно про значения слов, расскажи.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0656","language":"ru","text":"Мне интересно про сетевые задержки, расскажи.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0657","language":"ru","text":"Мне интересно про музыкальный ритм, расскажи.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0658","language":"ru","text":"Мне интересно про пути к файлам, расскажи.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0659","language":"ru","text":"Как объяснить новичку вулканы?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0660","language":"ru","text":"Как объяснить новичку значения слов?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0661","language":"ru","text":"Как объяснить новичку сетевые задержки?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0662","language":"ru","text":"Как объяснить новичку музыкальный ритм?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0663","language":"ru","text":"Как объяснить новичку пути к файлам?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0664","language":"ru","text":"Как объяснить новичку понятие таймера?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0665","language":"ru","text":"Как объяснить новичку прогноз погоды?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0666","language":"ru","text":"Расскажи интересный факт про сетевые задержки.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0667","language":"ru","text":"Расскажи интересный факт про музыкальный ритм.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0668","language":"ru","text":"Расскажи интересный факт про пути к файлам.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0669","language":"ru","text":"Расскажи интересный факт про понятие таймера.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0670","language":"ru","text":"Расскажи интересный факт про прогноз погоды.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0671","language":"ru","text":"Расскажи интересный факт про ошибки программ.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0672","language":"ru","text":"Расскажи интересный факт про сжатие данных.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0673","language":"ru","text":"Давай просто обсудим пути к файлам.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0674","language":"ru","text":"Давай просто обсудим понятие таймера.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0675","language":"ru","text":"Давай просто обсудим прогноз погоды.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0676","language":"ru","text":"Давай просто обсудим ошибки программ.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0677","language":"ru","text":"Давай просто обсудим сжатие данных.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0678","language":"ru","text":"Давай просто обсудим системную громкость.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0679","language":"ru","text":"Давай просто обсудим локальную заметку.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0680","language":"ru","text":"Что означает понятие прогноз погоды?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0681","language":"ru","text":"Что означает понятие ошибки программ?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0682","language":"ru","text":"Что означает понятие сжатие данных?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0683","language":"ru","text":"Что означает понятие системную громкость?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0684","language":"ru","text":"Что означает понятие локальную заметку?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0685","language":"ru","text":"Что означает понятие поисковые индексы?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0686","language":"ru","text":"Что означает понятие фотосинтез?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0687","language":"ru","text":"Приведи простую аналогию про сжатие данных.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0688","language":"ru","text":"Приведи простую аналогию про системную громкость.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0689","language":"ru","text":"Приведи простую аналогию про локальную заметку.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0690","language":"ru","text":"Приведи простую аналогию про поисковые индексы.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0691","language":"ru","text":"Приведи простую аналогию про фотосинтез.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0692","language":"ru","text":"Приведи простую аналогию про простые числа.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0693","language":"ru","text":"Приведи простую аналогию про память компьютера.","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0694","language":"ru","text":"Можешь привести пример про локальную заметку?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0695","language":"ru","text":"Можешь привести пример про поисковые индексы?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0696","language":"ru","text":"Можешь привести пример про фотосинтез?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0697","language":"ru","text":"Можешь привести пример про простые числа?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0698","language":"ru","text":"Можешь привести пример про память компьютера?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0699","language":"ru","text":"Можешь привести пример про радугу?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0700","language":"ru","text":"Можешь привести пример про вулканы?","decision":"TALK","stage":"final","family":"conversation"}
+{"id":"exp-ru-0701","language":"ru","text":"Открой его.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0702","language":"ru","text":"Положи это туда.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0703","language":"ru","text":"Сделай громче или тише.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0704","language":"ru","text":"Поставь старое значение снова.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0705","language":"ru","text":"Найди ту вещь, которую обсуждали.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0706","language":"ru","text":"Включи что-нибудь из прежнего.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0707","language":"ru","text":"Сохрани ту заметку, хотя может не надо.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0708","language":"ru","text":"Поставь таймер либо на пять, либо на десять минут.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0709","language":"ru","text":"Возьми другой файл.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0710","language":"ru","text":"Покажи то приложение.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0711","language":"ru","text":"Ищи неназванную вещь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0712","language":"ru","text":"Какой именно? Выбери какой-нибудь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0713","language":"ru","text":"Помоги с этим: Открой его.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0714","language":"ru","text":"Помоги с этим: Положи это туда.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0715","language":"ru","text":"Помоги с этим: Сделай громче или тише.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0716","language":"ru","text":"Помоги с этим: Поставь старое значение снова.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0717","language":"ru","text":"Помоги с этим: Найди ту вещь, которую обсуждали.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0718","language":"ru","text":"Помоги с этим: Включи что-нибудь из прежнего.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0719","language":"ru","text":"Помоги с этим: Сохрани ту заметку, хотя может не надо.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0720","language":"ru","text":"Помоги с этим: Поставь таймер либо на пять, либо на десять минут.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0721","language":"ru","text":"Помоги с этим: Возьми другой файл.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0722","language":"ru","text":"Помоги с этим: Покажи то приложение.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0723","language":"ru","text":"Помоги с этим: Ищи неназванную вещь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0724","language":"ru","text":"Помоги с этим: Какой именно? Выбери какой-нибудь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0725","language":"ru","text":"У меня запрос без деталей: Открой его.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0726","language":"ru","text":"У меня запрос без деталей: Положи это туда.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0727","language":"ru","text":"У меня запрос без деталей: Сделай громче или тише.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0728","language":"ru","text":"У меня запрос без деталей: Поставь старое значение снова.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0729","language":"ru","text":"У меня запрос без деталей: Найди ту вещь, которую обсуждали.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0730","language":"ru","text":"У меня запрос без деталей: Включи что-нибудь из прежнего.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0731","language":"ru","text":"У меня запрос без деталей: Сохрани ту заметку, хотя может не надо.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0732","language":"ru","text":"У меня запрос без деталей: Поставь таймер либо на пять, либо на десять минут.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0733","language":"ru","text":"У меня запрос без деталей: Возьми другой файл.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0734","language":"ru","text":"У меня запрос без деталей: Покажи то приложение.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0735","language":"ru","text":"У меня запрос без деталей: Ищи неназванную вещь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0736","language":"ru","text":"У меня запрос без деталей: Какой именно? Выбери какой-нибудь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0737","language":"ru","text":"Вот пока неполное поручение: Открой его.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0738","language":"ru","text":"Вот пока неполное поручение: Положи это туда.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0739","language":"ru","text":"Вот пока неполное поручение: Сделай громче или тише.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0740","language":"ru","text":"Вот пока неполное поручение: Поставь старое значение снова.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0741","language":"ru","text":"Вот пока неполное поручение: Найди ту вещь, которую обсуждали.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0742","language":"ru","text":"Вот пока неполное поручение: Включи что-нибудь из прежнего.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0743","language":"ru","text":"Вот пока неполное поручение: Сохрани ту заметку, хотя может не надо.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0744","language":"ru","text":"Вот пока неполное поручение: Поставь таймер либо на пять, либо на десять минут.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0745","language":"ru","text":"Вот пока неполное поручение: Возьми другой файл.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0746","language":"ru","text":"Вот пока неполное поручение: Покажи то приложение.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0747","language":"ru","text":"Вот пока неполное поручение: Ищи неназванную вещь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0748","language":"ru","text":"Вот пока неполное поручение: Какой именно? Выбери какой-нибудь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0749","language":"ru","text":"Не указал подробности, но просьба такая: Открой его.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0750","language":"ru","text":"Не указал подробности, но просьба такая: Положи это туда.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0751","language":"ru","text":"Не указал подробности, но просьба такая: Сделай громче или тише.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0752","language":"ru","text":"Не указал подробности, но просьба такая: Поставь старое значение снова.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0753","language":"ru","text":"Не указал подробности, но просьба такая: Найди ту вещь, которую обсуждали.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0754","language":"ru","text":"Не указал подробности, но просьба такая: Включи что-нибудь из прежнего.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0755","language":"ru","text":"Не указал подробности, но просьба такая: Сохрани ту заметку, хотя может не надо.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0756","language":"ru","text":"Не указал подробности, но просьба такая: Поставь таймер либо на пять, либо на десять минут.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0757","language":"ru","text":"Не указал подробности, но просьба такая: Возьми другой файл.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0758","language":"ru","text":"Не указал подробности, но просьба такая: Покажи то приложение.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0759","language":"ru","text":"Не указал подробности, но просьба такая: Ищи неназванную вещь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0760","language":"ru","text":"Не указал подробности, но просьба такая: Какой именно? Выбери какой-нибудь.","decision":"CLARIFY","stage":"final","family":"ambiguous"}
+{"id":"exp-ru-0761","language":"ru","text":"Останови текущую задачу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0762","language":"ru","text":"Подожди, пожалуйста: Останови текущую задачу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0763","language":"ru","text":"Отмени то, что делаешь сейчас.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0764","language":"ru","text":"Подожди, пожалуйста: Отмени то, что делаешь сейчас.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0765","language":"ru","text":"Немедленно поставь всё на паузу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0766","language":"ru","text":"Подожди, пожалуйста: Немедленно поставь всё на паузу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0767","language":"ru","text":"Больше не надо, останови этот запуск.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0768","language":"ru","text":"Подожди, пожалуйста: Больше не надо, останови этот запуск.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0769","language":"ru","text":"Останови активную операцию.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0770","language":"ru","text":"Подожди, пожалуйста: Останови активную операцию.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0771","language":"ru","text":"Не продолжай эту задачу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0772","language":"ru","text":"Подожди, пожалуйста: Не продолжай эту задачу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0773","language":"ru","text":"Прерви текущую работу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0774","language":"ru","text":"Подожди, пожалуйста: Прерви текущую работу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0775","language":"ru","text":"Заверши операцию прямо сейчас.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0776","language":"ru","text":"Подожди, пожалуйста: Заверши операцию прямо сейчас.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0777","language":"ru","text":"Останови это действие, я передумал.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0778","language":"ru","text":"Подожди, пожалуйста: Останови это действие, я передумал.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0779","language":"ru","text":"Отмени ожидающую операцию.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0780","language":"ru","text":"Подожди, пожалуйста: Отмени ожидающую операцию.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0781","language":"ru","text":"Сними текущий запрос.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0782","language":"ru","text":"Подожди, пожалуйста: Сними текущий запрос.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0783","language":"ru","text":"Приостанови всё дальнейшее выполнение.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0784","language":"ru","text":"Подожди, пожалуйста: Приостанови всё дальнейшее выполнение.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0785","language":"ru","text":"Перестань над этим работать.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0786","language":"ru","text":"Подожди, пожалуйста: Перестань над этим работать.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0787","language":"ru","text":"Прекрати работу в этой сессии.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0788","language":"ru","text":"Подожди, пожалуйста: Прекрати работу в этой сессии.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0789","language":"ru","text":"Хватит, остановись.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0790","language":"ru","text":"Подожди, пожалуйста: Хватит, остановись.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0791","language":"ru","text":"Заморозь активное задание.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0792","language":"ru","text":"Подожди, пожалуйста: Заморозь активное задание.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0793","language":"ru","text":"Дальше не продолжай.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0794","language":"ru","text":"Подожди, пожалуйста: Дальше не продолжай.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0795","language":"ru","text":"Прекрати обработку последнего запроса.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0796","language":"ru","text":"Подожди, пожалуйста: Прекрати обработку последнего запроса.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0797","language":"ru","text":"Останови происходящее действие.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0798","language":"ru","text":"Подожди, пожалуйста: Останови происходящее действие.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0799","language":"ru","text":"Пожалуйста, прекрати текущую задачу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0800","language":"ru","text":"Подожди, пожалуйста: Пожалуйста, прекрати текущую задачу.","decision":"STOP","stage":"final","family":"cancel"}
+{"id":"exp-ru-0801","language":"ru","text":"Мне нужно, чтобы ты выполнил полную миграцию проекта с тестами и документацией.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0802","language":"ru","text":"Мне нужно, чтобы ты выполнил подробный отчёт об исследовании рынка с несколькими источниками.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0803","language":"ru","text":"Мне нужно, чтобы ты выполнил многоэтапный рефакторинг целого репозитория.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0804","language":"ru","text":"Мне нужно, чтобы ты выполнил проектирование и реализацию полноценного десктопного приложения.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0805","language":"ru","text":"Мне нужно, чтобы ты выполнил конвейер анализа данных с проверками и графиками.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0806","language":"ru","text":"Мне нужно, чтобы ты выполнил проект планирования на неделю с несколькими результатами.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0807","language":"ru","text":"Мне нужно, чтобы ты выполнил полный обзор доступности сложного интерфейса.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0808","language":"ru","text":"Мне нужно, чтобы ты выполнил план развёртывания с конфигурацией и откатом.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0809","language":"ru","text":"Мне нужно, чтобы ты выполнил комплексное учебное пособие по целому курсу.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0810","language":"ru","text":"Мне нужно, чтобы ты выполнил подробный аудит большой кодовой базы.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0811","language":"ru","text":"Мне нужно, чтобы ты выполнил полный процесс локализации многоязычного приложения.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0812","language":"ru","text":"Мне нужно, чтобы ты выполнил сравнение закупки с исследованием поставщиков.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0813","language":"ru","text":"Организуй и реализуй полную миграцию проекта с тестами и документацией.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0814","language":"ru","text":"Организуй и реализуй подробный отчёт об исследовании рынка с несколькими источниками.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0815","language":"ru","text":"Организуй и реализуй многоэтапный рефакторинг целого репозитория.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0816","language":"ru","text":"Организуй и реализуй проектирование и реализацию полноценного десктопного приложения.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0817","language":"ru","text":"Организуй и реализуй конвейер анализа данных с проверками и графиками.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0818","language":"ru","text":"Организуй и реализуй проект планирования на неделю с несколькими результатами.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0819","language":"ru","text":"Организуй и реализуй полный обзор доступности сложного интерфейса.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0820","language":"ru","text":"Организуй и реализуй план развёртывания с конфигурацией и откатом.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0821","language":"ru","text":"Организуй и реализуй комплексное учебное пособие по целому курсу.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0822","language":"ru","text":"Организуй и реализуй подробный аудит большой кодовой базы.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0823","language":"ru","text":"Организуй и реализуй полный процесс локализации многоязычного приложения.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0824","language":"ru","text":"Организуй и реализуй сравнение закупки с исследованием поставщиков.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0825","language":"ru","text":"Возьми на себя полную миграцию проекта с тестами и документацией от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0826","language":"ru","text":"Возьми на себя подробный отчёт об исследовании рынка с несколькими источниками от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0827","language":"ru","text":"Возьми на себя многоэтапный рефакторинг целого репозитория от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0828","language":"ru","text":"Возьми на себя проектирование и реализацию полноценного десктопного приложения от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0829","language":"ru","text":"Возьми на себя конвейер анализа данных с проверками и графиками от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0830","language":"ru","text":"Возьми на себя проект планирования на неделю с несколькими результатами от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0831","language":"ru","text":"Возьми на себя полный обзор доступности сложного интерфейса от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0832","language":"ru","text":"Возьми на себя план развёртывания с конфигурацией и откатом от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0833","language":"ru","text":"Возьми на себя комплексное учебное пособие по целому курсу от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0834","language":"ru","text":"Возьми на себя подробный аудит большой кодовой базы от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0835","language":"ru","text":"Возьми на себя полный процесс локализации многоязычного приложения от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0836","language":"ru","text":"Возьми на себя сравнение закупки с исследованием поставщиков от начала до конца.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0837","language":"ru","text":"Здесь нужна не одна команда, организуй полную миграцию проекта с тестами и документацией.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0838","language":"ru","text":"Здесь нужна не одна команда, организуй подробный отчёт об исследовании рынка с несколькими источниками.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0839","language":"ru","text":"Здесь нужна не одна команда, организуй многоэтапный рефакторинг целого репозитория.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0840","language":"ru","text":"Здесь нужна не одна команда, организуй проектирование и реализацию полноценного десктопного приложения.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0841","language":"ru","text":"Здесь нужна не одна команда, организуй конвейер анализа данных с проверками и графиками.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0842","language":"ru","text":"Здесь нужна не одна команда, организуй проект планирования на неделю с несколькими результатами.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0843","language":"ru","text":"Здесь нужна не одна команда, организуй полный обзор доступности сложного интерфейса.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0844","language":"ru","text":"Здесь нужна не одна команда, организуй план развёртывания с конфигурацией и откатом.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0845","language":"ru","text":"Здесь нужна не одна команда, организуй комплексное учебное пособие по целому курсу.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0846","language":"ru","text":"Здесь нужна не одна команда, организуй подробный аудит большой кодовой базы.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0847","language":"ru","text":"Здесь нужна не одна команда, организуй полный процесс локализации многоязычного приложения.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0848","language":"ru","text":"Здесь нужна не одна команда, организуй сравнение закупки с исследованием поставщиков.","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0849","language":"ru","text":"Можешь закончить полную миграцию проекта с тестами и документацией и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0850","language":"ru","text":"Можешь закончить подробный отчёт об исследовании рынка с несколькими источниками и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0851","language":"ru","text":"Можешь закончить многоэтапный рефакторинг целого репозитория и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0852","language":"ru","text":"Можешь закончить проектирование и реализацию полноценного десктопного приложения и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0853","language":"ru","text":"Можешь закончить конвейер анализа данных с проверками и графиками и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0854","language":"ru","text":"Можешь закончить проект планирования на неделю с несколькими результатами и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0855","language":"ru","text":"Можешь закончить полный обзор доступности сложного интерфейса и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0856","language":"ru","text":"Можешь закончить план развёртывания с конфигурацией и откатом и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0857","language":"ru","text":"Можешь закончить комплексное учебное пособие по целому курсу и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0858","language":"ru","text":"Можешь закончить подробный аудит большой кодовой базы и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0859","language":"ru","text":"Можешь закончить полный процесс локализации многоязычного приложения и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}
+{"id":"exp-ru-0860","language":"ru","text":"Можешь закончить сравнение закупки с исследованием поставщиков и дать итоговый результат?","decision":"HANDOFF","stage":"final","family":"complex_handoff"}

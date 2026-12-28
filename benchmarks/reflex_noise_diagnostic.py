@@ -14,6 +14,7 @@ from pathlib import Path
 from evaluate_relay import load_jsonl,validate_cases
 from reflex_calibration import validate_split,choose_tool_threshold,timed_lexical,apply_policy,summarize,digest
 from reflex_benchmark import fit
+from reflex_joint_gate import joint
 
 HERE=Path(__file__).resolve().parent
 MODES=('clean','filler','mixed_prefix','char_omission')
@@ -41,7 +42,7 @@ def variant(case,mode):
     return result
 
 
-def run(training,dev,cases):
+def run(training,dev,cases,spec):
     model=fit(training)
     ds=timed_lexical(model,dev)
     threshold=choose_tool_threshold(ds)
@@ -52,7 +53,9 @@ def run(training,dev,cases):
         rows=[apply_policy(r,threshold['tool_prob'],threshold['tool_margin']) for r in scores]
         if original is None:original=rows
         fp=[r for r in rows if r['expected']!='TOOL' and r['decision']=='TOOL']
+        typed=joint(altered,rows,spec)
         reports[mode]={**summarize(rows),
+            "joint_unchanged_four_grammar_gate":{k:v for k,v in typed.items() if k!="rows"},
             'changed_input_count':sum(c['conversation'][-1]['content']!=a['conversation'][-1]['content'] for c,a in zip(cases,altered)),
             'changed_decisions_from_clean':sum(a['decision']!=b['decision'] for a,b in zip(original,rows)),
             'new_false_positive_ids':[r['id'] for r,p in zip(rows,original) if r['expected']!='TOOL' and r['decision']=='TOOL' and p['decision']!='TOOL'],
@@ -71,10 +74,10 @@ def main():
     result={'scope':'Lexical decision-only paired synthetic stress perturbations of the existing heldout set, not independent additional cases.',
             'training_rows':len(training),'development_rows':len(dev),'source_heldout_rows':len(test),
             'source_sha256':{x.name:digest(x) for x in files},
-            'limitations':['No real microphone, audio, ASR, generated arguments or actions.',
+            'limitations':['No real microphone, audio, ASR, generated arguments or actions; existing binder is finite grammar, not a generative model.',
                            'Perturbations inherit intended meaning; char omission can create ambiguities. Accuracy measures intended-label retention, and abstention is desirable when uncertain.',
                            'Paired results cannot be counted as 392 independently authored cases; not used for training, calibration or architecture threshold selection.'],
-           **run(training,dev,test)}
+           **run(training,dev,test,spec)}
     args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+'\n')
     print(json.dumps({k:{**v['metrics'],'changed_inputs':v['changed_input_count'],'new_fp':len(v['new_false_positive_ids'])} for k,v in result['variants'].items()},indent=2))
 

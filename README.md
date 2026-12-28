@@ -4,6 +4,8 @@ Local-first AI model engineering workbench. Examine and transform neural network
 
 ## Getting started
 
+[Инструкция на русском для Windows/macOS/Linux](docs/START_RU.md)
+
 Requires Python 3.10+, Node.js 20.19+/22.12+, npm. The UI and API bind to loopback only by default.
 
 ```bash
@@ -44,7 +46,7 @@ No model format is assumed to be fully editable. The UI visualizes groups inferr
 | --- | --- | --- |
 | Safetensors | Header, shape, dtype, parameter count, bounded tensor samples/statistics | Supported numeric tensors and listed operations; separate derivative |
 | HF directory (sharded Safetensors) | Indexed shards, config, inferred architecture | Export to new Safetensors; structural changes need a compatible runtime |
-| GGUF | Metadata, tensor inventory; supported unquantized numeric types | Read-only in this release |
+| GGUF | Metadata, tensor inventory; supported unquantized types + bounded approximate Q4_0/Q4_1/Q8_0 dequantized views | Read-only in this release |
 | ONNX (optional parser) | Serialized graph nodes/edges, initializer metadata and bounded supported samples; external data not read | Read-only; no graph execution |
 | Pickled PyTorch checkpoints | Rejected by default | Not supported |
 | Quantized / arbitrary custom graph formats | Metadata where recognized | Not universal; no silent pretend-conversion |
@@ -102,6 +104,7 @@ Optional runtime dependencies: `python -m pip install -r requirements-runtime.tx
 ## Research and agent workflow
 
 - [Agent workflow](AGENTS.md) — inspect, dry-run, version, validate, compare.
+- [Final Relay architecture, Russian summary](docs/FINAL_ARCHITECTURE_RU.md).
 - [Relay architecture design and real model evidence](docs/relay-design.md).
 - [Independent architecture review](docs/architecture_review.md).
 - [Training and release criteria](docs/training-plan.md).
@@ -126,3 +129,7 @@ flowchart LR
 The benchmark `python -m benchmarks.inspect_checkpoint SOURCE TENSOR --revision REVISION --repeats 30` on the pinned 873.4M-parameter Qwen checkpoint inspected 488 tensors. On the CPU cloud host (concurrent research load), warm metadata p50 ≈5.86 ms and bounded 256-value tensor view p50 ≈6.38 ms; recorded peak process RSS ≈23 MiB without loading all weights. These are metadata and bounded-read numbers, not inference benchmarks. See `benchmarks/reports/real_inspection_bench.json`.
 
 ![Lumi Relay Switchback research architecture](docs/switchback.svg)
+
+[GGUF quantized inspection limits](docs/gguf-quantized-inspection.md).
+
+The actual official checkpoint also passed a structural `layer_drop` export (24→23 decoder layers, 873.44M→851.88M serialized parameters). The 474 remapped tensor payloads were verified byte-for-byte against the correct source counterparts. This proves the export itself; independent graph runtime validation checks cache consistency, **not** original-model quality or parity. See [QA](docs/QA.md).

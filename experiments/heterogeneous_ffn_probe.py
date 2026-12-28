@@ -13,6 +13,8 @@ import numpy as np
 
 from overthink import runtime
 from experiments import compact_native_probe as compact
+from experiments.sequential_switchback_probe import capture_hidden_teacher
+from experiments.compact_ffn_probe import metrics
 
 
 def allocate_widths(layer_costs, target, choices):
@@ -71,6 +73,10 @@ def run(model,tokenizer,widths=(1792,2240,2688,3136,3584),uniform_width=2688,rep
     base=compact.count_loaded(model)
     train=compact.capture_teacher(model,tokenizer,layers,compact.TRAIN_PROMPTS)
     dev=compact.capture_teacher(model,tokenizer,layers,compact.DEV_PROMPTS)
+    # Hidden-relative reconstruction is a better local budget proxy than
+    # treating a tiny-output MLP error the same as a large residual-stream error.
+    # It is still not measured downstream sensitivity.
+    dev_post=capture_hidden_teacher(model,tokenizer,layers,compact.DEV_PROMPTS)
     costs={}
     details={}
     for i,layer in layers.items():
@@ -80,9 +86,13 @@ def run(model,tokenizer,widths=(1792,2240,2688,3136,3584),uniform_width=2688,rep
             selected,weights,refit,report=compact.calibrate_layer(down,train[i],dev[i],width)
             # Full layer is unchanged, even if a minuscule rounding-only refit
             # appears better on dev. Its actual error relative to itself is zero.
-            dev_cost=0.0 if width==3584 else min(v["development"]["mean"] for v in report["development_candidates"])
+            mlp_cost=0.0 if width==3584 else min(v["development"]["mean"] for v in report["development_candidates"])
+            av,yv=dev[i]
+            denom=compact._denom(dev_post[i],1e-10)
+            dev_cost=0.0 if width==3584 else metrics(yv,av[:,selected]@refit.T,denom)["mean"]
             costs[i][width]=dev_cost
-            details[i][str(width)]={"dev_mean":dev_cost,"lambda":None if width==3584 else report["choice"]}
+            details[i][str(width)]={"dev_hidden_relative_mean":dev_cost,"dev_mlp_relative_mean":mlp_cost,
+                "lambda":None if width==3584 else report["choice"]}
         print("DEV_COST",i,costs[i],flush=True)
     choice=allocate_widths(list(costs.values()),len(layers)*uniform_width,widths)
     selected_widths=dict(zip(layers,choice["widths"]))
@@ -93,6 +103,7 @@ def run(model,tokenizer,widths=(1792,2240,2688,3136,3584),uniform_width=2688,rep
             "heterogeneous_cost":choice["cost"]/len(layers),
             "per_layer_development_costs":details,"train_rows":len(train[1][0]),
             "development_rows":len(dev[1][0]),"eval_prompts":compact.FIXED_EVAL_PROMPTS,
+            "objective":"Sum development-only MLP output residual normalized by actual teacher post-layer hidden norm; additive local proxy, not logit sensitivity.",
             "limits":"Dev-only additive layer-local reconstruction proxy; cannot establish end-to-end quality. Model selection fixed prior to heldout probes. Uniform uses packed Switchback fast while heterogeneous is physically shrunk; timings are diagnostic, not an apples-to-apples implementation comparison."}
     # Evaluate uniform width with exact full restoration before heterogeneous path.
     uniform_masks={}

@@ -9,6 +9,7 @@ from __future__ import annotations
 import gc
 import importlib.util
 import json
+import math
 import re
 import shutil
 import tempfile
@@ -79,9 +80,27 @@ def _safe_checkpoint_filename(name: str) -> bool:
 def _safe_json(path: Path, max_bytes: int = 64 * 1024**2) -> dict:
     if not path.is_file() or path.is_symlink() or path.stat().st_size > max_bytes:
         raise ValueError(f"Missing, symlinked or oversized JSON: {path.name}")
-    with path.open("r", encoding="utf-8") as handle:
-        obj=json.load(handle)
-    if not isinstance(obj, dict):
+    def pairs(entries):
+        obj={}
+        for key,value in entries:
+            if key in obj:
+                raise ValueError(f"Duplicate JSON key: {key!r}")
+            obj[key]=value
+        return obj
+    def bad_constant(value):
+        raise ValueError(f"Non-finite JSON constant: {value}")
+    def finite_float(value):
+        parsed=float(value)
+        if not math.isfinite(parsed):
+            raise ValueError("Non-finite JSON number")
+        return parsed
+    with path.open("rb") as handle:
+        raw=handle.read(max_bytes+1)
+    if len(raw)>max_bytes:
+        raise ValueError(f"Oversized JSON: {path.name}")
+    obj=json.loads(raw.decode("utf-8"),object_pairs_hook=pairs,
+                   parse_constant=bad_constant,parse_float=finite_float)
+    if not isinstance(obj,dict):
         raise ValueError(f"Expected JSON object: {path.name}")
     return obj
 
@@ -103,6 +122,8 @@ def _checkpoint_info(directory: str | Path) -> dict[str, Any]:
         weight_map=index.get("weight_map")
         if not isinstance(weight_map,dict) or not weight_map:
             raise ValueError(f"Invalid weight map: {idx.name}")
+        if any(not isinstance(filename,str) for filename in weight_map.values()):
+            raise ValueError(f"Weight map values must be filenames: {idx.name}")
         for filename in set(weight_map.values()):
             if not _safe_checkpoint_filename(filename) or filename not in weights:
                 raise ValueError(f"Index refers to missing or unsafe safetensors file: {filename!r}")

@@ -94,9 +94,9 @@ acceptance check. No screenshot or visual behavior is fabricated.
 exercises 48 independently encoded tiny random valid checkpoints with varied
 floating/integer/boolean dtypes, scalar and zero-sized dimensions; 132 bounded
 malformed header/payload variants; 36 random arithmetic and structural surgery
-round trips with exact data and SHA-256 source invariants. The optional official
+round trips with exact data and SHA-256 source invariants; another 24 randomized BF16 split/merge/inverse-permutation cases preserve every raw bit including NaN payload and signed zero. The optional official
 Safetensors interoperability check adds 48 cases in both read/write directions.
-Every case uses the fixed seed 20261229 and small allocations. These tests are
+Two deterministic race tests additionally proved that same-size source writes with restored mtime, and an added config sidecar during export, discard both staged derivative and manifest without reverting the external writer. Additional symlink escape, actual >1MiB I64/F32 chunk crossing and intentionally misaligned 13-byte stream-fragment regressions passed. Every random case uses the fixed seed 20261229 and bounded allocations. These tests are
 not an exhaustive fuzzing proof; they are repeatable regression probes.
 
 GitHub Actions workflow **Manual verification** (`.github/workflows/verify.yml`)
@@ -110,3 +110,7 @@ job sets offline-model flags and downloads software dependencies, not model
 checkpoints. It does not benchmark the official Qwen weights, require a GPU or
 assert a visual browser result. This workflow was authored but not dispatched;
 local results above remain the verification evidence.
+
+## Real official checkpoint structural export
+
+Using the pinned Qwen3.5-0.8B source, actual API layer-drop export removed middle linear-attention decoder layer 12: 24→23 layers, 873,438,784→851,883,424 serialized parameters (minus 21,555,360), 488→474 tensors. Source checkpoint/config SHA unchanged. **All 474 derivative payloads** compared exactly byte-for-byte with their expected remapped source counterparts. Proposed text-config patch has 23 hidden layers and remapped layer types; source config was not copied as a false executable derivative config. Export took 13.81 s and export plus exhaustive byte checks 22.9 s on this CPU cloud host. See `experiments/real_graph_api_export.json`. Runtime graph execution is separately validated; dropping a layer is intentionally not an equality-to-source operation.

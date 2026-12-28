@@ -6,9 +6,11 @@ NumPy and optionally the official Safetensors library.
 """
 from __future__ import annotations
 import json
+import os
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import numpy as np
 from overthink import modelio,surgery
@@ -173,5 +175,104 @@ class CheckpointProperties(unittest.TestCase):
                 invalid=self.base/f'invalid-{i}.safetensors'
                 with self.assertRaises(ValueError):surgery.apply_operations(source,[{'op':'reshape','tensor':'a','shape':[int(exp.size)+1]}],invalid)
                 self.assertFalse(invalid.exists());self.assertFalse(Path(str(invalid)+".manifest.json").exists());self.assertEqual(digest(source),before)
+
+
+    def test_random_bf16_split_merge_permutation_preserves_raw_bit_patterns(self):
+        for i in range(24):
+            with self.subTest(seed=SEED,case=i):
+                rank=int(self.rng.integers(2,5)); shape=tuple(int(x) for x in self.rng.integers(2,5,size=rank))
+                a=self.rng.integers(0,2**16,size=shape,dtype=np.uint16).astype('<u2')
+                a.reshape(-1)[:2]=[0x7fc1,0x8000]  # NaN payload and signed zero
+                axis=int(self.rng.integers(rank)); cut=int(self.rng.integers(1,shape[axis])); axes=[int(x) for x in self.rng.permutation(rank)]
+                inv=[int(x) for x in np.argsort(axes)]
+                source=fixture(self.base/f'bf-{i}.safetensors',[('bits','BF16',shape,a.tobytes())]);before=digest(source)
+                dest=self.base/f'bf-derived-{i}.safetensors'
+                # Negative equivalent axis exercises normalization separately.
+                ops=[{'op':'split','tensor':'bits','axis':axis-rank,'names':['left','right'],'sizes':[cut,shape[axis]-cut]},
+                     {'op':'merge','tensors':['left','right'],'axis':axis,'new_name':'bits'},
+                     {'op':'permute','tensor':'bits','axes':axes},{'op':'permute','tensor':'bits','axes':inv}]
+                surgery.apply_operations(source,ops,dest)
+                self.assertEqual(modelio.raw_tensor(dest,'bits'),('BF16',list(shape),a.tobytes()))
+                self.assertEqual(digest(source),before)
+
+    def test_actual_stream_chunk_boundary_and_exact_integer_slice(self):
+        n=1024*1024//8+11  # first I64 chunk boundary plus eleven values
+        ints=np.arange(n,dtype='<i8')+2**53+7
+        floats=(np.arange(2*n,dtype='<f4')%31)-15
+        source=fixture(self.base/'chunked.safetensors',[('i','I64',(n,),ints.tobytes()),
+                                                        ('f','F32',(2*n,),floats.tobytes())])
+        before=digest(source); target=self.base/'chunked-derived.safetensors'
+        cut=1024*1024//8; new=2**63-1
+        ops=[{'op':'set_slice','tensor':'i','start':cut-2,'stop':cut+2,'value':new},
+             {'op':'scale','tensor':'f','factor':-3},{'op':'add_scalar','tensor':'f','value':2},
+             {'op':'set_slice','tensor':'f','start':2*cut-2,'stop':2*cut+2,'value':9}]
+        surgery.apply_operations(source,ops,target)
+        iexp=ints.copy(); iexp[cut-2:cut+2]=new
+        fexp=floats*-3+2;fexp[2*cut-2:2*cut+2]=9
+        self.assertEqual(modelio.raw_tensor(target,'i')[2],iexp.tobytes())
+        self.assertEqual(modelio.raw_tensor(target,'f')[2],fexp.tobytes())
+        self.assertEqual(digest(source),before)
+
+    def test_non_aligned_stream_fragments_are_reassembled(self):
+        values=np.arange(51,dtype='<f4')
+        source=fixture(self.base/'frag.safetensors',[('a','F32',(51,),values.tobytes())])
+        output=self.base/'frag-derived.safetensors'
+        before=digest(source)
+        # Simulate odd lower-level stream fragment size, not a production
+        # chunk override; dtype alignment must not depend on chunk boundaries.
+        with patch('overthink.modelio.CHUNK',13):
+            surgery.apply_operations(source,[{'op':'scale','tensor':'a','factor':3},
+                                              {'op':'set_slice','tensor':'a','start':3,'stop':19,'value':7}],output)
+        expected=values*3;expected[3:19]=7
+        self.assertEqual(modelio.raw_tensor(output,'a')[2],expected.tobytes())
+        self.assertEqual(digest(source),before)
+
+    def test_checkpoint_member_symlinks_cannot_escape_selected_directory(self):
+        outside=self.base/'outside.json'; outside.write_text('{"model_type":"synthetic"}')
+        selected=self.base/'selected'; selected.mkdir()
+        fixture(selected/'model.safetensors',[('a','F32',(1,),np.array([1.],dtype='<f4').tobytes())])
+        linked=selected/'config.json'
+        try:linked.symlink_to(outside)
+        except OSError as exc:self.skipTest(f'Symlink test unavailable: {exc}')
+        with self.assertRaisesRegex(ValueError,'escapes model directory'):
+            modelio.inspect_model(selected)
+        linked.unlink(); selected.joinpath('model.safetensors').unlink()
+        weights=fixture(self.base/'outside.safetensors',[('a','F32',(1,),np.array([1.],dtype='<f4').tobytes())])
+        selected.joinpath('weights.safetensors').symlink_to(weights)
+        selected.joinpath('model.safetensors.index.json').write_text(json.dumps({'weight_map':{'a':'weights.safetensors'}}))
+        with self.assertRaisesRegex(ValueError,'escapes model directory'):
+            modelio.inspect_model(selected)
+
+    def test_concurrent_source_change_restore_mtime_fails_closed(self):
+        source=fixture(self.base/'source.safetensors',[('a','F32',(2,),np.array([1.,2.],dtype='<f4').tobytes())])
+        destination=self.base/'candidate.safetensors'
+        write=modelio.write_safetensors
+        stat=source.stat()
+        def mutate_after_write(*args,**kwargs):
+            result=write(*args,**kwargs)
+            with source.open('r+b') as fp:
+                fp.seek(-4,os.SEEK_END);fp.write(np.array([3.],dtype='<f4').tobytes())
+            os.utime(source,ns=(stat.st_atime_ns,stat.st_mtime_ns))
+            return result
+        with patch('overthink.modelio.write_safetensors',side_effect=mutate_after_write):
+            with self.assertRaisesRegex(ValueError,'Source model changed during export'):
+                surgery.apply_operations(source,[{'op':'scale','tensor':'a','factor':2}],destination)
+        self.assertFalse(destination.exists());self.assertFalse(Path(str(destination)+'.manifest.json').exists())
+        # The test deliberately changed source externally; surgery must not try
+        # to restore/overwrite someone else's concurrent write.
+        np.testing.assert_array_equal(modelio.read_tensor(source,'a'),[1.,3.])
+
+    def test_concurrently_added_config_sidecar_fails_closed(self):
+        source=fixture(self.base/'source.safetensors',[('a','F32',(1,),np.array([1.],dtype='<f4').tobytes())])
+        destination=self.base/'candidate.safetensors'; config=self.base/'config.json'
+        before=digest(source); write=modelio.write_safetensors
+        def mutate_after_write(*args,**kwargs):
+            result=write(*args,**kwargs); config.write_text('{"model_type":"new"}')
+            return result
+        with patch('overthink.modelio.write_safetensors',side_effect=mutate_after_write):
+            with self.assertRaisesRegex(ValueError,'Source model changed during export'):
+                surgery.apply_operations(source,[{'op':'zero','tensor':'a'}],destination)
+        self.assertFalse(destination.exists());self.assertFalse(Path(str(destination)+'.manifest.json').exists())
+        self.assertEqual(digest(source),before);self.assertTrue(config.exists())
 
 if __name__=='__main__':unittest.main()

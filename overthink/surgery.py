@@ -880,8 +880,12 @@ def compare_models(path_a: str | Path, path_b: str | Path, sample_limit: int = 2
         if x["shape"] != y["shape"] or x["dtype"] != y["dtype"]:
             changed.append(name)
             continue
-        if attempted >= max_numeric or x["dtype"] not in _RAW_DTYPES or x["dtype"].startswith(("F8", "C")):
+        dequantized = (x.get("numeric_view") == "dequantized_sample" and y.get("numeric_view") == "dequantized_sample")
+        if (attempted >= max_numeric or not x.get("readable") or not y.get("readable")
+                or (not dequantized and (x["dtype"] not in _RAW_DTYPES or x["dtype"].startswith(("F8", "C"))))):
             continue
+        if dequantized and "Quantized comparisons use approximate decoded values, not original unquantized weights or encoded bytes." not in warnings:
+            warnings.append("Quantized comparisons use approximate decoded values, not original unquantized weights or encoded bytes.")
         attempted += 1
         try:
             vx = _sample_values(path_a, name, int(x["params"]), sample_limit)
@@ -901,7 +905,7 @@ def compare_models(path_a: str | Path, path_b: str | Path, sample_limit: int = 2
                 changed.append(name)
             numeric.append({"name": name, "shape": x["shape"], "dtype": x["dtype"],
                             "max_abs": max_abs, "mean_abs": mean_abs, "samples": len(vx),
-                            "nonfinite_samples": invalid})
+                            "nonfinite_samples": invalid, "approximate": dequantized})
         except Exception as error:
             warnings.append(f"Skipped numeric diff of {name}: {error}")
     original_parameters = sum(t["params"] for t in am.values())

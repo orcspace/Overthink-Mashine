@@ -241,6 +241,66 @@ save(helper.make_model(helper.make_graph([node],"fixture",[x],[y],[w])),sys.argv
     await wait(()=>heading("Editing unavailable"));
     console.log("PASS: actual ONNX fixture serialized Add graph and exact input/output value edges, read-only surgery.");
   }
+  // GGUF reader: actual synthetic Q4_0 + Q8_0 blocks and unsupported K-type metadata.
+  const ggPath=path.join(temp,"quant-preview.gguf");
+  const q4name="model.layers.0."+("long_namespace.".repeat(15))+"q4.weight";
+  const made=spawnSync("python",["-c",`
+import sys,struct
+def st(s):return struct.pack("<Q",len(s.encode()))+s.encode()
+header=b"GGUF"+struct.pack("<IQQ",3,3,1)
+header+=st("general.architecture")+struct.pack("<I",8)+st("llama")
+header+=st(sys.argv[2])+struct.pack("<IQIQ",1,32,2,0)
+header+=st("q8.weight")+struct.pack("<IQIQ",1,32,8,32)
+header+=st("unsupported_k.weight")+struct.pack("<IQIQ",1,256,12,96)
+header+=bytes((-len(header))%32)
+q4=struct.pack("<e",1.)+bytes([0x98]*16)
+q8=struct.pack("<e",.5)+struct.pack("<32b",*range(-16,16))
+open(sys.argv[1],"wb").write(header+q4+bytes(32-len(q4))+q8+bytes(64-len(q8))+bytes(144))
+`,ggPath,q4name],{cwd:root,encoding:"utf8"});
+  assert.equal(made.status,0,made.stderr);
+  click("Import");
+  await wait(()=>getByRole(b,"dialog"));
+  const ggField=getByRole(b,"textbox",{name:/Model file or checkpoint folder/});
+  fireEvent.input(ggField,{target:{value:ggPath}});
+  const ggDialog=getByRole(b,"dialog");
+  await wait(()=>assert.ok(!ggDialog.querySelector('button[type="submit"]').disabled));
+  fireEvent.submit(ggDialog.querySelector("form"));
+  await wait(()=>heading("quant-preview.gguf"));
+  const ggId=getByRole(b,"combobox",{name:"Active model"}).value;
+  const ggModel=await (await fetch(BASE+"/api/models/"+ggId)).json();
+  click("Tensor explorer");
+  await wait(()=>heading("Tensor inspector"));
+  await wait(()=>button(q4name));
+  click(q4name);
+  await wait(()=>heading(q4name));
+  assert.ok(button("Modify").disabled);
+  if(ggModel.tensors.find(t=>t.name===q4name).readable){
+    await wait(()=>heading("Approximate weight heatmap"));
+    await wait(()=>text("Dequantized value preview"));
+    assert.ok(getByText(b,/Storage Q4_0 → decoded F32/));
+    const q4=await (await fetch(BASE+"/api/models/"+ggId+"/tensor?name="+encodeURIComponent(q4name))).json();
+    assert.equal(q4.approximate,true);
+    assert.deepEqual(q4.values.slice(0,16),Array(16).fill(0));
+    assert.deepEqual(q4.values.slice(16),Array(16).fill(1));
+    click("q8.weight");
+    await wait(()=>heading("q8.weight"));
+    await wait(()=>getByText(b,/Storage Q8_0 → decoded F32/));
+    console.log("PASS: quantized GGUF Q4_0/Q8_0 bounded decoded numeric preview and approximate labels.");
+  }
+  const unsupportedButton=[...b.querySelectorAll(".tensor-name-button, .tensor-table button")].find(btn=>btn.textContent.trim()==="unsupported_k.weight") || button("unsupported_k.weight");
+  fireEvent.click(unsupportedButton);
+  await sleep(300);
+  assert.equal(b.querySelector(".tensor-heading h2")?.textContent,"unsupported_k.weight");
+  assert.ok(b.querySelector(".tensor-inspector")?.textContent.includes("Metadata only"));
+  assert.ok(b.querySelector(".tensor-inspector .button.small").disabled);
+  assert.ok(b.querySelector(".sampling input").disabled);
+  assert.ok(b.querySelector("[aria-label='Previous tensor sample']").disabled);
+  assert.ok(b.querySelector("[aria-label='Next tensor sample']").disabled);
+  assert.equal(b.querySelector(".heatmap"),null);
+  click("Surgery");
+  await sleep(200);
+  assert.ok(b.textContent.includes("Editing unavailable"));
+  console.log("PASS: unsupported GGUF K encoding is metadata-only, sampling controls and surgery disabled.");
   assert.deepEqual(errors, []);
   console.log(
     "PASS: production React DOM + real FastAPI: demo → import capabilities → architecture → visual clone + cast plans → tensor sample → scale plan → apply → history → compare + tensor delta → graph validation affordance → API, exactly two model files and every sampled weight scaled by 2.",

@@ -167,3 +167,20 @@ prompts (104 rows) для выбора регуляризации; две дру
 held-out tool-generation suite, обучение/дистилляция и целевой
 GPU/quantized runtime benchmark. Ускорение без качества не является
 победой.
+
+### Дальнейшая проверяемая гипотеза
+
+Работы [FLAP](https://arxiv.org/abs/2312.11983) и
+[Minitron](https://arxiv.org/abs/2407.14679) подтверждают, что поиск
+неравномерного структурного бюджета и восстановление после pruning —
+осмысленные направления, а не доказательство результата конкретного Lumi.
+FLAP использует адаптивный поиск глобальной структуры и компенсацию
+выходов. Авторы Minitron на своих моделях предпочли width pruning depth
+pruning и KL distillation при сохранении глубины; их масштаб обучения
+несравним с маленьким CPU-пилотом. Поэтому следующий тест — фиксированный
+суммарный FFN width с распределением по слоям, найденным только на dev,
+затем student-aware последовательный ridge к teacher hidden states и
+малый distillation pilot только для down_fast. См.
+`experiments/heterogeneous_ffn_probe.py` и
+`experiments/sequential_switchback_probe.py`. Качество оценивается
+отдельно, Full исходные веса остаются заморожены.

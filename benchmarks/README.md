@@ -133,3 +133,78 @@ important. These measurements retain intended labels; corrupted utterances may
 be genuinely ambiguous and abstention can be preferable. Results are paired,
 not 392 independent test cases, and are not a measured microphone, ASR error
 rate, word error rate or voice latency benchmark.
+
+### Actual native Qwen decision-head result
+
+Official Qwen/Qwen3.5-0.8B checkpoint pinned at
+`2fc06364715b967f1860aea9cf38778875588b17`, native Transformers 5.3.0,
+CPU FP32 with four Torch threads, seed and classifier random state 2026.
+See `reports/frozen_qwen_reflex.json` for checkpoint and split SHA-256, exact
+metric denominators, calibration and device/dtype. All 852,985,920 unique
+loaded parameters remained in memory. Only 6,150 classifier coefficients /
+biases per depth are fit; no backbone parameters changed. Features are the last
+valid text-prefix token, without an autoregressive LM head or cache.
+
+Development-only calibration chose depth 6 (probability ≥.95, margin ≥.80),
+score on heldout 98:
+
+| Depth | Decision accuracy | TOOL recall | TOOL precision | Non-tool FPs | Abstain | Fresh prefix+classifier p50/p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| **6** | **85.71%** | 27/36 (75%) | 27/28 (96.43%) | 1/62 | 11.22% | 117.36 / 135.60 ms |
+| 12 | 61.22% | 0/36 | undefined | 0/62 | 40.82% | 228.87 / 296.02 ms |
+| 24 | 63.27% | 0/36 | undefined | 0/62 | 38.78% | 540.64 / 640.74 ms |
+
+Depth 12/24 selected maximally conservative gates on dev and emitted no TOOL.
+Their zero false positives mean no coverage, not proof of a superior classifier.
+Depth 6 produced one false-positive intent on an English negated/hypothetical
+case even at its conservative gate; it is a candidate router, never execution
+permission. RU subset decision 89.80%, EN 81.63%. On the exact 18 generation
+comparison subset, depth 6 decision-only accuracy was 83.33% (15/18), 4/6 TOOL
+recall, 4/4 precision, zero non-tool FPs and 3/18 abstentions. The wider 98-set
+result remains primary and no head emitted actual tool names/arguments.
+
+Actual extraction: batch size 8 verified vs separate single examples (maximum
+relative L2 <1.5e-6); all capped-prefix features exactly equaled those captured
+from full native passes (relative L2 = 0 at all three tested depths). Train/dev/
+heldout full-depth batched feature extraction took 43.1/12.4/19.4 seconds. Latency
+numbers above are separate single-prefix fresh CPU tests of six utterances,
+including tokenization, capped native decoder and classifier, excluding model
+load, cached generation, ASR/TTS and real action. The full model stays loaded;
+this is neither a memory-reduced model nor validated streaming cache exit.
+
+For the tool-catalogue follow-up, `reflex_tool_training_labels.jsonl` manually
+labels only the existing 60 training TOOL examples in the nine-schema fixture
+(open_app 16, volume 10, timer 8, note 6, remaining five tools 4 each). The
+separate tool-name head is trained at the decision head's dev-selected depth;
+its probability and margin thresholds are calibrated only on development gold
+TOOL names to minimize wrong accepted names then maximize exact names. The
+held-out tool name is used only in scoring. A combined proposal requires the
+existing accepted TOOL decision and an accepted retrieved name; the typed
+binder may parse **that candidate only**, not try other tool grammars to rescue
+an incorrect retrieval. A separate four-grammar scan comparison is labeled as
+such. All are inert proposals in a small synthetic catalogue; no free-form
+argument generator, external effects, production authorization or hardware
+throughput claim. `frozen_qwen_reflex.py` reruns the same decision experiment
+before scoring the tool head, and preserves only JSON metrics/candidate IDs,
+not checkpoint weights, activations or fitted classifier weights.
+
+The same paired lexical noise diagnostic also measures the unchanged finite
+four-grammar binder gate: clean 3 exact proposals, 0 wrong, 95 fallbacks;
+all three text perturbations yield zero typed proposals (98 fallbacks each).
+This is a useful safety/coverage tradeoff but a clear limitation for spoken
+fillers, code-switching, and recognition errors. No binder rules were retuned.
+
+### Structural guard audit on raw model predictions
+
+    python benchmarks/policy_guard_diagnostic.py --predictions full.jsonl --output guard-report.json
+
+No free-form content inspection or labels are used in gating: final stage,
+latest origin user, known catalogue tool and strict typed arguments only. The
+report measures raw wrong proposals, blocked wrong and exact proposals, and
+remaining structurally eligible candidates. A semantic false-positive proposal
+can still pass all structural guards; independent risk/authorization broker
+remains required, and neither gate result nor confidence executes anything.
+The fixture lacks trusted generation/revision IDs, real confirmation state and
+risk tiers, and its latest message is always user; stale/ownership or origin
+safety are not established by this audit. This is distinct from raw model
+accuracy and does not change or repair generated outputs.

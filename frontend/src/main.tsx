@@ -490,6 +490,7 @@ function App() {
               onClick={() => changePage(item.id)}
               aria-current={item.id === page ? "page" : undefined}
               title={item.label}
+              aria-label={item.label}
             >
               <item.icon size={18} strokeWidth={1.7} />
               <span>{item.label}</span>
@@ -1780,7 +1781,7 @@ function TensorPage({
     const seq = ++reqId.current;
     setSample(null);
     setError("");
-    if (!picked) return;
+    if (!picked || picked.readable===false) {setLoading(false);return;}
     setLoading(true);
     const params = new URLSearchParams({
       name: picked.name,
@@ -1809,6 +1810,9 @@ function TensorPage({
     setOffset(val);
     setOffsetInput(String(val));
   };
+  const quantized=!!picked?.quantized;
+  const readable=picked?.readable!==false;
+  const approximate=quantized || sample?.approximate===true;
   const stats = sample?.stats ?? {};
   const values = arrayOf(sample?.exact_values ?? sample?.values).flat(Infinity);
   return (
@@ -1939,7 +1943,7 @@ function TensorPage({
           <div className="panel-head">
             <div>
               <h3>Tensor inspector</h3>
-              <p>Actual values · bounded sample</p>
+              <p>{!readable?"Metadata only · no numerical decoding":approximate?"Dequantized approximations · bounded sample":"Stored values · bounded sample"}</p>
             </div>
             {picked && (
               <button
@@ -1955,19 +1959,23 @@ function TensorPage({
           {picked ? (
             <div className="panel-body">
               <div className="tensor-heading">
-                <Chip tone="blue">{picked.dtype}</Chip>
+                <div className="button-row"><Chip tone="blue">{picked.dtype}</Chip>{quantized&&<Chip tone="amber">{readable?"Quantized · approximate":"Quantized · metadata only"}</Chip>}</div>
                 <h2 title={picked.name}>{picked.name}</h2>
                 <p className="mono">
                   {shapeText(picked.shape)} · {fmt(picked.params)} parameters ·{" "}
                   {bytes(picked.nbytes)}
                 </p>
+                {quantized && picked.block_elements && <p className="mono">{picked.block_elements} values / {picked.block_bytes} encoded bytes per block</p>}
               </div>
-              <div className="sampling">
+              {quantized && readable && <div className="callout info"><CircleAlert size={16}/><div><strong>Dequantized value preview</strong><p>Numeric values, heatmaps and statistics decode stored quantized blocks. They approximate original pre-quantization weights; raw encoding, shape and storage bytes remain checkpoint metadata.</p></div></div>}
+              {!readable && <div className="callout warning"><CircleAlert size={16}/><div><strong>Metadata only</strong><p>{/gguf/i.test(model.format)&&quantized?"This quantized encoding is not decoded by the current backend. Q4_0, Q4_1 and Q8_0 may support bounded previews; K/IQ and other unsupported encodings remain metadata-only.":"The backend does not expose numeric values for this tensor. Shape, dtype and size can still be inspected."}</p></div></div>}
+              <div className="sampling" aria-label="Bounded tensor sample controls">
                 <label className="field compact-field">
                   <span>Flat offset</span>
                   <input
                     type="number"
                     value={offsetInput}
+                    disabled={!readable}
                     min={0}
                     onChange={(e) => setOffsetInput(e.target.value)}
                     onKeyDown={(e) => {
@@ -1977,6 +1985,7 @@ function TensorPage({
                 </label>
                 <button
                   className="button secondary"
+                  disabled={!readable}
                   onClick={() => jump(Number(offsetInput))}
                 >
                   Go
@@ -1985,6 +1994,7 @@ function TensorPage({
                   <span>Sample size</span>
                   <select
                     value={limit}
+                    disabled={!readable}
                     onChange={(e) => setLimit(Number(e.target.value))}
                   >
                     {[64, 128, 256, 512, 1024].map((n) => (
@@ -1996,7 +2006,7 @@ function TensorPage({
                   className="icon-button sample-step"
                   title="Previous sample"
                   aria-label="Previous tensor sample"
-                  disabled={!offset}
+                  disabled={!readable||!offset}
                   onClick={() => jump(offset - limit)}
                 >
                   <ChevronLeft size={18} />
@@ -2005,7 +2015,7 @@ function TensorPage({
                   className="icon-button sample-step"
                   title="Next sample"
                   aria-label="Next tensor sample"
-                  disabled={offset + limit >= (picked.params ?? 0)}
+                  disabled={!readable||offset + limit >= (picked.params ?? 0)}
                   onClick={() => jump(offset + limit)}
                 >
                   <ChevronRight size={18} />
@@ -2027,10 +2037,11 @@ function TensorPage({
                         )}
                         <span className="muted">
                           {sample.sampled === false
-                            ? "Full tensor statistics"
-                            : "Sample statistics only"}
+                            ? (approximate?"Full decoded-tensor statistics":"Full tensor statistics")
+                            : (approximate?"Decoded sample statistics only":"Sample statistics only")}
                         </span>
                       </div>
+                      {sample.numeric_view==="dequantized_sample"&&<p className="muted small-text">Storage {sample.storage_dtype} → decoded {sample.value_dtype} · {fmt(sample.blocks_read)} blocks · {bytes(sample.compressed_bytes_read)} compressed bytes read</p>}
                       <div className="stats-grid">
                         {Object.entries(stats)
                           .filter(([_, v]) => typeof v !== "object")
@@ -2044,15 +2055,15 @@ function TensorPage({
                           ))}
                       </div>
                       <div className="visual-card">
-                        <h4>Weight distribution</h4>
+                        <h4>{approximate?"Approximate weight distribution":"Weight distribution"}</h4>
                         <Histogram histogram={sample.histogram ?? {}} />
                       </div>
                       <div className="visual-card">
-                        <h4>Weight heatmap</h4>
+                        <h4>{approximate?"Approximate weight heatmap":"Weight heatmap"}</h4>
                         <Heatmap heatmap={sample.heatmap ?? {}} />
                       </div>
                       <details className="details" open>
-                        <summary>Sample values ({values.length})</summary>
+                        <summary>{approximate?"Dequantized sample values":"Sample values"} ({values.length})</summary>
                         <div className="value-table">
                           {values.length ? (
                             values.map((v, i) => (

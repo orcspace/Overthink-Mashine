@@ -86,6 +86,20 @@ class DownloadPolicyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unsafe"):
             runtime._checkpoint_info(self.cached)
 
+    def test_strict_bounded_json_and_index_values(self):
+        config=self.cached/"config.json"
+        for bad in ('{"model_type":"qwen2","model_type":"qwen3_5"}',
+                    '{"model_type":"qwen2","bad":NaN}','{"model_type":"qwen2","bad":1e999}'):
+            config.write_text(bad)
+            with self.assertRaises(ValueError):
+                runtime._checkpoint_info(self.cached)
+        config.write_text('{"model_type":"qwen3_5_text"}')
+        (self.cached/"model.safetensors.index.json").write_text('{"weight_map":{"x":[]}}')
+        with self.assertRaisesRegex(ValueError,"filenames"):
+            runtime._checkpoint_info(self.cached)
+        with self.assertRaisesRegex(ValueError,"oversized|Oversized"):
+            runtime._safe_json(config,max_bytes=5)
+
     def test_reject_adapter_config_indirection(self):
         (self.cached/"adapter_config.json").write_text('{"base_model_name_or_path":"other/model"}')
         with self.assertRaisesRegex(ValueError,"Adapter configs"):
