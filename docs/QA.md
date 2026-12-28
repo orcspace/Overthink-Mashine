@@ -114,3 +114,36 @@ local results above remain the verification evidence.
 ## Real official checkpoint structural export
 
 Using the pinned Qwen3.5-0.8B source, actual API layer-drop export removed middle linear-attention decoder layer 12: 24→23 layers, 873,438,784→851,883,424 serialized parameters (minus 21,555,360), 488→474 tensors. Source checkpoint/config SHA unchanged. **All 474 derivative payloads** compared exactly byte-for-byte with their expected remapped source counterparts. Proposed text-config patch has 23 hidden layers and remapped layer types; source config was not copied as a false executable derivative config. Export took 13.81 s and export plus exhaustive byte checks 22.9 s on this CPU cloud host. See `experiments/real_graph_api_export.json`. Runtime graph execution is separately validated; dropping a layer is intentionally not an equality-to-source operation.
+
+The latest independent property group additionally rejects overflow/nonfinite
+config JSON, same-size source writes with restored mtime, source-directory
+symlink escapes, and Windows device/ADS output names even on POSIX. Actual
+1 MiB-stream boundary edits and intentionally misaligned 13-byte fragments
+preserve I64 maximum values and FP32 arithmetic/slices exactly. With the
+official Safetensors package installed, all 12 independent property tests
+passed, including 48 random valid cases, 132 malformed variants, 36 arithmetic
+round trips and 24 BF16 bit-exact structural round trips. Optional native
+fixtures and full suite should be rerun when the shared native-model slot is
+free; skipped optional tests are not counted as passes.
+
+For the separate pinned Qwen3 small-model candidate, the actual alias-only
+export is covered in `docs/qwen3-small-candidate.md`. The 310 retained tensors
+were each re-read and compared byte-exactly against the original checkpoint;
+the derivative and original file SHA-256 and all config/tokenizer file hashes
+were verified. The local source/derivative artifact audit completed 13/13
+checks; native load/cache parity remained separately queued at that point.
+
+### Full real graph execution exposed a dtype bug
+
+The actual 24→23-layer official Qwen derivative materialized 831,430,560 native
+parameters. The first CPU run declared requested float32 and passed both
+prefills, but all six cached-vs-fresh continuation comparisons failed strict
+allclose (maximum absolute delta 0.20483, argmax unchanged). This is a failed
+correctness gate, not proof of quality. The constructor could honor the
+source BF16 config while the adapter skipped the cast when float32 was
+requested. The loader now explicitly casts to every requested floating dtype,
+validates actual floating parameter dtype, and isolates native model-level
+rotary state around fresh probes. The actual tiny BF16 conditional fixture
+with requested FP32 passes all cache checks; the full real derivative must be
+rerun separately. Keep the failed original report rather than silently
+rewriting evidence; a fresh full-model result is necessary for promotion.

@@ -28,3 +28,31 @@ Raw BF16 text weights are about 1.505 GB for original, 1.626 GB Switchback and 1
 ## Native validation of cache accounting
 
 The real pinned Qwen CPU FP32 model produced an eight-token prefill with exactly 18 conv tensors `[1,6144,4]` (1,769,472 bytes total), 18 recurrent tensors `[1,16,128,128]` (18,874,368 bytes), six key and six value tensors `[1,2,8,256]` (196,608 bytes together). Logical total and unique backing storage both **20,840,448 bytes**. At the ninth cached token, only the KV length increased by one, adding **24,576 bytes** to total 20,865,024; conv/recurrent shapes and sizes remained unchanged. This validates the formula for FP32 native CPU state—not the hypothetical BF16 device allocation, peak process memory, or replay speed. Details in the [native cache inventory report](../experiments/native_cache_inventory_report.json).
+
+## Counterpoint: smaller Qwen3-0.6B versus hybrid Qwen3.5
+
+The verified alias-only Qwen3-0.6B derivative has 596,049,920 serialized
+text parameters after deleting only the byte-identical, tied head alias
+(native model parity/quality evaluated separately). Its real official config
+has 28 full GQA layers, eight KV heads of dimension 128, no sliding window.
+Under the same BF16 KV assumption, cache stored growth is **112 KiB/token
+across all layers** versus just 12 KiB/token Qwen3.5 (9.33× faster
+growth). Qwen3.5 has a fixed ~18.84 MiB GDN+conv term.
+
+| Context | Qwen3.5 hybrid cache MiB | Qwen3 dense cache MiB |
+|---:|---:|---:|
+| 512 | 24.84 | 56 |
+| 1024 | 30.84 | 112 |
+| 2048 | 42.84 | 224 |
+| 4096 | 66.84 | 448 |
+| 8192 | 114.84 | 896 |
+| 16384 | 210.84 | 1792 |
+
+Counting only raw BF16 deduplicated text weights plus caches, the larger hybrid
+has a smaller logical total at **3,247 tokens** for one cache and **1,720
+tokens** for two independent cache copies. Example 4096 tokens: approximately
+1502 MiB hybrid versus 1585 MiB dense, before runtime overhead/ASR/TTS.
+This is *not* actual memory usage or speed. Smaller stored parameter count
+can be a strict all-stack budget advantage but not a long-session memory
+advantage. Quantized KV, device state dtypes and backend choices change
+crossovers. [Pinned analytical report](../experiments/hybrid_vs_dense_memory_budget.json).

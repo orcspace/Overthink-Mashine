@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import gc
 import hashlib
+import inspect
 import json
 import math
 import re
@@ -23,6 +24,7 @@ MAX_SAMPLE_VALUES=1024
 MAX_ABLATION_CHANNELS=32
 MAX_ABLATION_ELEMENTS=1_048_576
 MAX_LOGIT_ELEMENTS=524_288
+MAX_FORWARD_LOGIT_ELEMENTS=16_777_216
 MAX_CATALOG_MODULES=4096
 
 _BASE=r"model(?:\.language_model)?"
@@ -43,6 +45,7 @@ LIMITATIONS=[
     "A full-scope report occurs only when the tensor has at most max_samples values.",
     "Tuple outputs use the first tensor only; uncalled dynamic modules are labeled not executed.",
     "No text generation, tool execution, training, weight editing or checkpoint writes.",
+    "Where the trusted native model supports logits_to_keep, only the last prompt token is projected to the vocabulary; lm_head hook scope is therefore last-token while decoder hooks still observe prompt tokens.",
     "Ablation, when requested, zeros explicit feature channels in cloned transient output on each invocation, and compares the complete last-token vocabulary logits for the same input; this is a local causal diagnostic rather than a model quality benchmark.",
 ]
 
@@ -160,15 +163,30 @@ def _tensor_sample(tensor,max_samples,representation):
             "statistical_scope":"finite values of observed sample only"}
 
 
+def _forward_logit_options(model,token_count):
+    vocab=runtime._vocab_size(model)
+    if not 1<=vocab<=MAX_LOGIT_ELEMENTS:
+        raise runtime.RuntimeUnavailable("Model vocabulary exceeds activation diagnostic bounds")
+    # Known native HF classes expose this explicit argument on recent versions.
+    # If an older supported class lacks it, refuse oversized full projection
+    # before allocation rather than relying on a post-forward check.
+    if "logits_to_keep" in inspect.signature(model.forward).parameters:
+        return {"logits_to_keep":1},"last-token projection"
+    if vocab*token_count>MAX_FORWARD_LOGIT_ELEMENTS:
+        raise runtime.RuntimeUnavailable("Full forward vocabulary projection exceeds diagnostic bounds")
+    return {},"bounded full-token projection"
+
+
 def _run_forward(model,tokens,*,return_logits):
     torch=runtime._require("torch")
     vocab=runtime._vocab_size(model)
     if any(token>=vocab for token in tokens):
         raise ValueError("Token ID outside model vocabulary")
+    options,_=_forward_logit_options(model,len(tokens))
     ids=torch.tensor([tokens],device=next(model.parameters()).device,dtype=torch.long)
     with runtime.fresh_text_state(model),torch.inference_mode():
         output=model(input_ids=ids,attention_mask=torch.ones_like(ids),
-                     use_cache=False,return_dict=True)
+                     use_cache=False,return_dict=True,**options)
         if not return_logits:
             return None
         logits=output.logits
@@ -211,6 +229,7 @@ def probe_model_activations(model,modules,token_ids,max_samples=256,ablation=Non
     if any(n>=runtime._vocab_size(model) for n in tokens):
         raise ValueError("Token ID outside model vocabulary")
     torch=runtime._require("torch")
+    _,logit_scope=_forward_logit_options(model,len(tokens))
     allowed=_allowed_modules(model)
     absent=set(modules)-set(allowed)
     if absent:
@@ -274,7 +293,7 @@ def probe_model_activations(model,modules,token_ids,max_samples=256,ablation=Non
         effect={"module":target,"channels":channels,"channels_zeroed":len(channels),
                 "feature_axis":-1,"calls":count,"weights_modified":False,
                 "logit_difference":_logit_difference(baseline,altered)}
-    return {"token_count":len(tokens),"max_samples_per_module":max_samples,
+    return {"token_count":len(tokens),"max_samples_per_module":max_samples,"forward_logits_scope":logit_scope,
             "activations":list(observations.values()),"ablation":effect,
             "limitations":LIMITATIONS}
 

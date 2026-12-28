@@ -2856,3 +2856,25 @@ button.layer-tile {cursor:pointer;}
 .projection-counts th,.projection-counts td{padding:8px 3px;overflow-wrap:anywhere}
 .text-projection-plan .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 .text-projection-plan .stats-row strong{font-size:14px;overflow-wrap:anywhere}
+
+.decision-evidence .panel-head{flex-wrap:wrap}
+.evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.evidence-card{display:flex;flex-direction:column;gap:10px;background:#141e1a;border:1px solid #3a5044;border-radius:9px;padding:13px;min-width:0}
+.evidence-card header h3{font-size:14px;margin:0 0 4px}
+.evidence-card header p,.evidence-note{font-size:11px;color:#a9b8ad;line-height:1.5;margin:0;overflow-wrap:anywhere}
+.evidence-card .evidence-note{border-top:1px solid #2d473b;padding-top:9px;margin-top:auto}
+.evidence-pair h4{font-size:11px;color:#d9e5dc;margin:0 0 8px}
+.evidence-row{margin:5px 0 9px}
+.evidence-row-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;align-items:baseline}
+.evidence-row-label span{color:#b7c4be;min-width:0}
+.evidence-row-label strong{color:#e2eee5;text-align:right;font:600 11px ui-monospace,monospace;overflow-wrap:anywhere}
+.evidence-row-label small{font-size:9px;color:#b1c4b6}
+.evidence-track{background:#293b33;border:1px solid #344c40;border-radius:4px;height:8px;margin-top:4px;overflow:hidden}
+.evidence-track i{height:100%;display:block;background:#8296b9;border-radius:3px}
+.evidence-track i.evidence-secondary{background:#93dfb3}
+.evidence-gate{display:flex;align-items:center;gap:7px;padding:8px;background:#272c24;color:#d5d7b6;border:1px solid #575841;border-radius:6px;font-size:11px;line-height:1.4}
+.evidence-gate.failed{background:#342423;border-color:#9a6356;color:#ffb1a0}
+.evidence-gate.passed{background:#193327;color:#a3e9ba;border-color:#507c57}
+.evidence-gate svg{flex-shrink:0}
+@media(max-width:780px){.evidence-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:390px){.evidence-card{padding:10px}.evidence-row-label{flex-wrap:wrap;gap:3px}.evidence-row-label strong{text-align:left}}

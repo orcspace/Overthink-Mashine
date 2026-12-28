@@ -27,3 +27,21 @@ bounded inline tensor reader. Values are never edited, and no model is loaded.
 Tests cover known exact diagonal matrix, a large deterministic sparse grid with
 explicit byte bound, nonfinite and zero values, unsupported types, actual HTTP
 route and approximate GGUF block counting.
+
+### Actual service path timing on pinned 873.44M Qwen
+
+For layer 11 gate projection BF16 [3584,1024] (7,340,032 raw tensor bytes),
+the actual FastAPI TestClient route performed 20 alternating warm requests
+per sample size with the model registered only through metadata:
+
+| Grid | Values | Selected bytes | Warm median / p95 |
+|---|---:|---:|---:|
+| 32×32 | 1,024 | 2,048 | 11.14 / 22.41 ms |
+| 64×64 | 4,096 | 8,192 | 21.61 / 26.36 ms |
+
+All repeated response hashes were deterministic for each grid. This is
+local API request→JSON on a shared CPU host, not native inference, browser
+rendering or full-matrix SVD. No OS cache reset or target hardware claim.
+The two sampled effective ranks are not comparable to true whole-matrix rank.
+See [report](../experiments/real_matrix_service_bench.json) and
+[`benchmarks.matrix_service_bench`](../benchmarks/matrix_service_bench.py).

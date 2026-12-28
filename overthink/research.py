@@ -123,7 +123,10 @@ REPORTS=(
         m("Remaining wrong","metrics.remaining_wrong_candidates"),m("Remaining non-tool false","metrics.remaining_non_tool_false_candidates"))),
  Report("reflex_v2","Independent Reflex holdout V2","benchmarks/reports/frozen_qwen_reflex_expanded.json","measured",
         "Native frozen Qwen classifier on independently authored synthetic holdout.",
-        "108 new synthetic cases (40 gold TOOL, 68 non-TOOL); development-only variant selection chose expanded training.",("Synthetic prompts; no real tool execution. Decision/tool name proposals still contain false positives, typed binder accepted none on the independent holdout.",),tuple(
+        "108 new synthetic cases (40 gold TOOL, 68 non-TOOL); development-only variant selection chose expanded training.",("Synthetic prompts; no real tool execution. Decision/tool name proposals still contain false positives, typed binder accepted none on the independent holdout.",),(
+        m("Independent cases","variants.expanded_new_only.independent_holdout.decision.metrics.cases"),
+        m("Independent gold TOOL","variants.expanded_new_only.independent_holdout.tool_retrieval_and_binder.gold_tool_cases"),
+        m("Independent non-TOOL","variants.expanded_new_only.independent_holdout.decision.metrics.non_tool_cases"))+tuple(
         field for variant,title in (("small_original_only","Original training"),("expanded_new_only","Expanded training"))
         for field in (m(title+" decision accuracy","variants."+variant+".independent_holdout.decision.metrics.decision_accuracy_pct","%"),
                       m(title+" TOOL precision","variants."+variant+".independent_holdout.decision.metrics.tool_precision_pct","%"),
@@ -168,12 +171,30 @@ REPORTS=(
         m("Synthetic speech-end to playback p50","groups.0.metrics.speech_end_to_first_meaningful_playback_ms.p50_ms","ms"))),
  Report("native_int8","Native CPU INT8 FFN","experiments/native_int8_ffn_report.json","measured",
         "Real PyTorch CPU dynamic per-channel INT8 FFN, preserving widths.",
-        "Pinned local Qwen, fixed synthetic diagnostic prompts.",("Not GPU or deployable GGUF. Weight representation bytes are not packed-runtime RAM.","Final token numerical diagnostics, not task accuracy."),(
+        "Pinned local Qwen, fixed synthetic diagnostic prompts.",("Not GPU or deployable GGUF. Weight representation bytes are not packed-runtime RAM.","Final token numerical diagnostics, not task accuracy. Native dynamic activation INT8 exhibited substantial cache-vs-fresh mismatch on this probe; not equivalent or deployment-ready."),(
         m("Converted projections","surgery.converted_projections"),m("Quantized logical representation","quantized_logical_weight_repr_bytes","bytes"),
         m("Dense prefill p50","baseline.prefill.p50_ms","ms"),m("Dense prefill p95","baseline.prefill.p95_ms","ms"),
         m("INT8 prefill p50","candidate.prefill.p50_ms","ms"),m("INT8 prefill p95","candidate.prefill.p95_ms","ms"),
-        m("Dense decode p50","baseline.cached_decode.p50_ms","ms"),m("INT8 decode p50","candidate.cached_decode.p50_ms","ms"),
-        m("Top1 agreement","numerical_comparison.top1_agreement","ratio"),m("Mean relative logit L2","numerical_comparison.mean_relative_l2","ratio"))),
+        m("Dense decode p50","baseline.cached_decode.p50_ms","ms"),m("Dense decode p95","baseline.cached_decode.p95_ms","ms"),
+        m("INT8 decode p50","candidate.cached_decode.p50_ms","ms"),m("INT8 decode p95","candidate.cached_decode.p95_ms","ms"),
+        m("Top1 agreement","numerical_comparison.top1_agreement","ratio"),m("Mean relative logit L2","numerical_comparison.mean_relative_l2","ratio"),
+        m("Dense own cache vs fresh mean relative L2","baseline.cache_vs_fresh.mean_relative_l2","ratio"),
+        m("INT8 own cache vs fresh mean relative L2","candidate.cache_vs_fresh.mean_relative_l2","ratio"),
+        m("INT8 own cache vs fresh max absolute delta","candidate.cache_vs_fresh.max_max_abs"),
+        m("INT8 cache gate passed","cache_consistency_gate.candidate.passed"),
+        m("INT8 own cache vs fresh top1 agreement","candidate.cache_vs_fresh.top1_agreement","ratio"),
+        m("Dense logical parameter storage","baseline_named_storage.unique_parameter_storage_bytes","bytes"),
+        m("INT8 logical parameter representation","logical_candidate_parameter_storage_bytes","bytes"))),
+ Report("weight_only_int8","Fixed INT8 reconstructed weight challenger","experiments/native_weight_only_int8_report.json","measured",
+        "Same native per-channel qint8 weights reconstructed once into original float32 Qwen linears.",
+        "Same EN/RU prompts and fixed continuation as dynamic INT8 diagnostic.",("No packed inference, no speed/RAM gain claimed. Native weights remain float32; isolates weight quantization from activation ranges.",),(
+        m("Reconstructed projections","weight_reconstruction.reconstructed_projections"),
+        m("Relative weight L2","weight_reconstruction.relative_weight_l2","ratio"),
+        m("Top1 agreement vs original","numerical_comparison.top1_agreement","ratio"),
+        m("Mean logit relative L2","numerical_comparison.mean_relative_l2","ratio"),
+        m("Own cache vs fresh mean relative L2","candidate.cache_vs_fresh.mean_relative_l2","ratio"),
+        m("Own cache vs fresh maximum absolute delta","candidate.cache_vs_fresh.max_max_abs"),
+        m("Own cache vs fresh top1 agreement","candidate.cache_vs_fresh.top1_agreement","ratio"))),
  Report("native_graph_runtime","Actual layer-drop native runtime validation","experiments/real_graph_api_runtime_report.json","measured",
         "Actual Qwen graph derivative, native CPU prefill/cached vs fresh validation.",
         "Fixed benign synthetic token IDs, candidate-only consistency.",("No parity with original after structural edits; no quality claim.",),(
@@ -197,6 +218,12 @@ REPORTS=(
         m("Removed parameters","removed_parameters"),m("Source tensors","source_tensors"),m("Text-only tensors","text_tensors"),
         m("Verified payloads","verified_payloads"),m("All retained bytes exact","all_kept_payloads_byte_exact"),
         m("Source unchanged","source_unchanged"),m("Export time","elapsed_seconds","s"))),
+ Report("text_only_tokenizer","Standalone text-only tokenizer parity","experiments/text_only_tokenizer_parity_report.json","measured",
+        "Actual local tokenizer comparison across two synthetic bilingual fixtures.",
+        "Exact raw and single-user chat-template token IDs; no model loaded.",("Selected fixtures only; tokenizer class differs, generic standalone regex warning observed; not universal compatibility.",),(
+        m("Original fixture cases","fixtures.0.cases"),m("Raw ID exact","fixtures.0.raw_id_matches"),
+        m("Template ID exact","fixtures.0.template_id_matches"),m("Independent fixture cases","fixtures.1.cases"),
+        m("Independent raw ID exact","fixtures.1.raw_id_matches"),m("Independent template ID exact","fixtures.1.template_id_matches"))),
  Report("text_only_runtime","Native standalone text-only parity","experiments/native_text_only_parity_report.json","measured",
         "Original conditional vs actual text-only native Qwen CausalLM, CPU FP32.",
         "Two fixed EN/RU prompts plus cached decode; sequential full model loading.",("Numerical probe only; not full generation quality or multimodal compatibility.",),(
@@ -217,10 +244,16 @@ REPORTS=(
  Report("paired_reflex","Paired dense vs Reflex decision analysis","benchmarks/reports/paired_reflex_analysis.json","synthetic",
         "Descriptive pairwise metrics on identical synthetic bilingual fixture.",
         "Same 98 examples, original baseline vs frozen decision head.",("Reflex only predicts intent; dense generation includes arguments; no comparable action accuracy or production inference.",),(
+        m("Decision cases","all_cases.decision_accuracy.baseline.total"),
+        m("Dense decision correct","all_cases.decision_accuracy.baseline.count"),
+        m("Reflex decision correct","all_cases.decision_accuracy.reflex.count"),
         m("Dense decision accuracy","all_cases.decision_accuracy.baseline.rate_pct","%"),
         m("Reflex decision accuracy","all_cases.decision_accuracy.reflex.rate_pct","%"),
         m("Reflex-only correct","all_cases.decision_accuracy.reflex_only_correct"),
         m("Dense-only correct","all_cases.decision_accuracy.baseline_only_correct"),
+        m("Non-tool cases","all_cases.avoid_false_tool_proposal.baseline.total"),
+        m("Dense avoided false TOOL count","all_cases.avoid_false_tool_proposal.baseline.count"),
+        m("Reflex avoided false TOOL count","all_cases.avoid_false_tool_proposal.reflex.count"),
         m("Dense avoids false TOOL proposals","all_cases.avoid_false_tool_proposal.baseline.rate_pct","%"),
         m("Reflex avoids false TOOL proposals","all_cases.avoid_false_tool_proposal.reflex.rate_pct","%"),
         m("Dense tool recall","all_cases.tool_decision_recall.baseline.rate_pct","%"),

@@ -17,7 +17,7 @@ class SequentialMathTests(unittest.TestCase):
         self.assertLess(np.linalg.norm(dev["residual"]+dev["features"]@result.T-y[56:]),np.linalg.norm(y[56:]-dev["residual"])*.25)
         self.assertIsNotNone(report["choice"])
     def test_distill_prompts_disjoint(self):
-        all_texts=[x[0] for examples in (seq.DISTILL_TRAIN,seq.DISTILL_DEV,seq.DISTILL_HELDOUT) for x in examples]
+        all_texts=[x[0] for examples in (seq.DISTILL_TRAIN,seq.DISTILL_DEV,seq.DISTILL_HELDOUT,seq.GENERAL_HELDOUT) for x in examples]
         self.assertEqual(len(all_texts),len(set(all_texts)))
         self.assertFalse(set(all_texts)&set(compact.FIXED_EVAL_PROMPTS+compact.TRAIN_PROMPTS+compact.DEV_PROMPTS))
 

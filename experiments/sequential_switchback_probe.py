@@ -38,7 +38,7 @@ def collect_rows(model,tokenizer,prompts,register,*,batch_size=4,early_stop=Fals
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token=tokenizer.eos_token
     try:
-        with torch.inference_mode():
+        with runtime.fresh_text_state(model),torch.inference_mode():
             for start in range(0,len(prompts),batch_size):
                 batch=tokenizer(prompts[start:start+batch_size],padding=True,
                                 add_special_tokens=False,return_tensors="pt").to(device)
@@ -146,6 +146,24 @@ DISTILL_HELDOUT=[
 ]
 
 
+# General conversational reference continuations, untouched by optimization
+# or dev selection. Reference NLL is a narrow teacher-forced diagnostic.
+GENERAL_HELDOUT=[
+("What is 9 multiplied by 13?","117."),
+("Why is a shadow shorter at noon on a sunny day?","Because the sun is higher in the sky."),
+("Name the planet nearest the Sun.","Mercury."),
+("What does a file extension indicate?","It usually indicates the file format or type."),
+("If all squares are rectangles, is every rectangle a square?","No. A rectangle may have unequal side lengths."),
+("Write a friendly sentence thanking a neighbor.","Thank you for your help, I really appreciate it."),
+("Сколько будет пятнадцать плюс двадцать восемь?","43."),
+("Почему лёд плавает в воде?","Плотность льда меньше плотности жидкой воды."),
+("Назови столицу Японии.","Токио."),
+("Объясни разницу между папкой и файлом.","Папка содержит файлы, а файл хранит данные."),
+("Если все воробьи — птицы, являются ли все птицы воробьями?","Нет, существуют и другие виды птиц."),
+("Пожелай человеку спокойного вечера.","Желаю тебе спокойного и приятного вечера!"),
+]
+
+
 def mode_all(layers,mode):
     for layer in layers.values():
         if hasattr(layer.mlp,"down_fast"):layer.mlp.mode=mode
@@ -166,11 +184,11 @@ def frozen_parameter_digest(model):
             "basis":"Named unique parameters after full channel reordering; excludes down_fast only"}
  
 
-def encoded_examples(tokenizer,examples):
+def encoded_examples(tokenizer,examples,*,system="Classify the request. Return a single JSON decision object; do not execute actions."):
     import torch
     for user,completion in examples:
         prefix=tokenizer.apply_chat_template([
-            {"role":"system","content":"Classify the request. Return a single JSON decision object; do not execute actions."},
+            {"role":"system","content":system},
             {"role":"user","content":user}],tokenize=False,add_generation_prompt=True,enable_thinking=False)
         a=tokenizer(prefix,add_special_tokens=False)["input_ids"]
         b=tokenizer(completion,add_special_tokens=False)["input_ids"]
@@ -184,8 +202,9 @@ def completion_logits(model,row,start,length):
     # Native Qwen logits_to_keep tensor indexes arbitrary sequence positions.
     import torch
     positions=torch.arange(start,start+length,device=row.device)
-    result=model(input_ids=row,attention_mask=torch.ones_like(row),use_cache=False,return_dict=True,
-                 logits_to_keep=positions)
+    with runtime.fresh_text_state(model):
+        result=model(input_ids=row,attention_mask=torch.ones_like(row),use_cache=False,return_dict=True,
+                     logits_to_keep=positions)
     logits=result.logits[0].float()
     if logits.shape[0]!=length:raise RuntimeError("Completion logits index unsupported")
     return logits
@@ -216,15 +235,17 @@ def sparse_kl(logits,indices,top,other,temp):
 
 def target_metrics(model,targets,temp):
     import torch
-    total=0;weighted=0.;agreed=0
+    total=0;weighted=0.;agreed=0;reference_nll=0.
     with torch.no_grad():
         for row,start,length,ix,p,other in targets:
             logits=completion_logits(model,row,start,length)
             value=float(sparse_kl(logits,ix,p,other,temp))
             weighted+=value*length
             agreed+=int((logits.argmax(-1)==ix[:,0]).sum())
+            reference_nll+=float(torch.nn.functional.cross_entropy(logits,row[0,start+1:start+1+length],reduction="sum"))
             total+=length
-    return {"temperature_scaled_sparse_kl":weighted/total,"top1_teacher_agreement":agreed/total,"token_rows":total}
+    return {"temperature_scaled_sparse_kl":weighted/total,"top1_teacher_agreement":agreed/total,
+            "reference_completion_nll":reference_nll/total,"token_rows":total}
 
 
 def distill_fast(model,tok,layers,steps,*,lr=3e-5,temp=2.,topk=32):
@@ -241,10 +262,14 @@ def distill_fast(model,tok,layers,steps,*,lr=3e-5,temp=2.,topk=32):
     train=sparse_teacher_targets(model,list(encoded_examples(tok,DISTILL_TRAIN)),topk,temp)
     dev=sparse_teacher_targets(model,list(encoded_examples(tok,DISTILL_DEV)),topk,temp)
     heldout=sparse_teacher_targets(model,list(encoded_examples(tok,DISTILL_HELDOUT)),topk,temp)
+    general=sparse_teacher_targets(model,list(encoded_examples(tok,GENERAL_HELDOUT,
+        system="You are a helpful and concise conversational assistant.")),topk,temp)
+    general_full=target_metrics(model,general,temp)
     mode_all(layers,"fast")
     train_before=target_metrics(model,train,temp)
     dev_before=target_metrics(model,dev,temp)
     heldout_before=target_metrics(model,heldout,temp) # measurement only, never used for selection
+    general_before=target_metrics(model,general,temp)
     best_dev=dev_before["temperature_scaled_sparse_kl"]
     best=[p.detach().clone() for p in params]
     best_step=0
@@ -278,12 +303,13 @@ def distill_fast(model,tok,layers,steps,*,lr=3e-5,temp=2.,topk=32):
     del opt,best;gc.collect()
     for p in params:p.requires_grad_(False)
     return {"method":"Teacher-forced sparse probability KL (top32 plus other mass), not supervised label training",
-            "train_examples":len(train),"development_examples":len(dev),"heldout_examples":len(heldout),
+            "train_examples":len(train),"development_examples":len(dev),"heldout_examples":len(heldout),"general_heldout_examples":len(general),
+            "general_heldout_full_teacher":general_full,
             "trainable_parameters":sum(p.numel() for p in params),"steps":steps,"learning_rate":lr,
             "temperature":temp,"topk":topk,"best_selected_dev_step":best_step,"step_trace":traces,
-            "before":{"train":train_before,"development":dev_before,"heldout":heldout_before},
+            "before":{"train":train_before,"development":dev_before,"heldout":heldout_before,"general_heldout":general_before},
             "after":{"train":target_metrics(model,train,temp),"development":target_metrics(model,dev,temp),
-                     "heldout":target_metrics(model,heldout,temp)}}
+                     "heldout":target_metrics(model,heldout,temp),"general_heldout":target_metrics(model,general,temp)}}
 
 
 def main():
@@ -293,6 +319,7 @@ def main():
     p.add_argument("--repeats",type=int,default=3);p.add_argument("--width",type=int,default=2688)
     p.add_argument("--width-report",type=Path,help="Optional dev-only heterogeneous allocation report")
     p.add_argument("--distill-steps",type=int,default=0)
+    p.add_argument("--reuse-teacher-tool-report",type=Path,help="Reuse completed identical previous teacher-only tool probe after fresh reconstruction")
     p.add_argument("--tool-ids",nargs="*",default=[]);p.add_argument("--tool-max-new-tokens",type=int,default=48)
     a=p.parse_args()
     if a.report.exists():raise FileExistsError("Refusing overwrite")
@@ -303,11 +330,20 @@ def main():
     from threadpoolctl import threadpool_limits
     torch.set_num_threads(a.threads);torch.manual_seed(20261229)
     widths={i:a.width for i in range(1,23)}
+    allocation_source=None
     if a.width_report:
-        widths={int(i):int(w) for i,w in json.loads(a.width_report.read_text())["allocated_widths"].items()}
+        raw=a.width_report.read_bytes();allocation=json.loads(raw)
+        allocated=allocation["allocated_widths"]
+        if not isinstance(allocated,dict) or any(type(w) is not int for w in allocated.values()):
+            raise ValueError("Width allocation must be integer mapping")
+        widths={int(i):w for i,w in allocated.items()}
+        allocation_source={"sha256":hashlib.sha256(raw).hexdigest(),"declared_objective":allocation.get("objective"),
+            "declared_revision":allocation.get("revision"),"provenance":"Caller-supplied allocation report; no independent proof of dev-only provenance"}
     if set(widths)!=set(range(1,23)) or any(not 0<w<=3584 for w in widths.values()) or sum(widths.values())!=22*a.width:
         raise ValueError("Width allocation must meet matched budget")
     report={"source":"Local official Qwen/Qwen3.5-0.8B checkpoint","revision":a.revision,
+            "revision_basis":"Caller-supplied pin; local file digests identify loaded bytes",
+            "source_files":compact.source_fingerprint(a.model),"width_allocation_report":allocation_source,
             "dtype":"float32","device":"cpu","threads":a.threads,"widths":widths,
             "limits":["22 sequential ridge fits using teacher postlayer states only",
                 "Dev-based selection, independent short heldout probes; no general quality or production speed claim",
@@ -331,7 +367,8 @@ def main():
         layers={i:native[i][1] for i in range(1,23)}
         ids=[tok(s,add_special_tokens=False)["input_ids"] for s in compact.FIXED_EVAL_PROMPTS]
         baseline=runtime.probe_logits(model,ids)
-        report["baseline_counts"]=compact.count_loaded(model);save()
+        report["baseline_counts"]=compact.count_loaded(model)
+        report["native_cache_inventory"]=compact.qwen_cache_inventory(model,ids[0]);save()
         # Teacher rows captured on original model before modifying any layer.
         train=compact.capture_teacher(model,tok,layers,compact.TRAIN_PROMPTS)
         dev=compact.capture_teacher(model,tok,layers,compact.DEV_PROMPTS)
@@ -353,7 +390,21 @@ def main():
         mode_all(layers,"fast")
         report["teacher_only_refit"]=compact.eval_fixed(model,ids,baseline,a.repeats);save()
         if a.tool_ids:
-            tool_eval("teacher_only_refit",model,tok)
+            if a.reuse_teacher_tool_report:
+                previous=json.loads(a.reuse_teacher_tool_report.read_text())
+                prev=previous["teacher_only_refit"]["tool_subset"]
+                if (previous["source_files"]!=report["source_files"] or previous["widths"]!=json.loads(json.dumps(report["widths"]))
+                    or previous["frozen_full_before"]!=report["frozen_full_before"]
+                    or previous["teacher_only_refit"]["checks"]!=report["teacher_only_refit"]["checks"]
+                    or prev["case_ids"]!=a.tool_ids or prev["max_new_tokens"]!=a.tool_max_new_tokens):
+                    print("Prior teacher tool report mismatch; evaluating again",flush=True)
+                    tool_eval("teacher_only_refit",model,tok)
+                else:
+                    report["teacher_only_refit"]["tool_subset"]=prev
+                    report["teacher_only_refit"]["tool_subset_reused_sha256"]=hashlib.sha256(a.reuse_teacher_tool_report.read_bytes()).hexdigest()
+                    save()
+            else:
+                tool_eval("teacher_only_refit",model,tok)
         report["sequential_layers"]={}
         for i,layer in layers.items():
             if not hasattr(layer.mlp,"down_fast"):continue
@@ -362,8 +413,12 @@ def main():
             if len(student_train["output"])!=len(tpost[i]) or len(student_dev["output"])!=len(vpost[i]):
                 raise RuntimeError("Teacher and student row capture mismatch")
             base=layer.mlp.down_fast.weight.detach().float().cpu().numpy()
+            reconstruction=student_train["residual"]+student_train["features"]@base.T
+            if not np.allclose(reconstruction,student_train["output"],atol=1e-3,rtol=1e-3):
+                raise RuntimeError("Native student residual decomposition mismatch")
             revised,checks=student_refit(tpost.pop(i),vpost.pop(i),student_train,student_dev,base)
             with torch.no_grad():layer.mlp.down_fast.weight.copy_(torch.as_tensor(revised))
+            checks["native_residual_max_abs"]=float(np.max(np.abs(reconstruction-student_train["output"])))
             report["sequential_layers"][str(i)]=checks
             print("SEQ_LAYER",i,checks["choice"],checks["candidates"][0]["development"]["mean"],
                 min(x["development"]["mean"] for x in checks["candidates"]),flush=True)

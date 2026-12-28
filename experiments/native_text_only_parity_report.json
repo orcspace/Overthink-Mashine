@@ -1,0 +1,140 @@
+{
+  "scope": "Native CPU float32 text-only numerical parity on two fixed EN/RU prompts and one cached decode each. Sequential model loading.",
+  "source_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "source_files": {
+    "config.json": {
+      "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "bytes": 2907
+    },
+    "model.safetensors-00001-of-00001.safetensors": {
+      "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "bytes": 1746942600
+    }
+  },
+  "text_only_files": {
+    "config.json": {
+      "sha256": "9a6b8e27b4955bf1bb67f02862ffde99942be683bae926cf886b3908babde22c",
+      "bytes": 1673
+    },
+    "model.safetensors": {
+      "sha256": "5b92004c80e592d3d2aa0e549cdb5a0267230ccc5c353c0f538a7616e70b84f5",
+      "bytes": 1504827952
+    }
+  },
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "torch": "2.9.1+cpu",
+  "identical_tokenizer_ids": true,
+  "token_lengths": [
+    13,
+    16
+  ],
+  "source": {
+    "model_class": "Qwen3_5ForConditionalGeneration",
+    "model_type": "qwen3_5",
+    "loaded_unique_parameters": 852985920,
+    "vision_parameters": 100592896,
+    "mtp_parameters": 0,
+    "tied_embeddings": true,
+    "text_layers": 24
+  },
+  "text_only": {
+    "model_class": "Qwen3_5ForCausalLM",
+    "model_type": "qwen3_5_text",
+    "loaded_unique_parameters": 752393024,
+    "vision_parameters": 0,
+    "mtp_parameters": 0,
+    "tied_embeddings": true,
+    "text_layers": 24
+  },
+  "loaded_parameter_delta": -100592896,
+  "comparison": {
+    "passed": true,
+    "check_count": 4,
+    "checks": [
+      {
+        "prompt": 0,
+        "stage": "prefill",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      },
+      {
+        "prompt": 0,
+        "stage": "cached_decode",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      },
+      {
+        "prompt": 1,
+        "stage": "prefill",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      },
+      {
+        "prompt": 1,
+        "stage": "cached_decode",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      }
+    ],
+    "measurements": [
+      {
+        "prompt": 0,
+        "stage": "prefill",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      },
+      {
+        "prompt": 0,
+        "stage": "cached_decode",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      },
+      {
+        "prompt": 1,
+        "stage": "prefill",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      },
+      {
+        "prompt": 1,
+        "stage": "cached_decode",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "rms": 0.0,
+        "argmax_agreement": 1.0,
+        "allclose": true
+      }
+    ],
+    "max_abs": 0.0,
+    "atol": 0.0005,
+    "rtol": 0.0005
+  },
+  "elapsed_seconds": 17.035567367000112,
+  "limitations": [
+    "Fixed numerical probes only, not multilingual generation quality, image compatibility, MTP training or performance.",
+    "Vision and MTP intentionally removed in standalone derivative. Source loaded parameter counts exclude unused MTP serialization."
+  ]
+}

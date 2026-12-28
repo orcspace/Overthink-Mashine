@@ -309,8 +309,14 @@ def load_graph_runtime(candidate_file:str|Path,base_model_dir:str|Path,device="c
     # Construct real native buffers (e.g. nonpersistent RoPE inv_freq). Do not
     # call to_empty() on the meta graph: uninitialized buffers corrupt inference.
     model=_construct(tf,cfg,kind,prefix,widths).eval()
-    if dtype!="float32":
-        model=model.to(dtype=getattr(torch,dtype))
+    # Some native constructors honor source config dtype (e.g. BF16) even
+    # when Torch defaults to FP32. Cast for EVERY requested floating dtype,
+    # including a requested float32, before copying checkpoint payloads.
+    requested=getattr(torch,dtype)
+    model=model.to(dtype=requested)
+    actual_dtypes=sorted({str(p.dtype).removeprefix("torch.") for p in model.parameters() if p.is_floating_point()})
+    if actual_dtypes != [dtype]:
+        raise runtime.RuntimeUnavailable(f"Native graph parameter dtype mismatch: requested {dtype}, observed {actual_dtypes}")
     target,present,ignored=_strict_mapping(model,names,kind)
     with st.safe_open(str(candidate),framework="pt",device="cpu") as file,torch.no_grad():
         copied={}
@@ -334,6 +340,7 @@ def load_graph_runtime(candidate_file:str|Path,base_model_dir:str|Path,device="c
           "ignored_inference_only_mtp_tensors":len(ignored),
           "weight_files":[candidate.name],"weight_bytes":candidate.stat().st_size,
           "model_class":model.__class__.__name__,"device":device,"dtype":dtype,
+          "actual_floating_parameter_dtypes":actual_dtypes,
           "attention_backend":"eager","remote_code":False,"graph_configuration":"derived_in_memory",
           "runtime_validation":"not_run","limitations":available_graph_capabilities()["limitations"]}
     return model,info
@@ -354,11 +361,12 @@ def _cache_probe(model,token_ids=None,steps=3,atol=5e-4,rtol=5e-4):
     batches=runtime._token_batches(model,token_ids)
     checks=[]
     vocab=runtime._vocab_size(model)
-    with torch.inference_mode():
+    with runtime.fresh_text_state(model),torch.inference_mode():
         for index,ids in enumerate(batches):
             seq=ids.clone()
             current=model(input_ids=seq,attention_mask=torch.ones_like(seq),use_cache=True,return_dict=True)
-            fresh=model(input_ids=seq,attention_mask=torch.ones_like(seq),use_cache=False,return_dict=True)
+            with runtime.fresh_text_state(model):
+                fresh=model(input_ids=seq,attention_mask=torch.ones_like(seq),use_cache=False,return_dict=True)
             cache=getattr(current,"past_key_values",None)
             if cache is None:
                 raise runtime.RuntimeUnavailable("Native graph failed to produce a cache")
@@ -381,7 +389,8 @@ def _cache_probe(model,token_ids=None,steps=3,atol=5e-4,rtol=5e-4):
                 cache=getattr(cur,"past_key_values",None)
                 if cache is None:
                     raise runtime.RuntimeUnavailable("Native graph failed to maintain a cache")
-                fresh=model(input_ids=seq,attention_mask=torch.ones_like(seq),use_cache=False,return_dict=True)
+                with runtime.fresh_text_state(model):
+                    fresh=model(input_ids=seq,attention_mask=torch.ones_like(seq),use_cache=False,return_dict=True)
                 compare("cached_decode_vs_fresh",j+1,cur.logits[:,-1:,:],fresh.logits[:,-1:,:])
     passed=all(item["allclose"] and item["argmax_agreement"]==1.0 for item in checks)
     return {"passed":passed,"checks":checks,"check_count":len(checks),"steps":steps,

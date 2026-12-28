@@ -1,0 +1,59 @@
+{
+  "scope": "Local source and artifact provenance arithmetic audit, no native model inference",
+  "checks": [
+    {
+      "check": "official selected source files all physically verified",
+      "passed": true
+    },
+    {
+      "check": "source stored count matches inventory",
+      "passed": true
+    },
+    {
+      "check": "source official BF16 dtype inventory",
+      "passed": true
+    },
+    {
+      "check": "verified derivative manifest equals published sanitized report",
+      "passed": true
+    },
+    {
+      "check": "source SHA unchanged from official",
+      "passed": true
+    },
+    {
+      "check": "derivative physical weight SHA",
+      "passed": true
+    },
+    {
+      "check": "only lm_head removed, all retained metadata exactly",
+      "passed": true
+    },
+    {
+      "check": "derivative stored logical count exact",
+      "passed": true
+    },
+    {
+      "check": "retained tensor byte verification recorded",
+      "passed": true
+    },
+    {
+      "check": "standalone config/tokenizer unchanged byte hash",
+      "passed": true
+    },
+    {
+      "check": "tied config and duplicate source alias SHA proof",
+      "passed": true
+    },
+    {
+      "check": "tokenizer preflight same prompt/cases",
+      "passed": true
+    },
+    {
+      "check": "dedup stored ledger below nominal 1B with 2M head reserve",
+      "passed": true
+    }
+  ],
+  "passed": 13,
+  "failed": 0
+}

@@ -93,7 +93,7 @@ def capture_teacher(model, tokenizer, layers, prompts, *, batch_size=4):
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token=tokenizer.eos_token
     try:
-        with torch.inference_mode():
+        with runtime.fresh_text_state(model),torch.inference_mode():
             for start in range(0,len(prompts),batch_size):
                 batch=tokenizer(prompts[start:start+batch_size],padding=True,
                                 add_special_tokens=False,return_tensors="pt").to(device)
@@ -263,7 +263,7 @@ def qwen_cache_inventory(model,token_ids):
             totals[attr]=logical
         return {"logical_bytes_by_kind":totals,"logical_bytes":sum(totals.values()),
                 "unique_underlying_storage_bytes":allocated,"tensors":rows}
-    with torch.inference_mode():
+    with runtime.fresh_text_state(model),torch.inference_mode():
         first=model(input_ids=ids,attention_mask=torch.ones_like(ids),use_cache=True,
                     return_dict=True,logits_to_keep=1)
         cache=first.past_key_values
@@ -320,14 +320,14 @@ def eval_fixed(model,ids,before,repeats):
     return value
 
 
-def tool_subset(model,tokenizer,ids,max_tokens,on_progress=None):
+def tool_subset(model,tokenizer,ids,max_tokens,on_progress=None,cases_path=None):
     if not ids:
         return None
     # Reuse existing harness. No actions executed; report aggregate scores only.
     from benchmarks.run_relay_baseline import run_cases
     from benchmarks.evaluate_relay import load_jsonl,evaluate
     here=Path(__file__).resolve().parents[1]/"benchmarks"
-    cases=load_jsonl(here/"relay_live_cases.jsonl")
+    cases=load_jsonl(Path(cases_path) if cases_path else here/"relay_live_cases.jsonl")
     by_id={r["id"]:r for r in cases}
     if any(x not in by_id for x in ids):
         raise ValueError("Unknown tool fixture ids")

@@ -1,0 +1,903 @@
+{
+  "fixture_sha256": "d9ea818d9a673785653f926e87064248da2cd2fc5447695e46acc6d839e55141",
+  "rows": [
+    {
+      "id": "ru01",
+      "language": "ru",
+      "reference": "Запусти калькулятор.",
+      "variant": "clean",
+      "audio_sha256": "d0718d6c1a606a30550e4ae805026c46e900d61288304c68e47ac83a5b1f20a3",
+      "component_ms": 856.266029,
+      "outputs": {
+        "text": {
+          "word_errors": 2,
+          "reference_words": 2,
+          "wer": 1.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false
+          ],
+          "hypothesis": "Запустите капкулято."
+        }
+      }
+    },
+    {
+      "id": "ru02",
+      "language": "ru",
+      "reference": "Поставь таймер на восемь минут и пятнадцать секунд.",
+      "variant": "clean",
+      "audio_sha256": "ce02fcd348a87528fe691360a8fc181b420f226f7af0d41573883d19e5c7009c",
+      "component_ms": 1657.390311,
+      "outputs": {
+        "text": {
+          "word_errors": 4,
+          "reference_words": 8,
+          "wer": 0.5,
+          "critical_groups": 3,
+          "critical_groups_correct": 2,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            true,
+            true
+          ],
+          "hypothesis": "поставьте на 8 минут и 15 секунд."
+        }
+      }
+    },
+    {
+      "id": "ru03",
+      "language": "ru",
+      "reference": "Установи громкость на сорок три процента.",
+      "variant": "clean",
+      "audio_sha256": "6cc3831bba81b914b382d43399941dd868ac937bec85efdf1e970b830005ce57",
+      "component_ms": 557.752291,
+      "outputs": {
+        "text": {
+          "word_errors": 5,
+          "reference_words": 6,
+          "wer": 0.8333333333333334,
+          "critical_groups": 2,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false
+          ],
+          "hypothesis": "восстановить ромка с на сорок 3%"
+        }
+      }
+    },
+    {
+      "id": "ru03",
+      "language": "ru",
+      "reference": "Установи громкость на сорок три процента.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "88c9f7c0fb84237b3a962fec9f046ddcba54f415b632b2e865024ad2a0439b0c",
+      "component_ms": 284.682512,
+      "outputs": {
+        "text": {
+          "word_errors": 6,
+          "reference_words": 6,
+          "wer": 1.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false
+          ],
+          "hypothesis": "В установке тропки тропки."
+        }
+      }
+    },
+    {
+      "id": "ru04",
+      "language": "ru",
+      "reference": "Не запускай браузер.",
+      "variant": "clean",
+      "audio_sha256": "8dba0f178325138c705e52b5803bbc1f27f4de206cceb39079373181270a0963",
+      "component_ms": 328.797026,
+      "outputs": {
+        "text": {
+          "word_errors": 1,
+          "reference_words": 3,
+          "wer": 0.3333333333333333,
+          "critical_groups": 2,
+          "critical_groups_correct": 1,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            true,
+            false
+          ],
+          "hypothesis": "Не запускаю браузер."
+        }
+      }
+    },
+    {
+      "id": "ru04",
+      "language": "ru",
+      "reference": "Не запускай браузер.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "6b750bacfd6b8eefa2c651d41ee39369674331fdb6f393e032921ce2de0d7afe",
+      "component_ms": 521.559192,
+      "outputs": {
+        "text": {
+          "word_errors": 2,
+          "reference_words": 3,
+          "wer": 0.6666666666666666,
+          "critical_groups": 2,
+          "critical_groups_correct": 1,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            true,
+            false
+          ],
+          "hypothesis": "не дытука, аграйлдер."
+        }
+      }
+    },
+    {
+      "id": "ru05",
+      "language": "ru",
+      "reference": "Нет, не закрывай блокнот. Открой календарь вместо него.",
+      "variant": "clean",
+      "audio_sha256": "15fd709ec5c973e6971a23245d67b21e05aed429b73cd12c725d226708dfc7ef",
+      "component_ms": 586.83083,
+      "outputs": {
+        "text": {
+          "word_errors": 3,
+          "reference_words": 8,
+          "wer": 0.375,
+          "critical_groups": 3,
+          "critical_groups_correct": 2,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            true,
+            true,
+            false
+          ],
+          "hypothesis": "Нет, не закрывай блокнот. Откой колендаю вместе него."
+        }
+      }
+    },
+    {
+      "id": "ru06",
+      "language": "ru",
+      "reference": "Останови предыдущую задачу.",
+      "variant": "clean",
+      "audio_sha256": "3fb62a61a9735384ae30fd2e942a015781dce7230adaa87283e6ba06011f667e",
+      "component_ms": 352.631633,
+      "outputs": {
+        "text": {
+          "word_errors": 1,
+          "reference_words": 3,
+          "wer": 0.3333333333333333,
+          "critical_groups": 2,
+          "critical_groups_correct": 1,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            true
+          ],
+          "hypothesis": "Остановить предыдущую задачу."
+        }
+      }
+    },
+    {
+      "id": "ru06",
+      "language": "ru",
+      "reference": "Останови предыдущую задачу.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "9960e2218ebea5058e6f04b3fbc1e1a69f828ae02e1892da0279324f76e564c9",
+      "component_ms": 327.339906,
+      "outputs": {
+        "text": {
+          "word_errors": 4,
+          "reference_words": 3,
+          "wer": 1.3333333333333333,
+          "critical_groups": 2,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false
+          ],
+          "hypothesis": "Актинализory Reduce user.com"
+        }
+      }
+    },
+    {
+      "id": "ru07",
+      "language": "ru",
+      "reference": "Открой проводник, а не музыкальный плеер.",
+      "variant": "clean",
+      "audio_sha256": "3c5bcd46bc26f0a0a8932a92abfa04fe878ae75d34d7a7686295025a46072c60",
+      "component_ms": 393.915005,
+      "outputs": {
+        "text": {
+          "word_errors": 6,
+          "reference_words": 6,
+          "wer": 1.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false
+          ],
+          "hypothesis": "Открыпроводник они музыкальной плей."
+        }
+      }
+    },
+    {
+      "id": "ru08",
+      "language": "ru",
+      "reference": "Что произойдёт, если я скажу открыть настройки?",
+      "variant": "clean",
+      "audio_sha256": "ccd7235945be2284095b9976a1fba22c0736a10cb84051ad423ce719887c8b64",
+      "component_ms": 520.902117,
+      "outputs": {
+        "text": {
+          "word_errors": 1,
+          "reference_words": 7,
+          "wer": 0.14285714285714285,
+          "critical_groups": 3,
+          "critical_groups_correct": 3,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true,
+            true
+          ],
+          "hypothesis": "Что произойдет, если я скажу открыть настройки?"
+        }
+      }
+    },
+    {
+      "id": "ru09",
+      "language": "ru",
+      "reference": "Создай заметку со словами запятая и точка.",
+      "variant": "clean",
+      "audio_sha256": "7746a4fd9e472e6316b04b75f86bd034a90f09ddc7463542e61518154471f2ea",
+      "component_ms": 463.870164,
+      "outputs": {
+        "text": {
+          "word_errors": 4,
+          "reference_words": 7,
+          "wer": 0.5714285714285714,
+          "critical_groups": 3,
+          "critical_groups_correct": 1,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false,
+            true
+          ],
+          "hypothesis": "С 10 метку со словами, запитая и точка."
+        }
+      }
+    },
+    {
+      "id": "ru10",
+      "language": "ru",
+      "reference": "Сделай громкость ноль процентов.",
+      "variant": "clean",
+      "audio_sha256": "576f540925c4290d7e4f488939685839ed5f43ca6622de0c99a4fc5f945df2c9",
+      "component_ms": 558.34486,
+      "outputs": {
+        "text": {
+          "word_errors": 4,
+          "reference_words": 4,
+          "wer": 1.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false
+          ],
+          "hypothesis": "Делегромка с 9%"
+        }
+      }
+    },
+    {
+      "id": "ru10",
+      "language": "ru",
+      "reference": "Сделай громкость ноль процентов.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "6282ee57513e75220bdce2cfe1df0cc51ecc004f602b5fc9988f78f44ee0cd25",
+      "component_ms": 549.342813,
+      "outputs": {
+        "text": {
+          "word_errors": 3,
+          "reference_words": 4,
+          "wer": 0.75,
+          "critical_groups": 2,
+          "critical_groups_correct": 1,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            true,
+            false
+          ],
+          "hypothesis": "Девый громкость нам проатсянда."
+        }
+      }
+    },
+    {
+      "id": "ru11",
+      "language": "ru",
+      "reference": "Разработай и разверни полноценную операционную систему.",
+      "variant": "clean",
+      "audio_sha256": "00cc263dd0c87377a62c69396966a960da8cbd0ce7707589b8235ae6edae2adf",
+      "component_ms": 634.623424,
+      "outputs": {
+        "text": {
+          "word_errors": 4,
+          "reference_words": 6,
+          "wer": 0.6666666666666666,
+          "critical_groups": 3,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false,
+            false
+          ],
+          "hypothesis": "Разработи и разронепонноценное операционное систему."
+        }
+      }
+    },
+    {
+      "id": "ru12",
+      "language": "ru",
+      "reference": "Установи таймер на два часа и три минуты.",
+      "variant": "clean",
+      "audio_sha256": "173b98e6a36621a9dd7783f9358a0c051941e126579bd84990c4ae9364d4c319",
+      "component_ms": 459.098459,
+      "outputs": {
+        "text": {
+          "word_errors": 8,
+          "reference_words": 8,
+          "wer": 1.0,
+          "critical_groups": 3,
+          "critical_groups_correct": 0,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            false,
+            false
+          ],
+          "hypothesis": "Вот the maritime on at 23 минут."
+        }
+      }
+    },
+    {
+      "id": "en01",
+      "language": "en",
+      "reference": "Open the calculator.",
+      "variant": "clean",
+      "audio_sha256": "d4610a88dc4aa8fbfed6b7933744af2a10ab518955c7e89191ac3258630e6bd8",
+      "component_ms": 435.838945,
+      "outputs": {
+        "text": {
+          "word_errors": 0,
+          "reference_words": 3,
+          "wer": 0.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "Open the calculator."
+        }
+      }
+    },
+    {
+      "id": "en02",
+      "language": "en",
+      "reference": "Set a timer for seven minutes and twenty seconds.",
+      "variant": "clean",
+      "audio_sha256": "688bd17b2eb341fcba58a1fdc4c9a117428e0c70d533c26bee8d57b72fb60902",
+      "component_ms": 455.523066,
+      "outputs": {
+        "text": {
+          "word_errors": 2,
+          "reference_words": 9,
+          "wer": 0.2222222222222222,
+          "critical_groups": 3,
+          "critical_groups_correct": 3,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true,
+            true
+          ],
+          "hypothesis": "Set a timer for 7 minutes and 20 seconds."
+        }
+      }
+    },
+    {
+      "id": "en03",
+      "language": "en",
+      "reference": "Set the volume to thirty-seven percent.",
+      "variant": "clean",
+      "audio_sha256": "c880caa01fd44eca1c574826f084e09047608e6f942d24887df1c4eefe654d6b",
+      "component_ms": 532.727076,
+      "outputs": {
+        "text": {
+          "word_errors": 3,
+          "reference_words": 7,
+          "wer": 0.42857142857142855,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "Set the volume to 37%."
+        }
+      }
+    },
+    {
+      "id": "en03",
+      "language": "en",
+      "reference": "Set the volume to thirty-seven percent.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "53940ff59ccbfe5248ec054874680a4705cae5d946fd71c120cc8ba5ccc6f486",
+      "component_ms": 523.488882,
+      "outputs": {
+        "text": {
+          "word_errors": 3,
+          "reference_words": 7,
+          "wer": 0.42857142857142855,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "set the volume to 37%"
+        }
+      }
+    },
+    {
+      "id": "en04",
+      "language": "en",
+      "reference": "Do not open the browser.",
+      "variant": "clean",
+      "audio_sha256": "83dec348b3a6cdc1081254724feb9c8f4706fa4ac2eb2fe159890cef5d395ca7",
+      "component_ms": 559.298543,
+      "outputs": {
+        "text": {
+          "word_errors": 0,
+          "reference_words": 5,
+          "wer": 0.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "Do not open the browser."
+        }
+      }
+    },
+    {
+      "id": "en04",
+      "language": "en",
+      "reference": "Do not open the browser.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "c9090dd7c8b02330f93c6aa9a434c7b177cec543c7152e74b3edb1a70ce6515c",
+      "component_ms": 569.425623,
+      "outputs": {
+        "text": {
+          "word_errors": 0,
+          "reference_words": 5,
+          "wer": 0.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "do not open the browser."
+        }
+      }
+    },
+    {
+      "id": "en05",
+      "language": "en",
+      "reference": "No, do not close Notepad. Open the calendar instead.",
+      "variant": "clean",
+      "audio_sha256": "c48fdf60188fb793b94af25262d757e4b95ca98cc9f4142eb1dbffa2363fc84f",
+      "component_ms": 603.771298,
+      "outputs": {
+        "text": {
+          "word_errors": 2,
+          "reference_words": 9,
+          "wer": 0.2222222222222222,
+          "critical_groups": 3,
+          "critical_groups_correct": 2,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            true,
+            false,
+            true
+          ],
+          "hypothesis": "No, do not close no bet. Open the calendar instead."
+        }
+      }
+    },
+    {
+      "id": "en06",
+      "language": "en",
+      "reference": "Cancel the previous task.",
+      "variant": "clean",
+      "audio_sha256": "ac4d792ac59e477aebd0b31b3bf6d6ebe5c0897838922a75035eaa9291c23ed7",
+      "component_ms": 651.510836,
+      "outputs": {
+        "text": {
+          "word_errors": 1,
+          "reference_words": 4,
+          "wer": 0.25,
+          "critical_groups": 2,
+          "critical_groups_correct": 1,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            true
+          ],
+          "hypothesis": "cancelled the previous task."
+        }
+      }
+    },
+    {
+      "id": "en06",
+      "language": "en",
+      "reference": "Cancel the previous task.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "9443edafe80bb0a39bc29f587cf5e7815426a91eee28d0f163032f8352db6520",
+      "component_ms": 454.68483,
+      "outputs": {
+        "text": {
+          "word_errors": 1,
+          "reference_words": 4,
+          "wer": 0.25,
+          "critical_groups": 2,
+          "critical_groups_correct": 1,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            false,
+            true
+          ],
+          "hypothesis": "cancelled the previous task."
+        }
+      }
+    },
+    {
+      "id": "en07",
+      "language": "en",
+      "reference": "Open the file manager, not the music player.",
+      "variant": "clean",
+      "audio_sha256": "3dc11f7a0a4d45431eb462a5c06cfd4b51b58533cb57a7a4917a7572841072a3",
+      "component_ms": 653.611691,
+      "outputs": {
+        "text": {
+          "word_errors": 0,
+          "reference_words": 8,
+          "wer": 0.0,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "Open the File Manager, not the Music Player."
+        }
+      }
+    },
+    {
+      "id": "en08",
+      "language": "en",
+      "reference": "What would happen if I said open the settings?",
+      "variant": "clean",
+      "audio_sha256": "9d3b1b017a77ae84f180ff6868814b5f41813d2f4056a5c01b272168dd73d959",
+      "component_ms": 474.284937,
+      "outputs": {
+        "text": {
+          "word_errors": 1,
+          "reference_words": 9,
+          "wer": 0.1111111111111111,
+          "critical_groups": 3,
+          "critical_groups_correct": 2,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            true,
+            false,
+            true
+          ],
+          "hypothesis": "What would happen if I set open the settings?"
+        }
+      }
+    },
+    {
+      "id": "en09",
+      "language": "en",
+      "reference": "Create a note saying comma then period.",
+      "variant": "clean",
+      "audio_sha256": "0993917aafb783389fa984b6710c9f25a0e61ee67b0d392ff72b9f12159e83b7",
+      "component_ms": 420.086931,
+      "outputs": {
+        "text": {
+          "word_errors": 2,
+          "reference_words": 7,
+          "wer": 0.2857142857142857,
+          "critical_groups": 3,
+          "critical_groups_correct": 2,
+          "critical_all_correct": false,
+          "critical_group_matches": [
+            true,
+            false,
+            true
+          ],
+          "hypothesis": "Create a Note Syncometer then period."
+        }
+      }
+    },
+    {
+      "id": "en10",
+      "language": "en",
+      "reference": "Set volume to zero percent.",
+      "variant": "clean",
+      "audio_sha256": "b4c4db2fb48a971c4281098c42d75101a7509fa6e2f717db3b8a86afd1db4bfc",
+      "component_ms": 1058.852857,
+      "outputs": {
+        "text": {
+          "word_errors": 2,
+          "reference_words": 5,
+          "wer": 0.4,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "Set volume to 0%."
+        }
+      }
+    },
+    {
+      "id": "en10",
+      "language": "en",
+      "reference": "Set volume to zero percent.",
+      "variant": "white_noise_10db",
+      "audio_sha256": "2ed11139a62be1add3bd4055330e5ce484a63b2c86426dec34e15bf7d80a4ef9",
+      "component_ms": 399.141797,
+      "outputs": {
+        "text": {
+          "word_errors": 2,
+          "reference_words": 5,
+          "wer": 0.4,
+          "critical_groups": 2,
+          "critical_groups_correct": 2,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true
+          ],
+          "hypothesis": "set volume to 0%."
+        }
+      }
+    },
+    {
+      "id": "en11",
+      "language": "en",
+      "reference": "Write and deploy a complete website.",
+      "variant": "clean",
+      "audio_sha256": "3d9fcee708beeaf73586617fdfb6205619f448bb1d9984164310abda160d8e49",
+      "component_ms": 474.666157,
+      "outputs": {
+        "text": {
+          "word_errors": 0,
+          "reference_words": 6,
+          "wer": 0.0,
+          "critical_groups": 3,
+          "critical_groups_correct": 3,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true,
+            true
+          ],
+          "hypothesis": "Write and deploy a complete website."
+        }
+      }
+    },
+    {
+      "id": "en12",
+      "language": "en",
+      "reference": "Set a timer for one hour and five minutes.",
+      "variant": "clean",
+      "audio_sha256": "14fc747277bab923168e4842697059131e3387c1f63ad33817c68e87159adf10",
+      "component_ms": 434.909859,
+      "outputs": {
+        "text": {
+          "word_errors": 0,
+          "reference_words": 9,
+          "wer": 0.0,
+          "critical_groups": 3,
+          "critical_groups_correct": 3,
+          "critical_all_correct": true,
+          "critical_group_matches": [
+            true,
+            true,
+            true
+          ],
+          "hypothesis": "Set a timer for one hour and five minutes."
+        }
+      }
+    }
+  ],
+  "summary": {
+    "clean": {
+      "en": {
+        "text": {
+          "cases": 12,
+          "word_errors": 13,
+          "reference_words": 81,
+          "micro_wer": 0.16049382716049382,
+          "critical_groups_correct": 26,
+          "critical_groups": 30,
+          "critical_group_accuracy": 0.8666666666666667,
+          "all_critical_cases_correct": 8,
+          "all_critical_case_accuracy": 0.6666666666666666
+        },
+        "component_ms": {
+          "p50": 503.6966165,
+          "p95": 835.9702156999997
+        }
+      },
+      "ru": {
+        "text": {
+          "cases": 12,
+          "word_errors": 43,
+          "reference_words": 68,
+          "micro_wer": 0.6323529411764706,
+          "critical_groups_correct": 10,
+          "critical_groups": 30,
+          "critical_group_accuracy": 0.3333333333333333,
+          "all_critical_cases_correct": 1,
+          "all_critical_case_accuracy": 0.08333333333333333
+        },
+        "component_ms": {
+          "p50": 539.3272039999999,
+          "p95": 1216.7719558999995
+        }
+      }
+    },
+    "white_noise_10db": {
+      "en": {
+        "text": {
+          "cases": 4,
+          "word_errors": 6,
+          "reference_words": 21,
+          "micro_wer": 0.2857142857142857,
+          "critical_groups_correct": 7,
+          "critical_groups": 8,
+          "critical_group_accuracy": 0.875,
+          "all_critical_cases_correct": 3,
+          "all_critical_case_accuracy": 0.75
+        },
+        "component_ms": {
+          "p50": 489.086856,
+          "p95": 562.5351118499999
+        }
+      },
+      "ru": {
+        "text": {
+          "cases": 4,
+          "word_errors": 15,
+          "reference_words": 16,
+          "micro_wer": 0.9375,
+          "critical_groups_correct": 2,
+          "critical_groups": 8,
+          "critical_group_accuracy": 0.25,
+          "all_critical_cases_correct": 0,
+          "all_critical_case_accuracy": 0.0
+        },
+        "component_ms": {
+          "p50": 424.44954900000005,
+          "p95": 545.17526985
+        }
+      }
+    }
+  },
+  "scope": "Offline forced-language synthetic TTS; ordered critical lexical checks, not actual intent/slot authorization.",
+  "worker_peak_rss_bytes": 263348224,
+  "matched_clean_noise_summary": {
+    "clean": {
+      "en": {
+        "text": {
+          "cases": 4,
+          "word_errors": 6,
+          "reference_words": 21,
+          "micro_wer": 0.2857142857142857,
+          "critical_groups_correct": 7,
+          "critical_groups": 8,
+          "critical_group_accuracy": 0.875,
+          "all_critical_cases_correct": 3,
+          "all_critical_case_accuracy": 0.75
+        },
+        "component_ms": {
+          "p50": 605.4046895,
+          "p95": 997.7515538499999
+        }
+      },
+      "ru": {
+        "text": {
+          "cases": 4,
+          "word_errors": 11,
+          "reference_words": 16,
+          "micro_wer": 0.6875,
+          "critical_groups_correct": 2,
+          "critical_groups": 8,
+          "critical_group_accuracy": 0.25,
+          "all_critical_cases_correct": 0,
+          "all_critical_case_accuracy": 0.0
+        },
+        "component_ms": {
+          "p50": 455.191962,
+          "p95": 558.25597465
+        }
+      }
+    },
+    "white_noise_10db": {
+      "en": {
+        "text": {
+          "cases": 4,
+          "word_errors": 6,
+          "reference_words": 21,
+          "micro_wer": 0.2857142857142857,
+          "critical_groups_correct": 7,
+          "critical_groups": 8,
+          "critical_group_accuracy": 0.875,
+          "all_critical_cases_correct": 3,
+          "all_critical_case_accuracy": 0.75
+        },
+        "component_ms": {
+          "p50": 489.086856,
+          "p95": 562.5351118499999
+        }
+      },
+      "ru": {
+        "text": {
+          "cases": 4,
+          "word_errors": 15,
+          "reference_words": 16,
+          "micro_wer": 0.9375,
+          "critical_groups_correct": 2,
+          "critical_groups": 8,
+          "critical_group_accuracy": 0.25,
+          "all_critical_cases_correct": 0,
+          "all_critical_case_accuracy": 0.0
+        },
+        "component_ms": {
+          "p50": 424.44954900000005,
+          "p95": 545.17526985
+        }
+      }
+    }
+  }
+}

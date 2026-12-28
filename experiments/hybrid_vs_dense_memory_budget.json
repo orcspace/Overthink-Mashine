@@ -1,0 +1,88 @@
+{
+  "scope": "Analytical only: BF16 raw deduplicated text weights, batch1, unquantized BF16/FP16 KV/conv and assumed FP32 GDN recurrent tensors. No CUDA/Metal measurements, allocator/workspace/ASR/TTS/vision/MTP/scratch excluded.",
+  "hybrid_params": 752393024,
+  "dense_params": 596049920,
+  "hybrid_raw_weight_bytes": 1504786048,
+  "dense_raw_weight_bytes": 1192099840,
+  "hybrid_fixed_state_bytes": 19759104,
+  "hybrid_kv_bytes_per_token": 12288,
+  "dense_kv_bytes_per_token": 114688,
+  "dense_to_hybrid_kv_growth_ratio": 9.333333333333334,
+  "first_context_length_hybrid_raw_total_smaller": {
+    "1": 3247,
+    "2": 1720
+  },
+  "rows": [
+    {
+      "tokens": 512,
+      "hybrid_cache_bytes": 26050560,
+      "dense_cache_bytes": 58720256,
+      "hybrid_weights_plus_single_cache": 1530836608,
+      "dense_weights_plus_single_cache": 1250820096,
+      "hybrid_weights_plus_two_caches": 1556887168,
+      "dense_weights_plus_two_caches": 1309540352
+    },
+    {
+      "tokens": 1024,
+      "hybrid_cache_bytes": 32342016,
+      "dense_cache_bytes": 117440512,
+      "hybrid_weights_plus_single_cache": 1537128064,
+      "dense_weights_plus_single_cache": 1309540352,
+      "hybrid_weights_plus_two_caches": 1569470080,
+      "dense_weights_plus_two_caches": 1426980864
+    },
+    {
+      "tokens": 2048,
+      "hybrid_cache_bytes": 44924928,
+      "dense_cache_bytes": 234881024,
+      "hybrid_weights_plus_single_cache": 1549710976,
+      "dense_weights_plus_single_cache": 1426980864,
+      "hybrid_weights_plus_two_caches": 1594635904,
+      "dense_weights_plus_two_caches": 1661861888
+    },
+    {
+      "tokens": 4096,
+      "hybrid_cache_bytes": 70090752,
+      "dense_cache_bytes": 469762048,
+      "hybrid_weights_plus_single_cache": 1574876800,
+      "dense_weights_plus_single_cache": 1661861888,
+      "hybrid_weights_plus_two_caches": 1644967552,
+      "dense_weights_plus_two_caches": 2131623936
+    },
+    {
+      "tokens": 8192,
+      "hybrid_cache_bytes": 120422400,
+      "dense_cache_bytes": 939524096,
+      "hybrid_weights_plus_single_cache": 1625208448,
+      "dense_weights_plus_single_cache": 2131623936,
+      "hybrid_weights_plus_two_caches": 1745630848,
+      "dense_weights_plus_two_caches": 3071148032
+    },
+    {
+      "tokens": 16384,
+      "hybrid_cache_bytes": 221085696,
+      "dense_cache_bytes": 1879048192,
+      "hybrid_weights_plus_single_cache": 1725871744,
+      "dense_weights_plus_single_cache": 3071148032,
+      "hybrid_weights_plus_two_caches": 1946957440,
+      "dense_weights_plus_two_caches": 4950196224
+    },
+    {
+      "tokens": 32768,
+      "hybrid_cache_bytes": 422412288,
+      "dense_cache_bytes": 3758096384,
+      "hybrid_weights_plus_single_cache": 1927198336,
+      "dense_weights_plus_single_cache": 4950196224,
+      "hybrid_weights_plus_two_caches": 2349610624,
+      "dense_weights_plus_two_caches": 8708292608
+    }
+  ],
+  "source_config_sha256": {
+    "Qwen3.5": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+    "Qwen3": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+  },
+  "source_revisions": {
+    "Qwen3.5": "2fc06364715b967f1860aea9cf38778875588b17",
+    "Qwen3": "c1899de289a04d12100db370d81485cdf75e47ca"
+  }
+}

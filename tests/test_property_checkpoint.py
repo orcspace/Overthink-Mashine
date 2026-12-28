@@ -236,6 +236,15 @@ class CheckpointProperties(unittest.TestCase):
         self.assertEqual(modelio.raw_tensor(output,'a')[2],expected.tobytes())
         self.assertEqual(digest(source),before)
 
+    def test_portable_output_rejects_windows_ads_and_devices_on_any_host(self):
+        src=fixture(self.base/'valid.safetensors',[('a','F32',(1,),np.array([1.],dtype='<f4').tobytes())]);before=digest(src)
+        for name in ('model.safetensors:stream.safetensors','NUL.safetensors','COM¹.safetensors','bad*.safetensors'):
+            target=self.base/name
+            with self.subTest(name=name):
+                with self.assertRaisesRegex(ValueError,'Unsafe portable output filename'):
+                    modelio.write_safetensors(target,[('x','F32',[1],b'\x00'*4)])
+                with self.assertRaises(ValueError):surgery.apply_operations(src,[{'op':'zero','tensor':'a'}],target)
+                self.assertFalse(target.exists());self.assertEqual(digest(src),before)
     def test_checkpoint_member_symlinks_cannot_escape_selected_directory(self):
         outside=self.base/'outside.json'; outside.write_text('{"model_type":"synthetic"}')
         selected=self.base/'selected'; selected.mkdir()

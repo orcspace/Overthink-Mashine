@@ -28,6 +28,18 @@ class InputLimitsTest(unittest.TestCase):
                 activations.inspect_activations("not-a-model",bad,[2])
         with self.assertRaises(ValueError):
             activations.inspect_activations("not-a-model",modules,[2],source_revision="main")
+    def test_vocab_projection_rejected_before_forward(self):
+        class Dummy:
+            class config:
+                model_type="llama"
+                vocab_size=10**7
+            def forward(self,input_ids):raise AssertionError("forward should not run")
+        with self.assertRaisesRegex(runtime.RuntimeUnavailable,"vocabulary"):
+            activations._forward_logit_options(Dummy(),4)
+        Dummy.config.vocab_size=524288
+        with self.assertRaisesRegex(runtime.RuntimeUnavailable,"projection"):
+            activations._forward_logit_options(Dummy(),64)
+
     def test_bounded_ablation_before_load(self):
         for ablation in (
             {"module":"model.layers.0.mlp","channels":[0,0]},
@@ -173,6 +185,13 @@ class NativeActivationTest(unittest.TestCase):
                 activations.probe_model_activations(model,names,[2],
                     ablation={"module":names[0],"channels":[0]})
         self.assertTrue(all(not model.get_submodule(n)._forward_hooks for n in names))
+
+    def test_native_lm_head_last_token_projection(self):
+        model=self.llama()
+        report=activations.probe_model_activations(model,["lm_head"],[2,4,7],max_samples=16)
+        self.assertEqual(report["forward_logits_scope"],"last-token projection")
+        self.assertEqual(report["activations"][0]["shape"],[1,1,128])
+        self.assertEqual(report["activations"][0]["sample_count"],16)
 
     def test_exact_catalog_and_input_range(self):
         model=self.llama()

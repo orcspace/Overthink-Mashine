@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from unittest.mock import patch
 from experiments.relay_turn_controller import (TurnController, ToolPolicy, ToolIntent, ToolWork, ToolResult,
     Decision,DecisionKind,Effect,ResultStatus,Delivery,TransitionError)
 from experiments.relay_tool_journal import IntentJournal,claim_current,complete_current
@@ -50,7 +51,7 @@ class JournalTests(unittest.TestCase):
         c1=controller(self.j);g1=prepare(c1);w1=c1.claim_tool(g1)
         c2=controller(IntentJournal(self.path));g2=prepare(c2);w2=c2.claim_tool(g2)
         self.assertGreater(g2,g1);self.assertNotEqual(w1.idempotency_key,w2.idempotency_key)
-        self.assertEqual(self.j.register(w1).status,'registered');self.assertEqual(self.j.register(w2).status,'registered')
+        self.assertEqual(self.j.register(w1).status,'stale');self.assertEqual(self.j.register(w2).status,'registered')
     def test_identity_conflict_cancel_and_audit_triggers(self):
         c,w=self.work();self.j.register(w)
         self.assertEqual(self.j.register(replace(w,effect=Effect.READ_ONLY)).status,'conflict')
@@ -112,6 +113,29 @@ print(j.claim(w).status,flush=True)
             for proc in processes:
                 if proc.poll() is None:proc.kill();proc.wait()
         self.assertEqual(statuses.count('claimed'),1);self.assertEqual(statuses.count('blocked'),3)
+    def test_stale_generation_fenced_by_independent_process(self):
+        c,w=self.work();self.assertEqual(self.j.register(w).status,'registered')
+        code="from experiments.relay_tool_journal import IntentJournal; import sys; print(IntentJournal(sys.argv[1]).allocate_generation())"
+        newer=int(subprocess.check_output([sys.executable,'-c',code,str(self.path)],cwd=Path(__file__).resolve().parents[1],text=True,timeout=20))
+        self.assertGreater(newer,w.generation);self.assertTrue(c.is_current(w.generation)) # stale local view
+        self.assertEqual(self.j.state(w.idempotency_key)['state'],'cancelled');self.assertEqual(self.j.claim(w).status,'stale');self.assertEqual(self.j.register(w).status,'stale')
+        self.assertIn('stale_pending_generation_fenced',[a['event'] for a in self.j.audit()])
+    def test_claimed_old_generation_late_result_not_current_context(self):
+        c=controller(self.j);g=prepare(c);claim=claim_current(c,self.j,g);self.assertIsNotNone(claim)
+        newer=self.j.allocate_generation();self.assertGreater(newer,g);self.assertTrue(c.is_current(g))
+        result=ToolResult(g,claim.work.idempotency_key,ResultStatus.SUCCESS,True,'late trusted result')
+        receipt,delivery=complete_current(c,self.j,claim,result)
+        self.assertEqual(receipt.status,'accepted_stale');self.assertEqual(receipt.state,'confirmed');self.assertIsNone(delivery);self.assertEqual(c.accepted_tool_results(),())
+        self.assertEqual(self.j.claim(claim.work).status,'stale')
+    def test_bridge_rechecks_durable_epoch_after_claim(self):
+        c=controller(self.j);g=prepare(c);original=self.j.claim
+        def racing_claim(work):
+            receipt=original(work);self.j.allocate_generation();return receipt
+        with patch.object(self.j,'claim',side_effect=racing_claim):
+            self.assertIsNone(claim_current(c,self.j,g))
+        self.assertTrue(c.is_current(g));self.assertFalse(self.j.is_current_generation(g))
+        self.assertEqual(c.accepted_tool_results(),())
+        self.assertIn('late_completion_recorded',[a['event'] for a in self.j.audit()])
     def test_generation_allocator_failure_does_not_fall_back(self):
         c=TurnController(generation_allocator=lambda:1)
         self.assertEqual(c.begin_turn(),1)

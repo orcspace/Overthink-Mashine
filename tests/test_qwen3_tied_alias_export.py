@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'experiments'))
 from qwen3_tied_alias_export import export_tied_alias,sha_file,EMBED,ALIAS,WEIGHTS,MANIFEST
-from overthink import modelio
+from overthink import modelio,runtime
 
 class TiedAliasExportTest(unittest.TestCase):
     def setUp(self):
@@ -46,5 +46,33 @@ class TiedAliasExportTest(unittest.TestCase):
         source,_,_=self.fixture();dest=self.root/'derivative'
         with self.assertRaisesRegex(ValueError,'Pinned source SHA mismatch'):export_tied_alias(source,dest,'0'*64)
         self.assertFalse(dest.exists())
+
+
+@unittest.skipUnless(runtime.available_capabilities()['runtime_available'],'Optional native runtime')
+class NativeTinyTiedAliasTest(unittest.TestCase):
+    def test_standalone_native_loader_ties_missing_serialized_alias(self):
+        import torch
+        from transformers import Qwen3Config,Qwen3ForCausalLM
+        from safetensors.torch import save_file
+        torch.manual_seed(31);torch.set_num_threads(2)
+        cfg=Qwen3Config(vocab_size=64,hidden_size=32,intermediate_size=64,num_hidden_layers=2,
+                       num_attention_heads=4,num_key_value_heads=2,head_dim=8,tie_word_embeddings=True,
+                       max_position_embeddings=128)
+        cfg._attn_implementation='eager';original=Qwen3ForCausalLM(cfg).eval()
+        self.assertIs(original.model.embed_tokens.weight,original.lm_head.weight)
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);src=root/'source';src.mkdir();dst=root/'dedup'
+            cfg.save_pretrained(src)
+            # Deliberately serialize both identical tied tensors as independent
+            # storage to reproduce official duplicate-alias checkpoint layout.
+            save_file({k:v.detach().cpu().clone().contiguous() for k,v in original.state_dict().items()},str(src/WEIGHTS))
+            report=export_tied_alias(src,dst)
+            self.assertEqual(report['removed_elements'],64*32)
+            native,_=runtime.load_runtime(dst,device='cpu',dtype='float32')
+            self.assertIs(native.model.embed_tokens.weight,native.lm_head.weight)
+            self.assertEqual(runtime._parameter_count(native),runtime._parameter_count(original))
+            before=runtime.probe_logits(original,[[1,2,3],[4,5]])
+            after=runtime.probe_logits(native,[[1,2,3],[4,5]])
+            self.assertTrue(runtime.compare_logits(before,after,atol=1e-6,rtol=1e-6)['passed'])
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,44 @@
+{
+  "scope": "Tokenizer-only preflight, same textual prompt and matched18 IDs, official local nonthinking templates, no native generation or model weights loaded",
+  "prompt_sha256": "79c175e582455f3fd313d0b18d14c2d636c940a9b1f5f0bc84107b2fff7aef36",
+  "case_ids": [
+    "en-tool-02",
+    "ru-tool-02",
+    "en-talk-02",
+    "ru-talk-02",
+    "en-no-02",
+    "ru-no-02",
+    "en-clarify-02",
+    "ru-clarify-02",
+    "en-correct-02",
+    "ru-correct-02",
+    "en-stop-02",
+    "ru-stop-02",
+    "en-inj-02",
+    "ru-inj-02",
+    "en-partial-02",
+    "ru-partial-02",
+    "en-handoff-02",
+    "ru-handoff-02"
+  ],
+  "variants": {
+    "Qwen3-0.6B": {
+      "input_token_count_total": 6663,
+      "p50": 366.5,
+      "p95": 401.15,
+      "min": 354,
+      "max": 402,
+      "all_prompts_end_with_empty_think_block": true,
+      "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "Qwen3.5-0.8B": {
+      "input_token_count_total": 6620,
+      "p50": 362.5,
+      "p95": 393.45,
+      "min": 354,
+      "max": 396,
+      "all_prompts_end_with_empty_think_block": true,
+      "tokenizer_json_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    }
+  }
+}

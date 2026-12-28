@@ -28,7 +28,7 @@
 | Reflex6 экспериментальный decision head | 6 150 |
 | 1 небольшая residual refinement (оценка) | 1 180 673 |
 
-Хранимый объём не равен фактическим FLOP или скорости. Tied embedding/head посчитан один раз. Vision, отдельные MTP weights, ASR и TTS не включены в text-числа. При строгом **1B для всей голосовой системы** (не только ядра) нужен отдельный ledger: два реальных Piper voice ONNX имеют суммарно 31.30M serialized tensor elements, GigaAM-v4 заявляет 238M. Полный text-only Qwen + эти компоненты ≈1.0217B до VAD/head; это чуть выше строгого порога, но гораздо разумнее, чем терять качество при неудачной дистилляции. Варианты меньше 1B требуют отдельной проверки качества. Это не единая S2S-модель.
+Хранимый объём не равен фактическим FLOP или скорости. Tied embedding/head посчитан один раз. Vision, отдельные MTP weights, ASR и TTS не включены в text-числа. При строгом **1B для всей голосовой системы** (не только ядра) нужен отдельный ledger: два реальных Piper voice ONNX имеют суммарно 31.30M serialized tensor elements, GigaAM-v4 заявляет 238M. Полный text-only Qwen + эти компоненты ≈1.0217B по первоначальному rounded ASR count (≈1.02448B после точной ASR/VAD инвентаризации) до дополнительных head; это чуть выше строгого порога, но гораздо разумнее, чем терять качество при неудачной дистилляции. Варианты меньше 1B требуют отдельной проверки качества. Это не единая S2S-модель.
 
 ## Что настоящими экспериментами уже доказано
 
@@ -48,7 +48,7 @@
 
 ## Ссылки
 
-[Детальные вычисления, результаты и ссылки на исследования](relay-design.md) · [Независимое ревью](architecture_review.md) · [Training plan](training-plan.md) · [Cache mode protocol](cache-mode-protocol.md) · [Voice benchmark](voice-benchmark.md) · [Native audio roadmap](native-audio-roadmap.md) · [Полный код экспериментов](../experiments/) · [Данные и benchmark reports](../benchmarks/).
+[Детальные вычисления, результаты и ссылки на исследования](relay-design.md) · [Независимое ревью](architecture_review.md) · [Training plan](training-plan.md) · [Численные критерии Alpha](ACCEPTANCE_GATES_RU.md) · [Cache mode protocol](cache-mode-protocol.md) · [Voice benchmark](voice-benchmark.md) · [Native audio roadmap](native-audio-roadmap.md) · [Полный код экспериментов](../experiments/) · [Данные и benchmark reports](../benchmarks/).
 
 [Диаграмма Switchback (исследовательский challenger)](switchback.svg).
 
@@ -80,7 +80,7 @@
 
 ## Почему fixed-width не обязательно оптимален
 
-При равном суммарном бюджете средних FFN (59 136 каналов) динамическая оптимизация по dev-реконструкции выбрала 11 полных width 3584 и 11 width 1792 вместо 22×2688. Proxy reconstruction error снизилась примерно на 47.5%, однако независимая проверка complete model показала смешанные результаты и больший max logit drift (4.81→7.08). Значит, наивная layer-local ошибка недостаточна для выбора качества whole-model. Heterogeneous width — экспериментальная ветка, не подтверждённая замена однородной. Для этой конфигурации понадобится лишь +20 185 088 отдельных fast down weights; хранимый текстовый Switchback ~772.58M. Дальше проверяется teacher/student-aware последовательная коррекция, а не увеличение сложности ради сложности.
+При равном суммарном бюджете средних FFN (59 136 каналов) динамическая оптимизация по dev-реконструкции выбрала 11 полных width 3584 и 11 width 1792 вместо 22×2688. Proxy reconstruction error снизилась примерно на 47.5%, однако независимая проверка complete model показала смешанные результаты и больший max logit drift (4.81→7.08). Значит, наивная layer-local ошибка недостаточна для выбора качества whole-model. Heterogeneous width — экспериментальная ветка, не подтверждённая замена однородной. Для этой конфигурации понадобится лишь +20 185 088 отдельных fast down weights; хранимый текстовый Switchback ~772.58M. Проведена teacher/student-aware последовательная коррекция и реальное обучение отдельного Fast down, но результат не стал релизным.
 
 [Отчёт по heterogeneous width](../experiments/real_heterogeneous_ffn_report.json). [Расчёт памяти гибридного KV/GDN cache](hybrid-cache-budget.md).
 
@@ -94,7 +94,7 @@
 
 ## Реальная голосовая часть и ledger
 
-Полная оригинальная модель оказалась достаточно близка к ~1B, если не считать неиспользуемую vision/MTP. Сделан отдельный настоящий text-only export 488→320 тензоров, 873,438,784→752,393,024 параметра, **320/320 byte-exact**, исходный SHA не изменился. Удалены только vision/MTP. Tiny native test conditional→text подтвердил prefill/cache parity; официальная полноразмерная runtime проверка проводится отдельно. [Отчёт экспорта](../experiments/text_only_export_report.json).
+Полная оригинальная модель оказалась достаточно близка к ~1B, если не считать неиспользуемую vision/MTP. Сделан отдельный настоящий text-only export 488→320 тензоров, 873,438,784→752,393,024 параметра, **320/320 byte-exact**, исходный SHA не изменился. Удалены только vision/MTP. Tiny native test и фактическая полноразмерная official runtime проверка conditional→text подтвердили все 4/4 EN/RU prefill/cached проверки **max abs delta = 0.0**. Tied embedding и prompt token IDs совпали, 24 слоя остались, native loaded 852,985,920→752,393,024 (удалено 100,592,896 vision; MTP сам original runtime не загружал). [Native parity](../experiments/native_text_only_parity_report.json). [Отчёт экспорта](../experiments/text_only_export_report.json).
 
 Для качества голосового ввода рекомендую исследовать stateful GigaAM-v4 RU/EN RNN-T 238M (официальная оценка вендора, не наша). Бюджет двух проверенных по ONNX инвентарю независимых Piper voice RU/EN: 31,301,226 tensor elements включая константы; лицензии конкретных pinned версий проверены, GPL runtime требует отдельного внимания. Вместе с Full text-only около 1.0217B. Гипотетический width3072 compact дал бы ≈987.09M, но это не обученная архитектура и не проверенный по качеству результат.
 
@@ -103,3 +103,24 @@
 Реально запущены также обе текущие Piper voices (CPU ORT, 30 warmed whole-sentence calls на язык): RU Denis p50/p95 209/372ms, EN Joe 216/555ms. Каждый вызов выдавал один законченный аудиочанк; это не потоковый PCM и не время до слышимого ответа. [Piper component benchmark](../benchmarks/reports/voice_piper_component.json). Для будущего streaming-производства нужен split decoder или другой действительно потоковый TTS.
 
 [Durable journal](durable-tool-journal.md): атомарный SQLite claim, immutable idempotency key и generation allocator, отдельное состояние EFFECT_UNKNOWN после сбоя, никакого автоматического повторного выполнения неизвестного эффекта. 8/8 новых тестов, включая четыре независимых процесса, competing claims и аварийное завершение после claim; прежние 19/19 turn controller tests также прошли. Это контрольная оболочка, не реальный запуск сторонних действий.
+
+## Реальная дистилляция Fast: почему я не выбрал её для релиза
+
+Выполнены **30 реальных AdamW backward steps** на CPU FP32. Обучались только 20 185 088 параметров 11 fast down-матриц; Full native weights заморожены. Sequential calibration улучшила layer-local dev proxy лишь на ~0.15%. После дистилляции dev sparse KL 0.38256→0.13986; независимый JSON teacher-forced KL 0.39383→0.12510, но general conversation KL ухудшился 0.50980→0.60931, а reference NLL ухудшился и на JSON, и на общем диалоге.
+
+Самый важный показатель: исходная Fast + sequential дали 0/18 точных действий и 4/18 схематически валидных ответов. **Distilled Fast после 30 шагов дал 18/18 INVALID.** Никаких ложных TOOL при полностью невалидных ответах не является успехом. Зато Full после эксперимента прошёл 4/4 native parity (max delta 2.384e−5) и все 852 985 920 загруженных frozen параметров совпали по SHA до/после. Оригинал сохранён, экспериментальные веса не опубликованы.
+
+Следовательно, оптимизация локальной реконструкции или KL на малой синтетической выборке не заменяет реальную инструкционную точность. Выбираем Full основой, а Fast включим только когда он выдержит независимую качественную проверку. Этим экспериментом отказ от сложного MoE/агрессивного pruning обоснован фактическим наблюдением. [Полный sequential/distillation отчёт](../experiments/real_sequential_switchback_report.json).
+
+## Native CPU INT8: скорость выросла, но cache gate провален
+
+На исходном реальном Qwen заменили 72 FFN Linear (264 241 152 параметра) на нативный PyTorch dynamic per-channel INT8. Не изменяли attention/GDN, embedding и tied head. Одинаковые восемь RU/EN prompt и 24 замера:
+
+| CPU операция | FP32 p50/p95 | Dynamic INT8 p50/p95 |
+|---|---:|---:|
+| Prefill | 481.72 / 1063.15 ms | 293.23 / 609.63 ms |
+| Cached decode | 174.86 / 326.45 ms | 126.70 / 318.41 ms |
+
+То есть medians примерно 1.64×/1.38× быстрее для этого backend и набора, а не для полного голоса/GPU. Логический весовой размер FFN 1.057GB FP32→267.39MB INT8 с scale+zero points, не фактическая packed RAM. Но mean relative L2 logits к original **16.54%** и top1 14/16. Хуже всего: у INT8 самой модели cache-vs-fresh средний относительный L2 **27.50%**, top1 только 7/8; у оригинала ошибка порядка 8e−7. Вариант не проходит требуемую consistency и не должен быть default. Возможная причина — динамическая квантизация активаций по разным диапазонам для full sequence и 1-token decode, требует отдельной проверки.
+
+Следующий достойный кандидат — fixed weight-only quantization без динамической активационной шкалы и проверка настоящего поддерживаемого backend. [Результат фактического native INT8](../experiments/native_int8_ffn_report.json).

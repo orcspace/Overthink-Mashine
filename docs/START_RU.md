@@ -24,7 +24,7 @@ cd ..
 .\.venv\Scripts\python.exe -m overthink.cli serve
 ```
 
-Открой в браузере **http://127.0.0.1:8765**. Для следующего запуска достаточно `.\start.ps1` или последней команды. Для macOS/Linux: `bash start.sh --setup`, затем `bash start.sh`.
+Открой в браузере **http://127.0.0.1:8765**. Если ты получил ZIP с готовым `frontend/dist`, можно распаковать его, создать venv и установить только Python requirements, затем запустить `.\.venv\Scripts\python.exe -m overthink.cli serve` без npm. Для разработки UI используй обычную полную сборку. Для следующего запуска достаточно `.\start.ps1` или последней команды. Для macOS/Linux: `bash start.sh --setup`, затем `bash start.sh`.
 
 ## Первый эксперимент
 

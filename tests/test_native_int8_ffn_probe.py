@@ -1,6 +1,6 @@
 import importlib.util
 import unittest
-from experiments.native_int8_ffn_probe import quantize_linear,discrepancy,convert,_named_storage
+from experiments.native_int8_ffn_probe import quantize_linear,discrepancy,convert,_named_storage,run
 TORCH=importlib.util.find_spec("torch") is not None
 
 @unittest.skipUnless(TORCH,"Optional native PyTorch CPU quantization unavailable")
@@ -74,6 +74,28 @@ class NativeQuantizationTests(unittest.TestCase):
         self.assertIs(model.layers[0].attention,old_att)
         self.assertEqual(pre["named_parameter_numel"]-post["named_parameter_numel"],6*8*16)
         self.assertEqual(tuple(model.layers[0].mlp(torch.ones(1,2,8)).shape),(1,2,8))
+
+    def test_paired_warm_protocol_with_fixed_continuations(self):
+        import torch
+        from types import SimpleNamespace
+        class FakeCached(torch.nn.Module):
+            def forward(self,input_ids,attention_mask,past_key_values,use_cache,return_dict,logits_to_keep):
+                prior=past_key_values if past_key_values is not None else torch.empty((1,0),dtype=torch.long)
+                seq=torch.cat([prior,input_ids],dim=1)
+                if seq.shape!=attention_mask.shape:raise RuntimeError("Bad cache mask")
+                scores=torch.arange(20,dtype=torch.float32).reshape(1,1,20)
+                scores=torch.roll(scores,int(seq.sum())%20,dims=-1)
+                return SimpleNamespace(logits=scores,past_key_values=seq if use_cache else None)
+        ids=[torch.tensor([[1,2]]),torch.tensor([[2,3,4]])]
+        base,continuations,ms=run(FakeCached(),ids,2)
+        candidate,after,cm=run(FakeCached(),ids,2,continuations)
+        self.assertEqual(ms["prefill"]["samples"],4)
+        self.assertEqual(cm["cached_decode"]["samples"],4)
+        self.assertEqual(ms["cache_vs_fresh"]["top1_agreement"],1)
+        self.assertEqual(cm["cache_vs_fresh"]["max_max_abs"],0)
+        for a,b in zip(base,candidate):
+            self.assertTrue(torch.equal(a[0],b[0]) and torch.equal(a[1],b[1]))
+        self.assertIs(after,continuations)
 
     def test_reject_bias(self):
         import torch

@@ -4173,6 +4173,69 @@ const API_ROUTES = [
   ["GET", "/api/jobs/{id}", "Inspect cancellable background jobs."],
   ["POST", "/api/jobs/{id}/cancel", "Request cancellation before commit."],
 ];
+type EvidenceSeries={label:string;metric?:Dict;count?:Dict;total?:Dict;description?:string};
+function EvidenceBarPair({title,series,percent=false}:{title:string;series:EvidenceSeries[];percent?:boolean}){
+  const valid=series.map(s=>s.metric?.value).filter((v):v is number=>typeof v==="number"&&Number.isFinite(v)&&v>=0);
+  const max=percent?100:Math.max(0,...valid);
+  return <div className="evidence-pair"><h4>{title}</h4>{series.map((s,i)=>{
+    const v=s.metric?.value;
+    const present=typeof v==="number"&&Number.isFinite(v)&&v>=0;
+    const count=typeof s.count?.value==="number"?fmt(s.count.value):null;
+    const denominator=typeof s.total?.value==="number"?fmt(s.total.value):null;
+    const value=present?fmt(v,percent?2:s.metric?.unit==="ms"?2:0)+(s.metric?.unit?" "+s.metric.unit:""):"Not measured";
+    return <div className="evidence-row" key={s.label}><div className="evidence-row-label"><span>{s.label}</span><strong>{value}{count!==null&&<small> ({count}{denominator!==null?" / "+denominator:""})</small>}</strong></div><div className="evidence-track" aria-hidden="true">{present&&<i className={i?"evidence-secondary":""} style={{width:(max>0?Math.min(100,100*v/max):0)+"%"}}/>}</div>{s.description&&<small className="muted">{s.description}</small>}</div>;
+  })}</div>;
+}
+function DecisionEvidence({reports}:{reports:Dict[]}){
+  const find=(id:string)=>reports.find(r=>r.id===id && r.status!=="target_unmeasured");
+  const paired=find("paired_reflex"), v2=find("reflex_v2"), int8=find("native_int8"), textOnly=find("text_only_export");
+  const metric=(report:Dict|undefined,label:string):Dict|undefined=>arrayOf(report?.metrics).find(m=>m.label===label);
+  const s=(report:Dict|undefined,label:string,key:string,count?:string,total?:string):EvidenceSeries=>({label,metric:metric(report,key),count:count?metric(report,count):undefined,total:total?metric(report,total):undefined});
+  const gate=metric(int8,"INT8 cache gate passed")??metric(int8,"Cache consistency passed")??metric(int8,"Cache gate");
+  const cacheDense=metric(int8,"Dense own cache vs fresh mean relative L2");
+  const cacheInt8=metric(int8,"INT8 own cache vs fresh mean relative L2");
+  const falseProposals=(label:string,prefix:string):EvidenceSeries=>{
+    const total=metric(paired,"Non-tool cases"),avoided=metric(paired,prefix+" avoided false TOOL count");
+    const denominator=total?.value,count=avoided?.value;
+    if(typeof denominator==="number"&&denominator>0&&typeof count==="number"&&count>=0&&count<=denominator){
+      const observed=denominator-count;
+      return {label,metric:{value:observed/denominator*100,unit:"%"},count:{value:observed},total};
+    }
+    return s(paired,label,prefix+" false TOOL proposal rate",prefix+" false TOOL proposals","Non-tool cases");
+  };
+  return <section className="panel decision-evidence" aria-label="Decision evidence comparison">
+    <div className="panel-head"><div><h3>Decision evidence</h3><p>Curated actual report values · separate evaluations</p></div><Chip tone="blue">Stored measurements</Chip></div>
+    <div className="panel-body evidence-grid">
+      <article className="evidence-card">
+        <header><h3>Dense vs Reflex</h3><p>{paired?.provenance??"Paired decision test not measured."}</p></header>
+        <EvidenceBarPair title="Decision accuracy · higher is better" percent series={[s(paired,"Dense generation","Dense decision accuracy","Dense decision correct","Decision cases"),s(paired,"Reflex prefix head","Reflex decision accuracy","Reflex decision correct","Decision cases")]}/>
+        <EvidenceBarPair title="Non-tool false proposals · lower is better" percent series={[falseProposals("Dense generation","Dense"),falseProposals("Reflex prefix head","Reflex")]}/>
+        <p className="muted small-text">False proposals = reported non-tool cases minus reported avoided proposals.</p>
+        <p className="evidence-note">Same paired synthetic test; Reflex measures decision intent only, not exact tool arguments or authorization. No real actions executed.</p>
+      </article>
+      <article className="evidence-card">
+        <header><h3>Independent V2 · original vs expanded</h3><p>{v2?.provenance??"Independent V2 study not measured."}</p></header>
+        <EvidenceBarPair title="Gold TOOL recall · higher is better" percent series={[s(v2,"Original training","Original training TOOL recall","Original training correct TOOL decisions","Independent gold TOOL"),s(v2,"Expanded training","Expanded training TOOL recall","Expanded training correct TOOL decisions","Independent gold TOOL")]}/>
+        <EvidenceBarPair title="Non-tool false proposals · lower is better" percent series={[s(v2,"Original training","Original training false positive TOOL rate","Original training non-tool false positives","Independent non-TOOL"),s(v2,"Expanded training","Expanded training false positive TOOL rate","Expanded training non-tool false positives","Independent non-TOOL")]}/>
+        <p className="evidence-note">Independent synthetic holdout, not the paired 98 test. Recall and false proposals must be weighed together; raw decision proposals are not authorized actions.</p>
+      </article>
+      {int8&&arrayOf(int8.metrics).some(m=>/prefill|decode/.test(String(m.label))&&typeof m.value==="number")&&<article className="evidence-card">
+        <header><h3>Native CPU INT8 vs dense</h3><p>{int8.provenance}</p></header>
+        {gate&&typeof gate.value==="boolean"?<div className={"evidence-gate "+(gate.value?"passed":"failed")} role="status">{gate.value?<Check size={15}/>:<CircleAlert size={15}/>} {gate.value?"Cache consistency gate passed":"Cache consistency gate FAILED — not validated for deployment"}</div>:<div className="evidence-gate" role="status">Cache consistency not validated; no successful gate reported.</div>}
+        <EvidenceBarPair title="Prefill p50 · lower latency is better" series={[s(int8,"Dense","Dense prefill p50"),s(int8,"INT8","INT8 prefill p50")]}/>
+        <EvidenceBarPair title="Cached decode p50 · lower latency is better" series={[s(int8,"Dense","Dense decode p50"),s(int8,"INT8","INT8 decode p50")]}/>
+        {(cacheDense||cacheInt8)&&<p className="evidence-note">Measured cache-vs-fresh relative L2: dense {scientific(cacheDense?.value)}; INT8 {scientific(cacheInt8?.value)}. Lower latency is not proof of cache consistency, generation quality, GPU speed or deployable quantized weights.</p>}
+        {!cacheDense&&!cacheInt8&&<p className="evidence-note">CPU diagnostic workload only; lower latency is not proof of cache consistency, generation quality, GPU speed or deployable quantized weights.</p>}
+      </article>}
+      <article className="evidence-card">
+        <header><h3>Text-only checkpoint · stored counts</h3><p>{textOnly?.provenance??"Text-only export measurements not available."}</p></header>
+        <EvidenceBarPair title="Stored parameters · not active parameters" series={[s(textOnly,"Original","Source stored parameters"),s(textOnly,"Text-only derivative","Text-only stored parameters")]}/>
+        <EvidenceBarPair title="Serialized tensor inventory" series={[s(textOnly,"Original","Source tensors"),s(textOnly,"Text-only derivative","Text-only tensors")]}/>
+        <p className="evidence-note">Vision and MTP intentionally removed. Serialized payload identity and native parity are separate measurements.</p>
+      </article>
+    </div>
+  </section>;
+}
 function ResearchPage(){
   const [data,setData]=useState<Dict[]>([]);
   const [busy,setBusy]=useState(true);
@@ -4204,6 +4267,7 @@ function ResearchPage(){
     </div>
     <div className="callout info"><CircleAlert size={17}/><div><strong>Evidence boundaries</strong><p>These results are stored aggregate experiment reports, not a new benchmark run. Compare only like-for-like metrics within the stated scope, hardware and workload. A synthetic experiment or unmeasured target is not evidence of production performance.</p></div></div>
     <InlineError message={error}/>
+    {!busy && data.length>0 && <DecisionEvidence reports={data}/>}
     <section className="panel"><div className="panel-body research-filter">
       <label className="field"><span>Find a research report</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="V2, compact, quantization, voice..."/></label>
       <label className="field"><span>Evidence status</span><select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All reports</option><option value="measured">Measured</option><option value="synthetic">Synthetic / simulated</option><option value="target_unmeasured">Target · not measured</option></select></label>

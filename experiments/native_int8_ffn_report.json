@@ -1,0 +1,1232 @@
+{
+  "source": "Qwen/Qwen3.5-0.8B official local checkpoint",
+  "source_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "threads": 4,
+  "interop_threads": 1,
+  "torch": "2.9.1+cpu",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "quantized_engine": "x86",
+  "source_files": {
+    "config.json": {
+      "sha256": "b90b86f35c8e6925ef74ee04d0e758f0a845c83a42089ad82bbaa948de9b4204",
+      "bytes": 2907
+    },
+    "model.safetensors-00001-of-00001.safetensors": {
+      "sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "bytes": 1746942600
+    }
+  },
+  "scope": "Native CPU dynamic qint8 FFN only; native attention/GDN/cache/tied head retained.",
+  "prompt_count": 8,
+  "token_lengths": [
+    10,
+    10,
+    8,
+    10,
+    8,
+    12,
+    9,
+    16
+  ],
+  "repeats": 3,
+  "timing_protocol": "Sequential baseline then INT8 blocks, same prompts/continuation/seeded order, warm all prompt lengths, correctness separately measured; no model load or fresh-prefix checks included.",
+  "baseline": {
+    "prefill": {
+      "samples": 24,
+      "p50_ms": 481.718165,
+      "p95_ms": 1063.1468021999995
+    },
+    "cached_decode": {
+      "samples": 24,
+      "p50_ms": 174.856168,
+      "p95_ms": 326.45046505
+    },
+    "cache_vs_fresh": {
+      "count": 8,
+      "mean_relative_l2": 8.052792352941651e-07,
+      "p95_relative_l2": 1.1094435819813952e-06,
+      "max_max_abs": 1.1563301086425781e-05,
+      "top1_agreement": 1.0,
+      "mean_top10_overlap": 1.0
+    },
+    "cache_checks": [
+      {
+        "prompt": 0,
+        "mean_abs": 1.9273848010925576e-06,
+        "max_abs": 1.0967254638671875e-05,
+        "relative_l2": 1.0584681149339303e-06,
+        "cosine": 1.0000040531158447,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      },
+      {
+        "prompt": 1,
+        "mean_abs": 1.515081521574757e-06,
+        "max_abs": 9.655952453613281e-06,
+        "relative_l2": 8.47115359192685e-07,
+        "cosine": 1.0000032186508179,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      },
+      {
+        "prompt": 2,
+        "mean_abs": 1.1667251555991243e-06,
+        "max_abs": 7.62939453125e-06,
+        "relative_l2": 6.62449792798725e-07,
+        "cosine": 1.0000027418136597,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      },
+      {
+        "prompt": 3,
+        "mean_abs": 1.3956588418295723e-06,
+        "max_abs": 7.62939453125e-06,
+        "relative_l2": 7.703923756707809e-07,
+        "cosine": 1.0000090599060059,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      },
+      {
+        "prompt": 4,
+        "mean_abs": 1.3156319482732215e-06,
+        "max_abs": 7.62939453125e-06,
+        "relative_l2": 6.01408601141884e-07,
+        "cosine": 1.000002145767212,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      },
+      {
+        "prompt": 5,
+        "mean_abs": 1.53254268298042e-06,
+        "max_abs": 8.821487426757812e-06,
+        "relative_l2": 8.487612035423808e-07,
+        "cosine": 1.000004529953003,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      },
+      {
+        "prompt": 6,
+        "mean_abs": 1.014668896459625e-06,
+        "max_abs": 6.67572021484375e-06,
+        "relative_l2": 5.167465246813663e-07,
+        "cosine": 1.0000016689300537,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      },
+      {
+        "prompt": 7,
+        "mean_abs": 2.139634716513683e-06,
+        "max_abs": 1.1563301086425781e-05,
+        "relative_l2": 1.1368919103915687e-06,
+        "cosine": 1.0000016689300537,
+        "top1_equal": true,
+        "top10_overlap": 1.0
+      }
+    ]
+  },
+  "candidate": {
+    "prefill": {
+      "samples": 24,
+      "p50_ms": 293.225198,
+      "p95_ms": 609.6256739499999
+    },
+    "cached_decode": {
+      "samples": 24,
+      "p50_ms": 126.70335299999999,
+      "p95_ms": 318.41307724999996
+    },
+    "cache_vs_fresh": {
+      "count": 8,
+      "mean_relative_l2": 0.27503265254199505,
+      "p95_relative_l2": 0.36009139567613596,
+      "max_max_abs": 3.891505002975464,
+      "top1_agreement": 0.875,
+      "mean_top10_overlap": 0.8125
+    },
+    "cache_checks": [
+      {
+        "prompt": 0,
+        "mean_abs": 0.5839841365814209,
+        "max_abs": 3.8238978385925293,
+        "relative_l2": 0.3232784569263458,
+        "cosine": 0.9474080801010132,
+        "top1_equal": true,
+        "top10_overlap": 0.9
+      },
+      {
+        "prompt": 1,
+        "mean_abs": 0.5274865627288818,
+        "max_abs": 2.939387559890747,
+        "relative_l2": 0.2947261929512024,
+        "cosine": 0.9578259587287903,
+        "top1_equal": true,
+        "top10_overlap": 0.8
+      },
+      {
+        "prompt": 2,
+        "mean_abs": 0.7140599489212036,
+        "max_abs": 3.7517731189727783,
+        "relative_l2": 0.3799137473106384,
+        "cosine": 0.927345871925354,
+        "top1_equal": true,
+        "top10_overlap": 0.7
+      },
+      {
+        "prompt": 3,
+        "mean_abs": 0.42549929022789,
+        "max_abs": 2.821535110473633,
+        "relative_l2": 0.23056143522262573,
+        "cosine": 0.9730674028396606,
+        "top1_equal": true,
+        "top10_overlap": 0.9
+      },
+      {
+        "prompt": 4,
+        "mean_abs": 0.5513494610786438,
+        "max_abs": 3.891505002975464,
+        "relative_l2": 0.2693096101284027,
+        "cosine": 0.9657337069511414,
+        "top1_equal": true,
+        "top10_overlap": 0.8
+      },
+      {
+        "prompt": 5,
+        "mean_abs": 0.4405194818973541,
+        "max_abs": 3.311844825744629,
+        "relative_l2": 0.2535395324230194,
+        "cosine": 0.9676871299743652,
+        "top1_equal": true,
+        "top10_overlap": 0.8
+      },
+      {
+        "prompt": 6,
+        "mean_abs": 0.40000948309898376,
+        "max_abs": 2.790769338607788,
+        "relative_l2": 0.2009500116109848,
+        "cosine": 0.9796521067619324,
+        "top1_equal": false,
+        "top10_overlap": 0.7
+      },
+      {
+        "prompt": 7,
+        "mean_abs": 0.47005024552345276,
+        "max_abs": 3.1635656356811523,
+        "relative_l2": 0.2479822337627411,
+        "cosine": 0.969092845916748,
+        "top1_equal": true,
+        "top10_overlap": 0.9
+      }
+    ]
+  },
+  "numerical_comparison": {
+    "count": 16,
+    "mean_relative_l2": 0.16536050010472536,
+    "p95_relative_l2": 0.21797477081418037,
+    "max_max_abs": 3.315105438232422,
+    "top1_agreement": 0.875,
+    "mean_top10_overlap": 0.8625
+  },
+  "checks": [
+    {
+      "prompt": 0,
+      "stage": "prefill",
+      "mean_abs": 0.5397111177444458,
+      "max_abs": 3.315105438232422,
+      "relative_l2": 0.25163453817367554,
+      "cosine": 0.9678643941879272,
+      "top1_equal": true,
+      "top10_overlap": 0.9
+    },
+    {
+      "prompt": 0,
+      "stage": "cached_decode",
+      "mean_abs": 0.37116366624832153,
+      "max_abs": 2.2799930572509766,
+      "relative_l2": 0.20357590913772583,
+      "cosine": 0.9791103005409241,
+      "top1_equal": false,
+      "top10_overlap": 0.9
+    },
+    {
+      "prompt": 1,
+      "stage": "prefill",
+      "mean_abs": 0.40711739659309387,
+      "max_abs": 2.6116957664489746,
+      "relative_l2": 0.1790103018283844,
+      "cosine": 0.9842281341552734,
+      "top1_equal": true,
+      "top10_overlap": 0.7
+    },
+    {
+      "prompt": 1,
+      "stage": "cached_decode",
+      "mean_abs": 0.3734295964241028,
+      "max_abs": 2.0888171195983887,
+      "relative_l2": 0.20675484836101532,
+      "cosine": 0.9788292646408081,
+      "top1_equal": true,
+      "top10_overlap": 0.8
+    },
+    {
+      "prompt": 2,
+      "stage": "prefill",
+      "mean_abs": 0.38489291071891785,
+      "max_abs": 2.4783005714416504,
+      "relative_l2": 0.18026866018772125,
+      "cosine": 0.9842733144760132,
+      "top1_equal": false,
+      "top10_overlap": 0.8
+    },
+    {
+      "prompt": 2,
+      "stage": "cached_decode",
+      "mean_abs": 0.3269660174846649,
+      "max_abs": 1.7725471258163452,
+      "relative_l2": 0.18475095927715302,
+      "cosine": 0.9834367632865906,
+      "top1_equal": true,
+      "top10_overlap": 0.9
+    },
+    {
+      "prompt": 3,
+      "stage": "prefill",
+      "mean_abs": 0.41635969281196594,
+      "max_abs": 2.52968692779541,
+      "relative_l2": 0.19158634543418884,
+      "cosine": 0.9820133447647095,
+      "top1_equal": true,
+      "top10_overlap": 0.9
+    },
+    {
+      "prompt": 3,
+      "stage": "cached_decode",
+      "mean_abs": 0.18116731941699982,
+      "max_abs": 1.2251157760620117,
+      "relative_l2": 0.1021907702088356,
+      "cosine": 0.9948196411132812,
+      "top1_equal": true,
+      "top10_overlap": 1.0
+    },
+    {
+      "prompt": 4,
+      "stage": "prefill",
+      "mean_abs": 0.4325343370437622,
+      "max_abs": 2.68739652633667,
+      "relative_l2": 0.1589730978012085,
+      "cosine": 0.9876671433448792,
+      "top1_equal": true,
+      "top10_overlap": 0.8
+    },
+    {
+      "prompt": 4,
+      "stage": "cached_decode",
+      "mean_abs": 0.32706505060195923,
+      "max_abs": 2.100567102432251,
+      "relative_l2": 0.14841963350772858,
+      "cosine": 0.9889898300170898,
+      "top1_equal": true,
+      "top10_overlap": 0.9
+    },
+    {
+      "prompt": 5,
+      "stage": "prefill",
+      "mean_abs": 0.44064921140670776,
+      "max_abs": 2.517408609390259,
+      "relative_l2": 0.15729840099811554,
+      "cosine": 0.9896858930587769,
+      "top1_equal": true,
+      "top10_overlap": 0.8
+    },
+    {
+      "prompt": 5,
+      "stage": "cached_decode",
+      "mean_abs": 0.268547922372818,
+      "max_abs": 1.6006317138671875,
+      "relative_l2": 0.15042972564697266,
+      "cosine": 0.988662838935852,
+      "top1_equal": true,
+      "top10_overlap": 0.9
+    },
+    {
+      "prompt": 6,
+      "stage": "prefill",
+      "mean_abs": 0.36352989077568054,
+      "max_abs": 2.3228654861450195,
+      "relative_l2": 0.12376266717910767,
+      "cosine": 0.9923213124275208,
+      "top1_equal": true,
+      "top10_overlap": 0.8
+    },
+    {
+      "prompt": 6,
+      "stage": "cached_decode",
+      "mean_abs": 0.2268071472644806,
+      "max_abs": 1.4892728328704834,
+      "relative_l2": 0.1152333989739418,
+      "cosine": 0.9933983087539673,
+      "top1_equal": true,
+      "top10_overlap": 0.8
+    },
+    {
+      "prompt": 7,
+      "stage": "prefill",
+      "mean_abs": 0.3858451247215271,
+      "max_abs": 2.6053314208984375,
+      "relative_l2": 0.14112278819084167,
+      "cosine": 0.9902426600456238,
+      "top1_equal": true,
+      "top10_overlap": 0.9
+    },
+    {
+      "prompt": 7,
+      "stage": "cached_decode",
+      "mean_abs": 0.28057950735092163,
+      "max_abs": 1.688192367553711,
+      "relative_l2": 0.15075595676898956,
+      "cosine": 0.9890444278717041,
+      "top1_equal": true,
+      "top10_overlap": 1.0
+    }
+  ],
+  "surgery": {
+    "layers": 24,
+    "converted_projections": 72,
+    "untouched_parameter_identity_verified": true,
+    "untouched_module_identity_verified": true,
+    "tied_embedding_before": true,
+    "tied_embedding_after": true,
+    "totals": {
+      "weights": 264241152,
+      "fp32_before_bytes": 1056964608,
+      "qint8_unpacked_payload_bytes": 264241152,
+      "scale_tensor_bytes": 1572864,
+      "zero_point_tensor_bytes": 1572864
+    },
+    "projections": [
+      {
+        "layer": 0,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 0,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 0,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 1,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 1,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 1,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 2,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 2,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 2,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 3,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 3,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 3,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 4,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 4,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 4,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 5,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 5,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 5,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 6,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 6,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 6,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 7,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 7,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 7,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 8,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 8,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 8,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 9,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 9,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 9,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 10,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 10,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 10,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 11,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 11,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 11,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 12,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 12,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 12,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 13,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 13,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 13,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 14,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 14,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 14,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 15,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 15,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 15,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 16,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 16,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 16,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 17,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 17,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 17,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 18,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 18,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 18,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 19,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 19,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 19,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 20,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 20,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 20,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 21,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 21,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 21,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 22,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 22,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 22,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      },
+      {
+        "layer": 23,
+        "module": "gate_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 23,
+        "module": "up_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 28672,
+        "zero_point_tensor_bytes": 28672,
+        "in_features": 1024,
+        "out_features": 3584
+      },
+      {
+        "layer": 23,
+        "module": "down_proj",
+        "weights": 3670016,
+        "fp32_before_bytes": 14680064,
+        "qint8_unpacked_payload_bytes": 3670016,
+        "scale_tensor_bytes": 8192,
+        "zero_point_tensor_bytes": 8192,
+        "in_features": 3584,
+        "out_features": 1024
+      }
+    ]
+  },
+  "baseline_named_storage": {
+    "named_parameter_numel": 852985920,
+    "unique_parameter_storage_bytes": 3411943680
+  },
+  "candidate_named_storage": {
+    "named_parameter_numel": 588744768,
+    "unique_parameter_storage_bytes": 2354979072
+  },
+  "quantized_logical_weight_repr_bytes": 267386880,
+  "logical_candidate_parameter_storage_bytes": 2622365952,
+  "limitations": [
+    "Logical unpacked qint8+scale+zero-point tensor bytes, not backend packed memory, RSS or file size.",
+    "Dynamic activation quantization can alter cache-vs-fresh agreement due to batch/token-dependent ranges.",
+    "Final token logits + fixed continuation, no generated task quality or full-vocabulary sequence match.",
+    "Short warmed CPU model forward only; no ASR/TTS, no GPU, no model export.",
+    "Sequential blocks may reflect shared-host drift; not interleaved speed benchmark or target latency."
+  ],
+  "cache_consistency_gate": {
+    "baseline": {
+      "passed": true,
+      "max_absolute_tolerance": 0.0005,
+      "requires_all_top1_equal": true,
+      "scope": "Strict diagnostic max absolute tolerance and top1; not production task-quality certification."
+    },
+    "candidate": {
+      "passed": false,
+      "max_absolute_tolerance": 0.0005,
+      "requires_all_top1_equal": true,
+      "scope": "Strict diagnostic max absolute tolerance and top1; not production task-quality certification."
+    },
+    "evaluation_note": "Post-hoc descriptive diagnostic on unchanged measurements; not a tuned threshold."
+  }
+}

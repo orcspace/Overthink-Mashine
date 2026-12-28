@@ -105,3 +105,11 @@ cached-decode probes at fixed tolerance and requires equal alias/count before
 using that standalone model for the same matched18/full98 generation. These
 are independent local inference checks, not a training or storage-compression
 quality guarantee. Neither model is loaded simultaneously.
+
+Tokenizer-only preflight (`experiments/qwen3_tokenizer_preflight.json`) uses
+identical frozen semantic prompt text and matched18 IDs. Both official local
+nonthinking templates ended in an empty think block on all prompts. Qwen3-0.6B
+uses 6,663 total input tokens (p50 366.5, range 354–402) versus Qwen3.5-0.8B
+6,620 (p50 362.5, range 354–396). This small 0.65% input-token difference is
+explicit rather than assuming equivalent tokenizers, and no native weights
+were loaded or generated text measured in this preflight.

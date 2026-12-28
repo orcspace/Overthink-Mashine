@@ -1,0 +1,40 @@
+{
+  "scope": "Actual local FastAPI TestClient request\u2192JSON; file-backed deterministic matrix diagnostic. No browser, network, full matrix, native model or inference. CPU concurrent research workload may affect timing; OS caches not reset.",
+  "tensor": "model.language_model.layers.11.mlp.gate_proj.weight",
+  "model_parameters": 873438784,
+  "tensor_count": 488,
+  "host": "x86_64",
+  "variants": {
+    "32": {
+      "sample_shape": [
+        32,
+        32
+      ],
+      "bytes_read": 2048,
+      "sample_count": 1024,
+      "scope": "bounded_subsample",
+      "response_sha256": "937d920f8a9d2f31f3c0670fa5f988f087f17e9328cae54797534751da4bc478",
+      "first_ms": 12.258395,
+      "warm_p50_ms": 11.139656,
+      "warm_p95_ms": 22.410197800000027,
+      "repeats": 20,
+      "effective_rank_sample": 24.061754564236843
+    },
+    "64": {
+      "sample_shape": [
+        64,
+        64
+      ],
+      "bytes_read": 8192,
+      "sample_count": 4096,
+      "scope": "bounded_subsample",
+      "response_sha256": "9fa1cdde00cd21fddfb44882583f50b9ec4ee3790efcf6345285f40dfcf548c5",
+      "first_ms": 25.374756,
+      "warm_p50_ms": 21.613042999999998,
+      "warm_p95_ms": 26.35748625000002,
+      "repeats": 20,
+      "effective_rank_sample": 48.189236149930046
+    }
+  },
+  "source_revision": "2fc06364715b967f1860aea9cf38778875588b17"
+}

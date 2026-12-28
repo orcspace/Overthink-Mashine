@@ -105,7 +105,20 @@ class IntentJournal:
             old=db.execute('SELECT next_generation FROM journal_meta WHERE id=1').fetchone()[0]
             if old>=MAX_GENERATION:raise OverflowError('Generation counter exhausted')
             value=old+1;db.execute('UPDATE journal_meta SET next_generation=? WHERE id=1',(value,))
+            # One active assistant generation per journal. A new allocation
+            # atomically fences older unclaimed work, even across processes.
+            stale=db.execute("SELECT key,generation FROM intents WHERE generation<? AND state='pending'",(value,)).fetchall()
+            for row in stale:
+                db.execute("UPDATE intents SET state='cancelled',result_status=?,effect_applied=0,updated_ns=? WHERE key=?",
+                           (ResultStatus.CANCELLED_BEFORE_EXECUTION.value,time.time_ns(),row['key']))
+                self._audit(db,row['key'],row['generation'],'stale_pending_generation_fenced','cancelled')
             return value
+
+    def is_current_generation(self,generation:int)->bool:
+        if type(generation) is not int or generation<1:return False
+        db=self._connect()
+        try:return db.execute('SELECT next_generation FROM journal_meta WHERE id=1').fetchone()[0]==generation
+        finally:db.close()
 
     @staticmethod
     def _signature(work:ToolWork):
@@ -129,9 +142,11 @@ class IntentJournal:
         sig=self._signature(work);key=work.idempotency_key;g=work.generation
         with self._tx() as db:
             latest=db.execute('SELECT next_generation FROM journal_meta WHERE id=1').fetchone()[0]
-            if g>latest:
-                self._audit(db,key,g,'register_unallocated_generation');return Receipt('rejected',None)
             row=self._row(db,key)
+            if g!=latest:
+                state=row['state'] if row else None
+                self._audit(db,key,g,'register_stale_generation' if g<latest else 'register_unallocated_generation',state)
+                return Receipt('stale' if g<latest else 'rejected',state)
             if row:
                 match=self._matches(row,sig);self._audit(db,key,g,'duplicate_register' if match else 'conflicting_register',row['state'])
                 return Receipt('duplicate' if match else 'conflict',row['state'])
@@ -146,6 +161,11 @@ class IntentJournal:
         sig=self._signature(work);key=work.idempotency_key;g=work.generation
         with self._tx() as db:
             row=self._row(db,key)
+            latest=db.execute('SELECT next_generation FROM journal_meta WHERE id=1').fetchone()[0]
+            if g!=latest:
+                state=row['state'] if row else None
+                self._audit(db,key,g,'claim_stale_generation' if g<latest else 'claim_unallocated_generation',state)
+                return Receipt('stale' if g<latest else 'rejected',state)
             if not row or not self._matches(row,sig):
                 self._audit(db,key,g,'claim_missing_or_conflicting',row['state'] if row else None);return Receipt('conflict' if row else 'rejected',row['state'] if row else None)
             if row['state']!='pending':
@@ -200,13 +220,15 @@ class IntentJournal:
             if outcome is None:
                 self._audit(db,key,g,'invalid_readonly_effect',row['state']);return Receipt('conflict',row['state'])
             state,sig=outcome
+            latest=db.execute('SELECT next_generation FROM journal_meta WHERE id=1').fetchone()[0]
+            stale=g!=latest
             if row['outcome_hash'] and row['outcome_hash']==sig:
-                self._audit(db,key,g,'duplicate_completion',row['state']);return Receipt('duplicate',row['state'])
+                self._audit(db,key,g,'duplicate_stale_completion' if stale else 'duplicate_completion',row['state']);return Receipt('duplicate_stale' if stale else 'duplicate',row['state'])
             if row['state']=='effect_unknown':
                 self._audit(db,key,g,'late_completion_requires_reconciliation','effect_unknown',sig);return Receipt('reconcile_required','effect_unknown')
             if row['state']!='claimed':
                 self._audit(db,key,g,'conflicting_completion',row['state'],sig);return Receipt('conflict',row['state'])
-            self._set_result(db,key,result,state,sig);self._audit(db,key,g,'completion_recorded',state,sig);return Receipt('accepted',state)
+            self._set_result(db,key,result,state,sig);self._audit(db,key,g,'late_completion_recorded' if stale else 'completion_recorded',state,sig);return Receipt('accepted_stale' if stale else 'accepted',state)
 
     def recover_abandoned_claims(self)->int:
         """Explicit restart recovery only after old executors are known halted.
@@ -277,13 +299,15 @@ def claim_current(controller,journal:IntentJournal,generation:int)->DurableClaim
     if work is None:return None
     registered=journal.register(work)
     if registered.status not in ('registered','duplicate'):return None
-    if not controller.is_current(generation):
+    if not controller.is_current(generation) or not journal.is_current_generation(generation):
         journal.cancel_pending(work);return None
     durable=journal.claim(work)
     if durable.status!='claimed' or durable.claim_token is None:return None
-    if not controller.is_current(generation):
+    if not controller.is_current(generation) or not journal.is_current_generation(generation):
         cancelled=ToolResult(generation,work.idempotency_key,ResultStatus.CANCELLED_BEFORE_EXECUTION,False,'Cancelled before broker dispatch.')
-        journal.complete(cancelled,durable.claim_token);controller.complete_tool(cancelled);return None
+        result=journal.complete(cancelled,durable.claim_token)
+        if result.status=='accepted' and journal.is_current_generation(generation):controller.complete_tool(cancelled)
+        return None
     return DurableClaim(work,durable.claim_token)
 
 
@@ -297,7 +321,7 @@ def complete_current(controller,journal:IntentJournal,claim:DurableClaim,result:
     if not isinstance(claim,DurableClaim) or result.idempotency_key!=claim.work.idempotency_key or result.generation!=claim.work.generation:
         raise ValueError('Completion does not match durable claim')
     receipt=journal.complete(result,claim.claim_token)
-    if receipt.status not in ('accepted','duplicate'):return receipt,None
+    if receipt.status not in ('accepted','duplicate') or not journal.is_current_generation(result.generation):return receipt,None
     if receipt.state=='effect_unknown':
         result=ToolResult(result.generation,result.idempotency_key,ResultStatus.UNKNOWN,None,'Outcome unknown; reconciliation required.')
     return receipt,controller.complete_tool(result)

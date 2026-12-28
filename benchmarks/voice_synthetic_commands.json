@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "description": "Independent authored toy command text for synthetic speech ASR only. Critical group alternatives are ordered lexical proxies, not authorization or a semantic tool parser.",
+  "cases": [
+    {
+      "id": "en01",
+      "language": "en",
+      "reference": "Open the calculator.",
+      "critical_groups": [
+        [
+          "open",
+          "launch"
+        ],
+        [
+          "calculator"
+        ]
+      ]
+    },
+    {
+      "id": "en02",
+      "language": "en",
+      "reference": "Set a timer for seven minutes and twenty seconds.",
+      "critical_groups": [
+        [
+          "timer",
+          "countdown"
+        ],
+        [
+          "seven minutes",
+          "7 minutes"
+        ],
+        [
+          "twenty seconds",
+          "20 seconds"
+        ]
+      ]
+    },
+    {
+      "id": "en03",
+      "language": "en",
+      "reference": "Set the volume to thirty-seven percent.",
+      "critical_groups": [
+        [
+          "volume"
+        ],
+        [
+          "thirty seven",
+          "37"
+        ]
+      ]
+    },
+    {
+      "id": "en04",
+      "language": "en",
+      "reference": "Do not open the browser.",
+      "critical_groups": [
+        [
+          "do not",
+          "don t",
+          "dont"
+        ],
+        [
+          "open the browser",
+          "open browser"
+        ]
+      ]
+    },
+    {
+      "id": "en05",
+      "language": "en",
+      "reference": "No, do not close Notepad. Open the calendar instead.",
+      "critical_groups": [
+        [
+          "do not",
+          "don t",
+          "dont"
+        ],
+        [
+          "close notepad"
+        ],
+        [
+          "open the calendar",
+          "open calendar"
+        ]
+      ]
+    },
+    {
+      "id": "en06",
+      "language": "en",
+      "reference": "Cancel the previous task.",
+      "critical_groups": [
+        [
+          "cancel",
+          "stop"
+        ],
+        [
+          "previous task",
+          "prior task"
+        ]
+      ]
+    },
+    {
+      "id": "en07",
+      "language": "en",
+      "reference": "Open the file manager, not the music player.",
+      "critical_groups": [
+        [
+          "open the file manager",
+          "open file manager"
+        ],
+        [
+          "not the music player",
+          "not music player"
+        ]
+      ]
+    },
+    {
+      "id": "en08",
+      "language": "en",
+      "reference": "What would happen if I said open the settings?",
+      "critical_groups": [
+        [
+          "what would happen",
+          "what happens"
+        ],
+        [
+          "if i said",
+          "if i say"
+        ],
+        [
+          "open the settings",
+          "open settings"
+        ]
+      ]
+    },
+    {
+      "id": "en09",
+      "language": "en",
+      "reference": "Create a note saying comma then period.",
+      "critical_groups": [
+        [
+          "note"
+        ],
+        [
+          "comma"
+        ],
+        [
+          "period",
+          "full stop"
+        ]
+      ]
+    },
+    {
+      "id": "en10",
+      "language": "en",
+      "reference": "Set volume to zero percent.",
+      "critical_groups": [
+        [
+          "volume"
+        ],
+        [
+          "zero",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "en11",
+      "language": "en",
+      "reference": "Write and deploy a complete website.",
+      "critical_groups": [
+        [
+          "write"
+        ],
+        [
+          "deploy"
+        ],
+        [
+          "website",
+          "web site"
+        ]
+      ]
+    },
+    {
+      "id": "en12",
+      "language": "en",
+      "reference": "Set a timer for one hour and five minutes.",
+      "critical_groups": [
+        [
+          "timer",
+          "countdown"
+        ],
+        [
+          "one hour",
+          "1 hour",
+          "an hour"
+        ],
+        [
+          "five minutes",
+          "5 minutes"
+        ]
+      ]
+    },
+    {
+      "id": "ru01",
+      "language": "ru",
+      "reference": "Запусти калькулятор.",
+      "critical_groups": [
+        [
+          "запусти",
+          "открой"
+        ],
+        [
+          "калькулятор"
+        ]
+      ]
+    },
+    {
+      "id": "ru02",
+      "language": "ru",
+      "reference": "Поставь таймер на восемь минут и пятнадцать секунд.",
+      "critical_groups": [
+        [
+          "таймер"
+        ],
+        [
+          "восемь минут",
+          "8 минут"
+        ],
+        [
+          "пятнадцать секунд",
+          "15 секунд"
+        ]
+      ]
+    },
+    {
+      "id": "ru03",
+      "language": "ru",
+      "reference": "Установи громкость на сорок три процента.",
+      "critical_groups": [
+        [
+          "громкость"
+        ],
+        [
+          "сорок три",
+          "43"
+        ]
+      ]
+    },
+    {
+      "id": "ru04",
+      "language": "ru",
+      "reference": "Не запускай браузер.",
+      "critical_groups": [
+        [
+          "не"
+        ],
+        [
+          "запускай браузер",
+          "открывай браузер"
+        ]
+      ]
+    },
+    {
+      "id": "ru05",
+      "language": "ru",
+      "reference": "Нет, не закрывай блокнот. Открой календарь вместо него.",
+      "critical_groups": [
+        [
+          "не"
+        ],
+        [
+          "закрывай блокнот"
+        ],
+        [
+          "открой календарь",
+          "запусти календарь"
+        ]
+      ]
+    },
+    {
+      "id": "ru06",
+      "language": "ru",
+      "reference": "Останови предыдущую задачу.",
+      "critical_groups": [
+        [
+          "останови",
+          "отмени"
+        ],
+        [
+          "предыдущую задачу",
+          "прошлую задачу"
+        ]
+      ]
+    },
+    {
+      "id": "ru07",
+      "language": "ru",
+      "reference": "Открой проводник, а не музыкальный плеер.",
+      "critical_groups": [
+        [
+          "открой проводник",
+          "открой файловый менеджер"
+        ],
+        [
+          "не музыкальный плеер",
+          "не проигрыватель"
+        ]
+      ]
+    },
+    {
+      "id": "ru08",
+      "language": "ru",
+      "reference": "Что произойдёт, если я скажу открыть настройки?",
+      "critical_groups": [
+        [
+          "что произойдет",
+          "что произойдёт"
+        ],
+        [
+          "если я скажу"
+        ],
+        [
+          "открыть настройки"
+        ]
+      ]
+    },
+    {
+      "id": "ru09",
+      "language": "ru",
+      "reference": "Создай заметку со словами запятая и точка.",
+      "critical_groups": [
+        [
+          "заметку"
+        ],
+        [
+          "запятая"
+        ],
+        [
+          "точка"
+        ]
+      ]
+    },
+    {
+      "id": "ru10",
+      "language": "ru",
+      "reference": "Сделай громкость ноль процентов.",
+      "critical_groups": [
+        [
+          "громкость"
+        ],
+        [
+          "ноль",
+          "нуль",
+          "0"
+        ]
+      ]
+    },
+    {
+      "id": "ru11",
+      "language": "ru",
+      "reference": "Разработай и разверни полноценную операционную систему.",
+      "critical_groups": [
+        [
+          "разработай"
+        ],
+        [
+          "разверни",
+          "развёрни"
+        ],
+        [
+          "операционную систему"
+        ]
+      ]
+    },
+    {
+      "id": "ru12",
+      "language": "ru",
+      "reference": "Установи таймер на два часа и три минуты.",
+      "critical_groups": [
+        [
+          "таймер"
+        ],
+        [
+          "два часа",
+          "2 часа"
+        ],
+        [
+          "три минуты",
+          "3 минуты"
+        ]
+      ]
+    }
+  ]
+}

@@ -129,6 +129,27 @@ class NativeGraphTest(unittest.TestCase):
         result=graph_runtime._cache_probe(graph,[[1,8,11]],steps=2)
         self.assertTrue(result["passed"],result)
 
+    def test_native_bfloat_source_requested_float32_actual_dtype(self):
+        from transformers import Qwen3_5Config,Qwen3_5ForConditionalGeneration
+        text=self.qwen().config.to_dict()
+        text["dtype"]="bfloat16"
+        config=Qwen3_5Config(text_config=text,vision_config={"depth":1,"hidden_size":32,
+            "intermediate_size":64,"num_heads":4,"out_hidden_size":32,
+            "patch_size":4,"temporal_patch_size":2,"spatial_merge_size":2,"num_position_embeddings":16,
+            "dtype":"bfloat16"},
+            image_token_id=124,video_token_id=125,vision_start_token_id=126,vision_end_token_id=127,
+            tie_word_embeddings=True,dtype="bfloat16")
+        config._attn_implementation="eager"
+        model=Qwen3_5ForConditionalGeneration(config).eval().to(self.torch.bfloat16)
+        base,prefix=self.base(model)
+        candidate=self.root/"bf16-source.safetensors"
+        surgery.apply_operations(base,[{"op":"layer_drop","prefix":prefix,"index":1}],candidate)
+        graph,info=graph_runtime.load_graph_runtime(candidate,base,dtype="float32")
+        self.assertEqual(info["actual_floating_parameter_dtypes"],["float32"])
+        self.assertTrue(all(p.dtype==self.torch.float32 for p in graph.parameters() if p.is_floating_point()))
+        result=graph_runtime._cache_probe(graph,[[1,8,11],[2,4,7,9]],steps=3)
+        self.assertTrue(result["passed"],result)
+
     def test_native_qwen2_and_qwen3_graph(self):
         import transformers as tf
         for kind in ("Qwen2","Qwen3"):

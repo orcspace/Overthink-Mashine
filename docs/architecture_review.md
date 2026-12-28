@@ -233,3 +233,68 @@ Total 20,840,448 bytes (unique underlying tensor storage совпадает).
 20,865,024; GDN conv/recurrent формы и размеры неизменны.
 Это размер измеренных dtype/state tensors, а не весь runtime RAM,
 не quantized weights и не GPU allocator reservation.
+
+### Student-aware refit и настоящее CPU distillation (heterogeneous Switchback)
+
+`experiments/sequential_switchback_probe.py` использует исходную
+модель в Full как frozen teacher. На 16 train /8 dev prompts собирает
+teacher postlayer hidden states, а в Fast — реальные student
+post-attention residual и SwiGLU features с уже изменёнными
+предыдущими слоями; оптимизирует down_fast к teacher_postlayer
+минус student_residual, выбор lambda только на dev. Проверена
+native residual decomposition. 11 FFN с половинной шириной
+получили student-aware ridge. Dev mean hidden-relative drift
+0.190019→0.189743 (всего ~0.15% улучшения); short heldout RMS
+0.596/0.473/0.673/0.406→0.596/0.467/0.676/0.411, max drift
+7.079→7.103, argmax agreement остался тем же. В 18 matched live
+tool cases teacher-only и student-aware оба: 2/18 decision,
+0/18 exact action, 4/18 schema valid, 8/12 ложных TOOL среди
+не-tool случаев. Компенсация сама по себе не спасла режим.
+
+Затем выполнено ровно 30 реальных AdamW backward steps на CPU,
+FP32, trainable только 20,185,088 down_fast params (остальные
+852,985,920 загруженных model params frozen). T=2, teacher top32
+и агрегированная probability mass остальных токенов, KL loss,
+lr=3e-5, gradient clip=1. 20 независимых train (213 completion
+tokens), 8 dev (74), 8 JSON-heldout (74), 12 дополнительные
+general-conversation heldout (95); только dev KL выбирает checkpoint.
+Вычисления teacher-forced; это не полноценное обучение instruction
+model, ни human-rated generation quality. Все 30 steps были
+конечными, step30 выбран по минимальному dev loss.
+
+| Metric (scaled sparse KL) | Before | After |
+|---|---:|---:|
+| Train | 0.36922 | 0.26819 |
+| Dev | 0.38256 | 0.13986 |
+| JSON-heldout | 0.39383 | 0.12510 |
+| General-heldout | 0.50980 | 0.60931 |
+
+JSON teacher top1 agreement вырос 37.84%→63.51%, но reference
+completion NLL ухудшился 3.452→3.681. General heldout teacher top1
+65.26%→60.00%, NLL 2.195→2.372 (Full 1.933). Short native drift
+RMS 1.006/0.798/0.925/0.692, max 8.881. Это реальная оптимизация,
+но отрицательный результат для широкого качества: JSON-specific
+teacher objective не равен качеству реального task execution.
+Не следует называть такое состояние production ready.
+
+Окончательный результат generation после distillation: **18/18
+INVALID, 0% decision/exact/schema**. Ноль false positive не означает
+безопасность: модель не сформировала ни одного валидного ответа.
+Дальнейшие 98 cases для этого неудачного checkpoint не запускались.
+Full fallback после всех 30 steps: 4/4 parity, max delta 2.384e-5;
+SHA256 всех 852,985,920 исходных native parameter bytes (после
+согласованной перестановки каналов, без down_fast) совпал точно
+до/после `c58c99fdf6c85930e0d39e6b9d9c3e1b4db050bf324d9ed2f2540804600c9e61`.
+Это подтверждает, что эксперимент Fast не испортил замороженный
+Full, но не утверждает абсолютную численную идентичность каждого
+возможного ответа.
+
+Отдельный root-cause bug, найденный реальным прогоном:
+Qwen3.5 conditional generation оставляет `model.model.rope_deltas`
+даже после text-only generate. Независимый manual cached decode
+мог получить position IDs длиной всего mask вместо one-token query
+и падал с rotary shape mismatch. `runtime.fresh_text_state`
+изолирует этот mutable state для независимых текстовых probes,
+сохраняя предыдущее значение после окончания. Проверка native tiny
+conditional generation → fresh prefill/cache прошла. Не трактовать
+это как разрешение менять состояние действующей multimodal session.
