@@ -606,7 +606,7 @@ function App() {
           ) : !active ? (
             showRequireModel()
           ) : page === "architecture" ? (
-            <ArchitecturePage model={active} openTensor={openTensor} onEditGraph={() => openSurgery("", true)} />
+            <ArchitecturePage model={active} openTensor={openTensor} onEditGraph={() => openSurgery("", true)} onOpenDerivative={async m=>{await refresh();setActiveId(m.id);setPage("history");}} />
           ) : page === "tensors" ? (
             <TensorPage
               model={active}
@@ -1295,14 +1295,191 @@ function SerializedGraph({model,openTensor}:{model:Model;openTensor:(name:string
     </div>
   </>;
 }
+function ActivationInspector({model,available}:{model:Model;available:boolean}){
+  const [catalog,setCatalog]=useState<Dict|null>(null);
+  const [selected,setSelected]=useState<string[]>([]);
+  const [search,setSearch]=useState("");
+  const [page,setPage]=useState(0);
+  const [tokens,setTokens]=useState("");
+  const [limit,setLimit]=useState("64");
+  const [result,setResult]=useState<Dict|null>(null);
+  const [busy,setBusy]=useState("");
+  const [error,setError]=useState("");
+  const [ablate,setAblate]=useState("");
+  const [channelText,setChannelText]=useState("");
+  const [job,setJob]=useState<Dict|null>(null);
+  const generation=useRef(0);
+  useEffect(()=>()=>{generation.current++;},[]);
+  const moduleList=arrayOf(catalog?.modules).filter((n):n is string=>typeof n==="string");
+  const filtered=moduleList.filter(n=>n.toLowerCase().includes(search.toLowerCase()));
+  const runtimeBody={device:"cpu",dtype:"float32",attention_backend:"eager"};
+  const eligible=available && !/onnx|gguf/i.test(model.format);
+  const discover=async()=>{
+    const seq=++generation.current;
+    setBusy("discover");setError("");setCatalog(null);setSelected([]);setAblate("");setResult(null);
+    try {
+      const r=await request(endpoint(model.id,"/activation-modules"),"POST",runtimeBody);
+      if(seq===generation.current){setCatalog(r);setSearch("");setPage(0);}
+    }catch(e){if(seq===generation.current)setError(textError(e));}
+    finally{if(seq===generation.current)setBusy("");}
+  };
+  const parseInts=(text:string,limit:number,label:string)=>{
+    const values=text.trim().startsWith("[")?JSON.parse(text):text.split(",").map(v=>{if(!/^\d+$/.test(v.trim()))throw new Error(label+" must be non-negative integer IDs.");return Number(v.trim());});
+    if(!Array.isArray(values)||!values.length||values.length>limit||values.some(v=>!Number.isInteger(v)||v<0||v>2147483647))throw new Error(label+" must contain 1–"+limit+" non-negative integer IDs.");
+    return values as number[];
+  };
+  const run=async(withAblation:boolean)=>{
+    const seq=++generation.current;
+    setBusy(withAblation?"ablation":"probe");setError("");setJob(null);setResult(null);
+    try {
+      if(!selected.length||selected.length>4)throw new Error("Select one to four discovered module paths.");
+      const token_ids=parseInts(tokens,64,"Token IDs");
+      const payload:Dict={...runtimeBody,modules:selected,token_ids,max_samples:Number(limit),background:true};
+      if(withAblation){
+        if(!ablate||!selected.includes(ablate))throw new Error("Choose one selected module for temporary ablation.");
+        const channels=parseInts(channelText,32,"Channel indices");
+        if(new Set(channels).size!==channels.length)throw new Error("Channel indices must be distinct.");
+        payload.ablation={module:ablate,channels};
+      }
+      let value=await request(endpoint(model.id,"/activations"),"POST",payload);
+      if(value.job_id){
+        const id=value.job_id;
+        if(seq===generation.current)setJob(value);
+        for(;;){
+          if(seq!==generation.current)return;
+          await new Promise(r=>setTimeout(r,600));
+          const progress=await request("/api/jobs/"+encodeURIComponent(id));
+          if(seq!==generation.current)return;
+          setJob(progress);
+          if(progress.status==="complete"){value=progress.result;break;}
+          if(["failed","cancelled"].includes(progress.status))throw new Error(progress.error??progress.status);
+        }
+      }
+      if(seq===generation.current)setResult(value);
+    }catch(e){if(seq===generation.current)setError(textError(e));}
+    finally{if(seq===generation.current)setBusy("");}
+  };
+  const selectModule=(name:string)=>{
+    setSelected(prev=>prev.includes(name)?prev.filter(n=>n!==name):prev.length<4?[...prev,name]:prev);
+    if(ablate===name)setAblate("");
+    setResult(null);
+  };
+  const report=arrayOf(result?.activations);
+  const effect=result?.ablation;
+  const diff=effect?.logit_difference??{};
+  return <section className="panel activation-panel" aria-label="Native activation inspector" aria-busy={!!busy}>
+    <div className="panel-head"><div><h3>Native activation inspector</h3><p>Actual forward-pass module outputs and transient intervention</p></div><Chip tone={eligible?"green":"amber"}>{eligible?"Runtime dependency available":"Native runtime required"}</Chip></div>
+    <div className="panel-body activation-body">
+      <div className="callout info"><Activity size={16}/><div><strong>Read-only checkpoint, bounded forward probe</strong><p>Loads a supported native model on CPU (FP32, eager attention). Hooks inspect the first observed floating output; temporary channel zeroing affects only one diagnostic forward pass. No weights are saved or modified.</p></div></div>
+      {!eligible?<p className="muted small-text">Install the optional native runtime adapter and import a supported native checkpoint. GGUF and ONNX do not support native activation inspection here.</p>:<>
+        <button className="button secondary full" disabled={!!busy} onClick={()=>void discover()}>{busy==="discover"?<LoaderCircle size={15} className="spin"/>:<Search size={15}/>} Discover native modules · CPU</button>
+        <InlineError message={error}/>
+        {busy&&<p className="muted small-text" role="status">{busy==="discover"?"Discovering supported module paths…":busy==="probe"?"Running forward activation probe…":"Running baseline and transient ablated forward passes…"}</p>}
+        {catalog&&<>
+          <div className="research-provenance"><strong>{catalog.model_class??"Native model"}</strong><p>{catalog.model_type??"Model family not supplied"} · {catalog.device??"cpu"} · {catalog.dtype??"float32"} · {catalog.attention_backend??"eager"}</p><p>{moduleList.length} allowlisted module paths · {catalog.derivative_kind??"native"} · {catalog.source_revision_status??""}</p></div>
+          <label className="field"><span>Search native module paths</span><input value={search} disabled={!!busy} onChange={e=>{setSearch(e.target.value);setPage(0);}} placeholder="model.layers.0.mlp..."/></label>
+          <div className="small-heading" role="status">SELECTED MODULES · {selected.length}/4</div>
+          <div className="activation-selected">{selected.map(n=><button type="button" key={n} className="button secondary small" disabled={!!busy} onClick={()=>selectModule(n)} title={n} aria-label={"Remove selected module "+n}>{n}<X size={13}/></button>)}</div>
+          <div className="activation-modules" role="group" aria-label="Native module paths">{!filtered.length&&<p className="muted small-text">No module paths match this search.</p>}{filtered.slice(page*25,page*25+25).map(n=><label className="activation-module" key={n}><input type="checkbox" checked={selected.includes(n)} disabled={!!busy||(!selected.includes(n)&&selected.length>=4)} onChange={()=>selectModule(n)}/><span>{n}</span></label>)}</div>
+          <div className="button-row spaced"><button className="button secondary small" disabled={!!busy||page===0} onClick={()=>setPage(page-1)}>Previous</button><span className="muted small-text">{filtered.length} matches · page {page+1}</span><button className="button secondary small" disabled={!!busy||(page+1)*25>=filtered.length} onClick={()=>setPage(page+1)}>Next</button></div>
+          <label className="field"><span>Token IDs (JSON array or comma separated)</span><textarea className="mono" value={tokens} onChange={e=>{setTokens(e.target.value);setResult(null);}} placeholder="[2, 4, 7]" disabled={!!busy}/><small>Required explicit 1–64 IDs within this model's vocabulary; no default prompt or generated text.</small></label>
+          <label className="field"><span>Maximum sample values per module</span><select value={limit} disabled={!!busy} onChange={e=>{setLimit(e.target.value);setResult(null);}}>{["32","64","128","256","512","1024"].map(n=><option key={n}>{n}</option>)}</select></label>
+          <button className="button primary full" disabled={!!busy||!selected.length||!tokens.trim()} onClick={()=>void run(false)}>{busy==="probe"?<LoaderCircle size={15} className="spin"/>:<Activity size={15}/>} Inspect activations</button>
+          <div className="visual-card activation-ablation">
+            <h4>Temporary channel ablation</h4><p className="muted small-text">Explicitly run a separate probe with selected output channels zeroed on the final feature axis. Baseline and altered last-token logits are compared; no permanent tensor changes.</p>
+            <label className="field"><span>Ablation module</span><select value={ablate} disabled={!!busy||!selected.length} onChange={e=>setAblate(e.target.value)}><option value="">Choose selected module</option>{selected.map(n=><option key={n}>{n}</option>)}</select></label>
+            <label className="field"><span>Channel indices (comma separated)</span><input value={channelText} disabled={!!busy} onChange={e=>setChannelText(e.target.value)} placeholder="0, 3"/><small>1–32 distinct non-negative channels. The runtime validates the actual output width and supported module type.</small></label>
+            <button className="button secondary full" disabled={!!busy||!ablate||!tokens.trim()||!channelText.trim()} onClick={()=>void run(true)}>{busy==="ablation"?<LoaderCircle size={15} className="spin"/>:<GitBranch size={15}/>} Run temporary ablation</button>
+          </div>
+          {busy&&job&&<div className="job-card"><strong>{job.phase??job.status}</strong><div className="progress-track"><i style={{width:FmtProgress(job.progress)}}/></div><button className="button ghost small" onClick={()=>void request("/api/jobs/"+encodeURIComponent(job.job_id??job.id)+"/cancel","POST",{}).catch(e=>setError(textError(e)))}>Cancel after current safe operation</button></div>}
+          {result&&<div className="activation-results" aria-label="Measured activation results" aria-live="polite">
+            <div className="small-heading">MEASURED NATIVE ACTIVATIONS · {fmt(result.token_count)} TOKENS</div>
+            {report.map((o,i)=><section className="visual-card" key={o.module??i}><h4 className="mono activation-path">{o.module}</h4>
+              {o.executed?<><Chip tone="blue">{o.scope==="full"?"Complete observed output":o.scope==="sampled"?"Bounded output sample":"Executed"}</Chip><p className="muted small-text">{shapeText(o.shape)} · {o.dtype??"Unsupported output"} · {fmt(o.calls)} calls</p>
+              {o.supported_tensor===false?<p className="muted small-text">{o.reason??"Unsupported output type"}</p>:<><div className="stats-grid activation-stats">{["total_elements","sample_count","finite_count","nonfinite_count","nan_count","inf_count","mean","rms","l2_norm","min","max"].map(k=><div key={k}><span>{k.replaceAll("_"," ")}</span><strong>{scientific(o[k])}</strong></div>)}</div>
+                <details className="details"><summary>Observed sample values ({arrayOf(o.sample_values).length})</summary><div className="matrix-value-list">{arrayOf(o.sample_values).map((v,j)=><div key={j}><span>{o.sample_indices?.[j]??j}</span><strong>{scientific(v)}</strong></div>)}</div></details>
+              </>}</>:<p className="muted small-text">Module did not execute for the submitted token IDs.</p>}
+            </section>)}
+            {effect&&<section className="visual-card activation-effect"><h4>Measured last-token logit difference</h4><Chip tone={effect.weights_modified===false?"green":"amber"}>{effect.weights_modified===false?"No weight edits":"Weight state not confirmed"}</Chip><p className="muted small-text activation-path">{effect.module} · channels {arrayOf(effect.channels).join(", ")} · {diff.scope??"Reported scope"}</p><div className="stats-grid activation-stats">{["logit_elements","common_finite_count","baseline_nonfinite","ablated_nonfinite","max_abs","mean_abs","rms","baseline_argmax","ablated_argmax","argmax_same"].map(k=><div key={k}><span>{k.replaceAll("_"," ")}</span><strong>{typeof diff[k]==="boolean"?(diff[k]?"Yes":"No"):scientific(diff[k])}</strong></div>)}</div><p className="muted small-text">Measured intervention on this one input only, not a quality or causal-generalization conclusion.</p></section>}
+            {arrayOf(result.limitations).length>0&&<details className="details"><summary>Probe limitations</summary><ul>{arrayOf(result.limitations).map((l,i)=><li key={i}>{printValue(l)}</li>)}</ul></details>}
+          </div>}
+        </>}
+      </>}
+    </div>
+  </section>;
+}
+function TextOnlyExport({model,onOpen}:{model:Model;onOpen:(m:Model)=>Promise<void>}){
+  const [available,setAvailable]=useState<boolean|null>(null);
+  const [plan,setPlan]=useState<Dict|null>(null);
+  const [result,setResult]=useState<Model|null>(null);
+  const [name,setName]=useState(model.name+"-text-only");
+  const [busy,setBusy]=useState("");
+  const [error,setError]=useState("");
+  const [job,setJob]=useState<Dict|null>(null);
+  const generation=useRef(0);
+  useEffect(()=>{void request("/api/capabilities").then(c=>setAvailable(c?.text_only_export?.supported===true)).catch(()=>setAvailable(false));return()=>{generation.current++;};},[]);
+  const preview=async()=>{
+    const seq=++generation.current;
+    setBusy("plan");setError("");setPlan(null);setResult(null);
+    try{
+      const data=await request(endpoint(model.id,"/text-only/plan"),"POST",{});
+      if(seq===generation.current)setPlan(data);
+    }catch(e){if(seq===generation.current)setError(textError(e));}
+    finally{if(seq===generation.current)setBusy("");}
+  };
+  const exportModel=async()=>{
+    if(!plan?.supported||!name.trim())return;
+    const seq=++generation.current;
+    setBusy("export");setError("");setResult(null);setJob(null);
+    try{
+      let data=await request(endpoint(model.id,"/text-only/export"),"POST",{name:name.trim(),background:true});
+      if(data.job_id){
+        const id=data.job_id;
+        setJob(data);
+        for(;;){
+          if(seq!==generation.current)return;
+          await new Promise(r=>setTimeout(r,600));
+          const progress=await request("/api/jobs/"+encodeURIComponent(id));
+          if(seq!==generation.current)return;
+          setJob(progress);
+          if(progress.status==="complete"){data=progress.result;break;}
+          if(["failed","cancelled"].includes(progress.status))throw new Error(progress.error??progress.status);
+        }
+      }
+      if(seq===generation.current)setResult(modelFrom(data));
+    }catch(e){if(seq===generation.current)setError(textError(e));}
+    finally{if(seq===generation.current)setBusy("");}
+  };
+  const report=result?.text_export??{};
+  return <section className="panel text-projection" aria-label="Qwen text-only projection" aria-busy={!!busy}>
+    <div className="panel-head"><div><h3>Qwen text-only projection</h3><p>Conditional checkpoint → standalone text decoder</p></div><Chip tone="amber">Architecture-specific</Chip></div>
+    <div className="panel-body">
+      <div className="callout warning"><CircleAlert size={17}/><div><strong>Vision and MTP intentionally excluded</strong><p>Available only for supported tied, unquantized Qwen3.5 conditional checkpoints. This exports retained text tensors byte-exactly to a separate model, without training. Native text parity must be measured separately; the projection is not equivalent for image or MTP workloads.</p></div></div>
+      <InlineError message={error}/>
+      {available===null?<Busy label="Checking projection capability"/>:available?<button className="button secondary full" disabled={!!busy} onClick={()=>void preview()}>{busy==="plan"?<LoaderCircle size={15} className="spin"/>:<ListTree size={15}/>} Preview text-only export</button>:<p className="muted small-text">Text-only export is not advertised by this local API.</p>}
+      {plan&&<div className="text-projection-plan">
+        <div className="small-heading">SERVER DRY PLAN · NO FILES CHANGED</div>
+        <table className="research-metrics projection-counts"><thead><tr><th>Inventory</th><th>Source</th><th>Retained</th><th>Removed</th></tr></thead><tbody><tr><td>Parameters</td><td>{fmt(plan.source_parameters)}</td><td>{fmt(plan.text_parameters)}</td><td>{fmt(plan.removed_parameters)}</td></tr><tr><td>Tensors</td><td>{fmt(plan.source_tensors)}</td><td>{fmt(plan.text_tensors)}</td><td>{fmt(plan.removed_tensors)}</td></tr></tbody></table>
+        <div className="stats-row"><div><span>Vision parameters removed</span><strong>{fmt(plan.removed_vision_parameters)}</strong></div><div><span>MTP parameters removed</span><strong>{fmt(plan.removed_mtp_parameters)}</strong></div></div>
+        <p className="muted small-text">{printValue(plan.scope)}</p>
+        {plan.new_config&&<details className="details"><summary>Proposed standalone text configuration</summary><JsonView value={plan.new_config}/></details>}
+        {plan.supported&&<><label className="field"><span>Text-only derivative name</span><input value={name} onChange={e=>setName(e.target.value)} disabled={!!busy}/></label><button className="button primary full" disabled={!!busy||!name.trim()} onClick={()=>void exportModel()}>{busy==="export"?<LoaderCircle size={15} className="spin"/>:<GitBranch size={15}/>} Export separate text-only checkpoint</button></>}
+        {busy==="export"&&job&&<div className="job-card"><strong>{job.phase??job.status}</strong><div className="progress-track"><i style={{width:FmtProgress(job.progress)}}/></div><button className="button ghost small" onClick={()=>void request("/api/jobs/"+encodeURIComponent(job.job_id??job.id)+"/cancel","POST",{}).catch(e=>setError(textError(e)))}>Cancel before safe commit</button></div>}
+        {result&&<div className="callout info" role="status"><Check size={17}/><div><strong>Separate derivative registered</strong><p>{result.name??result.id} · {fmt(result.parameters)} parameters</p>{report.all_kept_payloads_byte_exact===true&&<p>All {fmt(report.verified_payloads)} retained tensor payloads byte-exact.</p>}{report.source_unchanged===true&&<p>Source unchanged.</p>}<p>Native parity: {String(report.native_parity??"not reported").replaceAll("_"," ")}. Run runtime validation separately.</p><button className="button secondary small" onClick={()=>void onOpen(result)}>Open derivative history</button></div></div>}
+      </div>}
+    </div>
+  </section>;
+}
 function ArchitecturePage({
   model,
   openTensor,
   onEditGraph,
+  onOpenDerivative,
 }: {
   model: Model;
   openTensor: (name: string, query?: string) => void;
   onEditGraph: () => void;
+  onOpenDerivative: (m:Model)=>Promise<void>;
 }) {
   const architecture = model.architecture ?? {};
   const groups = arrayOf(architecture.groups);
@@ -1647,6 +1824,8 @@ function ArchitecturePage({
               )}
             </div>
           </section>
+          {model.config?.model_type==="qwen3_5" && <TextOnlyExport key={model.id} model={model} onOpen={onOpenDerivative}/>}
+          <ActivationInspector key={model.id} model={model} available={runtimeAvailable}/>
         </div>
       </div>
     </>
@@ -3937,6 +4116,7 @@ function HistoryPage({
                   </button>
                 </Empty>
               )}
+              {data.text_export && <section className="visual-card"><h4>Verified text-only projection report</h4><p className="muted small-text">Serialized retained-weight verification; vision and MTP removed. Native parity is separate.</p><JsonView value={data.text_export} caption="Text-only export report"/></section>}
               {manifest && (
                 <JsonView
                   value={manifest}
@@ -3973,6 +4153,10 @@ const API_ROUTES = [
   ["GET", "/api/models/{id}/download", "Download model derivative."],
   ["GET", "/api/capabilities", "Discover real supported features."],
   ["GET", "/api/research", "Read whitelisted repository aggregate research reports."],
+  ["POST", "/api/models/{id}/activation-modules", "Discover native module paths through a supported runtime."],
+  ["POST", "/api/models/{id}/activations", "Probe bounded activations and optional transient channel ablation."],
+  ["POST", "/api/models/{id}/text-only/plan", "Preview supported Qwen3.5 conditional to text-only projection."],
+  ["POST", "/api/models/{id}/text-only/export", "Export an explicit separate standalone text-only derivative."],
   ["GET", "/api/models/{id}/tensor/diagnostics", "Bounded deterministic rank-2 matrix sample diagnostics."],
   [
     "POST",

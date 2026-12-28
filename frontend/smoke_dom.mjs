@@ -64,7 +64,7 @@ try {
     virtualConsole: vc,
   });
   const w = dom.window;
-  w.fetch = (input, init) => fetch(new URL(input, BASE).toString(), init);
+  w.fetch = (input, init) => {const headers=new Headers(init?.headers);headers.set("Connection","close");return fetch(new URL(input, BASE).toString(),{...init,headers});};
   w.Headers = Headers;
   w.Request = Request;
   w.Response = Response;
@@ -96,6 +96,8 @@ try {
     getAllByRole(b, "button", { name: "Architecture", exact: true })[0],
   );
   await wait(() => heading("Computational structure"));
+  await wait(()=>heading("Native activation inspector"));
+  if(!caps.runtime?.runtime_available) assert.ok(b.querySelector(".activation-panel").textContent.includes("Install the optional native runtime adapter"));
   assert.ok(getAllByText(b, /inferred/i).length);
   click("Edit decoder layers");
   await wait(()=>heading("Visual decoder surgery"));
@@ -340,6 +342,97 @@ open(sys.argv[1],"wb").write(header+q4+bytes(32-len(q4))+q8+bytes(64-len(q8))+by
     change(getByRole(b,"combobox",{name:"Evidence status"}),"target_unmeasured");
     await wait(()=>assert.ok(b.querySelectorAll(".research-card").length===research.reports.filter(r=>r.status==="target_unmeasured").length));
     console.log("PASS: Research dashboard reads real whitelisted reports, source provenance and evidence status filter.");
+  }
+  if(caps.text_only_export?.supported){
+    const conditional=path.join(temp,"qwen-conditional-fixture");
+    const generated=spawnSync("python",["-c",`
+from pathlib import Path
+import json,sys,numpy as np
+from overthink.modelio import write_safetensors
+p=Path(sys.argv[1]);p.mkdir()
+p.joinpath("config.json").write_text(json.dumps({"model_type":"qwen3_5","text_config":{"model_type":"qwen3_5_text","tie_word_embeddings":True,"num_hidden_layers":1,"hidden_size":4,"vocab_size":8,"intermediate_size":8,"mtp_num_hidden_layers":1}}))
+items=[]
+for n,shape in [("model.language_model.embed_tokens.weight",[8,4]),("model.language_model.norm.weight",[4]),("model.language_model.layers.0.mlp.gate_proj.weight",[8,4]),("model.language_model.layers.0.mlp.up_proj.weight",[8,4]),("model.language_model.layers.0.mlp.down_proj.weight",[4,8]),("model.visual.patch_embed.weight",[3,4]),("mtp.fc.weight",[4,4])]:
+ items.append((n,"F32",shape,np.arange(np.prod(shape),dtype="<f4").tobytes()))
+write_safetensors(p/"model.safetensors",items)
+`,conditional],{cwd:root,encoding:"utf8"});
+    assert.equal(generated.status,0,generated.stderr);
+    click("Import");
+    await wait(()=>getByRole(b,"dialog"));
+    fireEvent.input(getByRole(b,"textbox",{name:/Model file or checkpoint folder/}),{target:{value:conditional}});
+    const dialog=getByRole(b,"dialog");
+    await wait(()=>assert.ok(!dialog.querySelector('button[type="submit"]').disabled));
+    fireEvent.submit(dialog.querySelector("form"));
+    await wait(()=>heading("qwen-conditional-fixture"));
+    const originalConditional=getByRole(b,"combobox",{name:"Active model"}).value;
+    fireEvent.click(getAllByRole(b,"button",{name:"Architecture",exact:true})[0]);
+    await wait(()=>heading("Qwen text-only projection"));
+    await wait(()=>button("Preview text-only export"));
+    click("Preview text-only export");
+    await wait(()=>getByText(b,"SERVER DRY PLAN · NO FILES CHANGED",{exact:true}));
+    assert.ok(b.querySelector(".projection-counts").textContent.includes("132"));
+    click("Export separate text-only checkpoint");
+    await wait(()=>getByText(b,"Separate derivative registered",{exact:true}));
+    assert.ok(b.querySelector(".text-projection").textContent.includes("All 5 retained tensor payloads byte-exact"));
+    click("Open derivative history");
+    await wait(()=>heading("Version history"));
+    await wait(()=>heading("Verified text-only projection report"));
+    const derived=getByRole(b,"combobox",{name:"Active model"}).value;
+    assert.notEqual(derived,originalConditional);
+    const lineage=await (await fetch(BASE+"/api/models/"+derived+"/history")).json();
+    assert.equal(lineage.text_export.source_unchanged,true);
+    assert.equal(lineage.text_export.text_parameters,132);
+    assert.equal(lineage.text_export.removed_parameters,28);
+    assert.equal(lineage.text_export.native_parity,"not_yet_measured");
+    assert.ok(lineage.history.some(r=>r.id===originalConditional));
+    console.log("PASS: actual conditional Qwen tensor fixture text-only dry plan, byte-exact derivative export and history.");
+  }
+  if(caps.runtime?.runtime_available){
+    // Tiny actual Llama fixture, no large checkpoint or external connection.
+    const nativeDir=path.join(temp,"native-activation-fixture");
+    const generated=spawnSync("python",["-c",`
+import sys,torch
+from transformers import LlamaConfig,LlamaForCausalLM
+torch.set_num_threads(2);torch.manual_seed(2026)
+c=LlamaConfig(vocab_size=128,hidden_size=32,intermediate_size=64,num_hidden_layers=2,num_attention_heads=4,num_key_value_heads=2,max_position_embeddings=128,tie_word_embeddings=True)
+c._attn_implementation="eager"
+LlamaForCausalLM(c).eval().save_pretrained(sys.argv[1],safe_serialization=True)
+`,nativeDir],{cwd:root,encoding:"utf8",timeout:60000});
+    assert.equal(generated.status,0,generated.stderr);
+    click("Import");
+    await wait(()=>getByRole(b,"dialog"));
+    fireEvent.input(getByRole(b,"textbox",{name:/Model file or checkpoint folder/}),{target:{value:nativeDir}});
+    const dialog=getByRole(b,"dialog");
+    await wait(()=>assert.ok(!dialog.querySelector('button[type="submit"]').disabled));
+    fireEvent.submit(dialog.querySelector("form"));
+    await wait(()=>heading("native-activation-fixture"));
+    fireEvent.click(getAllByRole(b,"button",{name:"Architecture",exact:true})[0]);
+    await wait(()=>heading("Native activation inspector"));
+    await wait(()=>assert.ok(!button("Discover native modules · CPU").disabled));
+    click("Discover native modules · CPU");
+    const module="model.layers.0.mlp";
+    await wait(()=>getByRole(b,"textbox",{name:"Search native module paths"}));
+    change(getByRole(b,"textbox",{name:"Search native module paths"}),"model.layers.0.mlp");
+    await wait(()=>getByRole(b,"checkbox",{name:module,exact:true}));
+    const moduleCheckbox=getByRole(b,"checkbox",{name:module,exact:true});
+    moduleCheckbox.focus();assert.equal(w.document.activeElement,moduleCheckbox);
+    fireEvent.click(moduleCheckbox);
+    await wait(()=>button("Remove selected module "+module));
+    fireEvent.input(getByRole(b,"textbox",{name:/Token IDs/}),{target:{value:"[2, 4, 7]"}});
+    await wait(()=>assert.ok(!button("Inspect activations").disabled));
+    click("Inspect activations");
+    await wait(()=>getByText(b,/MEASURED NATIVE ACTIVATIONS/));
+    assert.ok(b.querySelector(".activation-results").textContent.includes("1 × 3 × 32"));
+    change(getByRole(b,"combobox",{name:"Ablation module"}),module);
+    fireEvent.input(getByRole(b,"textbox",{name:/Channel indices/}),{target:{value:"0, 3"}});
+    await wait(()=>assert.ok(!button("Run temporary ablation").disabled));
+    click("Run temporary ablation");
+    await wait(()=>heading("Measured last-token logit difference"));
+    assert.ok(b.querySelector(".activation-effect").textContent.includes("No weight edits"));
+    assert.ok(b.querySelector(".activation-effect").textContent.includes("max abs"));
+    console.log("PASS: actual tiny native Llama module discovery, forward activation sample and temporary channel ablation with measured logits.");
+  }else{
+    assert.equal(caps.runtime?.runtime_available,false);
   }
   assert.deepEqual(errors, []);
   console.log(

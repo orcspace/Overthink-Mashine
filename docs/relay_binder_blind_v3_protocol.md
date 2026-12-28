@@ -17,5 +17,5 @@ The existing schema represents partial wait as NO_TOOL with stage partial. TOOL 
 
 **One-shot protocol:** Keep case content and path private from the new gate/binder author until their code, model and thresholds are frozen and recorded. Freeze gold corpus prior to evaluation. Run the existing scorer's exact typed action metric and report overall, by-decision and per-tool results, especially false-positive tool proposals and invalid argument rates. Abstentions should be reported, not converted into correct predictions. Do not adjust the new binder/gate according to these cases and then present the same cohort as blind validation. Any informed change requires a new heldout cohort.
 
-Corpus: benchmarks/relay_binder_blind_v3.jsonl  
+Corpus: benchmarks/relay_binder_blind_v3.jsonl
 SHA-256: 393bb3970f63001d6a328f475eb95b03bb8edfefbc804407c020184e9f6963f4

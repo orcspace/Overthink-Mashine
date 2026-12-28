@@ -1,0 +1,100 @@
+{
+  "model_repo": "rhasspy/piper-voices",
+  "revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+  "repo_license_label": "MIT (voice-specific dataset/training chain separately verified)",
+  "runtime_code_license": "GPL-3.0 (OHF-Voice/piper1-gpl; separate compliance obligations)",
+  "voices": [
+    {
+      "language": "ru",
+      "voice": "ru_RU-denis-medium",
+      "card": "https://huggingface.co/rhasspy/piper-voices/blob/b35e8d70c72a6e090b48d2886a80bce91d8a9593/ru/ru_RU/denis/medium/MODEL_CARD",
+      "files": {
+        "MODEL_CARD": {
+          "bytes": 418,
+          "sha256": "917110d5056810771fd3daea2644bbadf1341816b7631f2043b33be245903432"
+        },
+        "ru_RU-denis-medium.onnx.json": {
+          "bytes": 6196,
+          "sha256": "5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb"
+        },
+        "ru_RU-denis-medium.onnx": {
+          "bytes": 63221984,
+          "sha256": "879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841"
+        }
+      },
+      "training_dataset_license": "CC0",
+      "base": "rdh medium (CC0)",
+      "inventory": {
+        "dense_initializers": 405,
+        "dense_initializer_elements": 15650567,
+        "attribute_tensors": 46,
+        "attribute_tensor_elements": 46,
+        "sparse_tensors": 0,
+        "sparse_storage_elements": 0,
+        "dtype_elements": {
+          "FLOAT": 15650521,
+          "INT64": 91,
+          "INT32": 1
+        },
+        "external_tensor_count": 0,
+        "graph_count": 1,
+        "all_serialized_tensor_elements": 15650613,
+        "onnx_ir_version": 8,
+        "top_level_nodes": 2682
+      }
+    },
+    {
+      "language": "en",
+      "voice": "en_US-joe-medium",
+      "card": "https://huggingface.co/rhasspy/piper-voices/blob/b35e8d70c72a6e090b48d2886a80bce91d8a9593/en/en_US/joe/medium/MODEL_CARD",
+      "files": {
+        "MODEL_CARD": {
+          "bytes": 423,
+          "sha256": "4b319248135916e8f5433ce7a9fe5271026b05cb598bab05807b22cb17fd129b"
+        },
+        "en_US-joe-medium.onnx.json": {
+          "bytes": 6284,
+          "sha256": "9b91a652090ffa8a49e36569afa9acc8ead2b3a22a950e8e6ca11914f3e85d56"
+        },
+        "en_US-joe-medium.onnx": {
+          "bytes": 63221984,
+          "sha256": "abf4b998e34045cbd00eaf050de2de620f81ded6eb8b85a24b022a1c2b3f08d2"
+        }
+      },
+      "training_dataset_license": "CC0",
+      "base": "rdh medium (CC0)",
+      "inventory": {
+        "dense_initializers": 405,
+        "dense_initializer_elements": 15650567,
+        "attribute_tensors": 46,
+        "attribute_tensor_elements": 46,
+        "sparse_tensors": 0,
+        "sparse_storage_elements": 0,
+        "dtype_elements": {
+          "FLOAT": 15650521,
+          "INT64": 91,
+          "INT32": 1
+        },
+        "external_tensor_count": 0,
+        "graph_count": 1,
+        "all_serialized_tensor_elements": 15650613,
+        "onnx_ir_version": 8,
+        "top_level_nodes": 2682
+      }
+    }
+  ],
+  "both_serialized_tensor_elements": 31301226,
+  "downloaded_bytes": 126457751,
+  "limits": [
+    "All serialized ONNX tensor elements including constants, not an audited training parameter count; conservative deployment tensor budget, no inference run.",
+    "Two voice weights counted even if one resident at a time; external data forbidden. Runtime code license separate from voice training data licenses.",
+    "No TTS quality, timing, streaming, code-switching or commercial legal guarantee from inventory."
+  ],
+  "base_voice_provenance": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/b35e8d70c72a6e090b48d2886a80bce91d8a9593/nl/nl_BE/rdh/medium/MODEL_CARD",
+    "bytes": 462,
+    "sha256": "f1d4eccf1292d42057550d5261e4d39959c02a7c509d8516da9f2ffd661ab8d6",
+    "dataset_license": "CC0 1.0 Universal",
+    "training": "from scratch"
+  }
+}

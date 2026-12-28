@@ -2815,3 +2815,44 @@ button.layer-tile {cursor:pointer;}
 .matrix-value-list>div{display:flex;gap:5px;justify-content:space-between;font:10px ui-monospace,monospace;padding:5px;border:1px solid #31473b;border-radius:4px;min-width:0;overflow-wrap:anywhere}
 .matrix-value-list strong{font-weight:600}
 @media(max-width:390px){.matrix-diagnostics-heading{flex-wrap:wrap}.matrix-value-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.activation-body{display:grid;gap:10px;min-width:0}
+.activation-body .field{margin:0}
+.activation-body .visual-card{margin:0}
+.activation-modules{max-height:245px;overflow:auto;display:grid;gap:4px;border:1px solid #33483c;border-radius:7px;padding:6px;background:#141f19}
+.activation-module{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:center;padding:7px;border-radius:5px;font:11px ui-monospace,monospace;overflow-wrap:anywhere}
+.activation-module:hover,.activation-module:focus-within{background:#283b30}
+.activation-module input{width:15px;height:15px;margin:0;accent-color:#9be4b9}
+.activation-selected{display:flex;flex-wrap:wrap;gap:5px}
+.activation-selected button{min-width:0;max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.activation-selected button svg{flex-shrink:0}
+.activation-ablation{border-color:#705d42;background:#29251e;display:grid;gap:9px}
+.activation-ablation h4,.activation-ablation p{margin:0}
+.activation-results{display:grid;gap:9px;min-width:0}
+.activation-path{overflow-wrap:anywhere;word-break:break-word}
+.activation-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.activation-effect{border-color:#537762;background:#182c22}
+.activation-body .job-card{margin:0}
+.activation-body .activation-path{font-size:12px}
+.activation-panel,.activation-body,.activation-body .field,.activation-body .field input,.activation-body .field select,.activation-body .field textarea{min-width:0;max-width:100%}
+.activation-body .field textarea{resize:vertical;overflow-wrap:anywhere}
+.activation-module input:focus-visible,.activation-selected button:focus-visible,.activation-body button:focus-visible{outline:2px solid #a8efca;outline-offset:2px}
+.activation-stats strong{overflow-wrap:anywhere;white-space:normal}
+.activation-panel .panel-head{flex-wrap:wrap}
+@media(max-width:460px){
+  .activation-module{min-height:37px;font-size:10.5px}
+  .activation-body .button-row.spaced{flex-wrap:wrap;gap:8px}
+  .activation-body .button-row.spaced button{min-height:36px}
+  .activation-body .visual-card{padding:10px}
+  .activation-body .research-provenance{padding:8px}
+}
+.text-projection .panel-head{flex-wrap:wrap}
+.text-projection .panel-body{display:grid;gap:9px;min-width:0}
+.text-projection-plan{display:grid;gap:10px;min-width:0}
+.text-projection-plan .field{margin:0}
+.projection-counts{font-size:11px}
+.projection-counts th:first-child{width:32%}
+.projection-counts th:not(:first-child),.projection-counts td:not(:first-child){text-align:right}
+.projection-counts th,.projection-counts td{padding:8px 3px;overflow-wrap:anywhere}
+.text-projection-plan .stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.text-projection-plan .stats-row strong{font-size:14px;overflow-wrap:anywhere}

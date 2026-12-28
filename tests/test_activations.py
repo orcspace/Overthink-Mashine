@@ -107,6 +107,31 @@ class NativeActivationTest(unittest.TestCase):
         again=runtime.probe_logits(model,[[2,4,7]])
         self.assertTrue(runtime.compare_logits(base,again,atol=0,rtol=0)["passed"])
 
+    def test_conditional_generation_state_isolated_for_ablation(self):
+        from transformers import Qwen3_5Config,Qwen3_5ForConditionalGeneration
+        t=self.torch
+        cfg=Qwen3_5Config(text_config=self.qwen().config.to_dict(),vision_config={
+            "depth":1,"hidden_size":32,"intermediate_size":64,"num_heads":4,
+            "out_hidden_size":32,"patch_size":4,"temporal_patch_size":2,
+            "spatial_merge_size":2,"num_position_embeddings":16},
+            image_token_id=124,video_token_id=125,vision_start_token_id=126,vision_end_token_id=127,
+            tie_word_embeddings=True)
+        cfg._attn_implementation="eager"
+        model=Qwen3_5ForConditionalGeneration(cfg).eval()
+        modules=["model.language_model.layers.3.mlp"]
+        kwargs={"max_samples":32,"ablation":{"module":modules[0],"channels":[0,1]}}
+        before=activations.probe_model_activations(model,modules,[2,4,7],**kwargs)
+        with t.inference_mode():
+            inputs=t.tensor([[1,2,3,4,5]])
+            model.generate(input_ids=inputs,attention_mask=t.ones_like(inputs),
+                           max_new_tokens=1,do_sample=False,pad_token_id=0,eos_token_id=127)
+        saved=model.model.rope_deltas
+        self.assertIsNotNone(saved)
+        after=activations.probe_model_activations(model,modules,[2,4,7],**kwargs)
+        self.assertIs(model.model.rope_deltas,saved)
+        self.assertEqual(before["activations"][0]["sample_values"],after["activations"][0]["sample_values"])
+        self.assertEqual(before["ablation"]["logit_difference"],after["ablation"]["logit_difference"])
+
     def test_noncontiguous_full_and_sample_statistics(self):
         t=self.torch
         raw=t.tensor([[1.,2.,float("nan")],[3.,float("inf"),4.]]).T

@@ -65,6 +65,8 @@ python -m overthink.cli compare /path/to/model.safetensors ./derivative.safetens
 
 Windows users may put operations in a JSON file to avoid shell quoting. `apply` refuses an existing output. The derivative's manifest records inputs, operations and compatibility warnings. Do not treat a successful checkpoint write as proof of inference equivalence.
 
+For a supported tied Qwen3.5 conditional checkpoint, the [text-only native export](docs/text-only-qwen.md) removes vision/MTP while retaining every text tensor byte-for-byte.
+
 Typical operations: `scale`, `add_scalar`, `zero`, `set_slice`, `clone`, `rename`, `split`, `merge`, `permute`, `transpose`, `reshape`, `replace`, `grouped_moe`, `compact_ffn`, `cast_dtype`, decoder layer graph plans. Unsupported native execution is rejected explicitly. Example of grouping a bias-free SwiGLU FFN:
 
 ```json
@@ -93,6 +95,8 @@ cd frontend && npm run build
 ```
 
 Optional MCP: `python -m pip install -e ".[mcp]"` (stdio only).
+
+Native activation diagnostics: `python -m overthink.cli activations MODEL_DIR --list-modules`, then choose a catalog module and use `--module model.layers.0.mlp --token-ids "[2,4,7]"`. Optional transient ablation zeroes selected output channels in memory and compares last-token logits; it does not alter checkpoint weights.
 
 Optional ONNX inspector: `python -m pip install "onnx>=1.17,<2"` (no model execution).
 
@@ -132,7 +136,9 @@ flowchart LR
 
 The benchmark `python -m benchmarks.inspect_checkpoint SOURCE TENSOR --revision REVISION --repeats 30` on the pinned 873.4M-parameter Qwen checkpoint inspected 488 tensors. On the CPU cloud host (concurrent research load), warm metadata p50 ≈5.86 ms and bounded 256-value tensor view p50 ≈6.38 ms; recorded peak process RSS ≈23 MiB without loading all weights. These are metadata and bounded-read numbers, not inference benchmarks. See `benchmarks/reports/real_inspection_bench.json`.
 
-![Lumi Relay Switchback research architecture](docs/switchback.svg)
+![Lumi Relay Reflex Full reference architecture](docs/relay-architecture.svg)
+
+[Research Switchback challenger diagram](docs/switchback.svg) · [Decision ledger](docs/RESEARCH_DECISIONS.md).
 
 [GGUF quantized inspection limits](docs/gguf-quantized-inspection.md). [Matrix diagnostics: deterministic bounded sampling, RMS and singular spectrum](docs/matrix-diagnostics.md). [Hybrid state memory/MAC estimates](docs/hybrid-cache-budget.md).
 

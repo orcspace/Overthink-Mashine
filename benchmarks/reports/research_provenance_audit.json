@@ -1,0 +1,183 @@
+{
+  "scope": "Arithmetic/report provenance audit only; no model rerun or new holdout scoring; no safety/quality guarantee",
+  "checks": [
+    {
+      "check": "first data SHA",
+      "passed": true
+    },
+    {
+      "check": "first pinned revision",
+      "passed": true
+    },
+    {
+      "check": "first depth selected on dev",
+      "passed": true
+    },
+    {
+      "check": "first checkpoint shard fingerprint recorded",
+      "passed": true
+    },
+    {
+      "check": "first checkpoint files physically match",
+      "passed": true
+    },
+    {
+      "check": "joint data SHA",
+      "passed": true
+    },
+    {
+      "check": "joint pinned revision",
+      "passed": true
+    },
+    {
+      "check": "joint depth selected on dev",
+      "passed": true
+    },
+    {
+      "check": "joint checkpoint shard fingerprint recorded",
+      "passed": true
+    },
+    {
+      "check": "joint checkpoint files physically match",
+      "passed": true
+    },
+    {
+      "check": "joint repeat decision metrics match first for all 3 depths",
+      "passed": true
+    },
+    {
+      "check": "joint selected decision rows recompute",
+      "passed": true
+    },
+    {
+      "check": "joint name/binder aggregate recompute",
+      "passed": true
+    },
+    {
+      "check": "joint binder SHA",
+      "passed": true
+    },
+    {
+      "check": "joint train label SHA",
+      "passed": true
+    },
+    {
+      "check": "expanded protocol SHA",
+      "passed": true
+    },
+    {
+      "check": "expanded addendum SHA",
+      "passed": true
+    },
+    {
+      "check": "expanded all frozen dataset/generator SHA",
+      "passed": true
+    },
+    {
+      "check": "expanded schema/binder SHA",
+      "passed": true
+    },
+    {
+      "check": "expanded dev selected variant recompute",
+      "passed": true
+    },
+    {
+      "check": "expanded overlap all pairs zero",
+      "passed": true
+    },
+    {
+      "check": "small_original_only dev decision aggregate",
+      "passed": true
+    },
+    {
+      "check": "small_original_only dev name/binder aggregate",
+      "passed": true
+    },
+    {
+      "check": "small_original_only original_holdout decision aggregate",
+      "passed": true
+    },
+    {
+      "check": "small_original_only original_holdout name/binder aggregate",
+      "passed": true
+    },
+    {
+      "check": "small_original_only independent_holdout decision aggregate",
+      "passed": true
+    },
+    {
+      "check": "small_original_only independent_holdout name/binder aggregate",
+      "passed": true
+    },
+    {
+      "check": "expanded_new_only dev decision aggregate",
+      "passed": true
+    },
+    {
+      "check": "expanded_new_only dev name/binder aggregate",
+      "passed": true
+    },
+    {
+      "check": "expanded_new_only original_holdout decision aggregate",
+      "passed": true
+    },
+    {
+      "check": "expanded_new_only original_holdout name/binder aggregate",
+      "passed": true
+    },
+    {
+      "check": "expanded_new_only independent_holdout decision aggregate",
+      "passed": true
+    },
+    {
+      "check": "expanded_new_only independent_holdout name/binder aggregate",
+      "passed": true
+    },
+    {
+      "check": "full98 fixture/schema SHA",
+      "passed": true
+    },
+    {
+      "check": "full98 raw predictions aggregate",
+      "passed": true
+    },
+    {
+      "check": "structural guards aggregate recompute",
+      "passed": true
+    },
+    {
+      "check": "structural guards fixture/schema SHA",
+      "passed": true
+    },
+    {
+      "check": "structural guard raw prediction file SHA",
+      "passed": true
+    },
+    {
+      "check": "schema gate blind protocol SHA",
+      "passed": true
+    },
+    {
+      "check": "schema gate frozen source SHA",
+      "passed": true
+    },
+    {
+      "check": "schema gate blind fixture SHA",
+      "passed": true
+    },
+    {
+      "check": "schema gate existing scored-row aggregate",
+      "passed": true
+    },
+    {
+      "check": "matched variants source fixture/schema SHA",
+      "passed": true
+    },
+    {
+      "check": "matched variants 4 reports \u00d7 same IDs",
+      "passed": true
+    }
+  ],
+  "passed": 44,
+  "failed": 0
+}

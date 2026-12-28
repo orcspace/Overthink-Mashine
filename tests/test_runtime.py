@@ -137,6 +137,29 @@ class NativeRuntimeTest(unittest.TestCase):
         cfg._attn_implementation="eager"
         return Qwen3_5ForCausalLM(cfg).eval()
 
+    def test_fresh_text_probe_after_conditional_generation(self):
+        from transformers import Qwen3_5Config,Qwen3_5ForConditionalGeneration
+        torch=self.torch
+        text=self.tiny_model().config.to_dict()
+        cfg=Qwen3_5Config(text_config=text,vision_config={"depth":1,"hidden_size":32,
+            "intermediate_size":64,"num_heads":4,"out_hidden_size":32,
+            "patch_size":4,"temporal_patch_size":2,"spatial_merge_size":2,"num_position_embeddings":16},
+            image_token_id=124,video_token_id=125,vision_start_token_id=126,vision_end_token_id=127,
+            tie_word_embeddings=True)
+        cfg._attn_implementation="eager"
+        model=Qwen3_5ForConditionalGeneration(cfg).eval()
+        ids=[[1,2,5,7],[3,4,6]]
+        before=runtime.probe_logits(model,ids)
+        with torch.inference_mode():
+            inputs=torch.tensor([[1,2,3,4,5]])
+            model.generate(input_ids=inputs,attention_mask=torch.ones_like(inputs),
+                max_new_tokens=1,do_sample=False,pad_token_id=0,eos_token_id=127)
+        self.assertIsNotNone(model.model.rope_deltas)
+        saved=model.model.rope_deltas
+        after=runtime.probe_logits(model,ids)
+        self.assertIs(model.model.rope_deltas,saved)
+        self.assertTrue(runtime.compare_logits(before,after)["passed"])
+
     def test_model_probe_and_eight_group_conversion(self):
         model=self.tiny_model()
         before=runtime.probe_logits(model)

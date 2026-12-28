@@ -1,0 +1,675 @@
+{
+  "source": {
+    "dataset": "google/fleurs",
+    "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "dataset_license": "CC-BY-4.0",
+    "dataset_card": "https://huggingface.co/datasets/google/fleurs/blob/70bb2e84b976b7e960aa89f1c648e09c59f894dd/README.md",
+    "model": "Systran/faster-whisper-tiny",
+    "model_revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+    "model_license": "MIT",
+    "model_card": "https://huggingface.co/Systran/faster-whisper-tiny/blob/d90ca5fe260221311c53c58e660288d3deb8d356/README.md",
+    "sampling_rule": "First distinct sentence IDs in archive order, dev only, metadata duration 2–15 seconds; no model-based selection.",
+    "network_payload_read_by_language": {
+      "en": {
+        "tsv_bytes": 213065,
+        "tar_compressed_bytes_read": 1597440,
+        "tar_cap": 20971520,
+        "tsv_sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec"
+      },
+      "ru": {
+        "tsv_bytes": 316328,
+        "tar_compressed_bytes_read": 1576960,
+        "tar_cap": 20971520,
+        "tsv_sha256": "25d9dc88a7533fc0f303354a8e6d3c8186c557229c9a0024487090a11226171e"
+      }
+    },
+    "model_files": {
+      "config.json": {
+        "bytes": 2249,
+        "sha256": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8"
+      },
+      "model.bin": {
+        "bytes": 75538270,
+        "sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1"
+      },
+      "tokenizer.json": {
+        "bytes": 2203239,
+        "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+      },
+      "vocabulary.txt": {
+        "bytes": 459861,
+        "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+      },
+      "README.md": {
+        "bytes": 1991,
+        "sha256": "29fb8444a02c1f133ab7e538525aa478ff68845964f21cf42500842b0e4a7b20"
+      }
+    }
+  },
+  "sample_provenance": [
+    {
+      "language": "en",
+      "dataset_config": "en_us",
+      "split": "dev",
+      "id": "1548",
+      "source_filename": "10010138729160973689.wav",
+      "audio_sha256": "048169439c0328b758349af74aeb54a82a7a476e309709eb791dced06db25d48",
+      "audio_bytes": 418618
+    },
+    {
+      "language": "en",
+      "dataset_config": "en_us",
+      "split": "dev",
+      "id": "1510",
+      "source_filename": "1009709090964908274.wav",
+      "audio_sha256": "e5664ae10a6273fbe0009068e512f4c416cccbeff19d3d2d11e5fb8d72d03fb7",
+      "audio_bytes": 506938
+    },
+    {
+      "language": "en",
+      "dataset_config": "en_us",
+      "split": "dev",
+      "id": "1578",
+      "source_filename": "10098964113747380446.wav",
+      "audio_sha256": "7172cc6e8a7b006a8175c57df13bb69db0c6249dc09d7b015c98722d5af9734c",
+      "audio_bytes": 265018
+    },
+    {
+      "language": "ru",
+      "dataset_config": "ru_ru",
+      "split": "dev",
+      "id": "1614",
+      "source_filename": "10005687533826592442.wav",
+      "audio_sha256": "0ebc61463e1e2db72f81f5261b865b5cead812851cbb07a799d5e98cf9df8654",
+      "audio_bytes": 875578
+    },
+    {
+      "language": "ru",
+      "dataset_config": "ru_ru",
+      "split": "dev",
+      "id": "1554",
+      "source_filename": "10042203520901241191.wav",
+      "audio_sha256": "363087f90513f5484750d8076da3cf7d029065d6b09f7ea68170bcf10b487d27",
+      "audio_bytes": 476218
+    },
+    {
+      "language": "ru",
+      "dataset_config": "ru_ru",
+      "split": "dev",
+      "id": "1634",
+      "source_filename": "10095490839809792710.wav",
+      "audio_sha256": "6322af8001ae8063cce679fa86dde252858f0f5354fb2dca2b8b0614b331fb3b",
+      "audio_bytes": 756538
+    }
+  ],
+  "device": "CPU cloud Linux",
+  "architecture": "x86_64",
+  "compute_type": "CTranslate2 int8",
+  "threads": 2,
+  "model_parameters_approximate": 39000000,
+  "versions": {
+    "faster_whisper": "1.2.1",
+    "ctranslate2": "4.9.5",
+    "av": "16.1.0",
+    "onnxruntime": "1.32.0"
+  },
+  "settings": {
+    "beam_size": 1,
+    "best_of": 1,
+    "temperature": 0,
+    "condition_on_previous_text": false,
+    "vad_filter": false,
+    "word_timestamps": false
+  },
+  "model_load_ms": 517.640174,
+  "first_call_after_model_load": {
+    "language": "en",
+    "id": "1548",
+    "source_filename": "10010138729160973689.wav",
+    "reference": "when you call someone who is thousands of miles away you are using a satellite",
+    "hypothesis": "When you call someone who is thousands of miles away, you're using a satellite.",
+    "audio_seconds": 6.54,
+    "audio_decode_ms": 21.842726,
+    "first_segment_ms": 445.352595,
+    "asr_complete_ms": 445.39145,
+    "component_total_ms": 467.23417600000005,
+    "component_rtf": 0.07144253455657493,
+    "segment_count": 1,
+    "detected_or_forced_language": "en",
+    "language_probability": 1.0,
+    "word_errors": 1,
+    "reference_words": 15,
+    "wer": 0.06666666666666667
+  },
+  "worker_peak_rss_bytes": 297222144,
+  "known_language": {
+    "note": "language forced from public dataset label, not language ID",
+    "rows": [
+      {
+        "language": "en",
+        "id": "1548",
+        "source_filename": "10010138729160973689.wav",
+        "reference": "when you call someone who is thousands of miles away you are using a satellite",
+        "hypothesis": "When you call someone who is thousands of miles away, you're using a satellite.",
+        "audio_seconds": 6.54,
+        "audio_decode_ms": 17.627388,
+        "first_segment_ms": 345.949831,
+        "asr_complete_ms": 345.985312,
+        "component_total_ms": 363.6127,
+        "component_rtf": 0.05559827217125383,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 1.0,
+        "word_errors": 1,
+        "reference_words": 15,
+        "wer": 0.06666666666666667,
+        "repeat": 0
+      },
+      {
+        "language": "en",
+        "id": "1510",
+        "source_filename": "1009709090964908274.wav",
+        "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+        "hypothesis": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+        "audio_seconds": 7.92,
+        "audio_decode_ms": 16.667479,
+        "first_segment_ms": 335.529874,
+        "asr_complete_ms": 335.558831,
+        "component_total_ms": 352.22631,
+        "component_rtf": 0.04447301893939394,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 1.0,
+        "word_errors": 2,
+        "reference_words": 21,
+        "wer": 0.09523809523809523,
+        "repeat": 0
+      },
+      {
+        "language": "en",
+        "id": "1578",
+        "source_filename": "10098964113747380446.wav",
+        "reference": "then lakkha singh took the lead in singing the bhajans",
+        "hypothesis": "Then lock a sink to the lid and sink in the mushrooms.",
+        "audio_seconds": 4.14,
+        "audio_decode_ms": 16.47539,
+        "first_segment_ms": 476.261144,
+        "asr_complete_ms": 477.120253,
+        "component_total_ms": 493.595643,
+        "component_rtf": 0.11922600072463768,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 1.0,
+        "word_errors": 9,
+        "reference_words": 10,
+        "wer": 0.9,
+        "repeat": 0
+      },
+      {
+        "language": "ru",
+        "id": "1614",
+        "source_filename": "10005687533826592442.wav",
+        "reference": "они умеют отлично видеть в темноте при помощи ночного видения и почти незаметно передвигаться оцелоты выслеживают добычу сливаясь с окружающей обстановкой а затем набрасываются на добычу",
+        "hypothesis": "Они умеют отлично видеть темноте при помощи ночного видения и почти не заметно перетвигаться. Оцелоты вослеживают добычу, слевая сокружающей обстановкой, а затем нам просываются на добычу.",
+        "audio_seconds": 13.68,
+        "audio_decode_ms": 20.536468,
+        "first_segment_ms": 537.584364,
+        "asr_complete_ms": 537.64322,
+        "component_total_ms": 558.179688,
+        "component_rtf": 0.04080260877192983,
+        "segment_count": 4,
+        "detected_or_forced_language": "ru",
+        "language_probability": 1.0,
+        "word_errors": 10,
+        "reference_words": 26,
+        "wer": 0.38461538461538464,
+        "repeat": 0
+      },
+      {
+        "language": "ru",
+        "id": "1554",
+        "source_filename": "10042203520901241191.wav",
+        "reference": "он сказал что создал дверной звонок работающий от wifi",
+        "hypothesis": "Он сказал, что создал дверную звонок, работающий от бой-фай.",
+        "audio_seconds": 7.44,
+        "audio_decode_ms": 17.263698,
+        "first_segment_ms": 397.039002,
+        "asr_complete_ms": 397.070684,
+        "component_total_ms": 414.334382,
+        "component_rtf": 0.05569010510752688,
+        "segment_count": 1,
+        "detected_or_forced_language": "ru",
+        "language_probability": 1.0,
+        "word_errors": 3,
+        "reference_words": 9,
+        "wer": 0.3333333333333333,
+        "repeat": 0
+      },
+      {
+        "language": "ru",
+        "id": "1634",
+        "source_filename": "10095490839809792710.wav",
+        "reference": "в японии приблизительно 7000 островов самый большой из которых — хонсю что делает японию 7-м по величине островом в мире!",
+        "hypothesis": "В Японии приблизительно 7 тысяч островов, самый большой из которых Хонтют, что делает Японию 7 поверечения острова в мире.",
+        "audio_seconds": 11.82,
+        "audio_decode_ms": 18.867605,
+        "first_segment_ms": 402.774103,
+        "asr_complete_ms": 402.822554,
+        "component_total_ms": 421.69015900000005,
+        "component_rtf": 0.035675986379018615,
+        "segment_count": 2,
+        "detected_or_forced_language": "ru",
+        "language_probability": 1.0,
+        "word_errors": 7,
+        "reference_words": 20,
+        "wer": 0.35,
+        "repeat": 0
+      },
+      {
+        "language": "en",
+        "id": "1548",
+        "source_filename": "10010138729160973689.wav",
+        "reference": "when you call someone who is thousands of miles away you are using a satellite",
+        "hypothesis": "When you call someone who is thousands of miles away, you're using a satellite.",
+        "audio_seconds": 6.54,
+        "audio_decode_ms": 21.606051,
+        "first_segment_ms": 781.68283,
+        "asr_complete_ms": 781.772854,
+        "component_total_ms": 803.378905,
+        "component_rtf": 0.12284081116207951,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 1.0,
+        "word_errors": 1,
+        "reference_words": 15,
+        "wer": 0.06666666666666667,
+        "repeat": 1
+      },
+      {
+        "language": "en",
+        "id": "1510",
+        "source_filename": "1009709090964908274.wav",
+        "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+        "hypothesis": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+        "audio_seconds": 7.92,
+        "audio_decode_ms": 96.521672,
+        "first_segment_ms": 518.461448,
+        "asr_complete_ms": 520.994731,
+        "component_total_ms": 617.516403,
+        "component_rtf": 0.0779692428030303,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 1.0,
+        "word_errors": 2,
+        "reference_words": 21,
+        "wer": 0.09523809523809523,
+        "repeat": 1
+      },
+      {
+        "language": "en",
+        "id": "1578",
+        "source_filename": "10098964113747380446.wav",
+        "reference": "then lakkha singh took the lead in singing the bhajans",
+        "hypothesis": "Then lock a sink to the lid and sink in the mushrooms.",
+        "audio_seconds": 4.14,
+        "audio_decode_ms": 20.660756,
+        "first_segment_ms": 344.144266,
+        "asr_complete_ms": 346.861991,
+        "component_total_ms": 367.522747,
+        "component_rtf": 0.08877361038647343,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 1.0,
+        "word_errors": 9,
+        "reference_words": 10,
+        "wer": 0.9,
+        "repeat": 1
+      },
+      {
+        "language": "ru",
+        "id": "1614",
+        "source_filename": "10005687533826592442.wav",
+        "reference": "они умеют отлично видеть в темноте при помощи ночного видения и почти незаметно передвигаться оцелоты выслеживают добычу сливаясь с окружающей обстановкой а затем набрасываются на добычу",
+        "hypothesis": "Они умеют отлично видеть темноте при помощи ночного видения и почти не заметно перетвигаться. Оцелоты вослеживают добычу, слевая сокружающей обстановкой, а затем нам просываются на добычу.",
+        "audio_seconds": 13.68,
+        "audio_decode_ms": 26.293197,
+        "first_segment_ms": 469.073483,
+        "asr_complete_ms": 469.137781,
+        "component_total_ms": 495.43097800000004,
+        "component_rtf": 0.036215714766081875,
+        "segment_count": 4,
+        "detected_or_forced_language": "ru",
+        "language_probability": 1.0,
+        "word_errors": 10,
+        "reference_words": 26,
+        "wer": 0.38461538461538464,
+        "repeat": 1
+      },
+      {
+        "language": "ru",
+        "id": "1554",
+        "source_filename": "10042203520901241191.wav",
+        "reference": "он сказал что создал дверной звонок работающий от wifi",
+        "hypothesis": "Он сказал, что создал дверную звонок, работающий от бой-фай.",
+        "audio_seconds": 7.44,
+        "audio_decode_ms": 16.702443,
+        "first_segment_ms": 346.600441,
+        "asr_complete_ms": 348.692892,
+        "component_total_ms": 365.395335,
+        "component_rtf": 0.04911227620967742,
+        "segment_count": 1,
+        "detected_or_forced_language": "ru",
+        "language_probability": 1.0,
+        "word_errors": 3,
+        "reference_words": 9,
+        "wer": 0.3333333333333333,
+        "repeat": 1
+      },
+      {
+        "language": "ru",
+        "id": "1634",
+        "source_filename": "10095490839809792710.wav",
+        "reference": "в японии приблизительно 7000 островов самый большой из которых — хонсю что делает японию 7-м по величине островом в мире!",
+        "hypothesis": "В Японии приблизительно 7 тысяч островов, самый большой из которых Хонтют, что делает Японию 7 поверечения острова в мире.",
+        "audio_seconds": 11.82,
+        "audio_decode_ms": 17.007175,
+        "first_segment_ms": 980.460111,
+        "asr_complete_ms": 983.232789,
+        "component_total_ms": 1000.239964,
+        "component_rtf": 0.0846226703891709,
+        "segment_count": 2,
+        "detected_or_forced_language": "ru",
+        "language_probability": 1.0,
+        "word_errors": 7,
+        "reference_words": 20,
+        "wer": 0.35,
+        "repeat": 1
+      }
+    ],
+    "summary": {
+      "en": {
+        "audio_seconds": {
+          "n": 6,
+          "p50": 6.54,
+          "p95": 7.92
+        },
+        "audio_decode_ms": {
+          "n": 6,
+          "p50": 19.144072,
+          "p95": 77.79276675
+        },
+        "first_segment_ms": {
+          "n": 6,
+          "p50": 411.1054875,
+          "p95": 715.8774845
+        },
+        "asr_complete_ms": {
+          "n": 6,
+          "p50": 411.991122,
+          "p95": 716.57832325
+        },
+        "component_total_ms": {
+          "n": 6,
+          "p50": 430.559195,
+          "p95": 756.9132795
+        },
+        "component_rtf": {
+          "n": 6,
+          "p50": 0.08337142659475186,
+          "p95": 0.12193710855271905
+        },
+        "quality_unique_clips": 3,
+        "word_errors": 12,
+        "reference_words": 46,
+        "micro_wer": 0.2608695652173913,
+        "language_matches": 3
+      },
+      "ru": {
+        "audio_seconds": {
+          "n": 6,
+          "p50": 11.82,
+          "p95": 13.68
+        },
+        "audio_decode_ms": {
+          "n": 6,
+          "p50": 18.0656515,
+          "p95": 24.854014749999997
+        },
+        "first_segment_ms": {
+          "n": 6,
+          "p50": 435.92379300000005,
+          "p95": 869.74117425
+        },
+        "asr_complete_ms": {
+          "n": 6,
+          "p50": 435.9801675,
+          "p95": 871.83539675
+        },
+        "component_total_ms": {
+          "n": 6,
+          "p50": 458.56056850000004,
+          "p95": 889.7248950000001
+        },
+        "component_rtf": {
+          "n": 6,
+          "p50": 0.04495744249080362,
+          "p95": 0.0773895290687599
+        },
+        "quality_unique_clips": 3,
+        "word_errors": 20,
+        "reference_words": 55,
+        "micro_wer": 0.36363636363636365,
+        "language_matches": 3
+      }
+    }
+  },
+  "automatic_language": {
+    "note": "language inferred once from complete utterance",
+    "rows": [
+      {
+        "language": "en",
+        "id": "1548",
+        "source_filename": "10010138729160973689.wav",
+        "reference": "when you call someone who is thousands of miles away you are using a satellite",
+        "hypothesis": "When you call someone who is thousands of miles away, you're using a satellite.",
+        "audio_seconds": 6.54,
+        "audio_decode_ms": 24.242163,
+        "first_segment_ms": 721.903929,
+        "asr_complete_ms": 724.177703,
+        "component_total_ms": 748.419866,
+        "component_rtf": 0.11443728837920489,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 0.973134458065033,
+        "word_errors": 1,
+        "reference_words": 15,
+        "wer": 0.06666666666666667
+      },
+      {
+        "language": "en",
+        "id": "1510",
+        "source_filename": "1009709090964908274.wav",
+        "reference": "the u.n. also hopes to finalize a fund to help countries affected by global warming to cope with the impacts",
+        "hypothesis": "The UN also hopes to finalize a fund to help countries affected by global warming to cope with the impacts.",
+        "audio_seconds": 7.92,
+        "audio_decode_ms": 15.977017,
+        "first_segment_ms": 644.33534,
+        "asr_complete_ms": 645.698712,
+        "component_total_ms": 661.675729,
+        "component_rtf": 0.08354491527777778,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 0.9902053475379944,
+        "word_errors": 2,
+        "reference_words": 21,
+        "wer": 0.09523809523809523
+      },
+      {
+        "language": "en",
+        "id": "1578",
+        "source_filename": "10098964113747380446.wav",
+        "reference": "then lakkha singh took the lead in singing the bhajans",
+        "hypothesis": "Then lock a sink to the lid and sink in the mushrooms.",
+        "audio_seconds": 4.14,
+        "audio_decode_ms": 177.501302,
+        "first_segment_ms": 692.030602,
+        "asr_complete_ms": 693.303698,
+        "component_total_ms": 870.8050000000001,
+        "component_rtf": 0.21033937198067634,
+        "segment_count": 1,
+        "detected_or_forced_language": "en",
+        "language_probability": 0.8249845504760742,
+        "word_errors": 9,
+        "reference_words": 10,
+        "wer": 0.9
+      },
+      {
+        "language": "ru",
+        "id": "1614",
+        "source_filename": "10005687533826592442.wav",
+        "reference": "они умеют отлично видеть в темноте при помощи ночного видения и почти незаметно передвигаться оцелоты выслеживают добычу сливаясь с окружающей обстановкой а затем набрасываются на добычу",
+        "hypothesis": "Они умеют отлично видеть темноте при помощи ночного видения и почти не заметно перетвигаться. Оцелоты вослеживают добычу, слевая сокружающей обстановкой, а затем нам просываются на добычу.",
+        "audio_seconds": 13.68,
+        "audio_decode_ms": 21.013988,
+        "first_segment_ms": 746.069496,
+        "asr_complete_ms": 746.155951,
+        "component_total_ms": 767.169939,
+        "component_rtf": 0.05607967390350877,
+        "segment_count": 4,
+        "detected_or_forced_language": "ru",
+        "language_probability": 0.9939873218536377,
+        "word_errors": 10,
+        "reference_words": 26,
+        "wer": 0.38461538461538464
+      },
+      {
+        "language": "ru",
+        "id": "1554",
+        "source_filename": "10042203520901241191.wav",
+        "reference": "он сказал что создал дверной звонок работающий от wifi",
+        "hypothesis": "Он сказал, что создал дверную звонок, работающий от бой-фай.",
+        "audio_seconds": 7.44,
+        "audio_decode_ms": 19.395422,
+        "first_segment_ms": 794.538613,
+        "asr_complete_ms": 796.085012,
+        "component_total_ms": 815.4804340000001,
+        "component_rtf": 0.10960758521505377,
+        "segment_count": 1,
+        "detected_or_forced_language": "ru",
+        "language_probability": 0.8114487528800964,
+        "word_errors": 3,
+        "reference_words": 9,
+        "wer": 0.3333333333333333
+      },
+      {
+        "language": "ru",
+        "id": "1634",
+        "source_filename": "10095490839809792710.wav",
+        "reference": "в японии приблизительно 7000 островов самый большой из которых — хонсю что делает японию 7-м по величине островом в мире!",
+        "hypothesis": "В Японии приблизительно 7 тысяч островов, самый большой из которых Хонтют, что делает Японию 7 поверечения острова в мире.",
+        "audio_seconds": 11.82,
+        "audio_decode_ms": 19.385592,
+        "first_segment_ms": 782.868361,
+        "asr_complete_ms": 782.907549,
+        "component_total_ms": 802.293141,
+        "component_rtf": 0.0678759002538071,
+        "segment_count": 2,
+        "detected_or_forced_language": "ru",
+        "language_probability": 0.9934953451156616,
+        "word_errors": 7,
+        "reference_words": 20,
+        "wer": 0.35
+      }
+    ],
+    "summary": {
+      "en": {
+        "audio_seconds": {
+          "n": 3,
+          "p50": 6.54,
+          "p95": 7.782
+        },
+        "audio_decode_ms": {
+          "n": 3,
+          "p50": 24.242163,
+          "p95": 162.1753881
+        },
+        "first_segment_ms": {
+          "n": 3,
+          "p50": 692.030602,
+          "p95": 718.9165962999999
+        },
+        "asr_complete_ms": {
+          "n": 3,
+          "p50": 693.303698,
+          "p95": 721.0903025
+        },
+        "component_total_ms": {
+          "n": 3,
+          "p50": 748.419866,
+          "p95": 858.5664866000001
+        },
+        "component_rtf": {
+          "n": 3,
+          "p50": 0.11443728837920489,
+          "p95": 0.2007491636205292
+        },
+        "quality_unique_clips": 3,
+        "word_errors": 12,
+        "reference_words": 46,
+        "micro_wer": 0.2608695652173913,
+        "language_matches": 3
+      },
+      "ru": {
+        "audio_seconds": {
+          "n": 3,
+          "p50": 11.82,
+          "p95": 13.494
+        },
+        "audio_decode_ms": {
+          "n": 3,
+          "p50": 19.395422,
+          "p95": 20.8521314
+        },
+        "first_segment_ms": {
+          "n": 3,
+          "p50": 782.868361,
+          "p95": 793.3715878
+        },
+        "asr_complete_ms": {
+          "n": 3,
+          "p50": 782.907549,
+          "p95": 794.7672657
+        },
+        "component_total_ms": {
+          "n": 3,
+          "p50": 802.293141,
+          "p95": 814.1617047000001
+        },
+        "component_rtf": {
+          "n": 3,
+          "p50": 0.0678759002538071,
+          "p95": 0.1054344167189291
+        },
+        "quality_unique_clips": 3,
+        "word_errors": 20,
+        "reference_words": 55,
+        "micro_wer": 0.36363636363636365,
+        "language_matches": 3
+      }
+    }
+  },
+  "limitations": [
+    "Entire pre-recorded waveform available before decoding; first segment delivery is NOT live streaming or first spoken word latency.",
+    "Six FLEURS development read-speech clips, three per language, selected by archive order/duration rather than model output. Not representative WER or tool-command accuracy.",
+    "Word-error rate uses Unicode normalized casefold and punctuation-insensitive tokenization; no number normalization. WER may exceed 100%.",
+    "No microphone, endpointing, device playback, TTS, LLM or real speech interruption integration.",
+    "CPU cloud only, model load measured with file hashes read first (OS file cache not cold); p95 unstable with tiny samples.",
+    "Known-language repeated runs used for timing; WER only first warm run per unique clip. Auto mode independent measured once per clip."
+  ],
+  "monitor": {
+    "rss_cap_bytes": 996147200,
+    "peak_sampled_process_tree_rss_bytes": 298008576,
+    "poll_interval_ms": 25,
+    "wall_seconds": 13.46955847199979
+  }
+}

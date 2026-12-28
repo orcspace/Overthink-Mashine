@@ -16,7 +16,7 @@ import math
 import re
 import secrets
 import threading
-from typing import Mapping, Any
+from typing import Mapping, Any, Callable
 
 _MAX_TRANSCRIPT = 120_000
 _MAX_ARGS = 32_768
@@ -253,7 +253,7 @@ class TurnController:
     """
 
     def __init__(self, tools: Mapping[str, ToolPolicy] | None = None,
-                 confidence_threshold: float = 0.90):
+                 confidence_threshold: float = 0.90, *, generation_allocator: Callable[[], int] | None = None):
         if (isinstance(confidence_threshold,bool) or not isinstance(confidence_threshold,(float,int))
                 or not math.isfinite(confidence_threshold) or not 0<=confidence_threshold<=1):
             raise TransitionError("Invalid confidence threshold")
@@ -263,6 +263,9 @@ class TurnController:
                 raise TransitionError("Invalid tool allowlist")
         self._confidence = confidence_threshold
         self._lock = threading.RLock()
+        if generation_allocator is not None and not callable(generation_allocator):
+            raise TransitionError("Generation allocator must be callable")
+        self._generation_allocator = generation_allocator
         self._generation = 0
         self._active = False
         self._revision = -1
@@ -311,10 +314,18 @@ class TurnController:
         self._current_results=[]
         self._played=[]
 
+    def _advance_generation(self):
+        # A durable allocator prevents key reuse by fresh controller instances.
+        # Failure leaves a retired turn inactive; never fall back to local IDs.
+        value = self._generation + 1 if self._generation_allocator is None else self._generation_allocator()
+        if type(value) is not int or not self._generation < value < (1 << 63)-1:
+            raise TransitionError("Generation allocator must advance monotonically")
+        self._generation = value
+
     def begin_turn(self) -> int:
         with self._lock:
             self._retire("new_turn")
-            self._generation+=1
+            self._advance_generation()
             self._active=True
             return self._generation
 
@@ -331,7 +342,7 @@ class TurnController:
             if not self._is_current(generation):
                 return False
             self._retire(reason)
-            self._generation+=1
+            self._advance_generation()
             return True
 
     def update_transcript(self,generation:int,revision:int,stable_prefix:str,
@@ -382,7 +393,7 @@ class TurnController:
             if not self._is_current(generation):
                 return None
             self._retire("stable_prefix_correction")
-            self._generation+=1
+            self._advance_generation()
             self._active=True
             return self.update_transcript(self._generation,0,stable_prefix,provisional_suffix,final=final)
 

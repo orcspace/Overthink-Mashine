@@ -208,3 +208,173 @@ The fixture lacks trusted generation/revision IDs, real confirmation state and
 risk tiers, and its latest message is always user; stale/ownership or origin
 safety are not established by this audit. This is distinct from raw model
 accuracy and does not change or repair generated outputs.
+
+### Frozen expanded training comparison (predeclared)
+
+`generate_reflex_expanded_training.py` authored a new deterministic bilingual
+synthetic corpus from the tool catalogue and generic intent categories, without
+opening either held-out fixture during authoring. It generates **860 rows**
+(430 RU /430 EN): 216 TOOL with explicit tool names, 212 NO_TOOL (including
+fragment examples), 112 TALK, 120 CLARIFY, 80 STOP and 120 HANDOFF. Exact normalized
+texts are unique within the generated corpus, but many share deliberately
+reused templates; these are not 860 independently collected voices.
+
+`reflex_expanded_protocol.json` was frozen with the generator/data hashes and
+independent new holdout SHA before that new fixture was inspected. It declares
+small original-only vs expanded new-only, same dev-only calibration, fixed
+previously dev-selected depth 6, exact-hash cross-set overlap exclusions, and
+one-shot scoring of each heldout. Overlap detection only uses normalized text
+hashes; expected test labels are not examined before both gates freeze. No
+parameter or threshold choice from either heldout is allowed. The original
+98 cases have prior evaluation history; the independently authored 108 new
+cases are the stronger transfer test, not representative deployed voice data.
+
+Run after obtaining exclusive CPU/RAM access to the same pinned local checkpoint:
+
+    python benchmarks/expanded_frozen_reflex.py --model /models/Qwen3.5-0.8B --independent-cases benchmarks/relay_independent_holdout_v2.jsonl --output expanded-report.json
+
+The runner verifies source hashes, capped features vs full capture and batched
+vs single features; each training corpus separately fits its own decision and
+nine-tool-name classifier. It calibrates using only the common development set
+(after exact overlap removal if any) before heldout extraction/scoring. Exact
+arguments require the unchanged finite grammar for the retrieved candidate;
+no tool execution, raw activations, backbone changes or weight export.
+
+Actual full98 baseline guard result (`reports/dense_full98_structural_guard.json`):
+63 raw TOOL proposals, 18 exact and 45 wrong (33 on non-TOOL cases, 12 wrong
+name/arguments on gold TOOL cases). Structural guards blocked 16 wrong and zero
+exact: eight non-final, four unknown tools, two invalid app-enum values, one
+wrong duration type, one missing mute field. **47 candidates remained, 29 of
+them wrong** (20 non-TOOL false proposals, nine wrong tool/args). In particular,
+all eight partial-transcript tool proposals were blocked, but every 10 ambiguous
+raw false proposal remained structurally valid. This is why typed schema and
+finality checks cannot substitute for semantic and authorization checks.
+
+The expanded comparison additionally freezes a development-only recommendation
+rule (`reflex_expanded_selection_addendum.json`): minimize non-TOOL false
+positives and wrong typed binder proposals, maximize exact binder proposals and
+TOOL recall, then decision accuracy; ties prefer small. Both variants' heldout
+scores remain reported independently regardless of that choice.
+
+Real depth-six joint rerun (`reports/frozen_qwen_reflex_joint.json`) reproduced
+the first decision head metrics exactly. Separate tool-name classifier has
+9,225 coefficients/biases and dev-only gate probability .75 / margin .60;
+10/10 dev gold names accepted/correct. Heldout 98:
+
+- Raw gold tool-name accuracy: **30/36 (83.33%)**.
+- Accepted name candidates on gold TOOL: 25/26 correct (96.15% precision),
+  25/36 exact coverage. Decision+name gate: 21/23 exact (91.30% precision),
+  21/36 gold coverage (58.33%), two wrong, 75 fallback cases.
+- Add the unchanged typed binder for the **retrieved candidate only**:
+  3 exact proposals, zero wrong, 95 fallbacks (3/36 gold coverage, 8.33%).
+- Separate four-grammar scan after accepted TOOL decision (not retrieval):
+  4 exact proposals, zero wrong, 94 fallback (11.11% gold coverage).
+- Matched native generation subset of 18: decision+name 2/3 exact, both
+  typed binder variants emit nothing (all 18 fallback, precision undefined).
+
+These are inert candidates; tiny observed perfect precision on the narrow
+binder is not a safety guarantee. A routing head cannot infer all arguments,
+and names for tools outside the four grammar schemas must go to another lane.
+The same deterministic model decision metrics repeated on a second extraction
+run; p50 fresh-prefix decision latency 120.4 ms, p95 138.4 ms on this CPU host.
+
+### Actual one-shot expanded comparison result
+
+`reports/frozen_qwen_reflex_expanded.json` completed using the pinned native Qwen
+checkpoint, capped six-layer representations, CPU FP32 /4 threads. All ten
+pairwise normalized exact hash intersections among small/expanded train, dev,
+old98 and independent108 were zero; within-set normalized duplicate counts
+were also zero. No rows removed. This proves exact-string separation only,
+not absence of shared concepts/templates. Capped-vs-full features matched
+exactly (relative L2=0); capped batch-vs-single L2=1.29e-6. The two corpus
+feature-extraction times were 11.03s (small) and 56.03s (expanded).
+
+The predeclared development rule selected **expanded_new_only** before either
+heldout feature extraction. All thresholds frozen on the 60 existing dev
+examples (decision p=.95/m=.80 both; name small .75/.60, expanded .90/.80).
+The original small head reproduces earlier old98 results exactly.
+
+| Variant / split | Decision accuracy | TOOL recall | Non-tool FPs | Raw gold name | Decision+name exact / proposals | Exact typed proposals / all cases |
+|---|---:|---:|---:|---:|---:|---:|
+| Small / dev60 | 85.00% | 6/10 | 0/50 | 10/10 | 6/6 | 3/60 |
+| Expanded / dev60 | 86.67% | 10/10 | 0/50 | 10/10 | 10/10 | 6/60 |
+| Small / old98 | 85.71% | 27/36 | 1/62 | 30/36 | 21/23 | 3/98 |
+| Expanded / old98 | 74.49% | 28/36 | 1/62 | 33/36 | 21/22 | 2/98 |
+| Small / independent108 | 57.41% | 18/40 | 9/68 | 33/40 | 12/17 | 0/108 |
+| Expanded / independent108 | **76.85%** | **36/40** | **12/68** | **38/40** | **28/35** | **0/108** |
+
+Independent transfer result: expanded training increases decision accuracy by
+19.44 percentage points, doubles TOOL recall from 45% to 90%, and improves
+combined name gold coverage from 30% to 70%. But non-tool false-positive
+rate grows from 13.24% to 17.65%; the expanded head is not deployment-safe.
+Eleven of the 12 expanded false positives were outside-supported-tool
+requests, a clear open-set/scope failure. Both finite typed binders abstained
+on every independent108 case, so zero observed wrong typed proposals reflects
+zero coverage, not proof of safety. Expanded old98 accuracy also declined,
+showing distribution-specific tradeoffs. We do not revise the model, data,
+thresholds, binder or dev selection using these final-heldout outcomes.
+
+Architecture implication (hypothesis for a subsequent independently tested
+version): an explicit open-set tool-catalogue/scope recognition lane, trusted
+schema/confirmation broker, and a language-model fallback remain necessary.
+Do not treat the nine-way classifier's forced known-tool name as evidence
+that a request concerns supported tools. New training/calibration and a new
+unseen heldout are required before claiming any correction. Current winner
+remains a candidate router under the predeclared development choice, not an
+autonomous action agent.
+
+## Nine-tool grammar scope/typed-proposal gate v2 — blind transfer
+
+`schema_proposal_gate.py`, `schema_gate_evaluate.py` and
+`schema_gate_protocol.json` are a separately frozen, **inert** grammar
+experiment covering all nine fixture tools. It admits only a final fresh
+single-user turn and one complete anchored catalogue command; negated,
+corrected, hypothetical, partial, multi-turn, untrusted-origin, ambiguous,
+unknown-scope or unsupported values fall back. The gate checks closed typed
+schemas; explicit delimited payloads preserve case/punctuation within quotes,
+unknown Russian city declension is not guessed, relative paths are constrained.
+Unquoted ordinary final sentence punctuation is a delimiter; no generic
+free-form intent or argument semantic inference.
+
+Rule development used only existing training/dev examples and an authored
+84-case development set (`schema_gate_dev.jsonl`), not original98 or
+independent108 test sentences. Its 36/36 gold TOOL proposals were exact and
+0/48 non-tool false; the prior 60 dev fixture yielded 10/10 exact and 0/50
+non-tool false. This is development performance, not a blind result. The
+complete grammar, scoring code, dependencies and dataset hashes were frozen
+before revealing the independently authored 120-case blind v3 fixture. No
+rule or threshold changed after blind scoring.
+
+Actual `reports/schema_gate_blind_v3.json`: 120 RU/EN cases, 72 gold TOOL,
+48 non-tool. Three proposals, two exact, one wrong, 117 fallbacks. Exact
+precision 66.67% (Wilson95 20.77–93.85%), gold coverage 2.78%
+(0.77–9.57%), 0/48 non-tool false (upper 7.41%), 0/8 expected HANDOFF
+false (upper 32.44%). Two exact play-media titles; wrong search-docs proposal
+retained descriptive wrapper words around a quoted literal token instead of
+extracting just the target. Seven other tools had no proposals; EN one exact,
+one wrong, 58 fallback; RU one exact, 59 fallback. All three proposals on
+fresh typed-paraphrase category, none from other categories. Exact normalized
+hash overlap with each training/dev set and within-blind duplicates were zero;
+shared concepts do not make this real deployment sampling.
+
+**Development success did not transfer.** The gate is too narrow to be a
+practical general fast-action lane; typed-schema validity does not prove exact
+semantic argument grounding, and no non-tool proposal on a tiny sample is not
+a safety guarantee. This result is retained without retuning. A subsequent
+version must learn semantic slot boundaries and open-set scope on NEW
+independent training/calibration and blind evaluation; explicit deterministic
+schemas and independent authority/confirmation remain necessary. Wilson
+intervals describe this synthetic sample only. No real operations occurred.
+
+## Report provenance audit
+
+    python benchmarks/audit_research_reports.py --checkpoint /models/Qwen3.5-0.8B --raw-full98 /path/predictions.jsonl --output audit.json
+
+`reports/research_provenance_audit.json` recorded **44/44 checks passing**:
+streamed real checkpoint SHA, frozen corpus/protocol/schema/binder hashes,
+recomputation of stored decision/name/binder metrics, development-only variant
+selection, full98 prediction aggregate/structural guard arithmetic, v3 frozen
+source/protocol/fixture/report-row metrics, and matched four variants' exact
+case IDs. No new model inference, hidden-state extraction, training, threshold
+or grammar tuning during audit. Optional checkpoint/raw JSONL arguments are
+local artifacts only, never uploaded by this script.

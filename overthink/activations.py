@@ -166,7 +166,7 @@ def _run_forward(model,tokens,*,return_logits):
     if any(token>=vocab for token in tokens):
         raise ValueError("Token ID outside model vocabulary")
     ids=torch.tensor([tokens],device=next(model.parameters()).device,dtype=torch.long)
-    with torch.inference_mode():
+    with runtime.fresh_text_state(model),torch.inference_mode():
         output=model(input_ids=ids,attention_mask=torch.ones_like(ids),
                      use_cache=False,return_dict=True)
         if not return_logits:

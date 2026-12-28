@@ -1,0 +1,795 @@
+{
+  "source_repo": "rhasspy/piper-voices",
+  "revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+  "voices": [
+    {
+      "language": "ru",
+      "voice": "ru_RU-denis-medium",
+      "load_ms": 861.372323,
+      "first_call_after_load": {
+        "whole_sentence_synthesis_ms": 261.753628,
+        "first_complete_sentence_pcm_ms": 261.706712,
+        "audio_duration_ms": 2194.285714285714,
+        "rtf": 0.11928876276041667,
+        "sentence_chunks": 1,
+        "sample_rate": 22050,
+        "waveform_energy_onset_ms": 269.38775510204084
+      },
+      "warm_samples": [
+        {
+          "utterance_id": 0,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 263.234756,
+          "first_complete_sentence_pcm_ms": 263.194816,
+          "audio_duration_ms": 2147.845804988662,
+          "rtf": 0.12255756692989865,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 269.38775510204084
+        },
+        {
+          "utterance_id": 1,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 189.989301,
+          "first_complete_sentence_pcm_ms": 189.948871,
+          "audio_duration_ms": 1532.5170068027212,
+          "rtf": 0.1239720669699929,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 2,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 238.026297,
+          "first_complete_sentence_pcm_ms": 237.986721,
+          "audio_duration_ms": 2809.614512471655,
+          "rtf": 0.0847184892957451,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 3,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 162.373843,
+          "first_complete_sentence_pcm_ms": 162.328835,
+          "audio_duration_ms": 2519.3650793650795,
+          "rtf": 0.06445030310609878,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 4,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 145.585695,
+          "first_complete_sentence_pcm_ms": 145.545448,
+          "audio_duration_ms": 2449.705215419501,
+          "rtf": 0.059429883270697564,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 5,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 172.266794,
+          "first_complete_sentence_pcm_ms": 172.223928,
+          "audio_duration_ms": 2589.024943310658,
+          "rtf": 0.06653732496671805,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 6,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 208.756756,
+          "first_complete_sentence_pcm_ms": 208.682643,
+          "audio_duration_ms": 2623.8548752834467,
+          "rtf": 0.0795610908082135,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 7,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 333.700901,
+          "first_complete_sentence_pcm_ms": 333.65526,
+          "audio_duration_ms": 3297.233560090703,
+          "rtf": 0.10120632794688049,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 8,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 430.738805,
+          "first_complete_sentence_pcm_ms": 423.94838,
+          "audio_duration_ms": 3889.342403628118,
+          "rtf": 0.1107484917239972,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 9,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 333.318112,
+          "first_complete_sentence_pcm_ms": 333.269096,
+          "audio_duration_ms": 3808.0725623582766,
+          "rtf": 0.08752934891387194,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 0,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 130.776236,
+          "first_complete_sentence_pcm_ms": 130.71377,
+          "audio_duration_ms": 2159.455782312925,
+          "rtf": 0.060559811907762114,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 269.38775510204084
+        },
+        {
+          "utterance_id": 1,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 129.853118,
+          "first_complete_sentence_pcm_ms": 129.781899,
+          "audio_duration_ms": 1497.687074829932,
+          "rtf": 0.08670243616460756,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 2,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 380.492582,
+          "first_complete_sentence_pcm_ms": 380.422467,
+          "audio_duration_ms": 2809.614512471655,
+          "rtf": 0.13542519100432596,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 229.47845804988663
+        },
+        {
+          "utterance_id": 3,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 204.332517,
+          "first_complete_sentence_pcm_ms": 204.252252,
+          "audio_duration_ms": 2484.53514739229,
+          "rtf": 0.08224174941314982,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 4,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 209.657669,
+          "first_complete_sentence_pcm_ms": 209.622146,
+          "audio_duration_ms": 2496.1451247165533,
+          "rtf": 0.08399257996820494,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 279.3650793650794
+        },
+        {
+          "utterance_id": 5,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 147.590781,
+          "first_complete_sentence_pcm_ms": 147.559916,
+          "audio_duration_ms": 2554.1950113378684,
+          "rtf": 0.05778367757546165,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 6,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 110.252132,
+          "first_complete_sentence_pcm_ms": 110.219018,
+          "audio_duration_ms": 2600.6349206349205,
+          "rtf": 0.04239431345214844,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 7,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 193.296056,
+          "first_complete_sentence_pcm_ms": 193.261941,
+          "audio_duration_ms": 3285.6235827664395,
+          "rtf": 0.05883085847504418,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 8,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 188.753326,
+          "first_complete_sentence_pcm_ms": 188.712206,
+          "audio_duration_ms": 3924.172335600907,
+          "rtf": 0.04810016223996856,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 9,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 205.359744,
+          "first_complete_sentence_pcm_ms": 205.313174,
+          "audio_duration_ms": 3854.5124716553287,
+          "rtf": 0.053277747966867475,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 0,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 155.397482,
+          "first_complete_sentence_pcm_ms": 155.360269,
+          "audio_duration_ms": 2217.5056689342405,
+          "rtf": 0.07007760303705825,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 1,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 143.107656,
+          "first_complete_sentence_pcm_ms": 143.07685,
+          "audio_duration_ms": 1532.5170068027212,
+          "rtf": 0.09338079470880681,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 2,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 256.824483,
+          "first_complete_sentence_pcm_ms": 256.78203,
+          "audio_duration_ms": 2821.2244897959185,
+          "rtf": 0.09103298370225693,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 3,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 264.865249,
+          "first_complete_sentence_pcm_ms": 264.825881,
+          "audio_duration_ms": 2472.9251700680275,
+          "rtf": 0.10710605084452024,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 4,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 275.040007,
+          "first_complete_sentence_pcm_ms": 275.003841,
+          "audio_duration_ms": 2507.7551020408164,
+          "rtf": 0.10967578404134115,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 279.3650793650794
+        },
+        {
+          "utterance_id": 5,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 246.516287,
+          "first_complete_sentence_pcm_ms": 246.45909,
+          "audio_duration_ms": 2565.8049886621316,
+          "rtf": 0.09607756165777008,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 6,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 332.148287,
+          "first_complete_sentence_pcm_ms": 332.112167,
+          "audio_duration_ms": 2600.6349206349205,
+          "rtf": 0.1277181523498535,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 7,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 294.876546,
+          "first_complete_sentence_pcm_ms": 294.762959,
+          "audio_duration_ms": 3262.4036281179137,
+          "rtf": 0.09038628557745775,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 8,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 319.861834,
+          "first_complete_sentence_pcm_ms": 319.607314,
+          "audio_duration_ms": 3866.122448979592,
+          "rtf": 0.0827345326541385,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 9,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 362.303276,
+          "first_complete_sentence_pcm_ms": 362.232279,
+          "audio_duration_ms": 3784.8526077097504,
+          "rtf": 0.09572454030626917,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        }
+      ],
+      "summary": {
+        "whole_sentence_synthesis_ms": {
+          "n": 30,
+          "p50": 209.2072125,
+          "p95": 372.30739429999994
+        },
+        "first_complete_sentence_pcm_ms": {
+          "n": 30,
+          "p50": 209.1523945,
+          "p95": 372.23688239999996
+        },
+        "audio_duration_ms": {
+          "n": 30,
+          "p50": 2594.8299319727894,
+          "p95": 3878.893424036281
+        },
+        "rtf": {
+          "n": 30,
+          "p50": 0.08571046273017632,
+          "p95": 0.12603241392891623
+        },
+        "waveform_energy_onset_ms": {
+          "n": 30,
+          "p50": 249.4331065759637,
+          "p95": 274.87528344671205
+        }
+      },
+      "utterances": [
+        "Рабочее пространство готово.",
+        "Отчёт сохранён.",
+        "Пожалуйста, подтвердите название папки.",
+        "Я нашёл три подходящих файла.",
+        "Текущая задача приостановлена.",
+        "Я могу помочь проверить настройки.",
+        "Ваши заметки открыты в редакторе.",
+        "Предыдущее действие ещё ожидает подтверждения.",
+        "Тест завершился успешно, и результаты готовы к проверке.",
+        "Пожалуйста, проверьте краткое резюме перед следующей задачей."
+      ]
+    },
+    {
+      "language": "en",
+      "voice": "en_US-joe-medium",
+      "load_ms": 331.281205,
+      "first_call_after_load": {
+        "whole_sentence_synthesis_ms": 269.616634,
+        "first_complete_sentence_pcm_ms": 269.579798,
+        "audio_duration_ms": 1764.716553287982,
+        "rtf": 0.15278183541581,
+        "sentence_chunks": 1,
+        "sample_rate": 22050,
+        "waveform_energy_onset_ms": 239.45578231292515
+      },
+      "warm_samples": [
+        {
+          "utterance_id": 0,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 265.829119,
+          "first_complete_sentence_pcm_ms": 265.768509,
+          "audio_duration_ms": 1753.1065759637188,
+          "rtf": 0.1516331765819019,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 1,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 219.872258,
+          "first_complete_sentence_pcm_ms": 219.839404,
+          "audio_duration_ms": 2008.5260770975055,
+          "rtf": 0.10946945648708453,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 2,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 289.775221,
+          "first_complete_sentence_pcm_ms": 289.68595,
+          "audio_duration_ms": 1857.5963718820863,
+          "rtf": 0.15599471735961912,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 219.50113378684807
+        },
+        {
+          "utterance_id": 3,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 211.838402,
+          "first_complete_sentence_pcm_ms": 211.804469,
+          "audio_duration_ms": 2205.8956916099773,
+          "rtf": 0.09603282820929276,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 4,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 220.448462,
+          "first_complete_sentence_pcm_ms": 220.386535,
+          "audio_duration_ms": 2298.7755102040815,
+          "rtf": 0.09589821234019888,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 5,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 228.362385,
+          "first_complete_sentence_pcm_ms": 228.314769,
+          "audio_duration_ms": 2252.3356009070294,
+          "rtf": 0.10138914685184439,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 229.47845804988663
+        },
+        {
+          "utterance_id": 6,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 201.456072,
+          "first_complete_sentence_pcm_ms": 201.423516,
+          "audio_duration_ms": 2113.0158730158732,
+          "rtf": 0.09534053888221153,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 279.3650793650794
+        },
+        {
+          "utterance_id": 7,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 341.821154,
+          "first_complete_sentence_pcm_ms": 341.786648,
+          "audio_duration_ms": 3250.7936507936506,
+          "rtf": 0.10515006202148437,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 8,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 403.651322,
+          "first_complete_sentence_pcm_ms": 402.605494,
+          "audio_duration_ms": 3900.9523809523807,
+          "rtf": 0.10347507033691407,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 9,
+          "repeat": 0,
+          "whole_sentence_synthesis_ms": 428.248052,
+          "first_complete_sentence_pcm_ms": 428.216665,
+          "audio_duration_ms": 3366.8934240362814,
+          "rtf": 0.12719382471174567,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 229.47845804988663
+        },
+        {
+          "utterance_id": 0,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 173.184518,
+          "first_complete_sentence_pcm_ms": 173.154254,
+          "audio_duration_ms": 1729.8866213151928,
+          "rtf": 0.100113218904677,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 1,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 206.20089,
+          "first_complete_sentence_pcm_ms": 206.165828,
+          "audio_duration_ms": 2054.9659863945576,
+          "rtf": 0.10034272652939619,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 2,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 204.202646,
+          "first_complete_sentence_pcm_ms": 204.173249,
+          "audio_duration_ms": 1834.3764172335602,
+          "rtf": 0.1113199254425435,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 229.47845804988663
+        },
+        {
+          "utterance_id": 3,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 162.779333,
+          "first_complete_sentence_pcm_ms": 162.738184,
+          "audio_duration_ms": 2321.9954648526077,
+          "rtf": 0.07010320884082032,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 4,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 156.873835,
+          "first_complete_sentence_pcm_ms": 156.806994,
+          "audio_duration_ms": 2310.3854875283446,
+          "rtf": 0.06789942018196451,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 5,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 178.281316,
+          "first_complete_sentence_pcm_ms": 178.230314,
+          "audio_duration_ms": 2275.5555555555557,
+          "rtf": 0.0783462814453125,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 6,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 156.653844,
+          "first_complete_sentence_pcm_ms": 156.616675,
+          "audio_duration_ms": 2159.455782312925,
+          "rtf": 0.07254320522933469,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 269.38775510204084
+        },
+        {
+          "utterance_id": 7,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 241.240441,
+          "first_complete_sentence_pcm_ms": 241.192214,
+          "audio_duration_ms": 3227.573696145125,
+          "rtf": 0.07474358874845435,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 229.47845804988663
+        },
+        {
+          "utterance_id": 8,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 344.471737,
+          "first_complete_sentence_pcm_ms": 344.422412,
+          "audio_duration_ms": 3842.902494331066,
+          "rtf": 0.08963842759688916,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 9,
+          "repeat": 1,
+          "whole_sentence_synthesis_ms": 692.491082,
+          "first_complete_sentence_pcm_ms": 692.45375,
+          "audio_duration_ms": 3459.7732426303855,
+          "rtf": 0.20015504873767828,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 229.47845804988663
+        },
+        {
+          "utterance_id": 0,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 113.130091,
+          "first_complete_sentence_pcm_ms": 113.086664,
+          "audio_duration_ms": 1776.3265306122448,
+          "rtf": 0.06368766611902574,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 1,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 174.812457,
+          "first_complete_sentence_pcm_ms": 174.694039,
+          "audio_duration_ms": 2043.356009070295,
+          "rtf": 0.0855516396673029,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 2,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 125.378523,
+          "first_complete_sentence_pcm_ms": 125.343168,
+          "audio_duration_ms": 1822.766439909297,
+          "rtf": 0.0687847440323945,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 229.47845804988663
+        },
+        {
+          "utterance_id": 3,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 134.396733,
+          "first_complete_sentence_pcm_ms": 134.364606,
+          "audio_duration_ms": 2217.5056689342405,
+          "rtf": 0.06060716546650033,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 4,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 189.492219,
+          "first_complete_sentence_pcm_ms": 189.437636,
+          "audio_duration_ms": 2275.5555555555557,
+          "rtf": 0.08327294780273438,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 5,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 283.046164,
+          "first_complete_sentence_pcm_ms": 283.007657,
+          "audio_duration_ms": 2229.115646258503,
+          "rtf": 0.12697688631591797,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 239.45578231292515
+        },
+        {
+          "utterance_id": 6,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 162.184739,
+          "first_complete_sentence_pcm_ms": 162.153572,
+          "audio_duration_ms": 2113.0158730158732,
+          "rtf": 0.07675509733323317,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 7,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 231.137338,
+          "first_complete_sentence_pcm_ms": 231.098515,
+          "audio_duration_ms": 3285.6235827664395,
+          "rtf": 0.07034808832403931,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 259.4104308390023
+        },
+        {
+          "utterance_id": 8,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 657.850571,
+          "first_complete_sentence_pcm_ms": 657.731396,
+          "audio_duration_ms": 3877.732426303855,
+          "rtf": 0.16964826312862555,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 249.4331065759637
+        },
+        {
+          "utterance_id": 9,
+          "repeat": 2,
+          "whole_sentence_synthesis_ms": 307.116922,
+          "first_complete_sentence_pcm_ms": 307.075777,
+          "audio_duration_ms": 3424.943310657596,
+          "rtf": 0.08967065850238348,
+          "sentence_chunks": 1,
+          "sample_rate": 22050,
+          "waveform_energy_onset_ms": 219.50113378684807
+        }
+      ],
+      "summary": {
+        "whole_sentence_synthesis_ms": {
+          "n": 30,
+          "p50": 215.85532999999998,
+          "p95": 554.5294374499993
+        },
+        "first_complete_sentence_pcm_ms": {
+          "n": 30,
+          "p50": 215.8219365,
+          "p95": 554.4497670499993
+        },
+        "audio_duration_ms": {
+          "n": 30,
+          "p50": 2240.7256235827663,
+          "p95": 3862.0589569160998
+        },
+        "rtf": {
+          "n": 30,
+          "p50": 0.0956193756112052,
+          "p95": 0.1635041675325726
+        },
+        "waveform_energy_onset_ms": {
+          "n": 30,
+          "p50": 244.44444444444443,
+          "p95": 264.8979591836735
+        }
+      },
+      "utterances": [
+        "Your workspace is ready.",
+        "The report has been saved.",
+        "Please confirm the folder name.",
+        "I found three matching files.",
+        "The current task has been paused.",
+        "I can help you review the settings.",
+        "Your notes are open in the editor.",
+        "The previous action is still pending confirmation.",
+        "The test finished successfully and the results are ready to review.",
+        "Please check the summary before we continue with the next task."
+      ]
+    }
+  ],
+  "device": "cloud Linux CPU",
+  "architecture": "x86_64",
+  "threads": 2,
+  "piper_version": "1.9.3",
+  "onnxruntime_version": "1.32.0",
+  "worker_peak_rss_bytes": 300335104,
+  "scope": "Actual Piper Python resident whole-sentence synthesis; no PCM written or played",
+  "limitations": [
+    "Python PiperVoice.synthesize yields one whole sentence at a time; no native streaming decoder benchmark or first meaningful audible playback timing.",
+    "Two language voices loaded sequentially, no simultaneous resident voice memory measurement. Model files hashed before load, OS cache not cold.",
+    "10 benign synthetic texts per language, repeated; stochastic voice length may vary, no naturalness/intelligibility/quality claim or target hardware guarantee.",
+    "Waveform energy onset is location inside generated waveform, not wall-clock first audible output. No ASR/LLM/endpoint/interrupt integration."
+  ],
+  "monitor": {
+    "rss_cap_bytes": 996147200,
+    "peak_sampled_process_tree_rss_bytes": 300744704,
+    "wall_seconds": 17.37871918000019,
+    "poll_interval_ms": 25
+  }
+}

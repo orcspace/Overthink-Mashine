@@ -1,0 +1,47 @@
+{
+  "scope": "Qwen3 tied alias serialization dedup only, native reload/parity separate",
+  "source_weight_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "source_tensors": 311,
+  "source_stored_elements": 751632384,
+  "removed_tensor": "lm_head.weight",
+  "removed_elements": 155582464,
+  "removed_bytes": 311164928,
+  "retained_embedding": "model.embed_tokens.weight",
+  "source_embedding_sha256": "8f29acf519434862d95613b2b4f6b9d14933a5e4d16baebf8ac0b33b410acfb6",
+  "redundant_alias_sha256": "8f29acf519434862d95613b2b4f6b9d14933a5e4d16baebf8ac0b33b410acfb6",
+  "config_tie_word_embeddings": true,
+  "derivative_tensors": 310,
+  "derivative_stored_elements": 596049920,
+  "derivative_weight_bytes": 1192135096,
+  "derivative_weight_sha256": "e2c6471fedf92223e6bd28ac296e720f1ab91cecb531bc91c7cfe03b52daff98",
+  "retained_tensors_verified_byte_exact": 310,
+  "metadata_artifacts_byte_exact": {
+    "config.json": {
+      "bytes": 726,
+      "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    "generation_config.json": {
+      "bytes": 239,
+      "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+    },
+    "tokenizer.json": {
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "tokenizer_config.json": {
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    }
+  },
+  "source_unchanged": true,
+  "native_runtime_validation": "not_run",
+  "no_weights_published": true
+}

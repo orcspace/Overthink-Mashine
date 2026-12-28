@@ -24,7 +24,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.background import BackgroundTask
 
-from . import modelio, surgery, runtime, graph_runtime, research, diagnostics
+from . import modelio, surgery, runtime, graph_runtime, research, diagnostics, text_export
 from .path_policy import portable_component
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -178,7 +178,8 @@ class Registry:
 
     def register(self, model_id: str, path: Path, inspection: dict, *, name: str | None = None,
                  parent_id: str | None = None, manifest: str | None = None,
-                 source_revision: str | None = None, bundle_metadata: bool = False) -> dict:
+                 source_revision: str | None = None, bundle_metadata: bool = False,
+                 text_export_report: str | None = None) -> dict:
         from datetime import datetime, timezone
         record = {
             "id": model_id,
@@ -202,6 +203,13 @@ class Registry:
             if not manifest_file.is_file():
                 _fail(422,"Derivative manifest is missing")
             record["source_identity"][str(manifest_file)]=_stat_identity(manifest_file)
+        if text_export_report:
+            report_file=Path(text_export_report)
+            if (report_file.is_symlink() or not report_file.is_file() or report_file.name!="text-export-report.json"
+                    or report_file.parent.resolve()!=path.resolve()):
+                _fail(422,"Standalone text export report missing")
+            record["text_export_report"]=str(report_file.resolve())
+            record["source_identity"][str(report_file.resolve())]=_stat_identity(report_file)
         with self.lock:
             records = self._read()
             if model_id in records:
@@ -245,6 +253,11 @@ class OperationsBody(BaseModel):
 class ApplyBody(OperationsBody):
     name: str = Field(default="Derived model", min_length=1, max_length=180)
     background: bool = False
+
+class TextExportBody(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    name: str = Field(default="Qwen3.5 text-only",min_length=1,max_length=180)
+    background: bool = True
 
 class HFImportBody(BaseModel):
     repo_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,95}/[A-Za-z0-9][A-Za-z0-9_.-]{0,95}$")
@@ -327,7 +340,8 @@ def _demo(path: Path):
         "note":"Deterministic synthetic tensor fixture; not a trained or runnable language model.",
     })
 
-def _allowed_parts(source: Path, *, manifest: str | None = None, bundle_metadata: bool = False) -> list[Path]:
+def _allowed_parts(source: Path, *, manifest: str | None = None, bundle_metadata: bool = False,
+                   text_export_report: str | None = None) -> list[Path]:
     """Bundle exactly the inspected checkpoint shards plus associated metadata."""
     inspection = _invoke(modelio.inspect_model, source)
     directory = source if source.is_dir() else source.parent
@@ -358,6 +372,11 @@ def _allowed_parts(source: Path, *, manifest: str | None = None, bundle_metadata
         p = Path(manifest)
         if (p.parent.resolve() == directory and p.is_file() and not p.is_symlink()
                 and p.name.endswith(".safetensors.manifest.json")):
+            names.append(p.name)
+    if text_export_report:
+        p=Path(text_export_report)
+        if (p.parent.resolve()==directory and p.is_file() and not p.is_symlink()
+                and p.name=="text-export-report.json"):
             names.append(p.name)
     for name in names:
         p = directory/name
@@ -531,7 +550,9 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             "unsupported":["arbitrary runtime graph execution","untrusted Python","quantized weight surgery"],
             "job_control":"asynchronous apply/HF import/validation; cancellation before registry commit",
             "runtime":runtime.available_capabilities(),
-            "graph_runtime":graph_runtime.available_graph_capabilities()}
+            "graph_runtime":graph_runtime.available_graph_capabilities(),
+            "text_only_export":{"supported":True,"source_model_type":"qwen3_5","target_model_type":"qwen3_5_text",
+                                "limitations":"Native unquantized tied Qwen3.5 conditional checkpoint only; vision/MTP omitted; native parity separately validated."}}
 
     @app.get("/api/research")
     def research_reports():
@@ -667,6 +688,83 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             return Path(record["path"]),{"base_model_dir":parent,"manifest_path":manifest_path},is_graph
         return runtime_path(record),{},False
 
+    def text_export_source(record:dict):
+        # Only a separately registered, compatible native directory can be
+        # projected; arbitrary structural derivatives have no guessed mapping.
+        if record.get("manifest"):
+            _fail(422,"Text-only export requires an original native Qwen3.5 checkpoint")
+        return runtime_path(record)
+
+    @app.post("/api/models/{model_id}/text-only/plan")
+    def text_only_plan(model_id:str):
+        record=registry.lookup(model_id)
+        source=text_export_source(record)
+        p=_invoke(text_export.plan,source)
+        registry.ensure_unchanged(record)
+        kept=p["kept"];dropped=p["dropped"];cfg=p["new_config"]
+        return {"supported":True,"source_parameters":p["source"]["parameters"],
+                "text_parameters":sum(t["params"] for t in kept.values()),
+                "removed_parameters":sum(t["params"] for t in dropped.values()),
+                "source_tensors":p["source"]["tensor_count"],"text_tensors":len(kept),"removed_tensors":len(dropped),
+                "removed_vision_parameters":sum(t["params"] for n,t in dropped.items() if n.startswith("model.visual.")),
+                "removed_mtp_parameters":sum(t["params"] for n,t in dropped.items() if n.startswith("mtp.")),
+                "new_config":{k:cfg[k] for k in ("model_type","architectures","num_hidden_layers","hidden_size",
+                    "intermediate_size","vocab_size","tie_word_embeddings","mtp_num_hidden_layers")},
+                "scope":"Exact model-specific tensor projection; no weight edits in plan. Vision/MTP removed intentionally; native text-only parity is separate."}
+
+    @app.post("/api/models/{model_id}/text-only/export")
+    def text_only_export(model_id:str,body:TextExportBody):
+        record=registry.lookup(model_id)
+        if not body.name.strip():_fail(422,"Derivative name cannot be empty")
+        def action(job=None):
+            source=text_export_source(record)
+            if job:
+                with job_lock:
+                    if job.cancel.is_set():raise InterruptedError("Cancelled before text-only export")
+                    job.phase,job.progress="exporting verified native text tensors",.25
+            new_id=registry.new_id()
+            folder=registry.models/new_id
+            if folder.exists() or folder.is_symlink():_fail(409,"Destination is not new")
+            committed=False
+            created_identity=None
+            try:
+                report=_invoke(text_export.export,source,folder,revision=record.get("source_revision"))
+                st=folder.lstat(); created_identity=(st.st_dev,st.st_ino)
+                if not report.get("all_kept_payloads_byte_exact") or not report.get("source_unchanged"):
+                    _fail(422,"Text-only export verification failed")
+                if job:
+                    with job_lock:
+                        if job.cancel.is_set():raise InterruptedError("Cancelled before registration; staged text checkpoint discarded")
+                        job.phase,job.progress="verifying standalone checkpoint",.8
+                inspection=_invoke(modelio.inspect_model,folder)
+                registry.ensure_unchanged(record)
+                if inspection.get("config",{}).get("model_type")!="qwen3_5_text":
+                    _fail(422,"Standalone text-only configuration missing")
+                with job_lock:
+                    if job and job.cancel.is_set():raise InterruptedError("Cancelled before commit")
+                    registered=registry.register(new_id,folder,inspection,name=body.name.strip(),parent_id=model_id,
+                        source_revision=record.get("source_revision"),bundle_metadata=True,
+                        text_export_report=str(folder/"text-export-report.json"))
+                    committed=True
+                    registered["text_export"]=report
+                    if job:
+                        job.result=registered
+                        job.status,job.phase,job.progress="complete","complete",1
+                return registered
+            finally:
+                # Helper owns cleanup of a failed in-progress export. Only
+                # remove the directory we successfully created and verified.
+                if not committed and created_identity is not None:
+                    try:
+                        st=folder.lstat()
+                        if not folder.is_symlink() and (st.st_dev,st.st_ino)==created_identity:
+                            shutil.rmtree(folder)
+                    except FileNotFoundError:pass
+        if body.background:
+            return enqueue(action)
+        with work_lock:
+            return action()
+
     @app.post("/api/models/{model_id}/runtime")
     def runtime_inspect(model_id:str,body:RuntimeBody):
         record=registry.lookup(model_id)
@@ -695,7 +793,10 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             candidate,kwargs=activation_runtime_kwargs(record,body)
             result=runtime_call(activations.list_activation_modules,candidate,**kwargs)
             registry.ensure_unchanged(record)
-            if record.get("parent_id"):
+            # Only manifest-backed native surgery reuses the original model.
+            # A standalone text projection can be probed even if the historical
+            # parent was moved or changed after its derivative was verified.
+            if record.get("manifest") and record.get("parent_id"):
                 registry.ensure_unchanged(registry.lookup(record["parent_id"]))
             return result
 
@@ -719,7 +820,10 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
                                 max_samples=body.max_samples,ablation=body.ablation.model_dump() if body.ablation else None,
                                 **kwargs)
             registry.ensure_unchanged(record)
-            if record.get("parent_id"):
+            # Only manifest-backed native surgery reuses the original model.
+            # A standalone text projection can be probed even if the historical
+            # parent was moved or changed after its derivative was verified.
+            if record.get("manifest") and record.get("parent_id"):
                 registry.ensure_unchanged(registry.lookup(record["parent_id"]))
             return result
         if body.background:
@@ -914,7 +1018,16 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
             seen.add(current["id"])
             chain.append(_brief(current))
             current=registry.lookup(current["parent_id"]) if current.get("parent_id") else None
-        return {"model_id":model_id,"manifest":manifest,"history":chain}
+        text_report=None
+        if record.get("text_export_report"):
+            registry.ensure_unchanged(record)
+            try:
+                p=Path(record["text_export_report"])
+                if not p.is_symlink() and p.is_file() and p.stat().st_size<=MAX_JSON:
+                    text_report=json.loads(p.read_text(encoding="utf-8"))
+            except (ValueError,OSError):
+                _fail(422,"Text-only export report not readable")
+        return {"model_id":model_id,"manifest":manifest,"history":chain,"text_export":text_report}
 
     @app.get("/api/models/{model_id}/download")
     def download(model_id:str):
@@ -923,7 +1036,8 @@ def create_app(data_dir: str | Path | None = None, frontend_dir: str | Path | No
         source=Path(r["path"])
         if not source.exists():
             _fail(404,"Source checkpoint no longer exists")
-        parts=_allowed_parts(source,manifest=r.get("manifest"),bundle_metadata=r.get("bundle_metadata",False))
+        parts=_allowed_parts(source,manifest=r.get("manifest"),bundle_metadata=r.get("bundle_metadata",False),
+                             text_export_report=r.get("text_export_report"))
         if not parts:
             _fail(404,"No downloadable model artifacts")
         # A standalone tensor file can be returned directly. A derivative's manifest

@@ -13,6 +13,7 @@ import math
 import re
 import shutil
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -296,12 +297,35 @@ def _token_batches(model, token_ids):
     return batches
 
 
+@contextmanager
+def fresh_text_state(model):
+    """Isolate Qwen3.5 conditional-generation rotary state for fresh text probes.
+
+    Its multimodal wrapper caches rope_deltas on the model object (not only KV);
+    generate() can set it even for text. Reusing that on a separate manual
+    cached decode can build position IDs as long as the full mask instead of
+    the one-token query. Preserve any preexisting value outside this probe.
+    This is not a state reset API for an already-running multimodal session.
+    """
+    cfg=getattr(model,"config",None)
+    inner=getattr(model,"model",None)
+    if getattr(cfg,"model_type",None)!="qwen3_5" or not hasattr(inner,"rope_deltas"):
+        yield
+        return
+    previous=inner.rope_deltas
+    inner.rope_deltas=None
+    try:
+        yield
+    finally:
+        inner.rope_deltas=previous
+
+
 def probe_logits(model, token_ids=None):
     """Return fresh prefill logits and one strictly cache-based decode per input."""
     torch=_require("torch")
     batches=_token_batches(model,token_ids)
     result=[]
-    with torch.inference_mode():
+    with fresh_text_state(model),torch.inference_mode():
         for ids in batches:
             first=model(input_ids=ids,attention_mask=torch.ones_like(ids),use_cache=True,return_dict=True)
             cache=getattr(first,"past_key_values",None)

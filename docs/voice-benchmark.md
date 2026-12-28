@@ -23,6 +23,8 @@ Resident library/voice initialization took 2.19 ms on this run; first synthesis 
 
 **Important:** this is whole-utterance synthesis, not streaming synthesis, and a pipe byte is not audible playback. It is an available local English-only smoke component, not a recommendation for final voice naturalness or Russian speech. No Russian voice or local ASR acoustic/language assets were found on this machine, so Russian TTS and ASR WER, endpointing, actual playback and cancellation latency are **unmeasured**. No hardware-target latency/VRAM claim follows from this run. Real-time factor is wall time / audio duration, not first-response latency.
 
+For the subsequently measured actual RU/EN neural Piper voices and public bilingual Whisper tiny ASR component, see [voice-model-budget.md](voice-model-budget.md). Those results are still offline components, not end-to-end live streaming.
+
 ## Real event integration
 
 Use a common monotonic nanosecond clock for process-local events. For an external device/provider, align event clocks or timestamp callback arrival with explicit provenance; do not subtract raw server wall clocks from local monotonic values. The recorder enforces monotonic ordering. Speech-end truth should be an independently annotated audio timestamp in an offline benchmark or a clock-aligned source marker; if it is known retrospectively, merge it in timestamp order during replay rather than stamping it with callback arrival. Missing ground truth means end-of-speech latency is unavailable, not zero.
